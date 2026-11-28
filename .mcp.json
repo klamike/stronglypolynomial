@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "lean-lsp": {
+      "command": "uvx",
+      "args": ["lean-lsp-mcp==0.33.0"],
+      "env": {
+        "LEAN_PROJECT_PATH": "formal",
+        "LEAN_MCP_DISABLED_TOOLS": "lean_build,lean_leansearch,lean_leanfinder,lean_hammer_premise",
+        "LEAN_LOOGLE_LOCAL": "true",
+        "LEAN_LOOGLE_LOCAL_ONLY": "true",
+        "LEAN_LOG_LEVEL": "ERROR"
+      }
+    }
+  }
+}

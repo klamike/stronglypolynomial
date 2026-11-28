@@ -247,7 +247,7 @@ theorem exists_tree (N R : ℕ) (anchor : Fin N) :
     · simp only [hb, Bool.false_eq_true, if_false] at hdem
       have : ¬ 0 < x anchor := by linarith
       simp [this]
-    · simp only [hb, if_true] at hdem
+    · simp only [hb, ite_true] at hdem
       have : 0 < x anchor := by linarith
       simp [this]
 

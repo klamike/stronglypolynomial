@@ -1,6 +1,6 @@
 name = "SPLP"
 version = "0.1.0"
-defaultTargets = ["SPLP"]
+defaultTargets = ["SPLP", "FinalCheck"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -11,7 +11,11 @@ autoImplicit = false
 name = "mathlib"
 scope = "leanprover-community"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "9e47bf70e26518025a5db9598f5368c23360150e"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "SPLP"
+
+# Fails the build if a headline theorem depends on anything but the standard axioms.
+[[lean_lib]]
+name = "FinalCheck"
