@@ -852,3 +852,59 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.hybridSides_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.hybridSides_witness
+
+-- Labels from cut certificates and from one analytic centre (SidesCut, SidesCentre)
+
+/-- info: 'SPLP.cut_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cut_sound
+
+/-- info: 'SPLP.CutMinus.not_visPlus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CutMinus.not_visPlus
+
+/-- info: 'SPLP.CutPlus.not_visMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CutPlus.not_visMinus
+
+/-- info: 'SPLP.VisPlus.cutPlus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.VisPlus.cutPlus
+
+/-- info: 'SPLP.VisMinus.cutMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.VisMinus.cutMinus
+
+/-- info: 'SPLP.TolPlus.cutPlus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TolPlus.cutPlus
+
+/-- info: 'SPLP.TolMinus.cutMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TolMinus.cutMinus
+
+/-- info: 'SPLP.idealLabel_of_cuts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.idealLabel_of_cuts
+
+/-- info: 'SPLP.pairLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pairLabel_ideal
+
+/-- info: 'SPLP.sides_of_cut_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_cut_walk
+
+/-- info: 'SPLP.IsCentre.slack_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCentre.slack_le
+
+/-- info: 'SPLP.centreLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.centreLabel_ideal
+
+/-- info: 'SPLP.sides_of_centre_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_centre_walk
+
+/-- info: 'SPLP.isCentre_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isCentre_example
+
+/-- info: 'SPLP.centreLabel_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.centreLabel_example
+
+/-- info: 'SPLP.exists_isCentre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_isCentre
+
+/-- info: 'SPLP.exists_centreLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_centreLabel_ideal
+
+/-- info: 'SPLP.exists_centre_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_centre_walk

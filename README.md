@@ -900,6 +900,32 @@ this is never contradictory, so ideal labels exist at every `p` (`exists_idealLa
   and `(N - 1) ε < θ²`, the tolerant test's labels are correct within a margin that allows
   steps of size `e`: about `R/e + e` queries instead of `2R`.
 
+**All labels from one analytic centre**
+([SidesCut.lean](formal/SPLP/SidesCut.lean), [SidesCentre.lean](formal/SPLP/SidesCentre.lean)).
+The preprint's test is run once per coordinate. A single computation suffices.
+
+- *Cuts* (`CutPlus`, `CutMinus`, `idealLabel_of_cuts`). If some vector `v` of the scaled
+  space has `v_i` larger than twice the sum of its negative parts, then `i` is not visible
+  on the `-` side, so the label `+` is safe there (a statement in the style of Chubanov's
+  lemma). A label vector backed by such a cut at every coordinate is ideal.
+- *The centre* (`IsCentre`, `exists_isCentre`, `centreLabel_ideal`). For a tolerance `ε`
+  with `8 N² ε ≤ 1`, let `y` be the analytic centre of the vectors of the scaled space with
+  all entries in `(-ε, 1)`, that is, the point where the gradient of the logarithmic
+  barrier is orthogonal to the space. It exists at every price vector, and the labels
+  "scaled entry of `y` larger than `2 (N - 1) ε`" are ideal, for all `N` coordinates at
+  once. `sides_of_centre_walk` and `exists_centre_walk` plug this into the walk theorem.
+
+What this buys and what it does not. It replaces `N` feasibility problems per query by one
+centring problem on a well-conditioned set, and it makes each label checkable by an
+explicit cut. The theorems are about the exact centre. Not formalized: how many Newton
+steps an approximate centre needs (order `√N log N` by the standard short-step theory, as
+recalled), and that an approximate centre still gives ideal labels. And it does not make
+the method fast: the walk with centre labels is a condition-number-dependent interior
+point method, with about `√N · log N · log κ` linear systems, no better than existing
+ones. A single orthogonal projection of the all-ones vector, by contrast, does not give
+ideal labels beyond two coordinates (an exact counterexample and a formula for the worst
+case are in the study's notes, not formalized).
+
 What this does not say. The tests are predicates, not procedures: nothing here bounds the
 cost of producing a label, and each test is itself a linear feasibility problem of the same
 size. The number of queries is linear in `log κ` (or in the log-range `R`, or in
@@ -1130,10 +1156,12 @@ formal/SPLP/HybridDoubling.lean  unknown error: doubling radii with a verifier
 formal/SPLP/HybridWalk.lean   the walk as a cheap first stage of the hybrid
 formal/SPLP/HybridSides.lean  the hybrid for subspaces, with side certificates
 formal/SPLP/Dovetail.lean     alternating two procedures costs at most twice the faster
+formal/SPLP/SidesCut.lean     cut certificates for labels; one analytic centre gives ideal labels
+formal/SPLP/SidesCentre.lean  the centre exists at every price vector; the walk with centre labels
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 25700 lines in 91 files. No `sorry`; every headline theorem depends only on `propext`,
+About 26300 lines in 93 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:

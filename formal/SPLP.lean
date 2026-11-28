@@ -89,3 +89,5 @@ import SPLP.HybridDoubling
 import SPLP.HybridWalk
 import SPLP.Dovetail
 import SPLP.HybridSides
+import SPLP.SidesCut
+import SPLP.SidesCentre
