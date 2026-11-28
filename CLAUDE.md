@@ -107,6 +107,10 @@ and say so; do not try to install anything.
   files the agent owns, these rules or a pointer to this file, what is already verified, the
   approaches that already failed, and what to hand back (a report file, a patch, a short
   summary that says explicitly what was built and what was not).
+- Processes: stop only processes you started yourself, by PID. Never use `pkill`, `killall`
+  or a pattern match; another agent may be running a script with the same name (this has
+  happened). Before you finish, check that none of your worker processes is still running;
+  orphaned workers have been found using four cores an hour after their agent ended.
 - Tell agents that a partial or negative outcome is acceptable and should be reported as
   such.
 - For a new conjecture, try to refute it cheaply first (exact arithmetic on small cases,
