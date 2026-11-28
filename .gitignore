@@ -17,3 +17,6 @@
 
 # Trimmed local build of the upstream Lean development (see README)
 /upstream-build*/
+
+# Local working notes (surveys, audits, unfinished experiments); not published
+/notes/
