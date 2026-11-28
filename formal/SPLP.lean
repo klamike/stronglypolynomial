@@ -62,3 +62,5 @@ import SPLP.StrictMain
 import SPLP.StrictFeedback
 import SPLP.StrictGains
 import SPLP.StrictFail
+import SPLP.WalkFrom
+import SPLP.WalkTrack

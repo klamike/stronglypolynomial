@@ -339,3 +339,60 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.strict_fails_d1_queryMeets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.strict_fails_d1_queryMeets
+
+/-- info: 'SPLP.halfRun_even_int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halfRun_even_int
+
+/-- info: 'SPLP.halfRun_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halfRun_dist_le
+
+/-- info: 'SPLP.walkFrom_surplus_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_surplus_le
+
+/-- info: 'SPLP.walkFrom_meets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_meets
+
+/-- info: 'SPLP.walkFrom_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_later
+
+/-- info: 'SPLP.walkFrom_later_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_later_fails
+
+/-- info: 'SPLP.walkFrom_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_dist_le
+
+/-- info: 'SPLP.walkFrom_not_met_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_not_met_before
+
+/-- info: 'SPLP.walkFrom_surplus_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_surplus_eq
+
+/-- info: 'SPLP.walkFrom_2B_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkFrom_2B_sharp
+
+/-- info: 'SPLP.walk_no_early_stop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_no_early_stop
+
+/-- info: 'SPLP.any_rule_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.any_rule_lower_bound
+
+/-- info: 'SPLP.track_meets_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_meets_at
+
+/-- info: 'SPLP.track_meets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_meets
+
+/-- info: 'SPLP.track_demand_increase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_demand_increase
+
+/-- info: 'SPLP.track_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_dist_le
+
+/-- info: 'SPLP.trackEnd_int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.trackEnd_int
+
+/-- info: 'SPLP.track_demand_increase_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_demand_increase_witness
+
+/-- info: 'SPLP.track_new_slot_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_new_slot_witness

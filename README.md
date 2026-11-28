@@ -291,6 +291,27 @@ Not in the preprint: two elementary algorithms with no experts and no markets
   point among the first `n₁ + 1` meets every demand (`descent_meets_demands_pos`, no
   integrality needed), but no fixed step is guaranteed to (`descent_pos_no_fixed_step`).
 
+- **Starting anywhere, and tracking a sequence of problems**
+  ([formal/SPLP/WalkFrom.lean](formal/SPLP/WalkFrom.lean),
+  [formal/SPLP/WalkTrack.lean](formal/SPLP/WalkTrack.lean); abstract query model, nothing
+  about the cost of a label). The walk pays only for how far its starting prices are from
+  meeting the demands. `walkFrom_meets`: from any point `p⁰` at which all surpluses are
+  integers and at most `B`, with labels constrained only while a demand is unmet and only
+  for the first `2B` queries, the point after exactly `2B` half-steps meets every demand.
+  `B` is a one-sided error: demands already met at `p⁰` cost nothing, and `B = 0` needs no
+  query. The constant is exact for the walk (`walkFrom_not_met_before`, `walkFrom_2B_sharp`;
+  step `2B + 1` can fail, `walkFrom_later_fails`), the output is within `B` of `p⁰`
+  (`walkFrom_dist_le`), and the labels cannot signal that the demands are met early
+  (`walk_no_early_stop`). For a sequence of hypotheses `H_0, H_1, …` with integer demands,
+  as in a family of problems depending on a parameter, `track_demand_increase` continues
+  the walk from where the previous stage ended: if `B₀` bounds the surpluses of `H_0` at
+  the start and `Δ_t` bounds the increase of every demand from `H_t` to `H_{t+1}` (and the
+  surplus of every slot that appears), then after `2 (B₀ + Δ_0 + … + Δ_{t-1})` queries in
+  total the current point meets every demand of `H_t`, for every `t`. Demands that decrease
+  and slots that disappear cost nothing. For arbitrary deterministic rules only a
+  logarithmic lower bound in `B` is proved (`any_rule_lower_bound`), so the linear cost is
+  a property of the walk, not of the problem.
+
 What this says about the complexity (an interpretation, not a theorem; no lower bound is
 proved here): the price problem is trivial when cost may be linear in `R`, so what the
 recursive market buys, including all the exponents above, is the replacement of `R` by
@@ -893,10 +914,12 @@ formal/SPLP/StrictMain.lean   the search for integer demands under the weaker co
 formal/SPLP/StrictFeedback.lean  the one invariant that needs the zero-surplus case
 formal/SPLP/StrictGains.lean  the instance of the counterexample
 formal/SPLP/StrictFail.lean   the verbatim theorem fails under the weaker convention
+formal/SPLP/WalkFrom.lean     the half-step walk from any start: 2B queries for surpluses at most B
+formal/SPLP/WalkTrack.lean    tracking a sequence of hypotheses: queries proportional to the increases
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 17500 lines in 64 files. No `sorry`; every headline theorem depends only on `propext`,
+About 18400 lines in 66 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:
