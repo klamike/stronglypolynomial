@@ -27,7 +27,8 @@ set of vectors `u` with `∑ j, c j * u j = 0` for every `c ∈ C`.
 ## Results
 
 * `not_plusSide_and_minusSide`: no coordinate is on both sides. (That every coordinate is on
-  at least one side is Farkas' lemma. It is **not** proved here and nothing below uses it.)
+  at least one side is Farkas' lemma. It is **not** proved here and nothing below uses it; it
+  is `plusSide_or_minusSide` in `SPLP/SidesExist.lean`.)
 * `not_visPlus_and_visMinus`, `exists_idealLabel`: no coordinate is visible on both sides, so
   an ideal label vector exists at every price vector.
 * `Hyp.IsWitness.visPlus`, `Hyp.IsWitness.visMinus`: at any prices, a slot of maximum surplus

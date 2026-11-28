@@ -67,3 +67,13 @@ import SPLP.WalkTrack
 import SPLP.Sides
 import SPLP.SidesWalk
 import SPLP.SidesTest
+import SPLP.SidesExist
+import SPLP.SidesKappa
+import SPLP.SidesDual
+import SPLP.SidesMinors
+import SPLP.SidesExample
+import SPLP.SidesTol
+import SPLP.SidesFrom
+import SPLP.SidesPredict
+import SPLP.SidesTrack
+import SPLP.SidesMargin

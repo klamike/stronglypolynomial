@@ -854,12 +854,57 @@ this is never contradictory, so ideal labels exist at every `p` (`exists_idealLa
   tolerant labels are correct within a margin (`tolLabel_consistentAtMargin_plus`); no walk
   theorem is derived from that yet.
 
+**Without assumptions on witnesses**
+([SidesExist.lean](formal/SPLP/SidesExist.lean), [SidesKappa.lean](formal/SPLP/SidesKappa.lean),
+[SidesDual.lean](formal/SPLP/SidesDual.lean), [SidesMinors.lean](formal/SPLP/SidesMinors.lean)).
+
+- Every coordinate has a side (`plusSide_or_minusSide`). This is Farkas' lemma in subspace
+  form, proved here without topology, by induction over deleted and contracted coordinates;
+  Mathlib has it only for closed cones. A coordinate on a side has a witness that is a
+  circuit, a nonzero vector of the subspace with minimal support (`PlusSide.exists_circuit`).
+- The *circuit imbalance* `κ(C)` is the largest ratio `|g_j| / |g_k|` between two entries of
+  a circuit `g` of `C` (`circuitImbalance`; the set of ratios is finite). Then
+  (`sign_eq_side_of_ideal_walk_logb`) with ideal labels, after
+  `2 (⌈log₂ κ(C)⌉ + 1)` queries the sign of the walk's point at every coordinate is its
+  side, with no hypothesis on witnesses. Only the imbalance of `C` is needed, since
+  `κ(orth C) ≤ max(1, κ(C))` (`circuitImbalance_orth_le_max`).
+- For the kernel or the row space of an integer matrix whose square submatrices all have
+  determinant at most `Δ` in absolute value, `κ ≤ Δ` by Cramer's rule, so
+  `2 (⌈log₂ Δ⌉ + 1)` queries suffice (`sign_eq_side_of_ideal_walk_intKer`,
+  `sign_eq_side_of_ideal_walk_intRows`). `Δ` is not bounded here in terms of the entries of
+  the matrix.
+
+**The versions one would use in practice**
+([SidesTol.lean](formal/SPLP/SidesTol.lean), [SidesFrom.lean](formal/SPLP/SidesFrom.lean),
+[SidesPredict.lean](formal/SPLP/SidesPredict.lean), [SidesTrack.lean](formal/SPLP/SidesTrack.lean),
+[SidesMargin.lean](formal/SPLP/SidesMargin.lean), [SidesExample.lean](formal/SPLP/SidesExample.lean)).
+
+- *At a tolerance* (`sides_at_tolerance`). Call a coordinate `δ`-robustly on a side if it
+  has a witness there whose positive entries are all at least `δ` times the largest. With
+  `1/δ ≤ 2^(R-1)`, the walk decides every `δ`-robust side in `2R` queries, about
+  `2 log₂ (1/δ)`. Coordinates that are on a side only through much smaller entries are
+  genuinely undecided (`tolerance_undetermined`: on `span{(t, 1)}` with `t ≤ δ/8`, two
+  labellings that are ideal everywhere end with opposite signs at the first coordinate).
+- *From predicted prices* (`sides_of_ideal_walk_from`, `plusWitnessAt_of_near`). Starting
+  from integral prices `p⁰`, after `2B` queries the sign of `x_i - p⁰_i` is the side of
+  every coordinate with a witness whose scaled entries at `p⁰` are within `2^(B-1)` of each
+  other. If `p⁰` is within `E` of prices that balance the witness within a factor `2^k`,
+  then `B = 2E + k + 1`, so about `4E` queries. The factor is real: `2E` is not enough
+  (`prediction_needs_two_E`). Meeting the demands, as opposed to deciding the side, costs
+  `2E` (`ideal_walk_near_demands_plus`).
+- *Along a family of subspaces* (`sides_track_plus`, from `track_demand_increase`). If the
+  entries of the witnesses grow by at most a factor `2^(Δ_t)` from `C_t` to `C_{t+1}`, with
+  ideal labels for the current subspace, stage `t + 1` costs exactly `2 Δ_t` queries.
+- *Larger steps from the tolerant test* (`sides_of_margin_walk`). When `θ · 2^(2e+1) ≤ 1`
+  and `(N - 1) ε < θ²`, the tolerant test's labels are correct within a margin that allows
+  steps of size `e`: about `R/e + e` queries instead of `2R`.
+
 What this does not say. The tests are predicates, not procedures: nothing here bounds the
 cost of producing a label, and each test is itself a linear feasibility problem of the same
-size. The number of queries is `2R`, linear in the log-range `R` of the witnesses, not
-polynomial in `log R`; getting `log R` is what the market of result 1 is for. That every
-coordinate has a side (Farkas' lemma) and that it has a witness of bounded ratio are
-hypotheses, not theorems. Whether the ratio bound `2^(R-1)` is sharp is not proved.
+size. The number of queries is linear in `log κ` (or in the log-range `R`, or in
+`log (1/δ)`): a condition-number statement, not a strongly polynomial one, since `κ` is
+unbounded for a fixed number of coordinates. Getting the logarithm of that is what the
+market of result 1 is for. Whether the ratio bound `2^(R-1)` is sharp is not proved.
 
 ### Which arity
 
@@ -964,10 +1009,20 @@ formal/SPLP/WalkTrack.lean    tracking a sequence of hypotheses: queries proport
 formal/SPLP/Sides.lean        sides of a subspace, visibility at prices, ideal labels
 formal/SPLP/SidesWalk.lean    the half-step walk with ideal labels decides every side
 formal/SPLP/SidesTest.lean    ideal labels from exact and tolerant feasibility tests
+formal/SPLP/SidesExist.lean   every coordinate has a side (Farkas); circuit witnesses
+formal/SPLP/SidesKappa.lean   the circuit imbalance; the walk theorem without assumptions on witnesses
+formal/SPLP/SidesDual.lean    the imbalance of the orthogonal complement
+formal/SPLP/SidesMinors.lean  kernels and row spaces of integer matrices: imbalance at most the largest minor
+formal/SPLP/SidesTol.lean     sides at a tolerance
+formal/SPLP/SidesFrom.lean    the walk on a subspace from arbitrary starting prices
+formal/SPLP/SidesPredict.lean side decisions from predicted prices; the factor two is needed
+formal/SPLP/SidesTrack.lean   tracking a family of subspaces
+formal/SPLP/SidesMargin.lean  larger steps from the margin of the tolerant test
+formal/SPLP/SidesExample.lean small examples used by the files above
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 19300 lines in 69 files. No `sorry`; every headline theorem depends only on `propext`,
+About 22200 lines in 79 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:

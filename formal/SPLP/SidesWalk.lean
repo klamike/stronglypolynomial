@@ -37,7 +37,9 @@ cost; in the preprint this is the feasibility test of its Section 3, and it is t
 part. The number of label queries is `2R`, linear in `R`, where `2 ^ (R - 1)` bounds the entry
 ratio of the witnesses; the preprint's price theorem needs a number of queries polynomial in
 `log R`. That every coordinate has a witness on some side (Farkas' lemma), and that it has one
-of bounded ratio, are hypotheses of the corollary, not conclusions.
+of bounded ratio, are hypotheses of the corollary, not conclusions. They are proved in
+`SPLP/SidesExist.lean` and `SPLP/SidesKappa.lean`, with the ratio bounded by the circuit
+imbalance of the subspace.
 -/
 
 namespace SPLP

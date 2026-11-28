@@ -468,3 +468,183 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.tolLabel_consistentAtMargin_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.tolLabel_consistentAtMargin_minus
+
+/-- info: 'SPLP.plusSide_or_minusSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.plusSide_or_minusSide
+
+/-- info: 'SPLP.orth_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.orth_orth
+
+/-- info: 'SPLP.plusSide_iff_not_minusSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.plusSide_iff_not_minusSide
+
+/-- info: 'SPLP.PlusSide.exists_circuit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.PlusSide.exists_circuit
+
+/-- info: 'SPLP.MinusSide.exists_circuit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MinusSide.exists_circuit
+
+/-- info: 'SPLP.exists_circuit_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_circuit_side
+
+/-- info: 'SPLP.IsCircuit.eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCircuit.eq_smul
+
+/-- info: 'SPLP.fig1_isCircuit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.fig1_isCircuit
+
+/-- info: 'SPLP.imbalanceSet_finite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.imbalanceSet_finite
+
+/-- info: 'SPLP.IsCircuit.abs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCircuit.abs_le
+
+/-- info: 'SPLP.exists_uniform_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_uniform_witness
+
+/-- info: 'SPLP.sideRank_le_kappaRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sideRank_le_kappaRank
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_sideRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_sideRank
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_kappa' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_kappa
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_of_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_of_imbalance
+
+/-- info: 'SPLP.kappaRank_fig1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.kappaRank_fig1
+
+/-- info: 'SPLP.IsCircuit.exists_dual_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCircuit.exists_dual_pair
+
+/-- info: 'SPLP.IsCircuit.abs_le_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCircuit.abs_le_orth
+
+/-- info: 'SPLP.circuitImbalance_le_max_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.circuitImbalance_le_max_orth
+
+/-- info: 'SPLP.circuitImbalance_orth_le_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.circuitImbalance_orth_le_max
+
+/-- info: 'SPLP.kappaRank_le_of_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.kappaRank_le_of_imbalance
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_of_imbalance_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_of_imbalance_one
+
+/-- info: 'SPLP.exists_rows_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_rows_det_ne_zero
+
+/-- info: 'SPLP.orth_intRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.orth_intRows
+
+/-- info: 'SPLP.intKer_circuit_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.intKer_circuit_abs_le
+
+/-- info: 'SPLP.circuitImbalance_intKer_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.circuitImbalance_intKer_le
+
+/-- info: 'SPLP.circuitImbalance_intRows_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.circuitImbalance_intRows_le
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_intKer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_intKer
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_intRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_intRows
+
+/-- info: 'SPLP.subdetBound_figA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.subdetBound_figA
+
+/-- info: 'SPLP.fig1_mem_intKer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.fig1_mem_intKer
+
+/-- info: 'SPLP.kappaRank_le_ceil_logb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.kappaRank_le_ceil_logb
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk_logb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk_logb
+
+/-- info: 'SPLP.sides_at_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_at_tolerance
+
+/-- info: 'SPLP.sides_at_tolerance_tolR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_at_tolerance_tolR
+
+/-- info: 'SPLP.tolR_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolR_le
+
+/-- info: 'SPLP.tolerance_sign_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolerance_sign_sound
+
+/-- info: 'SPLP.tolerance_undetermined' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolerance_undetermined
+
+/-- info: 'SPLP.tolerance_undetermined_tolR' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolerance_undetermined_tolR
+
+/-- info: 'SPLP.ideal_walk_from_meets_plus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ideal_walk_from_meets_plus
+
+/-- info: 'SPLP.ideal_walk_from_meets_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ideal_walk_from_meets_minus
+
+/-- info: 'SPLP.ideal_walk_near_demands_plus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ideal_walk_near_demands_plus
+
+/-- info: 'SPLP.ideal_walk_near_demands_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ideal_walk_near_demands_minus
+
+/-- info: 'SPLP.sides_of_ideal_walk_from' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_walk_from
+
+/-- info: 'SPLP.sign_eq_side_from' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_from
+
+/-- info: 'SPLP.plusWitnessAt_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.plusWitnessAt_of_balanced
+
+/-- info: 'SPLP.minusWitnessAt_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.minusWitnessAt_of_balanced
+
+/-- info: 'SPLP.plusWitnessAt_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.plusWitnessAt_of_near
+
+/-- info: 'SPLP.minusWitnessAt_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.minusWitnessAt_of_near
+
+/-- info: 'SPLP.balanced_of_floor_demands' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.balanced_of_floor_demands
+
+/-- info: 'SPLP.plusWitnessAt_span_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.plusWitnessAt_span_one
+
+/-- info: 'SPLP.prediction_needs_two_E' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.prediction_needs_two_E
+
+/-- info: 'SPLP.track_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.track_witness
+
+/-- info: 'SPLP.sides_track_plus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_track_plus
+
+/-- info: 'SPLP.sides_track_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_track_minus
+
+/-- info: 'SPLP.sides_track_plus_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_track_plus_sign
+
+/-- info: 'SPLP.sides_track_minus_sign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_track_minus_sign
+
+/-- info: 'SPLP.sides_track_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_track_example
+
+/-- info: 'SPLP.sides_of_margin_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_margin_walk
+
+/-- info: 'SPLP.exists_margin_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_margin_walk
