@@ -1,0 +1,866 @@
+--- a/OAI/Optimization/LinearProgramming/Compression/ServiceRange.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/ServiceRange.lean
+@@ -0,0 +1,132 @@
++import OAI.Optimization.LinearProgramming.Compression.ServiceTheorem
++import OAI.Optimization.LinearProgramming.OracleSpec.CompressionRange
++
++/-! The on-demand minor service with the bit budget kept apart from the clock.
++
++`minorServiceWith_of_implements` weakens the reply length `3+2*bits` and the magnitude
++exponent `bits` of the common assignment to the common clock bound. Here the same
++construction, with the same programs and the same constants, is recorded without that
++last weakening, for `bits n = onlineMinorBitPolynomial.eval n`. -/
++namespace OAI
++namespace Optimization
++namespace LinearProgramming
++namespace Compression
++
++open OracleSpec OracleSpec.MinorLog RAM
++
++private theorem serviceBudget_bounds' {c k C K x : ℕ}
++    (h : (serviceBudget c k).eval x ≤ polyBound C K x) :
++    let B := polyBound C K x
++    polyBound c k x + 2*(x+1) ≤ B ∧ 50*(x+1)^2 ≤ B ∧ 4*(x+1) ≤ B ∧
++      3+2*onlineMinorBitPolynomial.eval x ≤ B := by
++  have val : (serviceBudget c k).eval x=c*(x+1)^k+50*(x+1)^2+4*(x+1)+
++      3+2*onlineMinorBitPolynomial.eval x := by simp [serviceBudget]
++  rw [val] at h
++  dsimp only
++  unfold polyBound
++  unfold polyBound at h
++  omega
++
++/-- The history guarantee of `MinorServiceWith` with the reply length and the magnitude
++exponent stated by the bit polynomial instead of the common clock bound. -/
++def MinorServiceRange (init serve : Program) (C k Cr : ℕ) : Prop :=
++  ∀ d e : ℕ, let n := d+e
++  ∀ (D : Matrix (Fin d) (Fin n) ℚ) (E : Matrix (Fin e) (Fin n) ℚ),
++    let input := entries D++entries E
++    let clock := polyBound C k n
++    let height := polyBound C k (totalBits input)
++    let bits := onlineMinorBitPolynomial.eval n
++    3+2*bits ≤ clock ∧
++    ∃ ready : State ℚ, call init clock height (start [d,e,n] input) ready ∧
++      ready.output = some 0 ∧ ∀ requests : List (Index D E),
++      ∃ replies : List (Index D E × Option ℚ),
++        Processes (fun u : Index D E => words u.val) serve clock height (3+2*bits) ready requests replies ∧
++        restartCount replies ≤ Cr*n^2*((2*n).log2+1) ∧
++        ∀ j ≤ replies.length, extension n bits (logarithm D E) (replies.take j)
++
++/-- Same hypotheses, programs and constants as `minorServiceWith_of_implements`. -/
++theorem minorServiceRange_of_implements {serve : Program} {c k C K : ℕ}
++    (machine : ImplementsMinorStep serve c k)
++    (bound : ∀ x, (serviceBudget c k).eval x ≤ polyBound C K x) :
++    MinorServiceRange minorServiceInitProgram serve C K 15 := by
++  intro d e n D E input clock H bits
++  let _ := requestWordOrder D E
++  let eqv := indexEquiv D E
++  let fuel := manuscriptProxyFuel n
++  let l := minorProxy D E fuel
++  let proxy := fun u : Index D E => l (eqv u)
++  let req := nativePolicy D E
++  let rep := fun (J : Finset (Index D E)) (s : State ℚ) => Persistent D E (J.map eqv.toEmbedding) H s.memory
++  obtain ⟨time,initClock,_,outBits⟩ := serviceBudget_bounds' (bound n)
++  obtain ⟨inputBound,_,initBits,_⟩ := serviceBudget_bounds' (bound (totalBits input))
++  have ctime : polyBound c k n+2*(n+1) ≤ clock := time
++  have hbase : polyBound c k (totalBits input) ≤ H := (Nat.le_add_right _ _).trans inputBound
++  obtain ⟨ready,init,tag,initial⟩ := minorServiceInit_persistent (n := n) rfl D E
++  refine ⟨outBits,ready,minorCall_mono init initClock initBits,tag,?_⟩
++  have initRep : rep ∅ ready := by simpa [rep] using initial.weaken initBits
++  have initDiss : IsDissociated proxy ∅ := by
++    intro A hA B hB hne
++    exact (hne ((Finset.subset_empty.mp hA).trans (Finset.subset_empty.mp hB).symm)).elim
++  have htest : RestartTest proxy req := (matrixMinorRequest_restartTest D E fuel).pullback eqv
++  have wbound (u : Index D E) : (words u.val).length ≤ 2*(n+1) := by
++    rcases u with ⟨raw, _⟩
++    cases raw with
++    | inl z => rw [words, squareWords_length]; have hz := z.order.isLt; omega
++    | inr z => rw [words, squareWords_length]; have hz := z.order.isLt; omega
++  have hbits (J : Finset (Index D E)) (hJ : IsDissociated proxy J) (u : Index D E) (q : ℚ)
++      (hq : req J u=some q) : ratBits q ≤ 3+2*bits := by
++    have internal := (isDissociated_map_iff l eqv.toEmbedding J).mpr hJ
++    obtain ⟨f,hf,agree⟩ := matrixMinorRequest_common_all D E fuel rfl _ internal
++    have fq := agree (eqv u) q hq
++    rw [← fq]
++    exact hf.output_bits (eqv u)
++  have step (J : Finset (Index D E)) (s : State ℚ) (u : Index D E)
++      (hJ : IsDissociated proxy J) (hr : rep J s) :
++      ∃ t : State ℚ, call serve (clock-(words u.val).length) H (resume s (words u.val)) t ∧
++        emits t (req J u) ∧ rep (if (req J u).isNone then insert u J else J) t := by
++    have internal := (isDissociated_map_iff l eqv.toEmbedding J).mpr hJ
++    obtain ⟨t,run,reply,persist⟩ := machine D E rfl _ internal s H hbase hr u
++    refine ⟨t,minorCall_mono run (by have hw := wbound u; omega) le_rfl,reply,?_⟩
++    change Persistent D E ((if (req J u).isNone then insert u J else J).map eqv.toEmbedding) H t.memory
++    change Persistent D E (if (req J u).isNone then insert (eqv u) (J.map eqv.toEmbedding) else J.map eqv.toEmbedding)
++      H t.memory at persist
++    split <;> rename_i h <;> simpa [h] using persist
++  intro requests
++  have run := serviceEventsFrom_processes (fun u : Index D E => words u.val) serve clock H (3+2*bits)
++    proxy req htest rep (fun u => (wbound u).trans (by omega)) hbits step
++    requests RequestTrace.start ready initDiss initRep
++  obtain ⟨_,_,count,_,extensions⟩ := nativeHistory_correct_all D E rfl requests
++  refine ⟨nativeHistory D E requests,run,count,?_⟩
++  intro j _
++  exact extensions j
++
++/-- The separated guarantee implies the sealed one of `ServiceContract`. -/
++theorem MinorServiceRange.toMinorServiceWith {init serve : Program} {C k Cr : ℕ}
++    (h : MinorServiceRange init serve C k Cr) : MinorServiceWith init serve C k Cr := by
++  intro d e n D E input clock H
++  obtain ⟨small,ready,initRun,tag,serves⟩ := h d e D E
++  refine ⟨ready,initRun,tag,?_⟩
++  intro requests
++  obtain ⟨replies,run,count,ext⟩ := serves requests
++  exact ⟨replies,run.mono_outputBits small,count,
++    fun j hj => extension_mono (ext j hj)
++      ((by omega : onlineMinorBitPolynomial.eval n ≤ 3+2*onlineMinorBitPolynomial.eval n).trans small)⟩
++
++theorem onlineMinorLogCompressionWithBits_of_implements {serve : Program} {c k : ℕ}
++    (machine : ImplementsMinorStep serve c k) :
++    OnlineMinorLogCompressionWithBits (fun n => onlineMinorBitPolynomial.eval n) := by
++  let P := serviceBudget c k
++  exact ⟨minorServiceInitProgram,serve,P.eval 1,P.natDegree,15,
++    minorServiceRange_of_implements machine (polynomial_eval_le_polyBound P)⟩
++
++/-- Theorem 1.4 for the actual numeric ROM, with the bit budget of the compression
++layer as the magnitude exponent. Programs and constants are those of
++`onlineMinorCompression`. -/
++theorem onlineMinorCompressionWithBits :
++    OnlineMinorLogCompressionWithBits (fun n => onlineMinorBitPolynomial.eval n) :=
++  onlineMinorLogCompressionWithBits_of_implements (implements_of_numeric_fixed numericMinorROM_correct)
++
++end Compression
++end LinearProgramming
++end Optimization
++end OAI
+--- a/OAI/Optimization/LinearProgramming/Feasibility.lean
++++ b/OAI/Optimization/LinearProgramming/Feasibility.lean
+@@ -7,11 +7,41 @@
+ namespace Optimization
+ namespace LinearProgramming
+ 
++/-- The range of the price search inside the feasibility program. The statement of
++Theorem 1.1 hides it, so it is recorded here: there is a marked-subspace specification
++`spec` such that
++
++* `spec` runs its price search with range `2^(1+onlineMinorBitPolynomial.eval n)` in
++  dimension `n`, with learner clock `learnerBound onlineMinorBitPolynomial c e`, in the
++  precise sense of `NormalSubspace.PriceRange` (its program is the literal
++  `decisionProgram (joined init serve p onlineMinorBitPolynomial T) …`), and
++* the feasibility program `Recovery.Principal.program spec` built on it satisfies the
++  conclusion of Theorem 1.1 with the clock `Recovery.Principal.publicClock spec` and the
++  height `Recovery.Principal.publicHeight spec`.
++
++`strongly_polynomial_feasibility` below is proved from the same `spec`. The exponent is
++the bit budget of the compression layer (`Compression.onlineMinorBitPolynomial_eval`:
++its value is `onlineMinorBitFormula n`); the clock bound `C*(n+1)^k` of the minor service
++no longer enters the range. -/
++theorem strongly_polynomial_feasibility_price_range :
++    ∃ spec : NormalSubspace.Spec,
++      NormalSubspace.PriceRange Compression.onlineMinorBitPolynomial spec ∧
++      ∀ (m d : ℕ), 0 < m → 0 < d → ∀ (A : Matrix (Fin m) (Fin d) ℚ) (b : Fin m → ℚ),
++        ∃ k ≤ (Recovery.Principal.publicClock spec).eval (m+d), ∃ t : Fin (k+1) → RAM.State ℚ,
++          RAM.Trace (Recovery.Principal.program spec) (RAM.start [m,d] (lpInput A b)) k t ∧
++          (∀ i, RAM.scalarBound ((Recovery.Principal.publicHeight spec).eval (RAM.totalBits (lpInput A b))) (t i)) ∧
++          FeasibilityOutput A b (t (Fin.last k)) := by
++  obtain ⟨spec,range⟩ := NormalSubspace.normal_decision_range
++  refine ⟨spec,range,?_⟩
++  intro m d hm hd A b
++  obtain ⟨k,clock,tr,run,bits,_,correct⟩ := Recovery.Principal.program_run spec A b hm hd
++  exact ⟨k,clock,tr,run,bits,correct⟩
++
+ /-- A fixed rational RAM finds a feasible point or a sparse Farkas certificate.
+ Its running time is polynomial in the dimensions, and every scalar has bit length
+ polynomial in the encoded input size. -/
+ theorem strongly_polynomial_feasibility : StronglyPolynomialFeasibility := by
+-  obtain ⟨subspace⟩ := NormalSubspace.normal_decision
++  obtain ⟨subspace,_⟩ := NormalSubspace.normal_decision_range
+   exact Recovery.Principal.feasibility_of_subspace subspace
+ 
+ end LinearProgramming
+--- a/OAI/Optimization/LinearProgramming/Geometry/ServiceMagnitude.lean
++++ b/OAI/Optimization/LinearProgramming/Geometry/ServiceMagnitude.lean
+@@ -0,0 +1,196 @@
++import OAI.Optimization.LinearProgramming.Geometry.SealedSignRecovery
++import OAI.Optimization.LinearProgramming.Geometry.BorderFixedService
++import OAI.Optimization.LinearProgramming.OracleSpec.CompressionRange
++
++/-! The magnitude of the common assignment of a persistent minor service, kept apart
++from the bit length of its replies.
++
++`Service.outputBits` bounds the binary length of every numeric reply and is also the
++exponent in `extension`, i.e. the magnitude of the assignment that the price game sees
++as its costs. Only the second role fixes the integer range of the price search. The
++predicate `Service.Magnitude S m` states that role for an arbitrary exponent `m`; the
++statements of `BorderServiceRuns`, `WireEpoch` and `SealedSignRecovery` that mention
++`2^S.outputBits` are repeated here for `2^m`. With `m = S.outputBits` they are the
++original statements (`Service.magnitude_outputBits`). -/
++namespace OAI
++namespace Optimization
++namespace LinearProgramming
++namespace Geometry
++namespace BorderBatch
++
++open Contract OracleSpec OracleSpec.MinorLog RAM Matrix
++
++variable {r s n : ℕ} {D : Matrix (Fin r) (Fin n) ℚ} {E : Matrix (Fin s) (Fin n) ℚ}
++
++namespace Service
++
++/-- Every prefix of every reply stream of the service extends to one assignment of
++magnitude at most `2^m` with the clipped four-term accuracy. -/
++def Magnitude (S : Service D E) (m : ℕ) : Prop :=
++  ∀ us : List (Index D E), ∀ j ≤ (S.events us).length,
++    extension n m (logarithm D E) ((S.events us).take j)
++
++theorem magnitude_outputBits (S : Service D E) : S.Magnitude S.outputBits :=
++  fun us => (S.events_spec us).2.2
++
++theorem Magnitude.mono {S : Service D E} {m m' : ℕ} (h : S.Magnitude m) (le : m ≤ m') :
++    S.Magnitude m' :=
++  fun us j hj => extension_mono (h us j hj) le
++
++/-- It suffices to bound the replies of any one run on each request list, because the
++service is deterministic. -/
++theorem magnitude_of_processes (S : Service D E) (m : ℕ)
++    (h : ∀ us : List (Index D E), ∃ rs, Processes (fun u : Index D E => words u.val) S.program S.clock
++      S.height S.outputBits S.ready us rs ∧ ∀ j ≤ rs.length, extension n m (logarithm D E) (rs.take j)) :
++    S.Magnitude m := by
++  intro us j hj
++  obtain ⟨rs,run,ext⟩ := h us
++  have eq : rs=S.events us := run.replies_unique (S.events_spec us).1
++  subst eq
++  exact ext j hj
++
++end Service
++
++private theorem agrees_with_answers' {ι : Type} (f : ι → ℚ) (xs : List (ι × ℚ)) (past : List (ι × Option ℚ))
++    (h : agreesSinceRestart f ((xs.map (fun e => (e.1,some e.2))).reverse++past)) :
++    ∀e∈xs, f e.1=e.2 := by
++  induction xs using List.reverseRecOn with
++  | nil => simp
++  | append_singleton xs a ih =>
++    obtain ⟨u,q⟩ := a
++    simp only [List.map_append,List.map_cons,List.map_nil,List.reverse_append,List.reverse_cons,
++      List.reverse_nil,List.nil_append,List.cons_append,agreesSinceRestart] at h
++    intro e he
++    rcases List.mem_append.mp he with e₁ | e₂
++    · exact ih h.2 _ e₁
++    · obtain rfl := List.mem_singleton.mp e₂
++      exact h.1
++
++/-- `Follows.epoch` for an arbitrary magnitude exponent of the service. -/
++theorem Follows.epoch_of_magnitude {S : Service D E} {m : ℕ} (mag : S.Magnitude m)
++    (prior : List (Index D E × Option ℚ)) (new : List (Index D E × ℚ))
++    (h : Follows S.oracle (prior++new.map (fun e => (e.1,some e.2)))) :
++    ∃ f : Index D E → ℚ, (∀e∈new,f e.1=e.2) ∧
++      (∀ u, |(f u : ℝ)| ≤ (2:ℝ)^m) ∧
++      ∀ a : Index D E →₀ ℤ, a.sum (fun _ c => c.natAbs) ≤ 4 →
++        |clip (threshold n) (a.sum (fun u c => (c:ℝ)*(f u:ℝ))) -
++          clip (threshold n) (a.sum (fun u c => (c:ℝ)*logarithm D E u))| ≤ (1/2:ℝ)^(threshold n) := by
++  have final := mag ((prior++new.map (fun e => (e.1,some e.2))).map Prod.fst) _ (Nat.le_refl _)
++  rw [h.events,List.take_length] at final
++  obtain ⟨f,fit,hmag,clip⟩ := final
++  rw [List.reverse_append] at fit
++  exact ⟨f,agrees_with_answers' f new prior.reverse fit,hmag,clip⟩
++
++namespace Service
++
++open Recovery Recovery.BitEpoch Submodule
++open scoped Matrix
++
++/-- `serveWord_common` for an arbitrary magnitude exponent of the service. -/
++theorem serveWord_common_of_magnitude (S : Service D E) {m : ℕ} (mag : S.Magnitude m)
++    (prior : List (Recovery.Event Word)) (start : Contract.History ℚ)
++    (hp : Recovery.ServicePath S.serveWord [] prior start) (ev : List (Recovery.Event Word)) (last : Contract.History ℚ)
++    (he : Recovery.ServicePath S.serveWord start ev last) (clean : Recovery.restartCount ev=0) :
++    ∃ f : Compression.NonzeroPairMinor D E → ℚ, AdmissibleMinorAssignment D E (2^m) f ∧
++      ∀ (q : PriceGame.Query n) b,(priceQuery q.index q.prices,some b)∈ev → (geometricLabel D E q.prices q.index).eval f=b := by
++  obtain ⟨old,oldShape,oldLegal,_,_⟩ := S.serveWord_traffic prior start hp
++  obtain ⟨fresh,sl⟩ := S.servicePath_slice he
++  have all := all_answers_of_no_wireCuts sl.named (sl.cuts.trans clean)
++  obtain ⟨new,encoded⟩ := sl.named.answered_events all
++  let rs : List (Index D E × Option ℚ) := new.map (fun e => (e.1,some e.2))
++  have shape : last=wireHistory (old++rs) := by
++    rw [sl.history,oldShape,encoded]
++    simp [rs,wireHistory]
++  have matched : answersMatch S.oracle last := sl.matched (by rw [oldShape]; exact oldLegal.answers)
++  have follows := follows_of_answers (old++rs) (shape ▸ matched)
++  obtain ⟨F,fit,hmag,clipped⟩ := Follows.epoch_of_magnitude mag old new follows
++  have agrees : AgreesOnReplies D E fresh F := by
++    rw [encoded]
++    exact (agrees_wire_answers_iff new F).mpr fit
++  refine ⟨fun u => F (interfaceIndex D E u), ⟨?_,fourLogAccuracy_of_sparse D E F clipped⟩,sl.labels F agrees⟩
++  intro u
++  simpa only [Nat.cast_pow,Nat.cast_ofNat] using hmag (interfaceIndex D E u)
++
++/-- `serveWord_clean_of_sign` with the costs bounded by the magnitude of the service. -/
++theorem serveWord_clean_of_sign_of_magnitude (S : Service D E) {m : ℕ} (mag : S.Magnitude m)
++    (anchor : Fin n) (hD : LinearIndependent ℚ D.row)
++    (hE : LinearIndependent ℚ E.row) (hDE : D*Eᵀ=0) (dim : r+s=n) (flag : Bool)
++    (meaning : flag=true ↔ ∃ x∈span ℚ (Set.range D.row),0≤x ∧ 0<x anchor)
++    (prior : List (Recovery.Event Word)) (start : Contract.History ℚ) (before : Recovery.ServicePath S.serveWord [] prior start)
++    (ev : List (Recovery.Event Word)) (last : Contract.History ℚ) (path : Recovery.ServicePath S.serveWord start ev last)
++    (clean : Recovery.restartCount ev=0) :
++    ∃ active : Set (Fin n), ∃ costs : Fin n → ℕ, anchor∈active ∧ (∀j∈active,costs j≤2*(2^m)) ∧
++      priceConsistent flag active costs (wordHistory ev) := by
++  obtain ⟨sign,exactSign,pos⟩ := exists_winning_circuit_side D E hD hE hDE dim anchor
++  have eq : sign=flag := Bool.eq_iff_iff.mpr (exactSign.trans meaning.symm)
++  subst sign
++  obtain ⟨f,hf,obs⟩ := S.serveWord_common_of_magnitude mag prior start before ev last path clean
++  exact circuit_history_consistent D E anchor hD hE hDE dim (2^m) Nat.one_le_two_pow flag pos ev clean f hf obs
++
++/-- The clean-epoch hypothesis of the physical price search with integer range
++`2^(1+m)`: the costs of every uninterrupted epoch are at most `2^(1+m)` as soon as `m`
++is a magnitude exponent of the service. Neither the clock nor the reply length occurs. -/
++theorem serveWord_clean_priceConsistent_of_magnitude (S : Service D E) {m : ℕ} (mag : S.Magnitude m)
++    (anchor : Fin n) (hD : LinearIndependent ℚ D.row)
++    (hE : LinearIndependent ℚ E.row) (hDE : D*Eᵀ=0) (dim : r+s=n)
++    (prior : List (Recovery.Event Word)) (start : Contract.History ℚ) (before : Recovery.ServicePath S.serveWord [] prior start)
++    (ev : List (Recovery.Event Word)) (last : Contract.History ℚ) (endRun : Recovery.ServicePath S.serveWord start ev last)
++    (clean : Recovery.restartCount ev=0) :
++    ∃ active : Set (Fin n), ∃ costs : Fin n → ℕ, anchor∈active ∧ (∀j∈active,costs j≤2^(1+m)) ∧
++      priceConsistent (markedSign D anchor) active costs (wordHistory ev) := by
++  have range : (2:ℕ)^(1+m)=2*(2^m) := by rw [Nat.add_comm 1 m,pow_succ']
++  rw [range]
++  exact S.serveWord_clean_of_sign_of_magnitude mag anchor hD hE hDE dim (markedSign D anchor)
++    (markedSign_eq_true D anchor) prior start before ev last endRun clean
++
++end Service
++
++/-- `service_of_online` for the separated statement: the same programs and clock
++constants, replies of at most `3+2*bits` bits and magnitude exponent `bits`. -/
++theorem service_of_online_bits {bits : ℕ → ℕ} (online : OracleSpec.OnlineMinorLogCompressionWithBits bits) :
++    ∃ init serve : Program, ∃ C k Cr : ℕ, ∀ r s : ℕ, ∀ D : Matrix (Fin r) (Fin (r+s)) ℚ,
++      ∀ E : Matrix (Fin s) (Fin (r+s)) ℚ, ∃ S : Service D E,
++        S.program=serve ∧ S.clock=C*(r+s+1)^k ∧ S.outputBits=3+2*bits (r+s) ∧
++        S.Magnitude (bits (r+s)) ∧
++        S.height=C*(((entries D++entries E).map ratBits).sum+1)^k ∧
++        S.restartBudget=Cr*(r+s)^2*((2*(r+s)).log2+1) ∧
++        call init S.clock S.height (start [r,s,r+s] (entries D++entries E)) S.ready ∧ S.ready.output=some 0 := by
++  obtain ⟨init,serve,C,k,Cr,alg⟩ := online
++  refine ⟨init,serve,C,k,Cr,?_⟩
++  intro r s D E
++  obtain ⟨_,z,initRun,tag,h⟩ := alg r s D E
++  let S : Service D E := ⟨serve,z,C*(r+s+1)^k,C*(((entries D++entries E).map ratBits).sum+1)^k,
++    3+2*bits (r+s),Cr*(r+s)^2*((2*(r+s)).log2+1),fun us => by
++      obtain ⟨rs,run,count,ext⟩ := h us
++      exact ⟨rs,run,count,fun j hj => extension_mono (ext j hj) (by omega)⟩⟩
++  refine ⟨S,rfl,rfl,rfl,?_,rfl,rfl,initRun,tag⟩
++  apply S.magnitude_of_processes
++  intro us
++  obtain ⟨rs,run,_,ext⟩ := h us
++  exact ⟨rs,run,ext⟩
++
++/-- `FixedServiceAt` with three polynomials: `B` for the clock and the scalar height,
++`ω` for the bit length of a reply and `β` for the magnitude exponent, which is the only
++one of the three that the range of the price search has to dominate. -/
++def FixedServiceRange (init serve : Program) (B ω β : Polynomial ℕ) (Cr : ℕ) {r s : ℕ}
++    (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ) : Prop :=
++  ∃ S : Service D E,
++    S.program = serve ∧ S.clock = B.eval (r+s) ∧ S.outputBits = ω.eval (r+s) ∧
++    S.Magnitude (β.eval (r+s)) ∧
++    S.height = B.eval (totalBits (entries D++entries E)) ∧
++    S.restartBudget = Cr*(r+s)^2*((2*(r+s)).log2+1) ∧
++    call init S.clock S.height (start [r,s,r+s] (entries D++entries E)) S.ready ∧
++    S.ready.output = some 0
++
++/-- The original contract is the case in which all three polynomials coincide. -/
++theorem FixedServiceAt.toRange {init serve : Program} {B : Polynomial ℕ} {Cr r s : ℕ}
++    {D : Matrix (Fin r) (Fin (r+s)) ℚ} {E : Matrix (Fin s) (Fin (r+s)) ℚ}
++    (h : FixedServiceAt init serve B Cr D E) : FixedServiceRange init serve B B B Cr D E := by
++  obtain ⟨S,program,clock,bits,height,restarts,run,tag⟩ := h
++  exact ⟨S,program,clock,bits,bits ▸ S.magnitude_outputBits,height,restarts,run,tag⟩
++
++end BorderBatch
++end Geometry
++end LinearProgramming
++end Optimization
++end OAI
+--- a/OAI/Optimization/LinearProgramming/NormalSubspace/Joined.lean
++++ b/OAI/Optimization/LinearProgramming/NormalSubspace/Joined.lean
+@@ -2,6 +2,7 @@
+ import OAI.Optimization.LinearProgramming.NormalSubspace.FiniteRun
+ import OAI.Optimization.LinearProgramming.Recovery.SubspaceBounds
+ import OAI.Optimization.LinearProgramming.Recovery.SubspaceAccess
++import OAI.Optimization.LinearProgramming.Geometry.ServiceMagnitude
+ 
+ /-! Use the initialized minor service and the finite price learner on the same
+ physical machine, and account for the initialization, restarts and final read. -/
+@@ -24,6 +25,14 @@
+ noncomputable def joinedTime (p : BitProgram) (B T : Polynomial ℕ) (restartConstant : ℕ) : Polynomial ℕ :=
+   2*(numericInitPolynomial (T.eval 1) T.natDegree B+1)+2+subspaceTimePolynomial p B T restartConstant
+ 
++/-- The clock of `joined init minor p β T` when the service clock is bounded by `B` and
++the price search runs with range exponent `β`. -/
++noncomputable def joinedTimeRange (p : BitProgram) (β B T : Polynomial ℕ) (restartConstant : ℕ) : Polynomial ℕ :=
++  2*(numericInitPolynomial (T.eval 1) T.natDegree B+1)+2+subspaceTimeRange p β B T restartConstant
++
++theorem joinedTime_eq_range (p : BitProgram) (B T : Polynomial ℕ) (restartConstant : ℕ) :
++    joinedTime p B T restartConstant=joinedTimeRange p B B T restartConstant := rfl
++
+ private theorem widenRun {f : Fragment} {a b : Memory ℚ} {cost fromBound toBound : ℕ}
+     (run : f.Run (fun q => ratBits q ≤ fromBound) a cost b) (width : fromBound ≤ toBound) :
+     f.Run (fun q => ratBits q ≤ toBound) a cost b := by
+@@ -31,26 +40,29 @@
+   obtain ⟨k,count,trace⟩ := run prog pc code
+   exact ⟨k,count,trace.weaken (fun _ h i => (h i).trans width)⟩
+ 
+-/-- All assumptions about subroutines here are ordinary recorded initialization
+-and learner traces. The final result is the marked-coordinate subspace test. -/
+-theorem joined_run {r s : ℕ} (hn : 0 < r+s)
++/-- `joined_run` with the range exponent `β` of the price search separated from the
++clock polynomial `B`. The program `joined init serve p β T` evaluates `β` (not `B`) and
++starts the learner on `priceInput (2^(1+β.eval (r+s)))`; the service is only required to
++have clock `B.eval (r+s)` and magnitude exponent `β.eval (r+s)`. Its reply length
++`S.outputBits` is arbitrary and enters through `room` alone. -/
++theorem joined_run_range {r s : ℕ} (hn : 0 < r+s)
+     (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ)
+     (hD : LinearIndependent ℚ D.row) (hE : LinearIndependent ℚ E.row) (orth : D*Eᵀ=0)
+-    (init serve : Program) (p : BitProgram) (B T : Polynomial ℕ) (Cr H W : ℕ)
++    (init serve : Program) (p : BitProgram) (β B T : Polynomial ℕ) (Cr H W : ℕ)
+     (S : Service D E) (program : S.program=serve) (clock : S.clock=B.eval (r+s))
+-    (bits : S.outputBits=B.eval (r+s)) (height : S.height ≤ H)
++    (magnitude : S.Magnitude (β.eval (r+s))) (height : S.height ≤ H)
+     (restarts : S.restartBudget ≤ (restartPolynomial Cr).eval (r+s))
+     (initial : MinorLog.call init S.clock S.height
+       (start [r,s,r+s] (MinorLog.entries D++MinorLog.entries E)) S.ready) (done : S.ready.output=some 0)
+     (learner : ∀ reply : Transcript→Word→Bool, p.ComputesWithin (fun h w => [reply h w])
+-      (priceInput (2^(1+B.eval (r+s))) ⟨0,hn⟩) (T.eval (r+s)) (pricePost (2^(1+B.eval (r+s))) ⟨0,hn⟩))
++      (priceInput (2^(1+β.eval (r+s))) ⟨0,hn⟩) (T.eval (r+s)) (pricePost (2^(1+β.eval (r+s))) ⟨0,hn⟩))
+     (arg : T.eval (r+s)+3 ≤ H) (matrix : ∀ i j,ratBits (D i j) ≤ H)
+     (room : H+(S.restartBudget+1)*((T.eval (r+s)+1)*geometricIncrement r s (r+s) H S.outputBits) ≤ W)
+     (vm : Memory ℚ) (outer : OuterVM r s (start [r,s] (MinorLog.entries D++MinorLog.entries E)).memory vm) :
+-    ∃ out, (joined init serve p B T).Run (fun q => ratBits q ≤ W)
++    ∃ out, (joined init serve p β T).Run (fun q => ratBits q ≤ W)
+       (Odd.memory (Odd.memory (start [] ([]:List ℚ)).memory
+         (start [r,s] (MinorLog.entries D++MinorLog.entries E)).memory) vm)
+-      ((joinedTime p B T Cr).eval (r+s)) out ∧
++      ((joinedTimeRange p β B T Cr).eval (r+s)) out ∧
+       (subspaceGuard.test out=true ↔ ∃ z∈Submodule.span ℚ (Set.range D.row),0 ≤ z ∧ 0<z ⟨0,hn⟩) := by
+   let n := r+s
+   let anchor : Fin n := ⟨0,hn⟩
+@@ -80,20 +92,47 @@
+     change 256+T.eval n ≤ 256+n*n+polyBound (T.eval 1) T.natDegree n
+     have := polynomial_eval_le_polyBound T n
+     omega
+-  obtain ⟨out,body,correct⟩ := subspaceKernel_run S _ p B anchor (T.eval n) H H 3 W geom
+-    (vm.putIndex 1 0) learner bits.symm matrices safeGeom ports (by decide) savedVM
+-    hD hE orth rfl buffer height (height_of_call initial) arg arg matrix room
++  obtain ⟨out,body,correct⟩ := subspaceKernel_run_of_consistent S _ p β anchor (T.eval n) H H 3 W geom
++    (vm.putIndex 1 0) learner
++    (fun prior before old ev after path clean =>
++      S.serveWord_clean_priceConsistent_of_magnitude magnitude anchor hD hE orth rfl prior before old ev after path clean)
++    matrices safeGeom ports (by decide) savedVM
++    hD (Nat.le_add_right r s) buffer height (height_of_call initial) arg arg matrix room
+   rw [program] at body
+   have total := (widenRun setup hw).seq body
+-  have kernelTime := subspaceTimePolynomial_bound p B T Cr r s n S.restartBudget rfl restarts
++  have kernelTime := subspaceTimeRange_bound p β B T Cr r s n S.restartBudget rfl restarts
+   rw [←clock] at kernelTime
+   refine ⟨out,total.mono ?_,correct⟩
+-  simp only [joinedTime,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_one,Polynomial.eval_ofNat,
++  simp only [joinedTimeRange,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_one,Polynomial.eval_ofNat,
+     numericInitPolynomial_eval]
+   dsimp only [n] at kernelTime ⊢
+   rw [←clock]
+   omega
+ 
++/-- All assumptions about subroutines here are ordinary recorded initialization
++and learner traces. The final result is the marked-coordinate subspace test. -/
++theorem joined_run {r s : ℕ} (hn : 0 < r+s)
++    (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ)
++    (hD : LinearIndependent ℚ D.row) (hE : LinearIndependent ℚ E.row) (orth : D*Eᵀ=0)
++    (init serve : Program) (p : BitProgram) (B T : Polynomial ℕ) (Cr H W : ℕ)
++    (S : Service D E) (program : S.program=serve) (clock : S.clock=B.eval (r+s))
++    (bits : S.outputBits=B.eval (r+s)) (height : S.height ≤ H)
++    (restarts : S.restartBudget ≤ (restartPolynomial Cr).eval (r+s))
++    (initial : MinorLog.call init S.clock S.height
++      (start [r,s,r+s] (MinorLog.entries D++MinorLog.entries E)) S.ready) (done : S.ready.output=some 0)
++    (learner : ∀ reply : Transcript→Word→Bool, p.ComputesWithin (fun h w => [reply h w])
++      (priceInput (2^(1+B.eval (r+s))) ⟨0,hn⟩) (T.eval (r+s)) (pricePost (2^(1+B.eval (r+s))) ⟨0,hn⟩))
++    (arg : T.eval (r+s)+3 ≤ H) (matrix : ∀ i j,ratBits (D i j) ≤ H)
++    (room : H+(S.restartBudget+1)*((T.eval (r+s)+1)*geometricIncrement r s (r+s) H S.outputBits) ≤ W)
++    (vm : Memory ℚ) (outer : OuterVM r s (start [r,s] (MinorLog.entries D++MinorLog.entries E)).memory vm) :
++    ∃ out, (joined init serve p B T).Run (fun q => ratBits q ≤ W)
++      (Odd.memory (Odd.memory (start [] ([]:List ℚ)).memory
++        (start [r,s] (MinorLog.entries D++MinorLog.entries E)).memory) vm)
++      ((joinedTime p B T Cr).eval (r+s)) out ∧
++      (subspaceGuard.test out=true ↔ ∃ z∈Submodule.span ℚ (Set.range D.row),0 ≤ z ∧ 0<z ⟨0,hn⟩) :=
++  joined_run_range hn D E hD hE orth init serve p B B T Cr H W S program clock
++    (bits ▸ S.magnitude_outputBits) height restarts initial done learner arg matrix room vm outer
++
+ end NormalSubspace
+ end LinearProgramming
+ end Optimization
+--- a/OAI/Optimization/LinearProgramming/NormalSubspace/Main.lean
++++ b/OAI/Optimization/LinearProgramming/NormalSubspace/Main.lean
+@@ -2,6 +2,7 @@
+ import OAI.Optimization.LinearProgramming.Geometry.BorderFixedService
+ import OAI.Optimization.LinearProgramming.NormalSubspace.Spec
+ import OAI.Optimization.LinearProgramming.PrimalDual.InputSize
++import OAI.Optimization.LinearProgramming.Geometry.ServiceMagnitude
+ 
+ /-! The two uniform primitive algorithms yield a fixed marked-subspace program
+ on the ordinary scalar encoding. The instruction clock is independent of the
+@@ -19,18 +20,21 @@
+   apply List.mem_flatten.mpr
+   exact ⟨List.ofFn (D i),List.mem_ofFn.mpr ⟨i,rfl⟩,List.mem_ofFn.mpr ⟨j,rfl⟩⟩
+ 
+-/-- Build the ordinary rational machine from fixed programs, an arbitrary
+-certified clock and the restart coefficient in the public service guarantee. -/
+-noncomputable def fixedRationalSpecWithRestarts (init serve : Program) (p : BitProgram)
+-    (B T work : Polynomial ℕ) (Cr : ℕ)
+-    (duration : ∀ n, (joinedTime p B T Cr).eval n ≤ work.eval n)
++/-- Build the ordinary rational machine from fixed programs with the three bounds of the
++minor service separated: `B` bounds its clock and scalar height, `ω` the bit length of a
++reply and `β` the magnitude exponent. The price learner is run with range
++`2^(1+β.eval n)` and clock `T`; only the time bound `work` and the scalar width mention
++`B`. -/
++noncomputable def fixedRationalSpecRange (init serve : Program) (p : BitProgram)
++    (B ω β T work : Polynomial ℕ) (Cr : ℕ)
++    (duration : ∀ n, (joinedTimeRange p β B T Cr).eval n ≤ work.eval n)
+     (services : ∀ r s (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ),
+-      FixedServiceAt init serve B Cr D E)
++      FixedServiceRange init serve B ω β Cr D E)
+     (learner : ∀ n (i : Fin n) (f : Transcript → Word → Bool), p.ComputesWithin (fun h w => [f h w])
+-      (priceInput (2^(1+B.eval n)) i) (T.eval n) (pricePost (2^(1+B.eval n)) i)) : Spec := by
++      (priceInput (2^(1+β.eval n)) i) (T.eval n) (pricePost (2^(1+β.eval n)) i)) : Spec := by
+   let baseline : Polynomial ℕ := X+B+T+3
+-  let width := scalarPolynomial B T baseline baseline Cr
+-  let f := joined init serve p B T
++  let width := scalarPolynomial ω T baseline baseline Cr
++  let f := joined init serve p β T
+   refine ⟨decisionProgram f subspaceGuard work,decisionTime f subspaceGuard work,width,?_⟩
+   intro r s hn D E hD hE orth
+   let n := r+s
+@@ -44,7 +48,7 @@
+     dsimp only [n];rw [pow_two,Nat.add_mul]
+   have nL : n ≤ L := Nat.le_add_right ..
+   have inL : totalBits xs ≤ L := Nat.le_add_left ..
+-  obtain ⟨S,program,clk,bits,serviceHeight,restartBudget,initial,done⟩ := services r s D E
++  obtain ⟨S,program,clk,bits,magnitude,serviceHeight,restartBudget,initial,done⟩ := services r s D E
+   have hS : S.height ≤ H := by
+     calc S.height = B.eval (totalBits xs) := serviceHeight
+          _ ≤ B.eval L := poly_mono B inL
+@@ -63,7 +67,7 @@
+     rw [restartBudget];exact restartPolynomial_bound Cr n
+   have room : H+(S.restartBudget+1)*((T.eval n+1)*geometricIncrement r s n H S.outputBits) ≤ W := by
+     rw [bits]
+-    exact scalarPolynomial_bound B T baseline baseline Cr r s n L H H S.restartBudget rfl nL le_rfl le_rfl rc
++    exact scalarPolynomial_bound ω T baseline baseline Cr r s n L H H S.restartBudget rfl nL le_rfl le_rfl rc
+   have hw : H ≤ W := (Nat.le_add_right ..).trans room
+   have safe : (start [r,s] xs).memory.AllData (fun q => ratBits q ≤ W) := by
+     obtain ⟨_,_,states,trace,_,size⟩ := initial
+@@ -76,13 +80,25 @@
+   obtain ⟨k,hk,tr,executed,flag,test,halt,allWidth⟩ := decision_run f subspaceGuard work r s xs
+     (fun q => ratBits q ≤ W) Q len safe zeroSafe (by
+       intro vm headers
+-      obtain ⟨out,physical,equation⟩ := joined_run hn D E hD hE orth init serve p B T Cr H W S
+-        program clk bits hS rc initial done (learner n ⟨0,hn⟩) arg entries room vm headers
++      obtain ⟨out,physical,equation⟩ := joined_run_range hn D E hD hE orth init serve p β B T Cr H W S
++        program clk magnitude hS rc initial done (learner n ⟨0,hn⟩) arg entries room vm headers
+       exact ⟨out,physical.mono (duration n),equation⟩)
+   refine ⟨k,hk,tr,executed,⟨flag,?_,test⟩,allWidth⟩
+   cases flag <;> exact halt
+ 
++/-- Build the ordinary rational machine from fixed programs, an arbitrary
++certified clock and the restart coefficient in the public service guarantee.
++This is `fixedRationalSpecRange` with the three service polynomials equal. -/
++noncomputable def fixedRationalSpecWithRestarts (init serve : Program) (p : BitProgram)
++    (B T work : Polynomial ℕ) (Cr : ℕ)
++    (duration : ∀ n, (joinedTime p B T Cr).eval n ≤ work.eval n)
++    (services : ∀ r s (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ),
++      FixedServiceAt init serve B Cr D E)
++    (learner : ∀ n (i : Fin n) (f : Transcript → Word → Bool), p.ComputesWithin (fun h w => [f h w])
++      (priceInput (2^(1+B.eval n)) i) (T.eval n) (pricePost (2^(1+B.eval n)) i)) : Spec :=
++  fixedRationalSpecRange init serve p B B B T work Cr duration (fun r s D E => (services r s D E).toRange) learner
+ 
++
+ /-- The literal rational program at the manuscript's restart coefficient.
+ Its program and clock fields reduce to the corresponding fields of the
+ ordered-field construction with the same initializer, learner and clock. -/
+@@ -112,6 +128,70 @@
+   exact ⟨fixedRationalSpecWithRestarts init serve p B T (joinedTime p B T Cr) Cr
+     (fun _ => le_rfl) services (fun _ i f => learnerBound_spec B learnerC learnerE learns i f)⟩
+ 
++/-- Where the range polynomial sits in the program. After the numeric boot, the joined
++fragment is one restart loop whose body begins with `resetEpoch p β`; by `resetEpoch_run`
++that block leaves the learner in its initial configuration on
++`priceInput (2^(1+β.eval n)) anchor`. No other part of the fragment depends on `β`
++except through `T`, and none depends on the clock polynomial of the minor service. -/
++theorem joined_reset_shape (init minor : Program) (p : BitProgram) (β T : Polynomial ℕ) :
++    ∃ boot arm finish : RAM.Callable.Fragment,
++      joined init minor p β T =
++        .seq boot (.seq (.seq arm (.loop retryGuard
++          (.seq (resetEpoch p β) (.seq (epochLoop p (priceHandler minor)) exposeWord)))) finish) :=
++  ⟨_,_,_,rfl⟩
++
++/-- What is recorded about a marked-subspace program that runs its price search with
++range exponent `β`. The witnesses are the initializer and server of the minor service,
++the price learner `p` with the constants of its halting bound, the restart coefficient
++and the clock polynomial `B` of the service. With `T := learnerBound β learnerC learnerE`:
++
++* `program`, `clock`, `height`: the three data fields of the specification are the
++  literal programs and polynomials of `fixedRationalSpecRange`. The fragment
++  `joined init serve p β T` contains `subspaceKernel p β serve`, whose reset block
++  `PriceEpoch.initializeEpoch p β` evaluates `β` at the dimension and installs the learner
++  on `priceInput (2^(1+β.eval n))` (`joined_reset_shape`, `resetEpoch_run`). `B` occurs in the time budget
++  `joinedTimeRange p β B T Cr` and in the scalar width only.
++* `learner`: on that input the learner halts within `T.eval n = learnerC*(n+β.eval n+3)^learnerE`
++  steps with the price postcondition, against every reply strategy.
++* `services`: for every instance the minor service has clock `B.eval n`, replies of
++  `3+2*β.eval n` bits and magnitude exponent `β.eval n`, which is what makes the costs of
++  a clean epoch at most `2^(1+β.eval n)`
++  (`Service.serveWord_clean_priceConsistent_of_magnitude`). -/
++def PriceRange (β : Polynomial ℕ) (spec : Spec) : Prop :=
++  ∃ (init serve : Program) (p : BitProgram) (learnerC learnerE Cr : ℕ) (B : Polynomial ℕ),
++    let T := learnerBound β learnerC learnerE
++    let work := joinedTimeRange p β B T Cr
++    spec.program = decisionProgram (joined init serve p β T) subspaceGuard work ∧
++    spec.clock = decisionTime (joined init serve p β T) subspaceGuard work ∧
++    spec.height = scalarPolynomial (3+2*β) T (X+B+T+3) (X+B+T+3) Cr ∧
++    (∀ n (i : Fin n) (f : Transcript → Word → Bool), p.ComputesWithin (fun h w => [f h w])
++      (priceInput (2^(1+β.eval n)) i) (T.eval n) (pricePost (2^(1+β.eval n)) i)) ∧
++    ∀ r s (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ),
++      FixedServiceRange init serve B (3+2*β) β Cr D E
++
++/-- `normal_decision_of_primitives` for a compression service whose magnitude exponent
++is a polynomial `β` of its own: the price search runs with range `2^(1+β.eval n)`, and
++the clock constants `coef`, `degree` of the service enter the time bound only. -/
++theorem normal_decision_of_primitives_range (marked : ExtremalSignRecovery) (β : Polynomial ℕ)
++    (minor : OnlineMinorLogCompressionWithBits (fun n => β.eval n)) :
++    ∃ spec : Spec, PriceRange β spec := by
++  obtain ⟨p,learnerC,learnerE,learns⟩ := marked
++  obtain ⟨init,serve,coef,degree,Cr,compresses⟩ := service_of_online_bits minor
++  let B : Polynomial ℕ := C coef*(X+1)^degree
++  let ω : Polynomial ℕ := 3+2*β
++  let T := learnerBound β learnerC learnerE
++  have shape (x : ℕ) : B.eval x = coef*(x+1)^degree := by simp [B]
++  have reply (x : ℕ) : ω.eval x = 3+2*β.eval x := by simp [ω]
++  have services (r s : ℕ) (D : Matrix (Fin r) (Fin (r+s)) ℚ) (E : Matrix (Fin s) (Fin (r+s)) ℚ) :
++      FixedServiceRange init serve B ω β Cr D E := by
++    obtain ⟨S,program,clock,bits,magnitude,height,restarts,run,tag⟩ := compresses r s D E
++    exact ⟨S,program,clock.trans (shape _).symm,bits.trans (reply _).symm,magnitude,
++      height.trans (shape _).symm,restarts,run,tag⟩
++  have learner (n : ℕ) (i : Fin n) (f : Transcript → Word → Bool) :=
++    learnerBound_spec β learnerC learnerE learns i f
++  exact ⟨fixedRationalSpecRange init serve p B ω β T (joinedTimeRange p β B T Cr) Cr
++    (fun _ => le_rfl) services learner,init,serve,p,learnerC,learnerE,Cr,B,rfl,rfl,rfl,learner,services⟩
++
+ end NormalSubspace
+ end LinearProgramming
+ end Optimization
+--- a/OAI/Optimization/LinearProgramming/NormalSubspace/Unconditional.lean
++++ b/OAI/Optimization/LinearProgramming/NormalSubspace/Unconditional.lean
+@@ -1,14 +1,23 @@
+ import OAI.Optimization.LinearProgramming.NormalSubspace.Main
+ import OAI.Optimization.LinearProgramming.PriceGame.ExtremalSign
+ import OAI.Optimization.LinearProgramming.Compression.ServiceTheorem
++import OAI.Optimization.LinearProgramming.Compression.ServiceRange
+ 
+ namespace OAI
+ namespace Optimization
+ namespace LinearProgramming
+ namespace NormalSubspace
+ 
++/-- The marked-subspace program of the development, together with the record that its
++price search runs with range exponent `onlineMinorBitPolynomial`, the bit budget of the
++compression layer, and not with the clock bound of the minor service. -/
++theorem normal_decision_range : ∃ spec : Spec, PriceRange Compression.onlineMinorBitPolynomial spec :=
++  normal_decision_of_primitives_range PriceGame.extremalSignRecovery Compression.onlineMinorBitPolynomial
++    Compression.onlineMinorCompressionWithBits
++
+ theorem normal_decision : Nonempty Spec :=
+-  normal_decision_of_primitives PriceGame.extremalSignRecovery Compression.onlineMinorCompression
++  let ⟨spec,_⟩ := normal_decision_range
++  ⟨spec⟩
+ 
+ end NormalSubspace
+ end LinearProgramming
+--- a/OAI/Optimization/LinearProgramming/OracleSpec/CompressionRange.lean
++++ b/OAI/Optimization/LinearProgramming/OracleSpec/CompressionRange.lean
+@@ -0,0 +1,69 @@
++import OAI.Optimization.LinearProgramming.OracleSpec.Compression
++
++/-! Online compression of minor logarithms with its three resources separated.
++
++In `OnlineMinorLogCompression` one number `C*(n+1)^k` bounds the per-call clock, the
++bit length of a reply and the exponent of the magnitude of the common assignment. The
++price search only needs its integer range to dominate that last magnitude, so the
++statement below keeps the clock `C*(n+1)^k` and exposes the magnitude exponent `bits n`
++and the reply length `3+2*bits n` on their own. -/
++
++namespace OAI
++namespace Optimization
++namespace LinearProgramming
++namespace OracleSpec
++namespace MinorLog
++
++theorem extension_mono {ι : Type} {n small large : ℕ} {logs : ι → ℝ}
++    {history : List (ι × Option ℚ)} (old : extension n small logs history) (le : small ≤ large) :
++    extension n large logs history := by
++  obtain ⟨f,agree,size,clip⟩ := old
++  exact ⟨f,agree,fun i => (size i).trans (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) le),clip⟩
++
++theorem Processes.mono_outputBits {ι : Type} {encode : ι → List ℕ} {p : RAM.Program}
++    {c b o o' : ℕ} {s : RAM.State ℚ} {us : List ι} {rs : List (ι × Option ℚ)}
++    (h : Processes encode p c b o s us rs) (le : o ≤ o') : Processes encode p c b o' s us rs := by
++  induction h with
++  | nil => exact Processes.nil _
++  | cons hu hlen hr hsize _ ih => exact Processes.cons hu hlen hr (fun q hq => (hsize q hq).trans le) ih
++
++end MinorLog
++
++open MinorLog in
++/-- Theorem 1.4 with separate bounds. The programs and the clock/height constants are
++fixed before the dimensions exactly as in `OnlineMinorLogCompression`; the common
++assignment of every request prefix has magnitude at most `2^(bits n)`, every numeric
++reply has at most `3+2*bits n` bits, and that length is itself below the clock. -/
++def OnlineMinorLogCompressionWithBits (bits : ℕ → ℕ) : Prop :=
++  ∃ init serve : RAM.Program, ∃ C k Cᵣ : ℕ,
++  ∀ d e : ℕ, let n := d + e
++  ∀ (D : Matrix (Fin d) (Fin n) ℚ) (E : Matrix (Fin e) (Fin n) ℚ),
++    let input := entries D ++ entries E
++    let dimBound := C * (n + 1)^k
++    let height := C * ((input.map RAM.ratBits).sum + 1)^k
++    3+2*bits n ≤ dimBound ∧
++    ∃ ready : RAM.State ℚ,
++      call init dimBound height (RAM.start [d,e,n] input) ready ∧ ready.output = some 0 ∧
++      ∀ requests : List (Index D E), ∃ replies : List (Index D E × Option ℚ),
++        Processes (fun u : Index D E => words u.val) serve dimBound height (3+2*bits n)
++          ready requests replies ∧
++        restartCount replies ≤ Cᵣ * n^2 * ((2*n).log2 + 1) ∧
++        ∀ j ≤ replies.length, extension n (bits n) (logarithm D E) (replies.take j)
++
++/-- The separated statement implies the sealed one with the same programs and constants. -/
++theorem OnlineMinorLogCompressionWithBits.toOnline {bits : ℕ → ℕ}
++    (h : OnlineMinorLogCompressionWithBits bits) : OnlineMinorLogCompression := by
++  obtain ⟨init,serve,C,k,Cr,alg⟩ := h
++  refine ⟨init,serve,C,k,Cr,?_⟩
++  intro d e n D E input dimBound height
++  obtain ⟨small,ready,initRun,tag,serves⟩ := alg d e D E
++  refine ⟨ready,initRun,tag,?_⟩
++  intro requests
++  obtain ⟨replies,run,count,ext⟩ := serves requests
++  exact ⟨replies,run.mono_outputBits small,count,
++    fun j hj => MinorLog.extension_mono (ext j hj) ((by omega : bits n ≤ 3+2*bits n).trans small)⟩
++
++end OracleSpec
++end LinearProgramming
++end Optimization
++end OAI
+--- a/OAI/Optimization/LinearProgramming/Recovery/SubspaceBounds.lean
++++ b/OAI/Optimization/LinearProgramming/Recovery/SubspaceBounds.lean
+@@ -21,6 +21,10 @@
+ 
+ noncomputable def learnerBound (B : Polynomial ℕ) (coefficient degree : ℕ) : Polynomial ℕ := C coefficient*(X+B+3)^degree
+ 
++theorem learnerBound_eval (B : Polynomial ℕ) (coefficient degree n : ℕ) :
++    (learnerBound B coefficient degree).eval n=coefficient*(n+B.eval n+3)^degree := by
++  simp [learnerBound]
++
+ theorem learnerBound_spec {p : BitProgram} (B : Polynomial ℕ) (coefficient degree : ℕ)
+     (correct : ∀(N R : ℕ),0 < N → 0 < R → ∀(i : Fin N) (f : Transcript→Word→Bool),
+       p.ComputesWithin (fun h w=>[f h w]) (priceInput R i) (coefficient*(N+(R+1).log2+1)^degree) (pricePost R i))
+@@ -64,6 +68,15 @@
+ noncomputable def subspaceTimePolynomial (p : BitProgram) (B T : Polynomial ℕ) (constant : ℕ) : Polynomial ℕ :=
+   timeShape X T (restartPolynomial constant) (C p.states) (PriceEpoch.epochPolynomial p B) (geomTimePolynomial B)
+ 
++/-- The kernel clock with the range polynomial `β` of the price search kept apart from
++the clock polynomial `B` of the minor service. `β` enters only through the reset block
++that rebuilds the learner input; `B` only through the service calls. -/
++noncomputable def subspaceTimeRange (p : BitProgram) (β B T : Polynomial ℕ) (constant : ℕ) : Polynomial ℕ :=
++  timeShape X T (restartPolynomial constant) (C p.states) (PriceEpoch.epochPolynomial p β) (geomTimePolynomial B)
++
++theorem subspaceTimePolynomial_eq_range (p : BitProgram) (B T : Polynomial ℕ) (constant : ℕ) :
++    subspaceTimePolynomial p B T constant=subspaceTimeRange p B B T constant := rfl
++
+ theorem restartPolynomial_bound (constant n : ℕ) : constant*n^2*((2*n).log2+1) ≤ (restartPolynomial constant).eval n := by
+   simp [restartPolynomial]
+   gcongr
+@@ -79,16 +92,21 @@
+     omega
+   simpa [geomTimePolynomial,geometricCallTime] using Nat.mul_le_mul geo ce
+ 
+-theorem subspaceTimePolynomial_bound (p : BitProgram) (B T : Polynomial ℕ) (constant r s n cap : ℕ)
++theorem subspaceTimeRange_bound (p : BitProgram) (β B T : Polynomial ℕ) (constant r s n cap : ℕ)
+     (dims : r+s=n) (rc : cap ≤ (restartPolynomial constant).eval n) :
+-    retryTime p B r s n (B.eval n) (T.eval n) cap + 8 ≤ (subspaceTimePolynomial p B T constant).eval n := by
++    retryTime p β r s n (B.eval n) (T.eval n) cap + 8 ≤ (subspaceTimeRange p β B T constant).eval n := by
+   have geometric:=geomTimePolynomial_bound B r s n dims
+   have rs : r+n+1 ≤ 2*n+1 := by omega
+-  simp only [subspaceTimePolynomial,timeShape,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_pow,
++  simp only [subspaceTimeRange,timeShape,Polynomial.eval_add,Polynomial.eval_mul,Polynomial.eval_pow,
+     Polynomial.eval_X,Polynomial.eval_C,Polynomial.eval_one,Polynomial.eval_ofNat]
+   unfold retryTime episodeTime resetTime epochUnit transferTime priceHandlerTime numericPriceTime NativePrice.packetTime
+   gcongr
+ 
++theorem subspaceTimePolynomial_bound (p : BitProgram) (B T : Polynomial ℕ) (constant r s n cap : ℕ)
++    (dims : r+s=n) (rc : cap ≤ (restartPolynomial constant).eval n) :
++    retryTime p B r s n (B.eval n) (T.eval n) cap + 8 ≤ (subspaceTimePolynomial p B T constant).eval n :=
++  subspaceTimeRange_bound p B B T constant r s n cap dims rc
++
+ noncomputable def scalarPolynomial (B T initial basis : Polynomial ℕ) (constant : ℕ) : Polynomial ℕ :=
+   let increment:=(LabelRAM.labelWidthPolynomial.comp (2*X+basis+B))+(2*X+4)
+   initial+(restartPolynomial constant+1)*((T+1)*increment)
+--- a/OAI/Optimization/LinearProgramming/Recovery/SubspaceKernel.lean
++++ b/OAI/Optimization/LinearProgramming/Recovery/SubspaceKernel.lean
+@@ -49,6 +49,35 @@
+     Stored S x [] H (Odd.memory S.ready.memory geom) :=
+   ⟨S.ready.memory,geom,rfl,⟨S.ready,rfl,S.live_initial⟩,mat,safe,trivial⟩
+ 
++/-- The kernel run under the clean-epoch hypothesis alone. Here `B` is only the range
++exponent of the price search: neither `S.clock` nor `S.outputBits` is related to it, and
++the costs of every uninterrupted epoch are the one thing required to lie below
++`2^(1+B.eval n)`. -/
++theorem subspaceKernel_run_of_consistent (S : Service D E) (x : LabelInput.Buffers r s n) (p : BitProgram) (B : Polynomial ℕ)
++    (anchor : Fin n) (T e H inputBase W : ℕ) (geom vm : Memory ℚ)
++    (pcg : ∀ f : Transcript→Word→Bool,p.ComputesWithin (fun h w=>[f h w]) (priceInput (2^(1+B.eval n)) anchor) T
++      (pricePost (2^(1+B.eval n)) anchor))
++    (consistent : ∀ prior before,ServicePath S.serveWord [] prior before → ∀ev after,
++      ServicePath S.serveWord before ev after → restartCount ev=0 →
++      ∃ active : Set (Fin n),∃ costs : Fin n→ℕ,anchor∈active ∧ (∀j∈active,costs j ≤ 2^(1+B.eval n)) ∧
++        priceConsistent (Service.markedSign D anchor) active costs (BitEpoch.wordHistory ev))
++    (layout : PriceLayout.Matrices x D E geom) (geomSafe : RowRAM.Within H geom)
++    (ports : Ports anchor inputBase vm) (space : 3 ≤ inputBase) (vmSafe : RowRAM.Within W vm)
++    (hD : LinearIndependent ℚ D.row) (hrn : r ≤ n)
++    (buffer : 256+T ≤ x.dual) (height : S.height ≤ H) (ready : RowRAM.Within S.height S.ready.memory)
++    (arg : T+3 ≤ H) (encoded : T+3 ≤ e) (matrix : ∀i j,ratBits (D i j) ≤ e)
++    (envelope : H+(S.restartBudget+1)*((T+1)*geometricIncrement r s n e S.outputBits) ≤ W) :
++    ∃ out,(subspaceKernel p B S.program).Run (fun z=>ratBits z ≤ W)
++      (Odd.memory (Odd.memory S.ready.memory geom) vm) (retryTime p B r s n S.clock T S.restartBudget+8) out ∧
++      (subspaceGuard.test out=true ↔ ∃ z ∈ Submodule.span ℚ (Set.range D.row),0 ≤ z ∧ 0 < z anchor) := by
++  let sign:=Service.markedSign D anchor
++  obtain ⟨_,_,next,v,run,_,_,_,answer⟩:=physical_restart S x p B anchor sign T e H inputBase W S.restartBudget
++    (Odd.memory S.ready.memory geom) vm pcg consistent S.serveWord_restartCap (stored_initial S x geom H layout geomSafe)
++    ports space vmSafe hD hrn buffer height ready arg encoded matrix envelope
++  obtain ⟨w,finish,test⟩:=choice_run (P := fun q : ℚ => ratBits q ≤ W) (next := next) (vm := v) run.safe_end (show ratBits (0:ℚ) ≤ W by change 3 ≤ W;omega) sign answer
++  refine ⟨Odd.memory next w,run.seq finish,?_⟩
++  rw [test];exact Service.markedSign_eq_true D anchor
++
+ /-- Computation beginning at the actual persistent compressor initialization and
+ ordinary numeric matrix buffers. The terminal guard is the exact answer. -/
+ theorem subspaceKernel_run (S : Service D E) (x : LabelInput.Buffers r s n) (p : BitProgram) (B : Polynomial ℕ)
+@@ -64,19 +93,14 @@
+     ∃ out,(subspaceKernel p B S.program).Run (fun z=>ratBits z ≤ W)
+       (Odd.memory (Odd.memory S.ready.memory geom) vm) (retryTime p B r s n S.clock T S.restartBudget+8) out ∧
+       (subspaceGuard.test out=true ↔ ∃ z ∈ Submodule.span ℚ (Set.range D.row),0 ≤ z ∧ 0 < z anchor) := by
+-  let sign:=Service.markedSign D anchor
+   have range : (2:ℕ)^(1+B.eval n)=2*(2^S.outputBits):=by rw [bits,Nat.add_comm 1 (S.outputBits),pow_succ']
+   have common prior before (old : ServicePath S.serveWord [] prior before) ev after
+       (path : ServicePath S.serveWord before ev after) (clean : restartCount ev=0) :
+       ∃ active : Set (Fin n),∃ costs : Fin n→ℕ,anchor∈active ∧ (∀j∈active,costs j ≤ 2^(1+B.eval n)) ∧
+-        priceConsistent sign active costs (BitEpoch.wordHistory ev) := by
++        priceConsistent (Service.markedSign D anchor) active costs (BitEpoch.wordHistory ev) := by
+     rw [range];exact S.serveWord_clean_priceConsistent anchor hD hE orth dim prior before old ev after path clean
+-  obtain ⟨_,_,next,v,run,_,_,_,answer⟩:=physical_restart S x p B anchor sign T e H inputBase W S.restartBudget
+-    (Odd.memory S.ready.memory geom) vm pcg common S.serveWord_restartCap (stored_initial S x geom H layout geomSafe)
++  exact subspaceKernel_run_of_consistent S x p B anchor T e H inputBase W geom vm pcg common layout geomSafe
+     ports space vmSafe hD (by omega) buffer height ready arg encoded matrix envelope
+-  obtain ⟨w,finish,test⟩:=choice_run (P := fun q : ℚ => ratBits q ≤ W) (next := next) (vm := v) run.safe_end (show ratBits (0:ℚ) ≤ W by change 3 ≤ W;omega) sign answer
+-  refine ⟨Odd.memory next w,run.seq finish,?_⟩
+-  rw [test];exact Service.markedSign_eq_true D anchor
+ 
+ end PackedPCG
+ end Recovery

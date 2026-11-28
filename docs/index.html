@@ -277,7 +277,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <li><b>51</b> Lean files, about 13,100 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
-    <li><b>4</b> patches compiled through upstream's top-level theorems</li>
+    <li><b>7</b> patches compiled through upstream's top-level theorems</li>
   </ul>
 </div>
 
@@ -331,19 +331,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="tile">
         <p class="what">Label queries of the price search (preprint's Theorem 2), exponent of <var>N</var></p>
         <div class="delta"><span class="old">≈ 60</span><span class="arr">→</span><span class="new">46</span></div>
-        <p class="note">At most 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup> queries for experts of arity 4, and (2<var>N</var>)<sup>35</sup> for arity 6. The 60 is the preprint's own stated figure.</p>
+        <p class="note">At most 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup> queries for experts of arity 4, and 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>35</sup> for arity 6, with <var>r</var><sub>0</sub> logarithmic in the pool of experts. The 60 is the preprint's own stated figure.</p>
         <div class="foot"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
       </div>
       <div class="tile">
         <p class="what">Upstream's formal query bound <var>x</var><sup><var>e</var></sup>, with <var>x</var> = <var>N</var> + size <var>R</var> + 1</p>
-        <div class="delta"><span class="old">1510</span><span class="arr">→</span><span class="new">989</span></div>
-        <p class="note">By re-choosing parameters inside upstream's own proofs. Probes per node go from 2<sup>600</sup>+1 to 2<sup>557</sup>+1.</p>
+        <div class="delta"><span class="old">1510</span><span class="arr">→</span><span class="new">284</span></div>
+        <p class="note">By re-choosing parameters inside upstream's own proofs. Probes per node go from 2<sup>600</sup>+1 to 2<sup>150</sup>+1.</p>
         <div class="foot"><span class="tag comp"><i>⚙</i> Compiled patch</span></div>
       </div>
       <div class="tile">
         <p class="what">Degree in <var>N</var> of upstream's bound on the bit length of compressed values</p>
-        <div class="delta"><span class="old">48</span><span class="arr">→</span><span class="new">15</span></div>
-        <p class="note">Width (<var>N</var>+1)<sup>6</sup> → (7<var>N</var>²+8)<var>N</var>+1 gives 24; tightening the proof chain from 80<var>w</var><sup>8</sup> to 10<var>w</var><sup>5</sup> gives 15. Upstream's top-level procedure does not use this bound for its range yet (see result 6).</p>
+        <div class="delta"><span class="old">48</span><span class="arr">→</span><span class="new">12</span></div>
+        <p class="note">Width (<var>N</var>+1)<sup>6</sup> → (7<var>N</var>²+8)<var>N</var>+1 gives 24; tightening the proof chain from 80<var>w</var><sup>8</sup> to 6<var>w</var><sup>4</sup> gives 12. Since the range patch, the procedure behind upstream's feasibility theorem runs its price search with this bound as its range.</p>
         <div class="foot"><span class="tag comp"><i>⚙</i> Compiled patch</span></div>
       </div>
       <div class="tile">
@@ -394,7 +394,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <tr>
           <td class="rail indent-1"><span class="lvl">Range of the demands, log <var>R</var></span><span class="sub">set by compression and precision, Sections 4–5</span></td>
           <td>Order <var>D</var><sup>4</sup><var>K</var>, about <var>N</var><sup>27</sup> with its constants. Upstream's formula: about 80(<var>N</var>+1)<sup>48</sup>.</td>
-          <td>Upstream's formula lowered to degree 15, though its top-level procedure does not use it for the range yet. For the text: order <var>N</var><sup>11</sup> log<sup>4</sup><var>N</var> with the smaller <var>D</var>, and <var>N</var><sup>9</sup> log<sup>4</sup><var>N</var> if the precision results carry through.</td>
+          <td>Upstream's formula lowered to degree 12, and now used as the range by the procedure behind its feasibility theorem. For the text: order <var>N</var><sup>11</sup> log<sup>4</sup><var>N</var> with the smaller <var>D</var>, and <var>N</var><sup>9</sup> log<sup>4</sup><var>N</var> if the precision results carry through.</td>
           <td><span class="tag comp"><i>⚙</i> Compiled patch</span><br><span class="tag est" style="margin-top:6px"><i>~</i> Not formalized</span></td>
         </tr>
         <tr>
@@ -406,13 +406,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <tr>
           <td class="rail indent-3"><span class="lvl">Label query per probe</span><span class="sub">feasibility test, Section 3</span></td>
           <td>Run at a precision of <var>P</var> ≈ 10<sup>4</sup><var>N</var>² bits.</td>
-          <td>The test is sound at precision about 1.6<var>r</var> + 2 log<sub>2</sub><var>N</var>, linear in <var>N</var>. That calibration produces rows of the assumed form is a reading.</td>
+          <td>The two facts the test needs hold when the rows are known to within <var>η</var> with <var>r</var>·<var>H</var>·<var>η</var> of order 1/<var>N</var>, and <var>H</var> = 3<sup><var>r</var>−1</sup> serves for echelon rows. Read together that is about 1.6<var>r</var> + 2 log<sub>2</sub><var>N</var> bits; the composition, and that calibration produces such rows, are not formalized.</td>
           <td><span class="tag lean"><i>✓</i> Lean theorem</span><br><span class="tag est" style="margin-top:6px"><i>~</i> Not formalized</span></td>
         </tr>
         <tr>
           <td class="rail indent-3"><span class="lvl">Market step per probe</span><span class="sub">minimize a potential over an exponential pool of experts</span></td>
           <td>The number of cells of experts "remains polynomial".</td>
-          <td>At most (2<var>N</var>)<sup><var>k</var></sup>(2<var>ND</var>+1) · <var>O</var>(<var>t</var><sup><var>k</var></sup>) cells after <var>t</var> probes for arity <var>k</var>; summed over a run, (2<var>N</var>)<sup>234</sup> for arity 4. <strong>This is the dominant cost and the main open problem.</strong></td>
+          <td>At most (2<var>N</var>)<sup><var>k</var></sup>(2<var>ND</var>+1) · <var>O</var>(<var>Q</var><sup><var>k</var></sup>) cells at every probe, <var>Q</var> the number of probes of the run and <var>k</var> the arity; summed over a run, 2<var>r</var><sub>0</sub>(40<var>r</var><sub>0</sub>+1)<sup>4</sup>(2<var>ND</var>+1)(2<var>N</var>)<sup>234</sup> for arity 4. <strong>This is the dominant cost and the main open problem.</strong></td>
           <td><span class="tag lean"><i>✓</i> Lean theorem</span></td>
         </tr>
       </tbody>
@@ -435,8 +435,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="result">
         <div class="num">1</div>
         <div class="body">
-          <h3>The price search needs (2<var>N</var>)<sup>46</sup> label queries, not <var>N</var><sup>60</sup></h3>
-          <p>The algorithm is the preprint's: the same experts, markets, feedback rule and recursion. The saving comes from the accounting. Gains and losses are kept as exact logarithms, reserve masses follow a free geometric sequence, the bonus per failed probe is chosen so that its inequality is tight, and the constants are re-optimized. Checking a new set of constants is one <span class="mono">norm_num</span> call.</p>
+          <h3>The price search needs 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup> label queries, against about <var>N</var><sup>60</sup> log(<var>NR</var>)</h3>
+          <p>The algorithm is the preprint's, with the same experts, markets, feedback rule and recursion, except that every updated wealth value is rounded to 41 significant bits (see result 2). Here <var>r</var><sub>0</sub> is the number of probes at the root, logarithmic in the size of the pool. The saving comes from the accounting. Gains and losses are kept as exact logarithms, reserve masses follow a free geometric sequence, the bonus per failed probe is chosen so that its inequality is tight, and the constants are re-optimized. Checking a new set of constants is one <span class="mono">norm_num</span> call.</p>
           <table class="bars" aria-label="Exponent of 2N in the label-query bound, by expert arity">
             <thead><tr><th>Expert arity</th><th>Probes per node</th><th class="val">Exponent</th><th></th></tr></thead>
             <tbody>
@@ -447,7 +447,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <tr><td>6</td><td>1,352,300</td><td class="val">35</td><td class="barcell"><div class="bar" style="width:53%"></div></td></tr>
             </tbody>
           </table>
-          <p>Arity 4 is kept even though higher arities need fewer queries, because the market step gets more expensive with the arity (result 2). Within this analysis the arity-4 exponent cannot go below about 45.5.</p>
+          <p>Arity 4 is kept even though higher arities need fewer queries, because the market step gets more expensive with the arity (result 2). A numerical search over the constraints suggests that within this analysis the arity-4 exponent cannot go below about 45.5; that is not a theorem.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -463,8 +463,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">2</div>
         <div class="body">
           <h3>What a market step has to handle</h3>
-          <p>The pool of experts is exponentially large, so a market step can only work on aggregates. After <var>t</var> probes the experts of one group fall into at most <var>O</var>(<var>t</var><sup><var>k</var></sup>) cells with common wealth and common best options, because each probe cuts ℝ<sup><var>k</var></sup> by a fixed number of hyperplanes. The product of the preprint's interval partitions would give degree 15 in <var>t</var> for arity 4, against degree 4.</p>
-          <p>Three changes to the algorithm are proved correct with the same query bounds. <strong>Wealth can be rounded</strong> to 41 significant bits, where exact wealth grows by about 21 bits per probe. <strong>Markets can be cleared approximately</strong>, with a tolerance that is a constant. And <strong>only the aggregate gain matters</strong>: a proposal is certified by <var>N</var> signed slot masses whose absolute values sum to at most 2<sup>−25</sup> of the wealth.</p>
+          <p>The pool of experts is exponentially large, so a market step can only work on aggregates. The experts of one group fall into cells with common wealth and common best options, cut out of ℝ<sup><var>k</var></sup> by a fixed number of hyperplanes per probe, so their number is polynomial of degree <var>k</var> in the number of probes. The theorem about runs bounds it at every probe by <var>O</var>(<var>Q</var><sup><var>k</var></sup>), <var>Q</var> the total number of probes of the run. The product of the preprint's interval partitions would give degree 15 in <var>t</var> for arity 4, against degree 4.</p>
+          <p>Three changes to the algorithm are proved correct. <strong>Wealth can be rounded</strong> to 41 significant bits with the same query bound (exact wealth grows with every probe, by an estimated 21 bits). <strong>Markets can be cleared approximately</strong>, with a tolerance that is a constant; here the root makes twice as many probes and the bound is 4<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup>. And, with that same bound, <strong>only the aggregate gain matters</strong>: a proposal is certified by <var>N</var> signed slot masses whose absolute values sum to at most 2<sup>−25</sup> of the wealth.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -480,9 +480,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="result">
         <div class="num">3</div>
         <div class="body">
-          <h3>The whole market buys exactly one thing: <var>R</var> → log <var>R</var></h3>
+          <h3>Linear in <var>R</var>, the problem is trivial</h3>
           <p>In the preprint's model, with integer demands in [−<var>R</var>, <var>R</var>], a trivial algorithm works: move every price by ½ in the direction of its label. After 2<var>R</var> queries every demand of every consistent hypothesis is met. No experts and no markets.</p>
-          <p>So the price problem is easy when cost may be linear in <var>R</var>, and everything the recursive market achieves is the replacement of <var>R</var> by log <var>R</var>. For LP that is the difference between polynomial and strongly polynomial, since <var>R</var> is exponential in <var>N</var> after compression.</p>
+          <p>So the price problem is easy when cost may be linear in <var>R</var>. Our interpretation, which is not a theorem since no lower bound is proved: what the recursive market buys is the replacement of <var>R</var> by log <var>R</var>. For LP that is the difference between polynomial and strongly polynomial, since <var>R</var> is exponential in <var>N</var> after compression.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -497,8 +497,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">4</div>
         <div class="body">
           <h3>The range cannot be reduced by rounding</h3>
-          <p>Scaling would be the largest saving available: solve a coarse problem, then refine. It fails. A rounded problem needs labels that are correct within a margin as large as the rounding, and a margin <var>G</var> costs either 2<var>G</var> queries or a full price search of range <var>G</var>.</p>
-          <p>With exact labels it is impossible outright: there are two hypotheses and one label rule consistent with both, whose rounded demands need opposite labels at the same point.</p>
+          <p>Scaling would be the largest saving available: solve a coarse problem, then refine. The route tried here fails. Labels correct within a margin as large as the rounding are enough for a rounded problem, but the two ways proved here to get a margin <var>G</var> cost 2<var>G</var> queries or a full price search of range <var>G</var>.</p>
+          <p>Without a margin it can be impossible: there are two hypotheses and one label rule on the integer points, consistent with both, whose rounded demands need opposite labels at the same point. That every scaling scheme must fail is not proved.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
@@ -513,7 +513,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">5</div>
         <div class="body">
           <h3>The label test is more reliable than the search assumes</h3>
-          <p>The search only assumes that labels are right at slots of maximum surplus. The test that produces them does better: if it passes at a coordinate, every true witness is invisible there by a factor (<var>N</var>−1)<var>ε</var>/<var>θ</var>, so labels are right within a margin that grows linearly with the bits of precision. With zero tolerance the test is never wrong.</p>
+          <p>The search only assumes that labels are right at slots of maximum surplus. The test that produces them does better: if it passes at a coordinate, every true witness is invisible there by a factor (<var>N</var>−1)<var>ε</var>/<var>θ</var>, and with zero tolerance a pass is never wrong. Read informally, labels are then right within a margin that grows linearly with the bits of precision; that translation into a margin for the search is not formalized.</p>
           <p>Whether that margin survives calibration and compression has not been checked, and by results 3 and 4 a margin does not lower the exponent.</p>
         </div>
         <aside>
@@ -529,21 +529,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">6</div>
         <div class="body">
           <h3>The compression constant, here and in upstream's development</h3>
-          <p>The range <var>R</var> is not a property of the linear program. It is the size of the short substitutes that Section 5 computes for logarithms of minors, and it is governed by one constant <var>D</var>, a bound on dissociated sets of minors. The preprint fixes <var>D</var> = (<var>d</var>+1)<sup>6</sup>. Lemma 5.1 is formalized here with 12<var>d</var>²⌈log<sub>2</sub>(<var>d</var>+1)⌉, and log <var>R</var> is shown to be of order <var>D</var><sup>4</sup><var>K</var> for the preprint's formulas.</p>
-          <p>The same change is carried into upstream's Lean development by four patches, applied in order (width, search constants, precision radius, bit formula). After all of them its two top-level theorems build (1,555 modules) with standard axioms.</p>
+          <p>The range <var>R</var> is not a property of the linear program. It is the size of the short substitutes that Section 5 computes for logarithms of minors, and it is governed by one constant <var>D</var>, a bound on dissociated sets of minors. The preprint fixes <var>D</var> = (<var>d</var>+1)<sup>6</sup>. Lemma 5.1 is formalized here with 12<var>d</var>²⌈log<sub>2</sub>(<var>d</var>+1)⌉, and for a transcription of the preprint's formulas for the bound <var>F</var> (<var>R</var> = 4<var>F</var>) it is shown that <var>D</var><sup>4</sup><var>K</var> ≤ log<sub>2</sub><var>F</var> ≤ 64<var>D</var><sup>4</sup>(<var>K</var> + ⌈log<sub>2</sub><var>D</var>⌉ + 3).</p>
+          <p>The same change is carried into upstream's Lean development by seven patches, applied in order. After all of them its two top-level theorems build with standard axioms.</p>
           <table class="bars" aria-label="Quantities in upstream's development before and after the patches">
             <thead><tr><th>Quantity in upstream</th><th>Before</th><th>After</th></tr></thead>
             <tbody>
               <tr><td>Compression width</td><td>(<var>N</var>+1)<sup>6</sup></td><td>(7<var>N</var>²+8)<var>N</var>+1</td></tr>
-              <tr><td>Bit formula, degree in <var>N</var></td><td>48</td><td>15</td></tr>
-              <tr><td>Bit formula in the width <var>w</var></td><td>≈ 80<var>w</var><sup>8</sup></td><td>≈ 10<var>w</var><sup>5</sup></td></tr>
-              <tr><td>Probes per node</td><td>2<sup>600</sup>+1</td><td>2<sup>557</sup>+1</td></tr>
-              <tr><td>Query bound</td><td><var>x</var><sup>1510</sup></td><td><var>x</var><sup>989</sup></td></tr>
+              <tr><td>Bit formula, degree in <var>N</var></td><td>48</td><td>12</td></tr>
+              <tr><td>Bit formula in the width <var>w</var></td><td>≈ 80<var>w</var><sup>8</sup></td><td>≈ 6<var>w</var><sup>4</sup></td></tr>
+              <tr><td>Exponent of the price range, degree in <var>n</var></td><td>≥ 1260</td><td>12</td></tr>
+              <tr><td>Skeleton size</td><td>64</td><td>12</td></tr>
+              <tr><td>Probes per node</td><td>2<sup>600</sup>+1</td><td>2<sup>150</sup>+1</td></tr>
+              <tr><td>Query bound</td><td><var>x</var><sup>1510</sup></td><td><var>x</var><sup>284</sup></td></tr>
               <tr><td>Precision radius</td><td>100(<var>N</var>+1)³</td><td>6<var>N</var>+16</td></tr>
             </tbody>
           </table>
-          <p><strong>Correction, 28 November.</strong> An earlier version of these notes said the smaller bit bound shrinks the range of upstream's price search. It does not yet. The procedure behind upstream's top-level theorem takes its range from one polynomial that bounds the clock, the reply bits and the height of the compression service at once, and the clock is far larger. The patches lower the bound proved by the compression theorems; decoupling the range from the clock is in progress.</p>
-          <p>The bit-formula patch also adds mathematics: a 388-line file with a common-denominator version of the Cramer argument, and one more field in a hypothesis structure of the compression theorem, which both producers in the development supply.</p>
+          <p><strong>Correction, 28 November.</strong> An earlier version of these notes said the smaller bit bound shrinks the range of upstream's price search. At the time it did not: the procedure behind upstream's top-level theorem took its range from one polynomial that bounds the clock, the reply bits and the height of the compression service at once, of degree at least 1260. The range patch fixes this for the feasibility theorem. The range only has to dominate the size of the compressed values, so it now gets its own polynomial, and a new theorem, <span class="mono">strongly_polynomial_feasibility_price_range</span>, records that the price search runs with range 2<sup>1+bits</sup>.</p>
+          <p>Limits of that record: it describes the literal program, not every invocation along a run; there is none for the optimization theorem, which is derived from feasibility as a black box; and the overall running-time polynomial, which upstream leaves existential, is still dominated by clocks.</p>
+          <p>Two of the patches add mathematics, not just arithmetic: a common-denominator version of the Cramer argument (a 388-line file) and a common denominator for the rows of the clipping system. Two hypothesis structures of the compression theorems gained a field each, which every producer in the development supplies.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag comp"><i>⚙</i> Compiled patch</span></div>
@@ -554,6 +557,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/CLOCK-REPORT.md">Clock report</a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/RADIUS-REPORT.md">Radius report</a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/W8-REPORT.md">Bit-formula report</a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/ROWS-REPORT.md">Row-clearing report</a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/SIGMA-REPORT.md">Retuning report</a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/RANGE-REPORT.md">Price-range report</a></li>
           </ul>
         </aside>
       </div>
@@ -562,7 +568,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">7</div>
         <div class="body">
           <h3>The precision constants can be much smaller</h3>
-          <p>The preprint sets its precision through <var>H</var> = 2<sup>100<var>N</var>²</sup>. Its own proof of Theorem 3 derives a coefficient bound 3<sup><var>j</var>−1</sup> and then relaxes it. Formalized here: the bound 3<sup><var>j</var></sup> for rows of the form calibration produces, Lemma 3.1 with a tolerance of order 1/<var>N</var> in place of 2<sup>−1000<var>N</var>²</sup>, and soundness of the label test at a precision linear in <var>N</var>.</p>
+          <p>The preprint sets its precision through <var>H</var> = 2<sup>100<var>N</var>²</sup>. Its own proof of Theorem 3 derives a coefficient bound 3<sup><var>j</var>−1</sup> and then relaxes it. Formalized here: the bound 3<sup><var>j</var></sup> for rows of the form calibration produces, Lemma 3.1 with a tolerance of order 1/<var>N</var> in place of 2<sup>−1000<var>N</var>²</sup>, and the two facts the label test needs, under a closeness hypothesis that amounts to a precision linear in <var>N</var> once the pieces are put together (that last step is arithmetic, not a theorem).</p>
           <p>A second factor of <var>N</var> would come from the observation that the inequalities of Section 4.3 are difference constraints. The criterion for difference constraints and the one-sidedness of cofactor vectors are proved. That Section 4.3 has exactly this form is still a reading of the text.</p>
         </div>
         <aside>
@@ -607,18 +613,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="dead">
       <article>
         <h3>Scaling the range</h3>
-        <p>Rounded demands need labels with a margin as large as the rounding, so each scale costs a full price search. Result 4.</p>
-        <span class="tag lean"><i>✓</i> Lean theorem</span>
+        <p>A margin as large as the rounding is enough for rounded demands, but obtaining one costs a full price search, and without a margin rounding fails in an example. Result 4. The conclusion about all scaling schemes is informal.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
       </article>
       <article>
         <h3>Children that return one number</h3>
-        <p>If a child node returned the same multiple of every expert's input, the charge a failed child must pay could not be met. The proof does survive a thresholded return, but the experts above the threshold can hold most of the wealth, so the cell count does not drop.</p>
-        <span class="tag lean"><i>✓</i> Lean theorem</span>
+        <p>If a child node returned the same multiple <var>G</var> of every expert's input, the charge a failed child must pay could not be met unless <var>G</var> were enormous (above 10<sup>6</sup> for arity 4). The proof does survive a thresholded return. Not formalized: the experts above the threshold can hold most of the wealth, so the cell count does not drop.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
       </article>
       <article>
         <h3>Dynamic programming over pairwise comparisons</h3>
-        <p>The factor applied to an expert depends on which of its options is best. A function of the index of the maximum that factors over pairwise comparisons is constant, so the wealth is not a pairwise product model.</p>
-        <span class="tag lean"><i>✓</i> Lean theorem</span>
+        <p>The factor applied to an expert depends on which of its options is best. A nonvanishing function of the index of the maximum of three values that is a product of functions of the three pairwise comparisons is constant. The inference that the wealth is not a pairwise product model is ours, not a theorem.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
       </article>
       <article>
         <h3>Sparse samples of experts</h3>
@@ -654,26 +660,26 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="sec-head">
       <p class="kicker">Current directions</p>
       <h2>In progress and open</h2>
-      <p>Three tracks are running as of 28 November 2026. This section is updated when they land or fail.</p>
+      <p>Status as of 28 November 2026. This section is updated when tracks land or fail.</p>
     </div>
     <div class="now">
       <article>
         <span class="state">In progress</span>
-        <h3>The price range upstream actually uses</h3>
-        <p>Upstream's top-level procedure runs its price search with a range set by the clock of the compression service, not by the compression bound. So no reduction of that bound reaches the running algorithm yet.</p>
-        <p>Goal: give the range its own polynomial, and record it in a theorem, since the top-level statement hides it.</p>
+        <h3>Independent review of the statements</h3>
+        <p>Every failure of machine-written formal mathematics reported this year passed the kernel; the statement is the weak point. A first audit compared this page and the README with the theorems and found claims that said more than the Lean. Those are corrected.</p>
+        <p>Goal: an adversarial check of each headline theorem for vacuous hypotheses and degenerate definitions.</p>
       </article>
       <article>
-        <span class="state">In progress</span>
-        <h3>One more power of <var>w</var></h3>
-        <p>The bit formula went from 80<var>w</var><sup>8</sup> to 10<var>w</var><sup>5</sup>, which matches the preprint's text. One power is still lost where rows are cleared as if their entries had unrelated denominators; the rows produced share one.</p>
-        <p>Goal: about 12<var>w</var><sup>4</sup>, degree 12 in <var>N</var>.</p>
+        <span class="state">Next</span>
+        <h3>The square in upstream's probe count</h3>
+        <p>After retuning, upstream's search makes 2<sup>150</sup>+1 probes per node, about the square of 1/<var>σ</var> for its charging constant <var>σ</var>, because its moment bound for local experts ties the learning rate to <var>σ</var>.</p>
+        <p>Goal: a different moment lemma, which is the main distance to the (2<var>N</var>)<sup>46</sup> of result 1.</p>
       </article>
       <article>
-        <span class="state">In progress</span>
-        <h3>Upstream's search constants</h3>
-        <p>The 2<sup>557</sup> probes per node are pinned by a charging constant 2<sup>−272</sup> that comes from 64-coordinate skeletons. The preprint's text uses arity 4 and 2<sup>19</sup> probes.</p>
-        <p>Goal: retune the parameters consistently inside upstream's proof architecture.</p>
+        <span class="state">Next</span>
+        <h3>The <var>N</var>² log <var>N</var> width, end to end</h3>
+        <p>The bit formula is now about 6<var>w</var><sup>4</sup> and is used as the price range. With the smaller width it would be of order <var>N</var><sup>8</sup> log<sup>4</sup><var>N</var> instead of <var>N</var><sup>12</sup>.</p>
+        <p>Goal: run the algorithm with the smaller width while the machine layer keeps a polynomial over-estimate.</p>
       </article>
     </div>
 
@@ -698,14 +704,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </li>
       <li>
         <div>
-          <h3>The <var>N</var>² log <var>N</var> width, end to end</h3>
-          <p>The smaller width compiles for the mathematical core. Scoped by reading, not yet done: the width can be changed in four files, but the gain only matters once the range is decoupled from the clock, and using a non-polynomial bit budget on the machine model needs a new program for the range exponent.</p>
-        </div>
-      </li>
-      <li>
-        <div>
           <h3>Connect the short strategy to a machine model</h3>
-          <p>The (2<var>N</var>)<sup>46</sup> tree exists in upstream's query model but its proposals are not computed. Upstream's machine-model layer simulates its own variant of the search, so replacing that variant is not a local change.</p>
+          <p>The short tree (height about <var>N</var> · 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup>) exists in upstream's query model but its proposals are not computed. Upstream's machine-model layer simulates its own variant of the search, so replacing that variant is not a local change.</p>
         </div>
       </li>
       <li>
@@ -749,11 +749,11 @@ lake exe cache get &amp;&amp; lake build</pre>
 git -C src sparse-checkout add lean/OAI/Computability
 <span class="c"># 54-module compression core, smaller width</span>
 upstream-patches/build-core.sh
-<span class="c"># width, clock, radius and bit-formula patches, up to the top-level theorems</span>
+<span class="c"># all seven patches, up to the top-level theorems</span>
 upstream-patches/build-full.sh
 <span class="c"># the short strategy against upstream's query model</span>
 upstream-patches/port/build-port.sh</pre>
-        <p class="cap">Toolchains: Lean 4.33.0-rc1 for the library, Lean 4.34.1 for upstream. The library builds unchanged under both.</p>
+        <p class="cap">Toolchain: Lean 4.34.1 with the same Mathlib revision as upstream. <span class="mono">scripts/check-formal.sh</span> also scans the sources for unsound constructs, fails if a headline theorem depends on anything but the three standard axioms, and replays the library through the kernel re-checker.</p>
       </div>
     </div>
   </div>

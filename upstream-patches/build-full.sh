@@ -33,4 +33,15 @@ if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ]; then patch -p1 < "$HERE/radi
 # (onlineMinorBitFormula from about 80 w^8 to about 10 w^5, degree 24 -> 15 in N). Applies on
 # top of the first three and adds the module Compression/PinnedPoint.lean.
 if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ]; then patch -p1 < "$HERE/w8.patch"; fi
+# Optional fifth patch: retune the constants of upstream's price search (probes per node
+# 2^557+1 -> 2^150+1, query bound x^989 -> x^284). Needs the first three patches.
+if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${SIGMA:-1}" = 1 ]; then patch -p1 < "$HERE/sigma.patch"; fi
+# Optional sixth patch: run the price search of the top-level procedure with the range given
+# by the compression bit bound instead of the clock of the compression service, and record
+# that range in a theorem (strongly_polynomial_feasibility_price_range). Needs the fourth.
+if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "${RANGE:-1}" = 1 ]; then patch -p1 < "$HERE/range.patch"; fi
+# Optional seventh patch: clear the rows of the clipping system with their common
+# denominator (onlineMinorBitFormula from about 10 w^5 to about 6 w^4, degree 15 -> 12 in N).
+# Needs the fourth.
+if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "${ROWS:-1}" = 1 ]; then patch -p1 < "$HERE/rows.patch"; fi
 lake build OAI.Optimization.LinearProgramming.Optimization OAI.Optimization.LinearProgramming.Feasibility

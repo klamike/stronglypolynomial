@@ -1,0 +1,1676 @@
+--- a/OAI/Optimization/LinearProgramming/Compression/AdaptiveRequests.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/AdaptiveRequests.lean
+@@ -40,8 +40,12 @@
+ 
+ def epochCandidateHeight (N k : ℕ) : ℕ := requestCutoff (k+1)*paperGrid N
+ 
++/-- Height of the cleared clipping rows of an epoch with `k` generators: the heights of
++the affine rows are at most the candidate height (cutoff times grid), their common
++denominators at most the cutoff. -/
+ def epochHeightFor (N k : ℕ) : ℕ :=
+-  epochRowHeight (paperRadius N) (paperGrid N) (max (epochCandidateHeight N k) (2*paperGrid N))
++  epochClearedHeight (paperRadius N) (paperGrid N)
++    (max (epochCandidateHeight N k) (2*paperGrid N)) (requestCutoff (k+1))
+ 
+ /-- Size and four-term comparison clauses for a complete assignment of the logarithms. -/
+ def ValidMinorAssignment (N : ℕ) (trueLog : ι → ℝ) (f : ι → ℚ) : Prop :=
+@@ -60,7 +64,11 @@
+   exact Finset.univ.sum_coe_sort (fun i => f (liftUniv i))
+ 
+ /-- A local successful representation needs only approximate the proxy logarithm, and be
+-small. Its coefficients were selected before seeing any committed rational generator values. -/
++small. Its coefficients were selected before seeing any committed rational generator values.
++The field `common` records that the coefficients of an accepted row have one denominator,
++at most the basis cutoff, and that its offset lies on the grid `1/paperGrid N` over that
++denominator (the request routine returns `-z i / z last` and an integer over the grid
++denominator); the clipping rows are then cleared by single multipliers. -/
+ structure GoodRequestRows (N : ℕ) (proxy : ι → ℝ)
+     (raw : ∀ J : Finset ι, ι → Option ((Fin J.card → ℚ) × ℚ)) : Prop where
+   spec : ∀ J : Finset ι, IsDissociated proxy J →
+@@ -70,6 +78,10 @@
+       |F.eval (fun j => proxy j) u - proxy u| ≤ 1 / (paperGrid N : ℝ) ∧
+       (∀ j, (F.coefficient u j).num.natAbs ≤ H ∧ (F.coefficient u j).den ≤ H) ∧
+       (F.offset u).num.natAbs ≤ H ∧ (F.offset u).den ≤ H
++  common : ∀ J : Finset ι, IsDissociated proxy J →
++    let F := knownRequestFamily (Finset.univ : Finset ι) J (raw J)
++    ∀ u ∈ acceptedRequests Finset.univ J (raw J),
++      CommonDenominator (requestCutoff (J.card+1)) (paperGrid N) (F.coefficient u) (F.offset u)
+ 
+ /-- A generator set determines a single complete assignment valid even for successful
+ requests that have not yet been issued. -/
+@@ -90,12 +102,17 @@
+   let F := knownRequestFamily U J (raw J)
+   let S := acceptedRequests U J (raw J)
+   have hE : 0 < paperGrid N := by dsimp [paperGrid]; positivity
++  have hK : 0 < requestCutoff (J.card+1) :=
++    Nat.mul_pos (Nat.two_pow_pos _) (Nat.succ_pos _)
+   have hgood := hrows.spec J hJ
+   obtain ⟨f, hagree, hsize, hclip⟩ := epoch_commit_extends_accepted proxy U J
+     (fun u => trueLog u) (Finset.subset_univ _) hJ (paperWidth N) (paperRadius N)
+-    (paperGrid N) (epochCandidateHeight N J.card) hE (fun I _ => hwidth I)
++    (paperGrid N) (epochCandidateHeight N J.card) (requestCutoff (J.card+1)) hE hK
++    (fun I _ => hwidth I)
+     (fun u => hproxy u) S F (fun u hu => (hgood u hu).1)
+-    (fun u hu => (hgood u hu).2.1) (fun u hu => (hgood u hu).2.2) (commit J) (hcommit J hJ)
++    (fun u hu => (hgood u hu).2.1) (fun u hu => (hgood u hu).2.2)
++    (hrows.common J hJ)
++    (commit J) (hcommit J hJ)
+   refine ⟨fun i => f (liftUniv i), ⟨?_, ?_⟩, ?_⟩
+   · intro i
+     have hcap := fiber_manuscript_value_height N J.card (paperWidth N) (hwidth J hJ) le_rfl
+--- a/OAI/Optimization/LinearProgramming/Compression/AffineRows.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/AffineRows.lean
+@@ -1,4 +1,5 @@
+ import OAI.Optimization.LinearProgramming.Compression.Basic
++import OAI.Optimization.LinearProgramming.Compression.ClearedRows
+ import Mathlib.Algebra.GCDMonoid.FinsetLemmas
+ import Mathlib.Data.Int.Interval
+ import Mathlib.Data.Matrix.Mul
+@@ -125,6 +126,17 @@
+     _ ≤ ∑ i, (a.val i).natAbs := Finset.sum_le_univ_sum_of_nonneg fun _ => Nat.zero_le _
+     _ ≤ _ := a.property
+ 
++/-- The magnitude of a four-term combination, without any denominator information. -/
++theorem boundedSum_abs_le (a : BoundedForm ι) (v : ι → ℚ) {C : ℕ}
++    (hv : ∀ i, |v i| ≤ (C:ℚ)) : |boundedSum a v| ≤ 4 * (C:ℚ) := by
++  calc
++    |boundedSum a v| ≤ ∑ i, |(a.val i : ℚ) * v i| := Finset.abs_sum_le_sum_abs _ _
++    _ ≤ ∑ i, |(a.val i : ℚ)| * C := Finset.sum_le_sum fun i _ =>
++      (abs_mul ..).le.trans (mul_le_mul_of_nonneg_left (hv i) (abs_nonneg _))
++    _ = ((∑ i, (a.val i).natAbs : ℕ):ℚ) * C := by
++      rw [← Finset.sum_mul, Nat.cast_sum]; simp [Nat.cast_natAbs, Int.cast_abs]
++    _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast a.property) (by positivity)
++
+ /-- Bounds on the magnitudes and denominators of each individual coefficient combine
+ with a loss depending on four terms only, including for the affine offset. -/
+ theorem boundedSum_bounds (a : BoundedForm ι) (v : ι → ℚ) {C D : ℕ}
+@@ -208,25 +220,23 @@
+     exact ⟨numerator_bound_of_abs_den _ h₂ h₃, h₃⟩
+ 
+ /-- The clipping endpoints on the reciprocal-integer grid have magnitude at most `B+17`
+-and denominator at most `E`, regardless of the unbounded true logarithmic comparison. -/
+-theorem comparisonRow_endpoint_bounds (B E : ℕ) (hE : 0 < E) (v : ℝ) (s : Bool) :
++and are integer multiples of `1/E`, regardless of the unbounded true logarithmic
++comparison. -/
++theorem comparisonRow_endpoint_grid (B E : ℕ) (hE : 0 < E) (v : ℝ) (s : Bool) :
+     let e := ((comparisonRow (B:ℚ) (1/(E:ℚ)) v).halfspace s).2
+-    |e| ≤ ((B+17:ℕ):ℚ) ∧ e.den ≤ E := by
++    |e| ≤ ((B+17:ℕ):ℚ) ∧ ∃ z : ℤ, e * (E:ℚ) = (z:ℚ) := by
+   let η : ℚ := 1 / (E:ℚ)
+   have he : (0:ℚ) < E := by exact_mod_cast hE
+   have he₁ : (1:ℚ) ≤ E := by exact_mod_cast hE
+   have hη : 0 < η := div_pos one_pos he
+   have hη₁ : η ≤ 1 := (div_le_one he).mpr he₁
+   have hηγ : η * E = 1 := div_mul_cancel₀ _ he.ne'
+-  have denominator (q : ℚ) (z : ℤ) (hz : q * E = z) : q.den ≤ E := by
+-    rw [(eq_div_iff he.ne').mpr hz, ← Int.cast_natCast E, Rat.intCast_div_eq_divInt]
+-    exact Nat.le_of_dvd hE (Int.natCast_dvd_natCast.mp (Rat.den_dvd z (E:ℤ)))
+   have bound (x : ℚ) (z : ℤ) (hx : |x| ≤ (B:ℚ)+1) (hz : x*E = z) :
+-      |x+16*η| ≤ ((B+17:ℕ):ℚ) ∧ (x+16*η).den ≤ E := by
++      |x+16*η| ≤ ((B+17:ℕ):ℚ) ∧ ∃ z' : ℤ, (x+16*η) * (E:ℚ) = (z':ℚ) := by
+     constructor
+     · apply (abs_add_le _ _).trans
+       rw [abs_of_nonneg (mul_nonneg (by norm_num) hη.le)]; push_cast; linarith
+-    · apply denominator _ (z+16)
++    · refine ⟨z+16, ?_⟩
+       rw [add_mul, mul_assoc, hηγ, mul_one, hz]; push_cast; rfl
+   have ext := bound (-(B:ℚ)) (-(B:ℤ)*E) (by simp) (by push_cast; rfl)
+   let w := gridFloor η v
+@@ -253,6 +263,17 @@
+         simpa [η, ClipRow.halfspace, w, neg_sub, sub_eq_add_neg, add_comm] using h
+       · simpa [η, ClipRow.halfspace, w] using bound w _ hbound hw
+ 
++/-- The clipping endpoints on the reciprocal-integer grid have magnitude at most `B+17`
++and denominator at most `E`, regardless of the unbounded true logarithmic comparison. -/
++theorem comparisonRow_endpoint_bounds (B E : ℕ) (hE : 0 < E) (v : ℝ) (s : Bool) :
++    let e := ((comparisonRow (B:ℚ) (1/(E:ℚ)) v).halfspace s).2
++    |e| ≤ ((B+17:ℕ):ℚ) ∧ e.den ≤ E := by
++  obtain ⟨habs, z, hz⟩ := comparisonRow_endpoint_grid B E hE v s
++  have he : (0:ℚ) < E := by exact_mod_cast hE
++  refine ⟨habs, ?_⟩
++  rw [(eq_div_iff he.ne').mpr hz, ← Int.cast_natCast E, Rat.intCast_div_eq_divInt]
++  exact Nat.le_of_dvd hE (Int.natCast_dvd_natCast.mp (Rat.den_dvd z (E:ℤ)))
++
+ omit [Fintype κ] in
+ /-- A uniform integer height bound for every entry of the actual rational clipping
+ system, including the right-hand side, on a reciprocal-integer grid. -/
+@@ -275,6 +296,111 @@
+     exact ⟨hn.trans (Nat.mul_le_mul (by omega) hd), hz.trans (hd.trans hu)⟩
+   · intro t
+     exact ⟨(hb t).1, (hb t).2.trans hu⟩
++
++omit [Fintype κ] in
++/-- Every row of the clipping system is cleared by one multiplier. If each affine row
++has one denominator `≤ D` for its coefficients and an offset on the grid `1/(D·E)`, the
++four-term row `(a,s)` times `E·∏ D_u` (over the support of `a`) is integral, and since
++the multiplier is at most `E·D^4` the cleared entries are bounded by the magnitudes
++alone. The cleared height is the height `clipping_system_height` gives for a single
++entry; no power of the number of columns appears. -/
++theorem clipping_rows_clear (F : AffineFamily ι κ) (B E : ℕ) (trueLog : ι → ℝ)
++    {C D : ℕ} (hD : 0 < D) (hE : 0 < E)
++    (hc : ∀ i j, |F.coefficient i j| ≤ (C:ℚ)) (ho : ∀ i, |F.offset i| ≤ (C:ℚ))
++    (hd : ∀ i, CommonDenominator D E (F.coefficient i) (F.offset i))
++    (t : BoundedForm ι × Bool) :
++    ClearsTo ((B+17+4*C)*(E*D^4)) (clippingMatrix F (B:ℚ) (1/(E:ℚ)) trueLog t)
++      (clippingRhs F (B:ℚ) (1/(E:ℚ)) trueLog t) := by
++  classical
++  obtain ⟨a, s⟩ := t
++  have hd' : ∀ i, ∃ D' : ℕ, 0 < D' ∧ D' ≤ D ∧
++      (∀ j, ∃ n : ℤ, (n : ℚ) = (D' : ℚ) * F.coefficient i j) ∧
++      ∃ n : ℤ, (n : ℚ) = (D' : ℚ) * (E : ℚ) * F.offset i := hd
++  choose den hpos hle hcoef hoff using hd'
++  let S := Finset.univ.filter fun i => a.val i ≠ 0
++  let P := ∏ i ∈ S, den i
++  have hP : 0 < P := Finset.prod_pos fun i _ => hpos i
++  have hPle : P ≤ D^4 := calc
++    P ≤ ∏ _i ∈ S, D := Finset.prod_le_prod fun i _ => hle i
++    _ = D^S.card := by simp
++    _ ≤ D^4 := Nat.pow_le_pow_right hD (boundedForm_support_card a)
++  have hMle : E*P ≤ E*D^4 := Nat.mul_le_mul_left _ hPle
++  set sg : ℚ := ((comparisonRow (B:ℚ) (1/(E:ℚ)) (intForm a.val trueLog)).halfspace s).1 with hsg
++  set e : ℚ := ((comparisonRow (B:ℚ) (1/(E:ℚ)) (intForm a.val trueLog)).halfspace s).2 with he
++  have hsign : sg = 1 ∨ sg = -1 :=
++    (comparisonRow (B:ℚ) (1/(E:ℚ)) (intForm a.val trueLog)).halfspace_sign s
++  have hsgint : sg ∈ integralRat := by
++    rcases hsign with h | h <;> rw [h]
++    · exact one_mem _
++    · exact neg_mem (one_mem _)
++  have hsgabs : |sg| = 1 := by rcases hsign with h | h <;> simp [h]
++  -- the product of the denominators on the support clears each term of the combination
++  have hterm (i : ι) (x : ℚ) (hx : (den i : ℚ) * x ∈ integralRat) :
++      (a.val i : ℚ) * ((P : ℚ) * x) ∈ integralRat := by
++    by_cases hi : a.val i = 0
++    · rw [hi, Int.cast_zero, zero_mul]
++      exact zero_mem _
++    · have hmem : i ∈ S := by simp [S, hi]
++      have hPi : P = (∏ j ∈ S.erase i, den j) * den i := (Finset.prod_erase_mul S den hmem).symm
++      have hrew : (P : ℚ) * x = ((∏ j ∈ S.erase i, den j : ℕ) : ℚ) * ((den i : ℚ) * x) := by
++        rw [hPi]; push_cast; ring
++      rw [hrew]
++      exact mul_mem (intCast_mem _ _) (mul_mem (natCast_mem _ _) hx)
++  have hcomb (v : ι → ℚ) (hv : ∀ i, (den i : ℚ) * v i ∈ integralRat) :
++      (P : ℚ) * (sg * boundedSum a v) ∈ integralRat := by
++    have hrew : (P : ℚ) * (sg * boundedSum a v) = sg * ∑ i, (a.val i : ℚ) * ((P : ℚ) * v i) := by
++      simp only [boundedSum, Finset.mul_sum]
++      exact Finset.sum_congr rfl fun i _ => by ring
++    rw [hrew]
++    exact mul_mem hsgint (sum_mem fun i _ => hterm i (v i) (hv i))
++  have hAeq (j : κ) : clippingMatrix F (B:ℚ) (1/(E:ℚ)) trueLog (a,s) j =
++      sg * boundedSum a (fun i => F.coefficient i j) := rfl
++  have hbeq : clippingRhs F (B:ℚ) (1/(E:ℚ)) trueLog (a,s) = e - sg * boundedSum a F.offset := rfl
++  have hAint (j : κ) : ∃ n : ℤ, (n : ℚ) =
++      ((E*P : ℕ) : ℚ) * clippingMatrix F (B:ℚ) (1/(E:ℚ)) trueLog (a,s) j := by
++    apply mem_integralRat.mp
++    rw [hAeq, Nat.cast_mul, mul_assoc]
++    exact mul_mem (natCast_mem _ _)
++      (hcomb _ fun i => mem_integralRat.mpr (hcoef i j))
++  choose row hrow using hAint
++  obtain ⟨hebound, z, hz⟩ := comparisonRow_endpoint_grid B E hE (intForm a.val trueLog) s
++  change |e| ≤ ((B+17:ℕ):ℚ) at hebound
++  change e * (E:ℚ) = (z:ℚ) at hz
++  obtain ⟨r, hr⟩ : ∃ r : ℤ, (r : ℚ) =
++      ((E*P : ℕ) : ℚ) * clippingRhs F (B:ℚ) (1/(E:ℚ)) trueLog (a,s) := by
++    apply mem_integralRat.mp
++    have hscale : boundedSum a (fun i => (E:ℚ) * F.offset i) = (E:ℚ) * boundedSum a F.offset := by
++      simp only [boundedSum, Finset.mul_sum]
++      exact Finset.sum_congr rfl fun i _ => by ring
++    have hrew : ((E*P : ℕ) : ℚ) * (e - sg * boundedSum a F.offset) =
++        (P : ℚ) * (z : ℚ) - (P : ℚ) * (sg * boundedSum a (fun i => (E:ℚ) * F.offset i)) := by
++      rw [hscale, ← hz]; push_cast; ring
++    rw [hbeq, hrew]
++    refine sub_mem (mul_mem (natCast_mem _ _) (intCast_mem _ _)) (hcomb _ fun i => ?_)
++    rw [← mul_assoc]
++    exact mem_integralRat.mpr (hoff i)
++  have habsA (j : κ) : |clippingMatrix F (B:ℚ) (1/(E:ℚ)) trueLog (a,s) j| ≤ ((4*C:ℕ):ℚ) := by
++    rw [hAeq, abs_mul, hsgabs, one_mul]
++    exact (boundedSum_abs_le a _ fun i => hc i j).trans_eq (by push_cast; rfl)
++  have habsb : |clippingRhs F (B:ℚ) (1/(E:ℚ)) trueLog (a,s)| ≤ ((B+17+4*C:ℕ):ℚ) := by
++    rw [hbeq]
++    have ho' : |sg * boundedSum a F.offset| ≤ ((4*C:ℕ):ℚ) := by
++      rw [abs_mul, hsgabs, one_mul]
++      exact (boundedSum_abs_le a _ ho).trans_eq (by push_cast; rfl)
++    calc
++      _ ≤ |e| + |sg * boundedSum a F.offset| := abs_sub _ _
++      _ ≤ ((B+17:ℕ):ℚ) + ((4*C:ℕ):ℚ) := add_le_add hebound ho'
++      _ = _ := by push_cast; rfl
++  refine ⟨E*P, row, r, Nat.mul_pos hE hP, ?_, fun j => ⟨hrow j, ?_⟩, hr, ?_⟩
++  · exact hMle.trans (Nat.le_mul_of_pos_left _ (by omega))
++  · calc
++      (row j).natAbs ≤ (E*P)*(4*C) := natAbs_le_of_cast_eq_mul (hrow j) (habsA j)
++      _ ≤ (E*D^4)*(B+17+4*C) := Nat.mul_le_mul hMle (by omega)
++      _ = _ := Nat.mul_comm _ _
++  · calc
++      r.natAbs ≤ (E*P)*(B+17+4*C) := natAbs_le_of_cast_eq_mul hr habsb
++      _ ≤ (E*D^4)*(B+17+4*C) := Nat.mul_le_mul_right _ hMle
++      _ = _ := Nat.mul_comm _ _
+ 
+ /-- A reduced numerator bounds the absolute value of a rational. -/
+ theorem rat_abs_le_num_natAbs (q : ℚ) : |q| ≤ (q.num.natAbs : ℚ) := by
+--- a/OAI/Optimization/LinearProgramming/Compression/BitBudget.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/BitBudget.lean
+@@ -16,37 +16,46 @@
+ namespace Compression
+ 
+ /-- Cut bound valid simultaneously for every auxiliary dimension at most `width`.
+-The fiber system has integral coefficients on the committed coordinates, so the cleared
+-row height `fiberClearedRowBound` does not depend on their number: the first argument
+-is kept only for the callers and is not used. -/
++The fiber system has integral coefficients on the committed coordinates, and every
++clipping row is cleared by one multiplier to integers of magnitude at most `H`
++(`clipping_rows_clear`), so the integer system has height `H` whatever the numbers of
++retained and eliminated columns: the first argument is kept only for the callers and is
++not used. -/
+ def fiberProjectionBudget (_k width H : ℕ) : ℕ :=
+-  ∑ d ∈ Finset.range (width+1), projectionCoefficientBound d (fiberClearedRowBound d H)
++  ∑ d ∈ Finset.range (width+1), projectionCoefficientBound d H
+ 
+ theorem fiberProjectionBudget_term_le (k width H : ℕ) {d : ℕ} (hd : d ≤ width) :
+-    projectionCoefficientBound d (fiberClearedRowBound d H) ≤ fiberProjectionBudget k width H :=
+-  Finset.single_le_sum (f := fun d => projectionCoefficientBound d (fiberClearedRowBound d H))
++    projectionCoefficientBound d H ≤ fiberProjectionBudget k width H :=
++  Finset.single_le_sum (f := fun d => projectionCoefficientBound d H)
+     (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hd))
+ 
+-/-- Exponent for the sum of projected-cut bounds over every auxiliary dimension. -/
+-def fiberProjectionBits (_k width L : ℕ) : ℕ := width+1+fiberTestBitBound width L
++/-- Exponent for the sum of projected-cut bounds over every auxiliary dimension. The
++exponents of the summands increase strictly with the dimension, so the sum is at most
++twice its last term: one bit, not `width+1` bits, above the largest summand. -/
++def fiberProjectionBits (_k width L : ℕ) : ℕ := 1+clearedTestBitBound width L
+ 
+ theorem fiberProjectionBudget_le_two_pow (k width H L : ℕ) (hH : H ≤ 2^L) :
+     fiberProjectionBudget k width H ≤ 2^fiberProjectionBits k width L := by
+-  have mono {d : ℕ} (hd : d ≤ width) :
+-      fiberTestBitBound d L ≤ fiberTestBitBound width L := by
+-    unfold fiberTestBitBound
++  have step (d : ℕ) : clearedTestBitBound d L + 1 ≤ clearedTestBitBound (d+1) L := by
++    unfold clearedTestBitBound
+     dsimp only
+-    gcongr
+-  calc
+-    _ ≤ ∑ _d ∈ Finset.range (width+1), 2^fiberTestBitBound width L := by
+-      apply Finset.sum_le_sum
+-      intro d hd
+-      exact (fiber_test_height_le_pow d H L hH).trans
+-        (Nat.pow_le_pow_right (by decide) (mono (Nat.le_of_lt_succ (Finset.mem_range.mp hd))))
+-    _ = (width+1)*2^fiberTestBitBound width L := by simp
+-    _ ≤ 2^(width+1)*2^fiberTestBitBound width L :=
+-      Nat.mul_le_mul_right _ (width+1).lt_two_pow_self.le
+-    _ = _ := (pow_add ..).symm
++    have h₁ : (d+1)*(d+1) ≤ (d+1+1)*(d+1+1) := Nat.mul_le_mul (by omega) (by omega)
++    have h₂ : L*(d+1) ≤ L*(d+1+1) := Nat.mul_le_mul_left _ (by omega)
++    omega
++  unfold fiberProjectionBudget fiberProjectionBits
++  induction width with
++  | zero =>
++    rw [Finset.sum_range_one]
++    exact (cleared_test_height_le_pow 0 H L hH).trans
++      (Nat.pow_le_pow_right (by decide) (Nat.le_add_left _ _))
++  | succ w ih =>
++    rw [Finset.sum_range_succ]
++    calc
++      _ ≤ 2^(1+clearedTestBitBound w L) + 2^clearedTestBitBound (w+1) L :=
++        Nat.add_le_add ih (cleared_test_height_le_pow (w+1) H L hH)
++      _ ≤ 2^clearedTestBitBound (w+1) L + 2^clearedTestBitBound (w+1) L :=
++        Nat.add_le_add_right (Nat.pow_le_pow_right (by decide) (by have := step w; omega)) _
++      _ = _ := by rw [pow_add, pow_one, two_mul]
+ 
+ /-- Exponent for the complete affine sign query, including its constant term. -/
+ def fiberCommitInputBits (k width L : ℕ) : ℕ := k+1+fiberProjectionBits k width L+1
+@@ -143,13 +152,37 @@
+   rw [pow_add 2 (B+17+(2+A)+1) _, pow_add 2 (B+7) _, pow_mul 2 A 4]
+   exact Nat.mul_le_mul hsum (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hC 4))
+ 
++/-- Exponent for the cleared clipping rows when the denominators of the affine rows are
++bounded by `2^Dbits` separately from their heights `2^A`: the multiplier clearing a
++four-term row is `E` times at most four of those denominators. -/
++def clearedClipBits (B A Dbits : ℕ) : ℕ := ((B+17) + (2+A) + 1) + ((B+7) + Dbits*4)
++
++theorem clearedClipHeight_le_two_pow (B C A D Dbits : ℕ) (hC : C ≤ 2^A) (hD : D ≤ 2^Dbits) :
++    (B+17+4*C)*(2^(B+7)*D^4) ≤ 2^clearedClipBits B A Dbits := by
++  have hB : B+17 ≤ (2:ℕ)^(B+17+(2+A)) := (B+17).lt_two_pow_self.le.trans
++    (Nat.pow_le_pow_right (by decide) (by omega))
++  have hc : 4*C ≤ (2:ℕ)^(B+17+(2+A)) := by
++    have h₁ : 4*C ≤ 2^(2+A) := by rw [pow_add]; exact Nat.mul_le_mul_left _ hC
++    exact h₁.trans (Nat.pow_le_pow_right (by decide) (by omega))
++  have hsum : B+17+4*C ≤ 2^(B+17+(2+A)+1) := by
++    rw [pow_succ]; exact (Nat.add_le_add hB hc).trans_eq (by omega)
++  unfold clearedClipBits
++  rw [pow_add 2 (B+17+(2+A)+1) _, pow_add 2 (B+7) _, pow_mul 2 Dbits 4]
++  exact Nat.mul_le_mul hsum (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hD 4))
++
++/-- Separate denominator bits can only lower the exponent of the clipping rows. -/
++theorem clearedClipBits_le_fiberClipBits (B : ℕ) {A Dbits : ℕ} (h : Dbits ≤ A) :
++    clearedClipBits B A Dbits ≤ fiberClipBits B A := by
++  unfold clearedClipBits fiberClipBits
++  omega
++
+ /-- The polynomial exponent is monotone in the number of committed coordinates and
+ the completion dimension, so the same bound applies to every restart epoch. -/
+ theorem fiberValueBits_mono {k k' w w' d d' L L' A A' : ℕ} (hk : k ≤ k') (hw : w ≤ w')
+     (hd : d ≤ d') (hL : L ≤ L') (hA : A ≤ A') :
+     fiberValueBits k w d L A ≤ fiberValueBits k' w' d' L' A' := by
+   unfold fiberValueBits fiberPointBits fiberPinnedBits fiberCommitBits fiberCommitCapFormula fiberCommitInputBits
+-    fiberProjectionBits fiberTestBitBound
++    fiberProjectionBits clearedTestBitBound
+   dsimp only
+   gcongr
+ 
+@@ -247,7 +280,7 @@
+     (hd : d ≤ d') (hL : L ≤ L') (hA : A ≤ A') :
+     pinnedValueBits k w d L A ≤ pinnedValueBits k' w' d' L' A' := by
+   unfold pinnedValueBits pinnedPointBits fiberCommitBits fiberCommitCapFormula fiberCommitInputBits
+-    fiberProjectionBits fiberTestBitBound
++    fiberProjectionBits clearedTestBitBound
+   dsimp only
+   gcongr
+ 
+@@ -278,7 +311,149 @@
+   have hC := fiberCoefficientHeight_le_two_pow B X Xbits hX
+   exact (pinnedValueHeight_le_two_pow k width dim _ _ _ _ (fiberClipHeight_le_two_pow B _ _ hC) hC).trans
+     (Nat.pow_le_pow_right (by decide) (pinnedValueBits_mono hk le_rfl hd le_rfl le_rfl))
++
++/-! ### The pinned system with rows cleared by single multipliers
++
++`pinnedPointCap` clears a clipping row of height `H` over its `s+2` entries, to
++`H^(s+2)`. The rows of the clipping system are in fact cleared by one multiplier to
++integers of magnitude at most `H` (`clipping_rows_clear`), so the row height enters
++Cramer's determinants to the power `s+1` only. -/
++
++/-- Common numerator and denominator bound for the Cramer point of the pinned system
++whose clipping rows are cleared, each by one multiplier, to height `H`. -/
++def clearedPointCap (s H G : ℕ) : ℕ := (s+1).factorial * H^(s+1) * G
++
++theorem clearedPointCap_mono {s t H G : ℕ} (hst : s ≤ t) (hH : 0 < H) :
++    clearedPointCap s H G ≤ clearedPointCap t H G := by
++  unfold clearedPointCap
++  apply Nat.mul_le_mul_right
++  exact Nat.mul_le_mul (Nat.factorial_le (Nat.succ_le_succ hst))
++    (Nat.pow_le_pow_right hH (Nat.succ_le_succ hst))
++
++/-- The cap for single-multiplier rows is below the cap for rows cleared entry by
++entry, which therefore remains a valid over-estimate. -/
++theorem clearedPointCap_le_pinnedPointCap (s H G : ℕ) :
++    clearedPointCap s H G ≤ pinnedPointCap s H G := by
++  unfold clearedPointCap pinnedPointCap
++  apply Nat.mul_le_mul_right
++  apply Nat.mul_le_mul_left
++  exact Nat.pow_le_pow_left (Nat.le_self_pow (by omega) H) _
++
++theorem clearedPointCap_le_two_pow (s : ℕ) {H G L c : ℕ} (hH : H ≤ 2^L) (hG : G ≤ 2^c) :
++    clearedPointCap s H G ≤ 2^((s+1)*(s+1) + L*(s+1) + c) := by
++  have hf : (s+1).factorial ≤ (2^(s+1))^(s+1) :=
++    (Nat.factorial_le_pow (s+1)).trans (Nat.pow_le_pow_left (s+1).lt_two_pow_self.le (s+1))
++  unfold clearedPointCap
++  calc
++    _ ≤ (2^(s+1))^(s+1) * (2^L)^(s+1) * 2^c :=
++      Nat.mul_le_mul (Nat.mul_le_mul hf (Nat.pow_le_pow_left hH _)) hG
++    _ = _ := by rw [← pow_mul, ← pow_mul, ← pow_add, ← pow_add]
++
++/-- Exponent for the common-denominator point of the pinned system with cleared rows.
++The row exponent `L` is multiplied by the number of variables only. -/
++def clearedPointBits (k width dim L : ℕ) : ℕ :=
++  (dim+1)*(dim+1) + L*(dim+1) + fiberCommitBits k width L
++
++theorem clearedPointHeight_le_two_pow (k width dim H L : ℕ) (hH : H ≤ 2^L) :
++    clearedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1)) ≤
++      2^clearedPointBits k width dim L :=
++  clearedPointCap_le_two_pow dim hH (fiberCommitCap_budget_le_two_pow k width H L hH)
++
++/-- Exponent for an affine minor value at the point of the system with cleared rows, on
++coefficients of height at most `2^A`. -/
++def clearedValueBits (k width dim L A : ℕ) : ℕ :=
++  dim+1 + (A+1)*(dim+2) + clearedPointBits k width dim L
++
++theorem clearedValueHeight_le_two_pow (k width dim H L C A : ℕ) (hH : H ≤ 2^L) (hC : C ≤ 2^A) :
++    pinnedValueCap dim C
++        (clearedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
++      2^clearedValueBits k width dim L A := by
++  unfold pinnedValueCap clearedValueBits
++  rw [pow_add 2 _ (clearedPointBits k width dim L), pow_add 2 (dim+1) _, pow_mul 2 (A+1) _]
++  exact Nat.mul_le_mul (Nat.mul_le_mul (dim+1).lt_two_pow_self.le
++    (Nat.pow_le_pow_left (succ_le_next_two_pow hC) _))
++    (clearedPointHeight_le_two_pow k width dim H L hH)
+ 
++theorem clearedValueBits_mono {k k' w w' d d' L L' A A' : ℕ} (hk : k ≤ k') (hw : w ≤ w')
++    (hd : d ≤ d') (hL : L ≤ L') (hA : A ≤ A') :
++    clearedValueBits k w d L A ≤ clearedValueBits k' w' d' L' A' := by
++  unfold clearedValueBits clearedPointBits fiberCommitBits fiberCommitCapFormula fiberCommitInputBits
++    fiberProjectionBits clearedTestBitBound
++  dsimp only
++  gcongr
++
++/-- The exponent for single-multiplier rows is below the exponent for rows cleared entry
++by entry, which therefore remains a valid over-estimate. -/
++theorem clearedValueBits_le_pinnedValueBits (k width dim L A : ℕ) :
++    clearedValueBits k width dim L A ≤ pinnedValueBits k width dim L A := by
++  unfold clearedValueBits clearedPointBits pinnedValueBits pinnedPointBits
++  have h : L*(dim+1) ≤ L*(dim+2)*(dim+1) :=
++    Nat.mul_le_mul_right _ (Nat.le_mul_of_pos_right _ (by omega))
++  omega
++
++/-- Dimension-uniform bound for a completed epoch through the common-denominator point
++of the system with cleared rows, with the actual clipping precision and row height of
++Section 3. -/
++theorem cleared_uniform_value_height_le_two_pow (B width X Xbits k dim : ℕ)
++    (hk : k ≤ width) (hd : dim ≤ width) (hX : X ≤ 2^Xbits) :
++    let E := (2:ℕ)^(B+7)
++    let C := max X (2*E)
++    let H := (B+17+4*C)*(E*C^4)
++    let A := fiberCoefficientBits B Xbits
++    pinnedValueCap dim C
++        (clearedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
++      2^clearedValueBits width width width (fiberClipBits B A) A := by
++  dsimp only
++  have hC := fiberCoefficientHeight_le_two_pow B X Xbits hX
++  exact (clearedValueHeight_le_two_pow k width dim _ _ _ _ (fiberClipHeight_le_two_pow B _ _ hC) hC).trans
++    (Nat.pow_le_pow_right (by decide) (clearedValueBits_mono hk le_rfl hd le_rfl le_rfl))
++
++/-- The same bound when the request height `X` dominates `2E` (so that the coefficient
++height is `X` itself, with no bits added for the maximum) and the denominators of the
++affine rows are bounded by `D` separately from their heights. -/
++theorem cleared_dominant_value_height_le_two_pow (B width X Xbits D Dbits k dim : ℕ)
++    (hk : k ≤ width) (hd : dim ≤ width) (hX : X ≤ 2^Xbits) (hXE : 2*2^(B+7) ≤ X)
++    (hD : D ≤ 2^Dbits) :
++    let E := (2:ℕ)^(B+7)
++    let C := max X (2*E)
++    let H := (B+17+4*C)*(E*D^4)
++    pinnedValueCap dim C
++        (clearedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
++      2^clearedValueBits width width width (clearedClipBits B Xbits Dbits) Xbits := by
++  dsimp only
++  have hC : max X (2*2^(B+7)) ≤ 2^Xbits := (max_eq_left hXE).le.trans hX
++  exact (clearedValueHeight_le_two_pow k width dim _ _ _ _
++      (clearedClipHeight_le_two_pow B _ _ _ _ hC hD) hC).trans
++    (Nat.pow_le_pow_right (by decide) (clearedValueBits_mono hk le_rfl hd le_rfl le_rfl))
++
++/-- The request cutoff alone, for the manuscript width: `k+4 ≤ 2^(3N+3)`. This bounds the
++common denominators of the request rows. -/
++theorem manuscript_request_cutoff_le_two_pow (N : ℕ) {k : ℕ} (hk : k ≤ (7*N^2+8)*N+1) :
++    requestCutoff (k+1) ≤ 2^((7*N^2+8)*N+1+3*N+6) := by
++  have hN : N+1 ≤ 2^N := N.lt_two_pow_self
++  have hcube : (N+1)^3 ≤ 2^(N*3) := by
++    rw [pow_mul]
++    exact Nat.pow_le_pow_left hN 3
++  have hk4 : k+1+3 ≤ 8*(N+1)^3 := by
++    have h₁ : 8*(N+1)^3 = 8*N^3+24*N^2+24*N+8 := by ring
++    have h₂ : (7*N^2+8)*N+1 = 7*N^3+8*N+1 := by ring
++    have := Nat.zero_le (N^2)
++    have := Nat.zero_le (N^3)
++    omega
++  have hw : k+1+3 ≤ 2^(3*N+3) := by
++    calc
++      k+1+3 ≤ 8*(N+1)^3 := hk4
++      _ ≤ 8*2^(N*3) := Nat.mul_le_mul_left _ hcube
++      _ = 2^(3*N+3) := by rw [Nat.mul_comm 3 N, pow_add]; ring
++  unfold requestCutoff
++  calc
++    _ ≤ 2^((7*N^2+8)*N+1+3)*2^(3*N+3) :=
++      Nat.mul_le_mul (Nat.pow_le_pow_right (by decide) (by omega)) hw
++    _ = _ := by
++      rw [← pow_add]
++      congr 1
++      omega
++
+ /-- For the manuscript width the linear factor `k+4` of the request cutoff is at most
+ `2^(3N+3)`, so the cutoff costs `width + 3N` bits rather than `2*width`. -/
+ theorem manuscript_request_height_le_two_pow (N : ℕ) {k B : ℕ} (hk : k ≤ (7*N^2+8)*N+1) :
+@@ -312,14 +487,13 @@
+ def onlineMinorBitFormula {R : Type*} [CommSemiring R] (N : R) : R :=
+   let w := (7*N^2+8)*N+1
+   let B := 6*N+16
+-  let a := (w+3*N+B+13)+B+8
+-  let L := ((B+17)+(2+a)+1)+((B+7)+a*4)
++  let a := w+3*N+B+13
++  let L := ((B+17)+(2+a)+1)+((B+7)+(w+3*N+6)*4)
+   let n := w+1
+-  let u := L*(w+2)
+-  let cuts := w+1+(n+((n*n+(n+u*2)*n)+u))
++  let cuts := 1+(n+((n*n+L*n)+L))
+   let m := w+1+cuts+1
+   let commitment := fiberCommitCapFormula w m
+-  let point := (w+1)*(w+1)+L*(w+2)*(w+1)+commitment
++  let point := (w+1)*(w+1)+L*(w+1)+commitment
+   w+1+(a+1)*(w+2)+point
+ 
+ /-- A fixed integer-coefficient polynomial bounding the binary lengths of the online
+@@ -340,14 +514,52 @@
+     let B := 6*N+16
+     let E := (2:ℕ)^(B+7)
+     let C := max (requestCutoff (k+1)*E) (2*E)
+-    let H := (B+17+4*C)*(E*C^4)
++    let H := (B+17+4*C)*(E*(requestCutoff (k+1))^4)
+     pinnedValueCap dim C
+-        (pinnedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
++        (clearedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
+       2^(onlineMinorBitPolynomial.eval N) := by
+   rw [onlineMinorBitPolynomial_eval]
+-  exact pinned_uniform_value_height_le_two_pow _ _ _ _ _ _ hk hd
++  have h2 : 2 ≤ requestCutoff (k+1) := by
++    unfold requestCutoff
++    exact (show 2 ≤ 1*(k+1+3) by omega).trans (Nat.mul_le_mul_right _ Nat.one_le_two_pow)
++  exact cleared_dominant_value_height_le_two_pow _ _ _ _ _ _ _ _ hk hd
++    (manuscript_request_height_le_two_pow N hk) (Nat.mul_le_mul_right _ h2)
++    (manuscript_request_cutoff_le_two_pow N hk)
++
++/-- The cap with the clipping rows cleared to the height `(B+17+4C)(E·C^4)`, where the
++denominators of the affine rows are bounded only by their height `C`, keeps its own
++(larger) exponent. -/
++theorem fiber_manuscript_value_height_cleared (N k dim : ℕ) (hk : k ≤ (7*N^2+8)*N+1)
++    (hd : dim ≤ (7*N^2+8)*N+1) :
++    let width := (7*N^2+8)*N+1
++    let B := 6*N+16
++    let E := (2:ℕ)^(B+7)
++    let C := max (requestCutoff (k+1)*E) (2*E)
++    let H := (B+17+4*C)*(E*C^4)
++    let A := fiberCoefficientBits B (width+3*N+B+13)
++    pinnedValueCap dim C
++        (clearedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
++      2^clearedValueBits width width width (fiberClipBits B A) A :=
++  cleared_uniform_value_height_le_two_pow _ _ _ _ _ _ hk hd
+     (manuscript_request_height_le_two_pow N hk)
+ 
++/-- The cap of the pinned system with rows cleared entry by entry keeps its own (larger)
++exponent. This is the bound used for the output size before the single-multiplier
++clearing of the clipping rows. -/
++theorem fiber_manuscript_value_height_pinned (N k dim : ℕ) (hk : k ≤ (7*N^2+8)*N+1)
++    (hd : dim ≤ (7*N^2+8)*N+1) :
++    let width := (7*N^2+8)*N+1
++    let B := 6*N+16
++    let E := (2:ℕ)^(B+7)
++    let C := max (requestCutoff (k+1)*E) (2*E)
++    let H := (B+17+4*C)*(E*C^4)
++    let A := fiberCoefficientBits B (width+3*N+B+13)
++    pinnedValueCap dim C
++        (pinnedPointCap dim H (fiberCommitCap k ((k+1)*fiberProjectionBudget k width H+1))) ≤
++      2^pinnedValueBits width width width (fiberClipBits B A) A :=
++  pinned_uniform_value_height_le_two_pow _ _ _ _ _ _ hk hd
++    (manuscript_request_height_le_two_pow N hk)
++
+ /-- The separate-fraction caps of the pinned system keep their own (larger) exponent.
+ This is the bound upstream used for the output size before the common-denominator point. -/
+ theorem fiber_manuscript_value_height_coarse (N k dim : ℕ) (hk : k ≤ (7*N^2+8)*N+1)
+--- a/OAI/Optimization/LinearProgramming/Compression/ClearedRows.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/ClearedRows.lean
+@@ -0,0 +1,101 @@
++import OAI.Optimization.LinearProgramming.Compression.Basic
++import Mathlib.Algebra.Ring.Subring.Basic
++import Mathlib.Tactic
++
++/-! # Rows with one common denominator
++
++This file is an addition to the upstream development. The rows of the clipping system
++are four-term integer combinations of affine rows that each have *one* denominator for
++all their coefficients (a lattice request returns `-z i / z last`; the completed rows
++are ternary) and an offset on the grid `1 / E`. Such a row is cleared by one multiplier,
++not by the product of the denominators of its entries. The two predicates below carry
++that information from the request routine to the projection and Cramer bounds.
++-/
++
++namespace OAI
++namespace Optimization
++namespace LinearProgramming
++namespace Compression
++
++open scoped BigOperators
++
++/-- The rational numbers that are integers, as a subring: sums and products of
++integral rationals are integral. -/
++abbrev integralRat : Subring ℚ := (Int.castRingHom ℚ).range
++
++theorem mem_integralRat {x : ℚ} : x ∈ integralRat ↔ ∃ n : ℤ, (n : ℚ) = x :=
++  RingHom.mem_range
++
++/-- An integer that equals `M * x` is at most `M` times a bound on `|x|`. -/
++theorem natAbs_le_of_cast_eq_mul {n : ℤ} {M K : ℕ} {x : ℚ} (h : (n : ℚ) = (M : ℚ) * x)
++    (hx : |x| ≤ (K : ℚ)) : n.natAbs ≤ M * K := by
++  have h₁ : ((n.natAbs : ℕ) : ℚ) = (M : ℚ) * |x| := by
++    rw [Nat.cast_natAbs, Int.cast_abs, h, abs_mul, Nat.abs_cast]
++  have h₂ : ((n.natAbs : ℕ) : ℚ) ≤ ((M * K : ℕ) : ℚ) := by
++    rw [h₁, Nat.cast_mul]
++    exact mul_le_mul_of_nonneg_left hx (Nat.cast_nonneg M)
++  exact_mod_cast h₂
++
++/-- The affine row with coefficients `v` and offset `c` has one positive denominator
++`D ≤ T` for all its coefficients, and its offset is a multiple of `1 / (D * E)`. -/
++def CommonDenominator {κ : Type*} (T E : ℕ) (v : κ → ℚ) (c : ℚ) : Prop :=
++  ∃ D : ℕ, 0 < D ∧ D ≤ T ∧ (∀ j, ∃ n : ℤ, (n : ℚ) = (D : ℚ) * v j) ∧
++    ∃ n : ℤ, (n : ℚ) = (D : ℚ) * (E : ℚ) * c
++
++theorem CommonDenominator.mono {κ : Type*} {T T' E : ℕ} {v : κ → ℚ} {c : ℚ}
++    (h : CommonDenominator T E v c) (hT : T ≤ T') : CommonDenominator T' E v c := by
++  obtain ⟨D, hD, hDT, hv, hc⟩ := h
++  exact ⟨D, hD, hDT.trans hT, hv, hc⟩
++
++/-- Relabeling or padding the coefficients keeps the common denominator. -/
++theorem CommonDenominator.of_forall {κ κ' : Type*} {T E : ℕ} {v : κ → ℚ} {v' : κ' → ℚ}
++    {c : ℚ} (h : CommonDenominator T E v c) (hv' : ∀ i, v' i = 0 ∨ ∃ j, v' i = v j) :
++    CommonDenominator T E v' c := by
++  obtain ⟨D, hD, hDT, hv, hc⟩ := h
++  refine ⟨D, hD, hDT, fun i => ?_, hc⟩
++  rcases hv' i with h0 | ⟨j, hj⟩
++  · exact ⟨0, by rw [h0]; simp⟩
++  · rw [hj]
++    exact hv j
++
++/-- Integral coefficients with an offset on the grid `1 / E` have denominator one. -/
++theorem commonDenominator_of_integral {κ : Type*} {T E : ℕ} {v : κ → ℚ} {c : ℚ}
++    (hT : 1 ≤ T) (hE : 0 < E) (hv : ∀ j, ∃ n : ℤ, (n : ℚ) = v j)
++    (hc : ∃ k : ℤ, c = (k : ℚ) / (E : ℚ)) : CommonDenominator T E v c := by
++  obtain ⟨k, hk⟩ := hc
++  have hEq : (E : ℚ) ≠ 0 := by exact_mod_cast hE.ne'
++  refine ⟨1, Nat.one_pos, hT, fun j => ?_, k, ?_⟩
++  · obtain ⟨n, hn⟩ := hv j
++    exact ⟨n, by rw [hn, Nat.cast_one, one_mul]⟩
++  · rw [hk, Nat.cast_one, one_mul, mul_div_cancel₀ _ hEq]
++
++/-- The row with coefficients `v` and constant `c` has a positive integer multiple, by
++a multiplier `M ≤ T`, whose entries and constant are integers of magnitude at most `T`. -/
++def ClearsTo {κ : Type*} (T : ℕ) (v : κ → ℚ) (c : ℚ) : Prop :=
++  ∃ (M : ℕ) (a : κ → ℤ) (r : ℤ), 0 < M ∧ M ≤ T ∧
++    (∀ j, (a j : ℚ) = (M : ℚ) * v j ∧ (a j).natAbs ≤ T) ∧
++    (r : ℚ) = (M : ℚ) * c ∧ r.natAbs ≤ T
++
++theorem ClearsTo.mono {κ : Type*} {T T' : ℕ} {v : κ → ℚ} {c : ℚ} (h : ClearsTo T v c)
++    (hT : T ≤ T') : ClearsTo T' v c := by
++  obtain ⟨M, a, r, hM, hMT, ha, hr, hrT⟩ := h
++  exact ⟨M, a, r, hM, hMT.trans hT, fun j => ⟨(ha j).1, (ha j).2.trans hT⟩, hr, hrT.trans hT⟩
++
++/-- Relabeling the columns keeps the cleared row. -/
++theorem ClearsTo.comp {κ κ' : Type*} {T : ℕ} {v : κ → ℚ} {c : ℚ} (h : ClearsTo T v c)
++    (f : κ' → κ) : ClearsTo T (fun j => v (f j)) c := by
++  obtain ⟨M, a, r, hM, hMT, ha, hr, hrT⟩ := h
++  exact ⟨M, fun j => a (f j), r, hM, hMT, fun j => ha (f j), hr, hrT⟩
++
++/-- A row with coefficients `0, ±1` and constant zero needs no clearing. -/
++theorem clearsTo_of_unit {κ : Type*} {T : ℕ} (hT : 1 ≤ T) (v : κ → ℚ)
++    (hv : ∀ j, (v j).num.natAbs ≤ 1 ∧ (v j).den ≤ 1) : ClearsTo T v 0 := by
++  refine ⟨1, fun j => (v j).num, 0, Nat.one_pos, hT, fun j => ⟨?_, (hv j).1.trans hT⟩, by simp,
++    by simp⟩
++  have hden : (v j).den = 1 := le_antisymm (hv j).2 (v j).den_pos
++  rw [(Rat.den_eq_one_iff _).mp hden, Nat.cast_one, one_mul]
++
++end Compression
++end LinearProgramming
++end Optimization
++end OAI
+--- a/OAI/Optimization/LinearProgramming/Compression/Epoch.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/Epoch.lean
+@@ -20,6 +20,17 @@
+ /-- Height of the rational linear inequalities controlling all four-term comparisons. -/
+ def epochRowHeight (B E C : ℕ) : ℕ := (B + 17 + 4*C)*(E*C^4)
+ 
++/-- Height to which the clipping rows are cleared by single multipliers when the affine
++rows have heights at most `C` and common denominators at most `D`: the multiplier of a
++four-term row is at most `E*D^4`, and the magnitudes are at most `B+17+4*C`. -/
++def epochClearedHeight (B E C D : ℕ) : ℕ := (B + 17 + 4*C)*(E*D^4)
++
++/-- With the denominators bounded by the heights this is at most the height of a single
++entry of the clipping system. -/
++theorem epochClearedHeight_le_epochRowHeight (B E : ℕ) {C D : ℕ} (h : D ≤ C) :
++    epochClearedHeight B E C D ≤ epochRowHeight B E C :=
++  Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left h 4))
++
+ /-- A fixed choice from the bounded-sign construction. Its arguments consist only of the
+ generator proxies and size parameters, independently of all future requests. -/
+ noncomputable def epochCommit {σ : Type*} [Fintype σ] (x : σ → ℝ)
+@@ -61,10 +72,12 @@
+ 
+ /-- Uniform (numerator and denominator) bound for the entire assignment rather than
+ only the minor replies that were requested. The point of the pinned system is taken with
+-one common denominator, and the height of the commitment enters it once. -/
+-def epochValueCap (k width B E C : ℕ) : ℕ :=
+-  pinnedValueCap width C (pinnedPointCap width (epochRowHeight B E C)
+-    (fiberCommitCap k ((k+1)*fiberProjectionBudget k width (epochRowHeight B E C)+1)))
++one common denominator, and the height of the commitment enters it once. The clipping
++rows are cleared by single multipliers, so the row height enters to the power of the
++number of variables only. `D` bounds the common denominators of the affine rows. -/
++def epochValueCap (k width B E C D : ℕ) : ℕ :=
++  pinnedValueCap width C (clearedPointCap width (epochClearedHeight B E C D)
++    (fiberCommitCap k ((k+1)*fiberProjectionBudget k width (epochClearedHeight B E C D)+1)))
+ 
+ private theorem cast_matrix_feasible {α κ : Type*} [Fintype κ]
+     {A : Matrix α κ ℚ} {b : α → ℚ} {y : κ → ℚ} (h : A *ᵥ y ≤ b) :
+@@ -75,55 +88,60 @@
+ 
+ /-- For a bounded affine representation on a completion of the generator set,
+ the original proxies give a real point of the clipping polyhedron. The predetermined
+-commit of the old coordinates has a small rational point in its fiber. -/
++commit of the old coordinates has a small rational point in its fiber. The hypothesis
++`hden` says that every affine row has one denominator `≤ D` for all its coefficients and
++an offset on the grid `1/E` over it; the clipping rows are then cleared by single
++multipliers to the height `epochClearedHeight B E C D`. -/
+ theorem epoch_realization {α σ κ : Type*} [Fintype α] [Fintype σ] [Fintype κ]
+     [DecidableEq σ] [DecidableEq κ]
+     (F : AffineFamily α κ) (proxy trueLog : α → ℝ) (x : κ → ℝ) (anchor : σ → κ)
+-    (width B E C : ℕ) (hw : Fintype.card κ ≤ width) (hE : 0 < E) (hC : 0 < C)
++    (width B E C D : ℕ) (hw : Fintype.card κ ≤ width) (hE : 0 < E) (hD : 0 < D)
+     (hF : ∀ u, |F.eval x u - proxy u| ≤ 1 / (E : ℝ))
+     (hl : ∀ u, |proxy u - trueLog u| ≤ 1 / (E : ℝ))
+     (hc : ∀ u j, (F.coefficient u j).num.natAbs ≤ C ∧ (F.coefficient u j).den ≤ C)
+     (ho : ∀ u, (F.offset u).num.natAbs ≤ C ∧ (F.offset u).den ≤ C)
+-    (γ : σ → ℚ) (hγ : ValidEpochCommit (x ∘ anchor) width (epochRowHeight B E C) γ) :
++    (hden : ∀ u, CommonDenominator D E (F.coefficient u) (F.offset u))
++    (γ : σ → ℚ) (hγ : ValidEpochCommit (x ∘ anchor) width (epochClearedHeight B E C D) γ) :
+     ∃ y : κ → ℚ,
+       (∀ j, y (anchor j) = γ j) ∧
+-      (∀ u, (F.evalRat y u).num.natAbs ≤ epochValueCap (Fintype.card σ) width B E C ∧
+-        (F.evalRat y u).den ≤ epochValueCap (Fintype.card σ) width B E C) ∧
++      (∀ u, (F.evalRat y u).num.natAbs ≤ epochValueCap (Fintype.card σ) width B E C D ∧
++        (F.evalRat y u).den ≤ epochValueCap (Fintype.card σ) width B E C D) ∧
+       ∀ a : α → ℤ, (∑ u, |(a u : ℝ)|) ≤ 4 →
+         |clip B (intForm a (fun u => (F.evalRat y u : ℝ))) - clip B (intForm a trueLog)| ≤
+           17 * (1 / (E : ℝ)) := by
+   classical
+   let k := Fintype.card σ
+-  let H := epochRowHeight B E C
++  let H := epochClearedHeight B E C D
+   let Q := fiberProjectionBudget k width H
+   let G := fiberCommitCap k ((k+1)*Q+1)
+-  have hH : 1 ≤ H := Nat.succ_le_of_lt (by dsimp [H,epochRowHeight]; positivity)
++  have hH : 1 ≤ H := Nat.succ_le_of_lt (by dsimp [H,epochClearedHeight]; positivity)
+   have hη : (0 : ℚ) < 1 / E := by positivity
+   have hηcast : (((1 / (E : ℚ)) : ℚ) : ℝ) = 1 / (E : ℝ) := by simp
+   have mag (q : ℚ) (h : q.num.natAbs ≤ C) : |q| ≤ (C : ℚ) :=
+     (rat_abs_le_num_natAbs q).trans (by exact_mod_cast h)
+   let A := clippingMatrix F B (1/(E:ℚ)) trueLog
+   let b := clippingRhs F B (1/(E:ℚ)) trueLog
+-  obtain ⟨hA, hb⟩ := clipping_system_height F B E trueLog hC hE
+-    (fun u j => ⟨mag _ (hc u j).1, (hc u j).2⟩) (fun u => ⟨mag _ (ho u).1, (ho u).2⟩)
++  have hrows : ∀ t, ClearsTo H (A t) (b t) :=
++    clipping_rows_clear F B E trueLog hD hE (fun u j => mag _ (hc u j).1)
++      (fun u => mag _ (ho u).1) hden
+   have hx : A.map (Rat.cast : ℚ → ℝ) *ᵥ x ≤ (fun t => (b t : ℝ)) := by
+     apply (comparisonRows_iff_mulVec_le _ _ _ _ _).mp
+     apply affineFamily_comparisonRows_feasible F x proxy trueLog B _ hη
+     · simpa only [hηcast] using hF
+     · simpa only [hηcast] using hl
+   have hbudget := fiberProjectionBudget_term_le k width H hw
+-  have hproj := preserves_generator_fiber A b anchor hH hA hb
++  have hproj := preserves_generator_fiber_of_cleared A b anchor hH hrows
+     (x := x ∘ anchor) (x' := fun j => (γ j : ℝ)) ⟨x, hx, fun _ => rfl⟩
+     (fun a c ha hbc => hγ.tests a c (fun j => (ha j).trans hbudget) (hbc.trans hbudget))
+   obtain ⟨q,z,hq,hqG,hz⟩ := hγ.common
+   obtain ⟨D,n,hD,hDb,hnb,hy,hfix⟩ :=
+-    exists_common_denominator_feasible_with_fixed A b anchor γ q z (G := G) hH hA hb hq hqG.le
+-      (fun j => (hz j).1.le) (fun j => (hz j).2) hproj
+-  have hcap : pinnedPointCap (Fintype.card κ) H G ≤ pinnedPointCap width H G :=
+-    pinnedPointCap_mono hw hH
++    exists_common_denominator_feasible_with_fixed_of_cleared A b anchor γ q z (G := G) hH hrows
++      hq hqG.le (fun j => (hz j).1.le) (fun j => (hz j).2) hproj
++  have hcap : clearedPointCap (Fintype.card κ) H G ≤ clearedPointCap width H G :=
++    clearedPointCap_mono hw hH
+   refine ⟨fun j => (n j : ℚ) / (D : ℚ), hfix, ?_, ?_⟩
+   · intro u
+-    exact affine_evalRat_common_height F u width C (pinnedPointCap width H G) hw (hc u) (ho u)
++    exact affine_evalRat_common_height F u width C (clearedPointCap width H G) hw (hc u) (ho u)
+       D n hD (hDb.trans hcap) (fun j => (hnb j).trans hcap)
+   · intro a ha
+     have hrow := (comparisonRows_iff_mulVec_le F B _ trueLog _).mpr
+@@ -137,7 +155,8 @@
+ does not depend on the set of accepted requests or on their affine coefficients. -/
+ theorem epoch_commit_extends_accepted {ι : Type*} [DecidableEq ι]
+     (proxy : ι → ℝ) (U J : Finset ι) (trueLog : U → ℝ)
+-    (hJU : J ⊆ U) (hJ : IsDissociated proxy J) (width B E H : ℕ) (hE : 0 < E)
++    (hJU : J ⊆ U) (hJ : IsDissociated proxy J) (width B E H D : ℕ) (hE : 0 < E)
++    (hD : 0 < D)
+     (hwidth : ∀ I ⊆ U, IsDissociated proxy I → I.card ≤ width)
+     (hl : ∀ u : U, |proxy u - trueLog u| ≤ 1/(E:ℝ))
+     (accepted : Finset U) (known : AffineFamily U J)
+@@ -145,23 +164,29 @@
+     (hc : ∀ u ∈ accepted, ∀ j, (known.coefficient u j).num.natAbs ≤ H ∧
+       (known.coefficient u j).den ≤ H)
+     (ho : ∀ u ∈ accepted, (known.offset u).num.natAbs ≤ H ∧ (known.offset u).den ≤ H)
++    (hd : ∀ u ∈ accepted, CommonDenominator D E (known.coefficient u) (known.offset u))
+     (γ : J → ℚ) (hγ : ValidEpochCommit (fun j : J => proxy j) width
+-      (epochRowHeight B E (max H (2*E))) γ) :
++      (epochClearedHeight B E (max H (2*E)) D) γ) :
+     let C := max H (2*E)
+     ∃ f : U → ℚ, (∀ u ∈ accepted, f u = known.evalRat γ u) ∧
+-      (∀ u, (f u).num.natAbs ≤ epochValueCap J.card width B E C ∧
+-        (f u).den ≤ epochValueCap J.card width B E C) ∧
++      (∀ u, (f u).num.natAbs ≤ epochValueCap J.card width B E C D ∧
++        (f u).den ≤ epochValueCap J.card width B E C D) ∧
+       ∀ a : U → ℤ, (∑ u, |(a u : ℝ)|) ≤ 4 →
+         |clip B (intForm a (fun u => (f u : ℝ))) - clip B (intForm a trueLog)| ≤
+           17 * (1 / (E : ℝ)) := by
+   classical
+-  obtain ⟨I, hJI, hIU, hI, F, hF, hknown, hFc, hFo⟩ :=
+-    exists_completed_affineFamily proxy U J hJU hJ E H hE accepted known hk hc ho
++  obtain ⟨I, hJI, hIU, hI, F, hF, hknown, hFc, hFo, hFa, hFn⟩ :=
++    exists_completed_affineFamily_structured proxy U J hJU hJ E H hE accepted known hk hc ho
+   let anchor : J → I := fun j => ⟨j.val,hJI j.property⟩
+   have hw : Fintype.card I ≤ width := by simpa using hwidth I hIU hI
+-  have hC : 0 < max H (2*E) := (by omega)
++  have hFd : ∀ u, CommonDenominator D E (F.coefficient u) (F.offset u) := by
++    intro u
++    by_cases hu : u ∈ accepted
++    · rw [(hFa u hu).2]
++      exact (hd u hu).of_forall (hFa u hu).1
++    · exact commonDenominator_of_integral hD hE (hFn u hu).1 (hFn u hu).2
+   obtain ⟨y,hy,hsize,hclip⟩ := epoch_realization F (fun u => proxy u) trueLog
+-    (fun j => proxy j) anchor width B E (max H (2*E)) hw hE hC hF hl hFc hFo γ hγ
++    (fun j => proxy j) anchor width B E (max H (2*E)) D hw hE hD hF hl hFc hFo hFd γ hγ
+   refine ⟨F.evalRat y, ?_, by simpa only [Fintype.card_coe] using hsize, hclip⟩
+   intro u hu
+   rw [hknown u hu y]
+--- a/OAI/Optimization/LinearProgramming/Compression/FiberProjection.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/FiberProjection.lean
+@@ -53,6 +53,30 @@
+       | inr js => simpa [fiberConstant] using hB) ⟨y, hform⟩ tests
+   exact ⟨y', (fiber_transfer_system A b anchor x' y').mp hy'⟩
+ 
++/-- The same statement when every row of the system is cleared by one multiplier to
++integers of magnitude at most `T` (as the clipping rows are): the tests to be preserved
++are the projected cuts of an integer system of height `T` itself. -/
++theorem preserves_generator_fiber_of_cleared [Fintype ι] (A : Matrix ι κ ℚ) (b : ι → ℚ)
++    (anchor : σ → κ) {T : ℕ} (hT : 1 ≤ T) (hrow : ∀ i, ClearsTo T (A i) (b i))
++    {x x' : σ → ℝ} (hx : ∃ y, A.map (Rat.cast : ℚ → ℝ) *ᵥ y ≤ (fun i => (b i : ℝ)) ∧
++      ∀ j, y (anchor j) = x j)
++    (tests : ∀ (a : σ → ℤ) (c : ℤ), (∀ j, (a j).natAbs ≤
++        projectionCoefficientBound (Fintype.card κ) T) →
++      c.natAbs ≤ projectionCoefficientBound (Fintype.card κ) T →
++      (∑ j, (a j : ℝ) * x j) ≤ c → (∑ j, (a j : ℝ) * x' j) ≤ c) :
++    ∃ y, A.map (Rat.cast : ℚ → ℝ) *ᵥ y ≤ (fun i => (b i : ℝ)) ∧ ∀ j, y (anchor j) = x' j := by
++  obtain ⟨y, hy⟩ := hx
++  have hform := (fiber_transfer_system A b anchor x y).mpr hy
++  have hrows : ∀ i, ClearsTo T (fiberRows A anchor i) (fiberConstant (σ := σ) b i) := by
++    rintro (t | ⟨j, sgn⟩)
++    · exact hrow t
++    · refine clearsTo_of_unit hT _ fun i => ?_
++      cases sgn <;> by_cases hi : i = anchor j <;> simp [fiberRows, hi]
++  obtain ⟨y', hy'⟩ := rational_projection_of_preserving_affine_tests_of_cleared
++    (fiberParameter (ι := ι) (σ := σ) (K := ℚ)) (fiberRows A anchor)
++    (fiberConstant b) (T := T) (fun s j => fiberParameter_height s j) hrows ⟨y, hform⟩ tests
++  exact ⟨y', (fiber_transfer_system A b anchor x' y').mp hy'⟩
++
+ end Compression
+ end LinearProgramming
+ end Optimization
+--- a/OAI/Optimization/LinearProgramming/Compression/PinnedPoint.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/PinnedPoint.lean
+@@ -1,6 +1,7 @@
+ import OAI.Optimization.LinearProgramming.Compression.ProjectionSmallPoint
+ import OAI.Optimization.LinearProgramming.Compression.AffineValue
+ import OAI.Optimization.LinearProgramming.Compression.Fiber
++import OAI.Optimization.LinearProgramming.Compression.ClearedRows
+ 
+ /-! # A common denominator for the point of the pinned clipping system
+ 
+@@ -66,6 +67,16 @@
+   · rw [Int.natAbs_mul]
+     exact Nat.mul_le_mul h₀ hq
+ 
++/-- A row that is cleared by one multiplier to integers of magnitude at most `T` clears
++to height `T`; its constant picks up the factor `q`. -/
++theorem rowClears_of_clearsTo {ι : Type*} {T G : ℕ} {v : ι → ℚ} {c : ℚ} (q : ℤ)
++    (h : ClearsTo T v c) (hq : q.natAbs ≤ G) : RowClears T (T * G) q v c := by
++  obtain ⟨M, a, r, hM, _, ha, hr, hrT⟩ := h
++  refine ⟨M, a, r * q, hM, ha, ?_, ?_⟩
++  · rw [Int.cast_mul, hr]
++  · rw [Int.natAbs_mul]
++    exact Nat.mul_le_mul hrT hq
++
+ /-- A row with coefficients `0, ±1` whose constant is an integer over `q` needs no
+ clearing. -/
+ theorem rowClears_of_unit {ι : Type*} (v : ι → ℚ) (c : ℚ) {G : ℕ} (q z : ℤ) (hq : q ≠ 0)
+@@ -234,36 +245,30 @@
+   have hfin : (A *ᵥ y) i ≤ b i := by exact_mod_cast hyi
+   exact hfin
+ 
+-/-- The common-denominator point can be required to extend predetermined coordinates
+-that are integers `z i` over one positive integer `q`, all of magnitude at most `G`.
+-The height `G` enters the bound linearly. -/
+-theorem exists_common_denominator_feasible_with_fixed {ι κ σ : Type*}
++/-- The common-denominator point for a system whose rows clear to height `T` (with
++constants of height `T * G` over the common denominator `q` of the predetermined
++coordinates). The pin rows need no clearing, and `G` enters the bound linearly. -/
++theorem exists_common_denominator_feasible_with_fixed_of_rows {ι κ σ : Type*}
+     [Fintype ι] [Fintype κ] [DecidableEq κ] [Fintype σ]
+     (A : Matrix ι κ ℚ) (b : ι → ℚ) (idx : σ → κ) (g : σ → ℚ) (q : ℤ) (z : σ → ℤ)
+-    {B G : ℕ} (hB : 1 ≤ B)
+-    (hA : ∀ i j, (A i j).num.natAbs ≤ B ∧ (A i j).den ≤ B)
+-    (hb : ∀ i, (b i).num.natAbs ≤ B ∧ (b i).den ≤ B)
++    {T G : ℕ} (hT : 1 ≤ T) (hrowA : ∀ i, RowClears T (T * G) q (A i) (b i))
+     (hq : 0 < q) (hqG : q.natAbs ≤ G) (hzG : ∀ i, (z i).natAbs ≤ G)
+     (hg : ∀ i, g i = (z i : ℚ) / (q : ℚ))
+     (hne : ∃ x : κ → ℝ, A.map (Rat.cast : ℚ → ℝ) *ᵥ x ≤ (fun i => (b i : ℝ)) ∧
+       ∀ i, x (idx i) = (g i : ℝ)) :
+     ∃ (Q : ℤ) (n : κ → ℤ), Q ≠ 0 ∧
+-      Q.natAbs ≤ (Fintype.card κ + 1).factorial *
+-        (B ^ (Fintype.card κ + 2)) ^ (Fintype.card κ + 1) * G ∧
+-      (∀ j, (n j).natAbs ≤ (Fintype.card κ + 1).factorial *
+-        (B ^ (Fintype.card κ + 2)) ^ (Fintype.card κ + 1) * G) ∧
++      Q.natAbs ≤ (Fintype.card κ + 1).factorial * T ^ (Fintype.card κ + 1) * G ∧
++      (∀ j, (n j).natAbs ≤ (Fintype.card κ + 1).factorial * T ^ (Fintype.card κ + 1) * G) ∧
+       A *ᵥ (fun j => (n j : ℚ) / (Q : ℚ)) ≤ b ∧
+       ∀ i, (n (idx i) : ℚ) / (Q : ℚ) = g i := by
+   classical
+   let s := Fintype.card κ
+-  let T := B ^ (s + 2)
+-  have hT : 1 ≤ T := Nat.one_le_pow _ _ hB
+   have hGT : G ≤ T * G := Nat.le_mul_of_pos_left _ hT
+   let M := fiberRows A idx
+   let r := fiberRhs b g
+   have hrow : ∀ t, RowClears T (T * G) q (M t) (r t) := by
+     rintro (i | ⟨i, sgn⟩)
+-    · exact rowClears_of_height (A i) (b i) q (hA i) (hb i) hqG
++    · exact hrowA i
+     · cases sgn
+       · refine (rowClears_of_unit _ _ q (-z i) hq.ne' ?_ ?_ ?_).mono hT hGT
+         · intro j
+@@ -303,7 +308,50 @@
+         Nat.mul_le_mul_right _ (Nat.le_succ s)
+       _ = _ := by rw [hfac, hpow]; ring
+   exact ⟨Q, n, hQ, hQb.trans hcapQ, fun j => (hnb j).trans hcapn, hineq, hpins⟩
++
++/-- The common-denominator point can be required to extend predetermined coordinates
++that are integers `z i` over one positive integer `q`, all of magnitude at most `G`.
++The height `G` enters the bound linearly. -/
++theorem exists_common_denominator_feasible_with_fixed {ι κ σ : Type*}
++    [Fintype ι] [Fintype κ] [DecidableEq κ] [Fintype σ]
++    (A : Matrix ι κ ℚ) (b : ι → ℚ) (idx : σ → κ) (g : σ → ℚ) (q : ℤ) (z : σ → ℤ)
++    {B G : ℕ} (hB : 1 ≤ B)
++    (hA : ∀ i j, (A i j).num.natAbs ≤ B ∧ (A i j).den ≤ B)
++    (hb : ∀ i, (b i).num.natAbs ≤ B ∧ (b i).den ≤ B)
++    (hq : 0 < q) (hqG : q.natAbs ≤ G) (hzG : ∀ i, (z i).natAbs ≤ G)
++    (hg : ∀ i, g i = (z i : ℚ) / (q : ℚ))
++    (hne : ∃ x : κ → ℝ, A.map (Rat.cast : ℚ → ℝ) *ᵥ x ≤ (fun i => (b i : ℝ)) ∧
++      ∀ i, x (idx i) = (g i : ℝ)) :
++    ∃ (Q : ℤ) (n : κ → ℤ), Q ≠ 0 ∧
++      Q.natAbs ≤ (Fintype.card κ + 1).factorial *
++        (B ^ (Fintype.card κ + 2)) ^ (Fintype.card κ + 1) * G ∧
++      (∀ j, (n j).natAbs ≤ (Fintype.card κ + 1).factorial *
++        (B ^ (Fintype.card κ + 2)) ^ (Fintype.card κ + 1) * G) ∧
++      A *ᵥ (fun j => (n j : ℚ) / (Q : ℚ)) ≤ b ∧
++      ∀ i, (n (idx i) : ℚ) / (Q : ℚ) = g i :=
++  exists_common_denominator_feasible_with_fixed_of_rows A b idx g q z
++    (Nat.one_le_pow _ _ hB) (fun i => rowClears_of_height (A i) (b i) q (hA i) (hb i) hqG)
++    hq hqG hzG hg hne
+ 
++/-- The same point when every row of the system is cleared by one multiplier to
++integers of magnitude at most `T`: the row height enters to the power of the number of
++variables only, not also to the power of the number of entries of a row. -/
++theorem exists_common_denominator_feasible_with_fixed_of_cleared {ι κ σ : Type*}
++    [Fintype ι] [Fintype κ] [DecidableEq κ] [Fintype σ]
++    (A : Matrix ι κ ℚ) (b : ι → ℚ) (idx : σ → κ) (g : σ → ℚ) (q : ℤ) (z : σ → ℤ)
++    {T G : ℕ} (hT : 1 ≤ T) (hrow : ∀ i, ClearsTo T (A i) (b i))
++    (hq : 0 < q) (hqG : q.natAbs ≤ G) (hzG : ∀ i, (z i).natAbs ≤ G)
++    (hg : ∀ i, g i = (z i : ℚ) / (q : ℚ))
++    (hne : ∃ x : κ → ℝ, A.map (Rat.cast : ℚ → ℝ) *ᵥ x ≤ (fun i => (b i : ℝ)) ∧
++      ∀ i, x (idx i) = (g i : ℝ)) :
++    ∃ (Q : ℤ) (n : κ → ℤ), Q ≠ 0 ∧
++      Q.natAbs ≤ (Fintype.card κ + 1).factorial * T ^ (Fintype.card κ + 1) * G ∧
++      (∀ j, (n j).natAbs ≤ (Fintype.card κ + 1).factorial * T ^ (Fintype.card κ + 1) * G) ∧
++      A *ᵥ (fun j => (n j : ℚ) / (Q : ℚ)) ≤ b ∧
++      ∀ i, (n (idx i) : ℚ) / (Q : ℚ) = g i :=
++  exists_common_denominator_feasible_with_fixed_of_rows A b idx g q z hT
++    (fun i => rowClears_of_clearsTo q (hrow i) hqG) hq hqG hzG hg hne
++
+ /-- An affine form evaluated at a point with one common denominator. The height `Y` of
+ the point enters linearly; only the coefficient heights are raised to the dimension. -/
+ theorem affine_evalRat_common_height {ι κ : Type*} [Fintype κ] (F : AffineFamily ι κ)
+--- a/OAI/Optimization/LinearProgramming/Compression/Projection.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/Projection.lean
+@@ -3,6 +3,7 @@
+ import Mathlib.LinearAlgebra.Matrix.Adjugate
+ import Mathlib.Basic.Real.Basic
+ import OAI.Optimization.LinearProgramming.Compression.ProjectionCramer
++import OAI.Optimization.LinearProgramming.Compression.ProjectionVertex
+ import OAI.Optimization.LinearProgramming.Farkas.Basic
+ import OAI.Optimization.LinearProgramming.Farkas.Sparse
+ import Mathlib.Tactic
+@@ -139,6 +140,60 @@
+         ring
+       _ = _ := by rw [Int.sign_mul_self_eq_abs]
+ 
++/-- Determinant bounds for an injective rectangular system through a nonsingular square
++subsystem. Independent columns have a square submatrix of independent rows; Cramer's
++rule on that subsystem gives one positive denominator and numerators bounded by the
++determinant bound `n! * B^n` of the entries themselves, where the Gram system
++`exists_bounded_scaled_integer_solution` pays for the entries `≤ card ι * B^2` of the
++normal equations. -/
++theorem exists_bounded_square_integer_solution (A : Matrix ι ν ℤ) (b : ι → ℤ)
++    (z : ν → ℝ) (hcol : LinearIndependent ℝ (A.map (Int.cast : ℤ → ℝ)).col)
++    (hz : (A.map (Int.cast : ℤ → ℝ)) *ᵥ z = (fun j => (b j : ℝ)))
++    {B : ℕ} (hA : ∀ i j, (A i j).natAbs ≤ B) (hb : ∀ i, (b i).natAbs ≤ B) :
++    let T := (Fintype.card ν).factorial * B ^ Fintype.card ν
++    ∃ (q : ℤ) (w : ν → ℤ), 0 < q ∧ q.natAbs ≤ T ∧
++      (∀ i, (w i).natAbs ≤ T) ∧ ∀ i, (w i : ℝ) = (q : ℝ) * z i := by
++  classical
++  let A' : Matrix ι ν ℝ := A.map (Int.cast : ℤ → ℝ)
++  have hinj : Function.Injective A'.mulVec := mulVec_injective_iff.mpr hcol
++  have hsep : ∀ d : ν → ℝ, A' *ᵥ d = 0 → d = 0 := fun d hd =>
++    hinj (hd.trans (mulVec_zero A').symm)
++  obtain ⟨_, _, sel, _, hdetR, _⟩ :=
++    exists_feasible_tight_submatrix A' 0 hsep ⟨0, by simp⟩
++  let S : Matrix ν ν ℤ := A.submatrix sel id
++  let c : ν → ℤ := fun j => b (sel j)
++  have hS : S.map (Int.cast : ℤ → ℝ) = A'.submatrix sel id := by
++    ext i j; rfl
++  have hdet : S.det ≠ 0 := by
++    intro hf
++    apply hdetR
++    rw [← hS, ← Int.cast_det, hf, Int.cast_zero]
++  have hSz : (S.map (Int.cast : ℤ → ℝ)) *ᵥ z = (fun j => (c j : ℝ)) := by
++    funext j
++    exact congrFun hz (sel j)
++  have hD := det_natAbs_le_factorial_mul_pow S (B := B) (fun i j => hA (sel i) j)
++  have hN (i : ν) := det_natAbs_le_factorial_mul_pow (S.updateCol i c)
++      (B := B) (fun j k => by
++        by_cases h : k = i
++        · subst k; simpa using hb (sel j)
++        · simpa [Matrix.updateCol_ne h, S] using hA (sel j) k)
++  refine ⟨|S.det|, fun i => S.det.sign * (S.updateCol i c).det,
++    abs_pos.mpr hdet, ?_, ?_, ?_⟩
++  · rw [Int.natAbs_abs]
++    exact hD
++  · intro i
++    rw [Int.natAbs_mul, Int.natAbs_sign_of_ne_zero hdet, one_mul]
++    exact hN i
++  · intro i
++    have h := cramer_coordinate S c z hdet hSz i
++    have he := (eq_div_iff (Int.cast_ne_zero.mpr hdet)).mp h
++    calc
++      ((S.det.sign * (S.updateCol i c).det : ℤ) : ℝ) =
++          ((S.det.sign * S.det : ℤ) : ℝ) * z i := by
++        rw [Int.cast_mul, Int.cast_mul, ← he]
++        ring
++      _ = _ := by rw [Int.sign_mul_self_eq_abs]
++
+ end IntegerGram
+ 
+ section BoundedProjection
+@@ -146,9 +201,12 @@
+ variable {ι : Type*} [Fintype ι] {d : ℕ}
+ 
+ /-- A uniform bound for each nonnegative integer multiplier needed to eliminate d hidden
+-variables from a system with integral coefficients of magnitude at most B. -/
++variables from a system with integral coefficients of magnitude at most B. The
++multipliers are Cramer quotients of a nonsingular square subsystem of at most `d+1` of
++the certificate's equations, so the bound is the determinant bound of the entries
++themselves (not that of the Gram matrix, with entries `≤ (d+1) * B^2`). -/
+ def projectionMultiplierBound (d B : ℕ) : ℕ :=
+-  (d+1).factorial * ((d+1) * max 1 B ^ 2)^(d+1)
++  (d+1).factorial * (max 1 B)^(d+1)
+ 
+ /-- Every violated projected cut has a certificate supported on at most d+1 original rows.
+ Its integer weights are bounded independently of the number of original constraints or the
+@@ -189,7 +247,7 @@
+       simpa [A, b, Matrix.mulVec, dotProduct, ← t.sum_coe_sort] using hzm.trans hvm
+     | some j =>
+       simpa [A, b, H', Matrix.mulVec, dotProduct, ← t.sum_coe_sort, mul_comm] using hsum j
+-  obtain ⟨q, p, hq, _, hp, hpz⟩ := exists_bounded_scaled_integer_solution A b
++  obtain ⟨q, p, hq, _, hp, hpz⟩ := exists_bounded_square_integer_solution A b
+     (fun i : t => z i) hAcol hx (B := max 1 B)
+     (fun j i => by cases j with
+       | none => simp [A]
+@@ -201,8 +259,9 @@
+     constructor
+     · exact_mod_cast (show (0 : ℝ) ≤ (p i : ℝ) from (hpz i).symm ▸ mul_nonneg hqR.le (hz i i.property))
+     · apply (hp i).trans
+-      simp only [Fintype.card_coe, Fintype.card_option, Fintype.card_fin, projectionMultiplierBound]
+-      gcongr
++      simp only [Fintype.card_coe, projectionMultiplierBound]
++      exact Nat.mul_le_mul (Nat.factorial_le hcard)
++        (Nat.pow_le_pow_right (le_max_left 1 B) hcard)
+   · intro j
+     suffices h : (∑ i : t, (p i : ℝ) * (H i j : ℝ)) = 0 by exact_mod_cast h
+     simp only [hpz, mul_assoc, ← Finset.mul_sum]
+--- a/OAI/Optimization/LinearProgramming/Compression/ProjectionCuts.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/ProjectionCuts.lean
+@@ -27,19 +27,17 @@
+   have hf : n.factorial ≤ 2^(n*n) := by
+     rw [pow_mul]
+     exact n.factorial_le_pow.trans (Nat.pow_le_pow_left hn n)
+-  have hinner : n * (max 1 B)^2 ≤ 2^(n+2*L) := by
++  have hT : n.factorial * (max 1 B)^n ≤ 2^(n*n+L*n) := by
+     calc
+-      _ ≤ 2^n * (2^L)^2 := Nat.mul_le_mul hn (Nat.pow_le_pow_left hm 2)
+-      _ = _ := by rw [← pow_mul, ← pow_add, Nat.mul_comm L 2]
+-  have hT : n.factorial * (n*(max 1 B)^2)^n ≤ 2^(n^2+(n+2*L)*n) := by
+-    calc
+-      _ ≤ 2^(n*n) * (2^(n+2*L))^n := Nat.mul_le_mul hf (Nat.pow_le_pow_left hinner n)
+-      _ = _ := by rw [← pow_mul, ← pow_add, pow_two]
+-  change n * ((n.factorial * (n * max 1 B ^ 2) ^ n) * B) ≤ _
++      _ ≤ 2^(n*n) * (2^L)^n := Nat.mul_le_mul hf (Nat.pow_le_pow_left hm n)
++      _ = _ := by rw [← pow_mul, ← pow_add]
++  have h₁ : (n+2*L)*n = n*n + 2*(L*n) := by ring
++  have h₂ : n^2 = n*n := pow_two n
++  change n * ((n.factorial * max 1 B ^ n) * B) ≤ _
+   calc
+-    _ ≤ 2^n * (2^(n^2+(n+2*L)*n) * 2^L) :=
++    _ ≤ 2^n * (2^(n*n+L*n) * 2^L) :=
+       Nat.mul_le_mul hn (Nat.mul_le_mul hT hB)
+-    _ = 2^(n + (n^2+(n+2*L)*n) + L) := by
++    _ = 2^(n + (n*n+L*n) + L) := by
+       rw [← pow_add, ← pow_add]
+       congr 1
+       omega
+--- a/OAI/Optimization/LinearProgramming/Compression/ProjectionRational.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/ProjectionRational.lean
+@@ -1,5 +1,6 @@
+ import OAI.Optimization.LinearProgramming.Compression.ProjectionCramer
+ import OAI.Optimization.LinearProgramming.Compression.ProjectionCuts
++import OAI.Optimization.LinearProgramming.Compression.ClearedRows
+ 
+ /-! # Clearing projected systems row by row
+ 
+@@ -37,26 +38,52 @@
+   let u := L * (d + 2)
+   n + ((n * n + (n + u * 2) * n) + u)
+ 
+-/-- Projected cuts of integer rows of height at most `2 ^ u`. -/
+-theorem projectionCoefficientBound_le_two_pow (d C u : ℕ) (hC : C ≤ 2 ^ u) :
++/-- The exponent for projected tests of a system whose rows are cleared, each by its own
++single multiplier, to integers of at most `L` bits: the number of columns no longer
++multiplies the row height, and the multipliers are Cramer quotients of a square
++subsystem, so the row height enters them to the power `d + 1` (not `2 * (d + 1)`). -/
++def clearedTestBitBound (d L : ℕ) : ℕ :=
++  let n := d + 1
++  n + ((n * n + L * n) + L)
++
++/-- Clearing a row by one multiplier costs no more than clearing its `d + 2` entries
++separately, so the earlier exponent remains a valid over-estimate. -/
++theorem clearedTestBitBound_le_fiberTestBitBound (d L : ℕ) :
++    clearedTestBitBound d L ≤ fiberTestBitBound d L := by
++  unfold clearedTestBitBound fiberTestBitBound
++  dsimp only
++  have hu : L ≤ L * (d + 2) := Nat.le_mul_of_pos_right _ (by omega)
++  have hv : L * (d + 1) ≤ (d + 1 + L * (d + 2) * 2) * (d + 1) :=
++    Nat.mul_le_mul_right _ (by omega)
++  omega
++
++/-- Projected cuts of integer rows of height at most `2 ^ u`, with the multiplier bound
++of a square subsystem: the row exponent `u` is multiplied by `d + 1`. -/
++theorem projectionCoefficientBound_le_two_pow_square (d C u : ℕ) (hC : C ≤ 2 ^ u) :
+     projectionCoefficientBound d C ≤
+-      2 ^ ((d + 1) + (((d + 1) * (d + 1) + ((d + 1) + u * 2) * (d + 1)) + u)) := by
++      2 ^ ((d + 1) + (((d + 1) * (d + 1) + u * (d + 1)) + u)) := by
+   let n := d + 1
+   have hn : n ≤ 2 ^ n := n.lt_two_pow_self.le
+   have hf : n.factorial ≤ 2 ^ (n * n) :=
+     n.factorial_le_pow.trans <| (Nat.pow_le_pow_left hn n).trans_eq (pow_mul 2 n n).symm
+   have hc : max 1 C ≤ 2 ^ u := max_le (Nat.one_le_two_pow) hC
+-  have hbase : n * max 1 C ^ 2 ≤ 2 ^ (n + u * 2) := by
+-    rw [pow_add 2 n (u * 2), pow_mul 2 u 2]
+-    exact Nat.mul_le_mul hn (Nat.pow_le_pow_left hc 2)
+-  have hmult : n.factorial * (n * max 1 C ^ 2) ^ n ≤ 2 ^ (n * n + (n + u * 2) * n) := by
+-    rw [pow_add 2 (n * n) ((n + u * 2) * n), pow_mul 2 (n + u * 2) n]
+-    exact Nat.mul_le_mul hf (Nat.pow_le_pow_left hbase n)
+-  change n * ((n.factorial * (n * max 1 C ^ 2) ^ n) * C) ≤
+-    2 ^ (n + ((n * n + (n + u * 2) * n) + u))
+-  rw [pow_add 2 n _, pow_add 2 (n * n + (n + u * 2) * n) u]
++  have hmult : n.factorial * max 1 C ^ n ≤ 2 ^ (n * n + u * n) := by
++    rw [pow_add 2 (n * n) (u * n), pow_mul 2 u n]
++    exact Nat.mul_le_mul hf (Nat.pow_le_pow_left hc n)
++  change n * ((n.factorial * max 1 C ^ n) * C) ≤ 2 ^ (n + ((n * n + u * n) + u))
++  rw [pow_add 2 n _, pow_add 2 (n * n + u * n) u]
+   exact Nat.mul_le_mul hn (Nat.mul_le_mul hmult hC)
+ 
++/-- Projected cuts of integer rows of height at most `2 ^ u`. The exponent is the one
++for multipliers of the Gram system; it is kept as an upper bound. -/
++theorem projectionCoefficientBound_le_two_pow (d C u : ℕ) (hC : C ≤ 2 ^ u) :
++    projectionCoefficientBound d C ≤
++      2 ^ ((d + 1) + (((d + 1) * (d + 1) + ((d + 1) + u * 2) * (d + 1)) + u)) := by
++  apply (projectionCoefficientBound_le_two_pow_square d C u hC).trans
++  apply Nat.pow_le_pow_right (by decide)
++  have h : u * (d + 1) ≤ ((d + 1) + u * 2) * (d + 1) := Nat.mul_le_mul_right _ (by omega)
++  omega
++
+ /-- The bounded affine tests used for a projection have polynomially many bits
+ even when the original system has exponentially many inequalities. -/
+ theorem projection_test_height_le_pow (k d B L : ℕ) (hB : B ≤ 2 ^ L) :
+@@ -78,6 +105,11 @@
+     apply (Nat.pow_le_pow_left hB (d + 2)).trans_eq
+     exact (pow_mul 2 L (d + 2)).symm
+   exact projectionCoefficientBound_le_two_pow d _ _ hC
++
++/-- Projected cuts of rows that are cleared to height `B` by single multipliers. -/
++theorem cleared_test_height_le_pow (d B L : ℕ) (hB : B ≤ 2 ^ L) :
++    projectionCoefficientBound d B ≤ 2 ^ clearedTestBitBound d L :=
++  projectionCoefficientBound_le_two_pow_square d B L hB
+ 
+ private theorem sum_scaled_coefficients {j : Type*} [Fintype j] (q : j → ℚ) (a : j → ℤ)
+     (D : ℕ) (h : ∀ i, (a i : ℚ) = (D : ℚ) * q i) (v : j → ℝ) :
+@@ -295,6 +327,97 @@
+   exact (hequiv x').mpr <| projection_of_preserving_affine_tests G' H' c' hGI hHI hcI
+     ((hequiv x).mp hx) tests
+ 
++/-- Row clearing when the retained columns are integral with entries `0, ±1` and every
++row of eliminated columns and constant is cleared by one multiplier `≤ T` to integers of
++magnitude `≤ T`. The retained columns are multiplied by that multiplier, so the integer
++system has height `T`: neither dimension enters. -/
++theorem exists_integer_projection_system_of_cleared (G : Matrix ι κ ℚ) (H : Matrix ι (Fin d) ℚ)
++    (c : ι → ℚ) {T : ℕ}
++    (hG : ∀ i j, (G i j).num.natAbs ≤ 1 ∧ (G i j).den ≤ 1)
++    (hrow : ∀ i, ClearsTo T (H i) (c i)) :
++    ∃ (G' : Matrix ι κ ℤ) (H' : Matrix ι (Fin d) ℤ) (c' : ι → ℤ),
++      (∀ i j, (G' i j).natAbs ≤ T) ∧ (∀ i j, (H' i j).natAbs ≤ T) ∧
++      (∀ i, (c' i).natAbs ≤ T) ∧
++      ∀ (x : κ → ℝ) (y : Fin d → ℝ),
++        (H.map (Rat.cast : ℚ → ℝ) *ᵥ y ≤ (fun i => (c i : ℝ)) - G.map (Rat.cast : ℚ → ℝ) *ᵥ x) ↔
++        H'.map (Int.cast : ℤ → ℝ) *ᵥ y ≤ (fun i => (c' i : ℝ)) - G'.map (Int.cast : ℤ → ℝ) *ᵥ x := by
++  classical
++  have hrow' : ∀ i, ∃ (M : ℕ) (a : Fin d → ℤ) (r : ℤ), 0 < M ∧ M ≤ T ∧
++      (∀ j, (a j : ℚ) = (M : ℚ) * H i j ∧ (a j).natAbs ≤ T) ∧
++      (r : ℚ) = (M : ℚ) * c i ∧ r.natAbs ≤ T := hrow
++  choose D a r hD hDT ha hr hrT using hrow'
++  let G' : Matrix ι κ ℤ := fun i j => (D i : ℤ) * (G i j).num
++  let H' : Matrix ι (Fin d) ℤ := fun i j => a i j
++  have hGq (i : ι) (j : κ) : (G' i j : ℚ) = (D i : ℚ) * G i j := by
++    have hden : (G i j).den = 1 := le_antisymm (hG i j).2 (G i j).den_pos
++    have hnum : ((G i j).num : ℚ) = G i j := (Rat.den_eq_one_iff _).mp hden
++    simp only [G', Int.cast_mul, Int.cast_natCast, hnum]
++  have boundG (i : ι) (j : κ) : (G' i j).natAbs ≤ T := by
++    have h1 : (G' i j).natAbs ≤ D i := by
++      simp only [G', Int.natAbs_mul, Int.natAbs_natCast]
++      exact (Nat.mul_le_mul_left _ (hG i j).1).trans_eq (Nat.mul_one _)
++    exact h1.trans (hDT i)
++  refine ⟨G', H', r, boundG, (fun i j => (ha i j).2), hrT, ?_⟩
++  intro x y
++  change (∀ i, (∑ j, (H i j : ℝ) * y j) ≤ (c i : ℝ) - ∑ j, (G i j : ℝ) * x j) ↔
++    ∀ i, (∑ j, (H' i j : ℝ) * y j) ≤ (r i : ℝ) - ∑ j, (G' i j : ℝ) * x j
++  apply forall_congr'
++  intro i
++  have hG' := sum_scaled_coefficients (G i) (G' i) (D i) (fun j => hGq i j) x
++  have hH' := sum_scaled_coefficients (H i) (H' i) (D i) (fun j => (ha i j).1) y
++  have hc' : (r i : ℝ) = (D i : ℝ) * (c i : ℝ) := by
++    exact_mod_cast hr i
++  rw [hG', hH', hc', ← mul_sub]
++  exact (mul_le_mul_iff_right₀ (show (0 : ℝ) < D i by exact_mod_cast hD i)).symm
++
++private theorem integer_projection_presentation_of_cleared {ν : Type*} [Fintype ν]
++    (G : Matrix ι κ ℚ) (H : Matrix ι ν ℚ) (c : ι → ℚ) {T : ℕ}
++    (hG : ∀ i j, (G i j).num.natAbs ≤ 1 ∧ (G i j).den ≤ 1)
++    (hrow : ∀ i, ClearsTo T (H i) (c i)) :
++    ∃ (G' : Matrix ι κ ℤ) (H' : Matrix ι (Fin (Fintype.card ν)) ℤ) (c' : ι → ℤ),
++      (∀ i j, (G' i j).natAbs ≤ T) ∧ (∀ i j, (H' i j).natAbs ≤ T) ∧
++      (∀ i, (c' i).natAbs ≤ T) ∧
++      ∀ x : κ → ℝ, (∃ y, H.map (Rat.cast : ℚ → ℝ) *ᵥ y ≤
++          (fun i => (c i : ℝ)) - G.map (Rat.cast : ℚ → ℝ) *ᵥ x) ↔
++        ∃ y, H'.map (Int.cast : ℤ → ℝ) *ᵥ y ≤
++          (fun i => (c' i : ℝ)) - G'.map (Int.cast : ℤ → ℝ) *ᵥ x := by
++  classical
++  let e := Fintype.equivFin ν
++  let Hf : Matrix ι (Fin (Fintype.card ν)) ℚ := H.submatrix id e.symm
++  have remap (v : ν → ℝ) :
++      Hf.map (Rat.cast : ℚ → ℝ) *ᵥ (v ∘ e.symm) = H.map (Rat.cast : ℚ → ℝ) *ᵥ v := by
++    funext i
++    exact e.symm.sum_comp (fun j => (H i j : ℝ) * v j)
++  obtain ⟨G', H', c', hGI, hHI, hcI, hequiv⟩ :=
++    exists_integer_projection_system_of_cleared G Hf c hG (fun i => (hrow i).comp e.symm)
++  refine ⟨G', H', c', hGI, hHI, hcI, fun x => ⟨?_, ?_⟩⟩
++  · rintro ⟨y, hy⟩
++    exact ⟨y ∘ e.symm, (hequiv x (y ∘ e.symm)).mp ((remap y).symm ▸ hy)⟩
++  · rintro ⟨z, hz⟩
++    refine ⟨z ∘ e, ?_⟩
++    rw [← remap (z ∘ e)]
++    simpa [Function.comp_def] using (hequiv x z).mpr hz
++
++/-- The projection theorem for systems whose retained columns are integral with entries
++`0, ±1` and whose rows are cleared by single multipliers to height `T`: the tests that
++must be preserved have the height of projected cuts of an integer system of height `T`. -/
++theorem rational_projection_of_preserving_affine_tests_of_cleared [Fintype ι] {ν : Type*}
++    [Fintype ν] (G : Matrix ι κ ℚ) (H : Matrix ι ν ℚ) (c : ι → ℚ) {T : ℕ}
++    (hG : ∀ i j, (G i j).num.natAbs ≤ 1 ∧ (G i j).den ≤ 1)
++    (hrow : ∀ i, ClearsTo T (H i) (c i)) {x x' : κ → ℝ}
++    (hx : ∃ y, H.map (Rat.cast : ℚ → ℝ) *ᵥ y ≤
++      (fun i => (c i : ℝ)) - G.map (Rat.cast : ℚ → ℝ) *ᵥ x)
++    (tests : ∀ (a : κ → ℤ) (b : ℤ), (∀ j, (a j).natAbs ≤
++        projectionCoefficientBound (Fintype.card ν) T) →
++      b.natAbs ≤ projectionCoefficientBound (Fintype.card ν) T →
++      (∑ j, (a j : ℝ) * x j) ≤ b → (∑ j, (a j : ℝ) * x' j) ≤ b) :
++    ∃ y, H.map (Rat.cast : ℚ → ℝ) *ᵥ y ≤
++      (fun i => (c i : ℝ)) - G.map (Rat.cast : ℚ → ℝ) *ᵥ x' := by
++  obtain ⟨G', H', c', hGI, hHI, hcI, hequiv⟩ :=
++    integer_projection_presentation_of_cleared G H c hG hrow
++  exact (hequiv x').mpr <| projection_of_preserving_affine_tests G' H' c' hGI hHI hcI
++    ((hequiv x).mp hx) tests
++
+ /-- A rational projection is the intersection of its valid integer half-spaces
+ of the displayed bounded height, independently of the number of input rows. -/
+ theorem rational_projection_iff_bounded_cuts [Fintype ι] {ν : Type*} [Fintype ν]
+--- a/OAI/Optimization/LinearProgramming/Compression/ProxyFuel.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/ProxyFuel.lean
+@@ -55,7 +55,7 @@
+ 
+ private theorem projectionInputBits_mono {i w L : ℕ} (hi : i ≤ w) :
+     fiberCommitInputBits i w L ≤ fiberCommitInputBits w w L := by
+-  unfold fiberCommitInputBits fiberProjectionBits fiberTestBitBound
++  unfold fiberCommitInputBits fiberProjectionBits clearedTestBitBound
+   dsimp only
+   gcongr
+ 
+@@ -68,11 +68,12 @@
+ /-- The sharper budget exponent is below the one inside the kept cutoff formula. -/
+ private theorem fiberCommitInputBits_le_coarse (w L : ℕ) :
+     fiberCommitInputBits w w L ≤ coarseInputBits w L := by
+-  unfold fiberCommitInputBits fiberProjectionBits fiberTestBitBound coarseInputBits
++  unfold fiberCommitInputBits fiberProjectionBits clearedTestBitBound coarseInputBits
+   dsimp only
+-  have hu : L*(w+2) ≤ L*(w+w+2) := Nat.mul_le_mul_left _ (by omega)
+-  have hX : (w+1)*(w+1)+((w+1)+L*(w+2)*2)*(w+1) ≤
+-      (w+1)*(w+1)+((w+1)+L*(w+w+2)*2)*(w+1) := by gcongr
++  have hu : L ≤ L*(w+w+2) := Nat.le_mul_of_pos_right _ (by omega)
++  have hX : (w+1)*(w+1)+L*(w+1) ≤
++      (w+1)*(w+1)+((w+1)+L*(w+w+2)*2)*(w+1) :=
++    Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega)) _
+   omega
+ 
+ /-- The input coefficient cap for rounding all projected halfspaces is dominated uniformly
+@@ -82,13 +83,17 @@
+     let B := 6*N+16
+     let E := 2^(B+7)
+     let C := max (requestCutoff (j+1)*E) (2*E)
+-    let H := (B+17+4*C)*(E*C^4)
++    let H := (B+17+4*C)*(E*(requestCutoff (j+1))^4)
+     ((j+1)*fiberProjectionBudget j w H+1).size ≤ proxyRoundingInputFormula w B := by
+   intro w B E C H
+   let a := fiberCoefficientBits B (2*w+B+14)
+   let L := fiberClipBits B a
+   have hc : C ≤ 2^a := fiberCoefficientHeight_le_two_pow B _ _ (fiber_request_height_le_two_pow hj)
+-  have hH : H ≤ 2^L := fiberClipHeight_le_two_pow B _ a hc
++  have hKC : requestCutoff (j+1) ≤ C :=
++    (Nat.le_mul_of_pos_right _ (Nat.two_pow_pos _)).trans (le_max_left _ _)
++  have hH : H ≤ 2^L :=
++    (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hKC 4))).trans
++      (fiberClipHeight_le_two_pow B _ a hc)
+   have h := size_le_succ_of_le_two_pow (fiberCommitInput_le_two_pow j w H L hH)
+   have hmono : fiberCommitInputBits j w L ≤ fiberCommitInputBits w w L :=
+     projectionInputBits_mono (i := j) (w := w) (L := L) hj
+--- a/OAI/Optimization/LinearProgramming/Compression/Representatives.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/Representatives.lean
+@@ -1,6 +1,7 @@
+ import OAI.Optimization.LinearProgramming.Compression.Basic
+ import OAI.Optimization.LinearProgramming.Compression.Signed
+ import OAI.Optimization.LinearProgramming.Compression.ProjectionCramer
++import OAI.Optimization.LinearProgramming.Compression.ClearedRows
+ 
+ /-! Completing affine answers on a fixed generator set to simultaneous minor representatives (§3). -/
+ 
+@@ -52,10 +53,10 @@
+   intro i _
+   by_cases hi : i.val ∈ J <;> simp [AffineFamily.zeroPad, hi]
+ 
+-/-- If a request succeeds, its affine function on `J` is fixed. This completes those functions
+-on one larger dissociated set. Every returned function agrees for every specialization on the
+-new generators. The unseen minors use ternary coefficients and offsets of height at most `2D`. -/
+-theorem exists_completed_affineFamily {ι : Type*} [DecidableEq ι]
++/-- The completion of `exists_completed_affineFamily` together with the shape of its
++rows: an accepted row is the known row padded by zeros, with the same offset, and every
++other row has integer coefficients and an offset on the grid `1/D`. -/
++theorem exists_completed_affineFamily_structured {ι : Type*} [DecidableEq ι]
+     (l : ι → ℝ) (U J : Finset ι) (hJU : J ⊆ U) (hJ : IsDissociated l J)
+     (D H : ℕ) (hD : 0 < D) (accepted : Finset U) (known : AffineFamily U J)
+     (hk : ∀ u ∈ accepted, |known.eval (fun j ↦ l j) u - l u| ≤ 1 / (D : ℝ))
+@@ -68,7 +69,11 @@
+         F.evalRat y u = known.evalRat (fun j : J ↦ y ⟨j.val, hJI j.property⟩) u) ∧
+       (∀ u i, (F.coefficient u i).num.natAbs ≤ max H (2*D) ∧
+         (F.coefficient u i).den ≤ max H (2*D)) ∧
+-      (∀ u, (F.offset u).num.natAbs ≤ max H (2*D) ∧ (F.offset u).den ≤ max H (2*D)) := by
++      (∀ u, (F.offset u).num.natAbs ≤ max H (2*D) ∧ (F.offset u).den ≤ max H (2*D)) ∧
++      (∀ u ∈ accepted, (∀ i, F.coefficient u i = 0 ∨
++          ∃ j, F.coefficient u i = known.coefficient u j) ∧ F.offset u = known.offset u) ∧
++      (∀ u ∉ accepted, (∀ i, ∃ n : ℤ, (n : ℚ) = F.coefficient u i) ∧
++          ∃ k : ℤ, F.offset u = (k : ℚ) / (D : ℚ)) := by
+   classical
+   obtain ⟨I, hJI, hIU, hI, c, k, hc⟩ := exists_simultaneous_affine_grid l U J hJU hJ D hD
+   let old := known.zeroPad (I := I)
+@@ -76,7 +81,7 @@
+     coefficient := fun u i ↦ if u ∈ accepted then old.coefficient u i else (c u i : ℚ)
+     offset := fun u ↦ if u ∈ accepted then old.offset u else (k u : ℚ) / D }
+   have hlarge : 1 ≤ max H (2*D) := by omega
+-  refine ⟨I, hJI, hIU, hI, F, ?_, ?_, ?_, ?_⟩
++  refine ⟨I, hJI, hIU, hI, F, ?_, ?_, ?_, ?_, ?_, ?_⟩
+   · intro u
+     by_cases hu : u ∈ accepted
+     · have he : F.eval (fun i ↦ l i) u = old.eval (fun i ↦ l i) u := by
+@@ -110,7 +115,35 @@
+       simp only [F, ite_eq_right hu]
+       norm_cast at hn hd ⊢
+       exact ⟨by omega, by omega⟩
++  · intro u hu
++    refine ⟨fun i => ?_, by simp only [F, ite_eq_left hu, old, AffineFamily.zeroPad]⟩
++    by_cases hi : i.val ∈ J
++    · exact Or.inr ⟨⟨i.val, hi⟩, by simp only [F, ite_eq_left hu, old, AffineFamily.zeroPad, dite_eq_left hi]⟩
++    · exact Or.inl (by simp only [F, ite_eq_left hu, old, AffineFamily.zeroPad, dite_eq_right hi])
++  · intro u hu
++    exact ⟨fun i => ⟨c u i, by simp only [F, ite_eq_right hu]⟩, k u, by simp only [F, ite_eq_right hu]⟩
+ 
++/-- If a request succeeds, its affine function on `J` is fixed. This completes those functions
++on one larger dissociated set. Every returned function agrees for every specialization on the
++new generators. The unseen minors use ternary coefficients and offsets of height at most `2D`. -/
++theorem exists_completed_affineFamily {ι : Type*} [DecidableEq ι]
++    (l : ι → ℝ) (U J : Finset ι) (hJU : J ⊆ U) (hJ : IsDissociated l J)
++    (D H : ℕ) (hD : 0 < D) (accepted : Finset U) (known : AffineFamily U J)
++    (hk : ∀ u ∈ accepted, |known.eval (fun j ↦ l j) u - l u| ≤ 1 / (D : ℝ))
++    (hkc : ∀ u ∈ accepted, ∀ j, (known.coefficient u j).num.natAbs ≤ H ∧
++      (known.coefficient u j).den ≤ H)
++    (hko : ∀ u ∈ accepted, (known.offset u).num.natAbs ≤ H ∧ (known.offset u).den ≤ H) :
++    ∃ (I : Finset ι) (hJI : J ⊆ I), I ⊆ U ∧ IsDissociated l I ∧ ∃ F : AffineFamily U I,
++      (∀ u, |F.eval (fun i ↦ l i) u - l u| ≤ 1 / (D : ℝ)) ∧
++      (∀ u ∈ accepted, ∀ y : I → ℚ,
++        F.evalRat y u = known.evalRat (fun j : J ↦ y ⟨j.val, hJI j.property⟩) u) ∧
++      (∀ u i, (F.coefficient u i).num.natAbs ≤ max H (2*D) ∧
++        (F.coefficient u i).den ≤ max H (2*D)) ∧
++      (∀ u, (F.offset u).num.natAbs ≤ max H (2*D) ∧ (F.offset u).den ≤ max H (2*D)) := by
++  obtain ⟨I, hJI, hIU, hI, F, h₁, h₂, h₃, h₄, -, -⟩ :=
++    exists_completed_affineFamily_structured l U J hJU hJ D H hD accepted known hk hkc hko
++  exact ⟨I, hJI, hIU, hI, F, h₁, h₂, h₃, h₄⟩
++
+ end Compression
+ end LinearProgramming
+ end Optimization
+--- a/OAI/Optimization/LinearProgramming/Compression/RequestFamily.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/RequestFamily.lean
+@@ -146,6 +146,38 @@
+   refine ⟨?_, fun i => ⟨(hcf i).1.trans hKq, (hcf i).2.trans hKq⟩, hnum, hden.trans hqK⟩
+   simpa only [requestIndices_castSucc, requestIndices_last] using hs.le
+ 
++/-- Every accepted row of the concrete epoch family has one denominator for its
++coefficients, at most the basis cutoff, and an offset on the grid `1/q` over that
++denominator. A coordinate projection has denominator one. This is a property of the
++request routine alone: no hypothesis on the oracle, the rounding or the reduced basis
++is needed. -/
++theorem knownRequestFamily_commonDenominator (U J : Finset ι) (q : ℕ) (hq : 0 < q)
++    (w : ι → Fin (J.card+1) → ℚ) (g : ι → Fin (J.card+1) → Fin (J.card+1) → ℤ)
++    (oracle : ι → (Fin (J.card+1) → ℤ) → ℤ → Bool) :
++    let raw := fun u => runMinorRequest (w u) (g u) (oracle u) q
++    let F := knownRequestFamily U J raw
++    ∀ u ∈ acceptedRequests U J raw,
++      CommonDenominator (requestCutoff (J.card+1)) q (F.coefficient u) (F.offset u) := by
++  dsimp only
++  intro u hu
++  rw [mem_acceptedRequests_iff] at hu
++  have hK : 1 ≤ requestCutoff (J.card+1) :=
++    Nat.succ_le_of_lt (by dsimp [requestCutoff]; positivity)
++  by_cases hj : u.val ∈ J
++  · apply commonDenominator_of_integral hK hq
++    · intro j
++      by_cases hju : j = (⟨u.val, hj⟩ : J)
++      · exact ⟨1, by simp [knownRequestFamily, requestRepresentation, hj, hju]⟩
++      · exact ⟨0, by simp [knownRequestFamily, requestRepresentation, hj, hju]⟩
++    · exact ⟨0, by simp [knownRequestFamily, requestRepresentation, hj]⟩
++  · cases hh : runMinorRequest (w u.val) (g u.val) (oracle u.val) q with
++    | none => simp [requestRepresentation, hj, hh] at hu
++    | some f =>
++      have h := runMinorRequest_commonDenominator _ _ _ q hq hh
++      simp only [knownRequestFamily, requestRepresentation, dite_eq_right hj, hh, Option.map_some,
++        Option.getD_some]
++      exact h.of_forall fun j => Or.inr ⟨_, rfl⟩
++
+ end Compression
+ end LinearProgramming
+ end Optimization
+--- a/OAI/Optimization/LinearProgramming/Compression/RequestGraphRounding.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/RequestGraphRounding.lean
+@@ -61,12 +61,17 @@
+     (hneg : ∀ J u a c, neg J u a c=true ↔ requestForm (fun i => v (requestIndices J u i)) a+c<0) :
+     GoodRequestRows N v (requestUsingSigns (paperGrid N) neg) := by
+   constructor
+-  intro J hJ
+-  let w := fun u => roundedFor (neg J u)
+-  exact knownRequestFamily_spec v Finset.univ J hJ (paperGrid N) (by unfold paperGrid; positivity) w
+-    (fun u => nativeGraphRowReducer J.card (w u)) (neg J) (hneg J)
+-    (fun u => (roundedFor_spec _ (neg J u) (hneg J u)).2)
+-    (fun u => nativeGraphRowReducer_correct.spec J.card (w u))
++  · intro J hJ
++    let w := fun u => roundedFor (neg J u)
++    exact knownRequestFamily_spec v Finset.univ J hJ (paperGrid N) (by unfold paperGrid; positivity) w
++      (fun u => nativeGraphRowReducer J.card (w u)) (neg J) (hneg J)
++      (fun u => (roundedFor_spec _ (neg J u) (hneg J u)).2)
++      (fun u => nativeGraphRowReducer_correct.spec J.card (w u))
++  · intro J _
++    let w := fun u => roundedFor (neg J u)
++    exact knownRequestFamily_commonDenominator Finset.univ J (paperGrid N)
++      (by unfold paperGrid; positivity) w
++      (fun u i => requestDecodeRow (nativeGraphRowReducer J.card (w u) i)) (neg J)
+ 
+ end RequestTable
+ end Compression
+--- a/OAI/Optimization/LinearProgramming/Compression/RequestNative.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/RequestNative.lean
+@@ -68,14 +68,21 @@
+     (hm : ∀ i, 0 < mag i) : GoodRequestRows N (fun i => requestMagnitudeProxy fuel k (mag i))
+       (nativeMinorRequest fuel k (paperGrid N) mag) := by
+   constructor
+-  intro J hJ
+-  let m := fun u i => mag (requestIndices J u i)
+-  let w := fun u => nativeRequestRounded fuel k (m u)
+-  exact knownRequestFamily_spec _ Finset.univ J hJ (paperGrid N) (by unfold paperGrid; positivity) w
+-    (fun u => nativeGraphRowReducer J.card (w u)) (fun u => requestMagnitudeNegative fuel k (m u))
+-    (fun u => requestMagnitudeNegative_correct _ _ _ fun i => hm (requestIndices J u i))
+-    (fun u => (nativeRequestRounded_correct _ _ _ fun i => hm (requestIndices J u i)).2)
+-    (fun u => nativeGraphRowReducer_correct.spec _ (w u))
++  · intro J hJ
++    let m := fun u i => mag (requestIndices J u i)
++    let w := fun u => nativeRequestRounded fuel k (m u)
++    exact knownRequestFamily_spec _ Finset.univ J hJ (paperGrid N) (by unfold paperGrid; positivity) w
++      (fun u => nativeGraphRowReducer J.card (w u)) (fun u => requestMagnitudeNegative fuel k (m u))
++      (fun u => requestMagnitudeNegative_correct _ _ _ fun i => hm (requestIndices J u i))
++      (fun u => (nativeRequestRounded_correct _ _ _ fun i => hm (requestIndices J u i)).2)
++      (fun u => nativeGraphRowReducer_correct.spec _ (w u))
++  · intro J _
++    let m := fun u i => mag (requestIndices J u i)
++    let w := fun u => nativeRequestRounded fuel k (m u)
++    exact knownRequestFamily_commonDenominator Finset.univ J (paperGrid N)
++      (by unfold paperGrid; positivity) w
++      (fun u i => requestDecodeRow (nativeGraphRowReducer J.card (w u) i))
++      (fun u => requestMagnitudeNegative fuel k (m u))
+ 
+ end Compression
+ end LinearProgramming
+--- a/OAI/Optimization/LinearProgramming/Compression/RequestRows.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/RequestRows.lean
+@@ -16,9 +16,16 @@
+     GoodRequestRows N (fun i => requestMagnitudeProxy fuel k (mag i))
+       (latticeRequestRaw reduce fuel k (paperGrid N) mag) := by
+   constructor
+-  intro J hJ
+-  exact latticeRequestRaw_family reduce hreduce fuel k _ (by unfold paperGrid; positivity)
+-    mag hm Finset.univ J hJ
++  · intro J hJ
++    exact latticeRequestRaw_family reduce hreduce fuel k _ (by unfold paperGrid; positivity)
++      mag hm Finset.univ J hJ
++  · intro J _
++    let m := fun u i => mag (requestIndices J u i)
++    let w := fun u => roundedRequestVector fuel k (m u)
++    exact knownRequestFamily_commonDenominator Finset.univ J (paperGrid N)
++      (by unfold paperGrid; positivity) w
++      (fun u i => requestDecodeRow (reduce J.card (w u) i))
++      (fun u => requestMagnitudeNegative fuel k (m u))
+ 
+ end Compression
+ end LinearProgramming
+--- a/OAI/Optimization/LinearProgramming/Compression/RequestSize.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/RequestSize.lean
+@@ -1,5 +1,6 @@
+ import OAI.Optimization.LinearProgramming.Compression.RequestAlgorithm
+ import OAI.Optimization.LinearProgramming.Compression.ProjectionCramer
++import OAI.Optimization.LinearProgramming.Compression.ClearedRows
+ 
+ /-! Encoding bounds and the dimension-dependent oracle query count for Section 3.2. -/
+ namespace OAI
+@@ -81,6 +82,47 @@
+     exact requestOffset_height v oracle ho _ _ hn q _ hq
+       (request_residual_le v _ _ hn (abs_requestForm_le_of_basis v w _ hsign hs))
+ 
++/-- The selected affine representation has one denominator: every slope is
++`-z i / z last` for the same basis vector `z`, so `|z last|`, which is at most the
++basis cutoff, clears the whole coefficient row; the offset is an integer over the grid
++denominator `q`. No assumption on the oracle, the rounding or the basis is used. -/
++theorem runMinorRequest_commonDenominator {n : ℕ} (w : Fin (n+1) → ℚ)
++    (g : Fin (n+1) → Fin (n+1) → ℤ) (oracle : (Fin (n+1) → ℤ) → ℤ → Bool) (q : ℕ)
++    (hq : 0 < q) {f : (Fin n → ℚ) × ℚ} (h : runMinorRequest w g oracle q = some f) :
++    CommonDenominator (requestCutoff (n+1)) q f.1 f.2 := by
++  unfold runMinorRequest at h
++  cases hc : requestCandidate w g (Fin.last n) with
++  | none => simp [hc] at h
++  | some i =>
++    obtain ⟨hn, hs⟩ := requestCandidate_some hc
++    simp only [hc, Option.map_some, Option.some.injEq] at h
++    subst f
++    have hcoord := (requestGraph_coords_le hs).1 (Fin.last n)
++    have hle : (g i (Fin.last n)).natAbs ≤ requestCutoff (n+1) := by
++      apply Int.ofNat_le.mp
++      rw [Int.natCast_natAbs]
++      exact_mod_cast hcoord
++    have hzq : ((g i (Fin.last n) : ℤ) : ℚ) ≠ 0 := by exact_mod_cast hn
++    have hqq : (q : ℚ) ≠ 0 := by exact_mod_cast hq.ne'
++    have hcast : (((g i (Fin.last n)).natAbs : ℕ) : ℚ) = |((g i (Fin.last n) : ℤ) : ℚ)| := by
++      rw [Nat.cast_natAbs, Int.cast_abs]
++    refine ⟨(g i (Fin.last n)).natAbs, Int.natAbs_pos.mpr hn, hle, fun j => ?_, ?_⟩
++    · rcases abs_choice ((g i (Fin.last n) : ℤ) : ℚ) with habs | habs
++      · refine ⟨-g i j.castSucc, ?_⟩
++        change ((-g i j.castSucc : ℤ) : ℚ) =
++          _ * (-((g i j.castSucc : ℤ) : ℚ) / ((g i (Fin.last n) : ℤ) : ℚ))
++        rw [hcast, habs, Int.cast_neg]
++        field_simp
++      · refine ⟨g i j.castSucc, ?_⟩
++        change ((g i j.castSucc : ℤ) : ℚ) =
++          _ * (-((g i j.castSucc : ℤ) : ℚ) / ((g i (Fin.last n) : ℤ) : ℚ))
++        rw [hcast, habs]
++        field_simp
++    · refine ⟨((g i (Fin.last n)).natAbs : ℤ) *
++        (requestGridRun oracle (g i) (Fin.last n) q (requestCutoff (n+1))).1, ?_⟩
++      rw [Int.cast_mul, Int.cast_natCast]
++      field_simp
++
+ end Compression
+ end LinearProgramming
+ end Optimization
+--- a/OAI/Optimization/LinearProgramming/Compression/RoundingBudgets.lean
++++ b/OAI/Optimization/LinearProgramming/Compression/RoundingBudgets.lean
+@@ -63,16 +63,15 @@
+ private noncomputable def height (n : U e a) (g : U e b) : B e (fun x => epochHeightFor (a x) (b x)) := by
+   let r := radius n
+   let grid := bpow (bconst e 2) (uadd r (uconst e 7))
+-  let h := bmax (bmul (cutoff (uadd g (uconst e 1))) grid) (bmul (bconst e 2) grid)
+-  exact bmul (badd (badd (bits r) (bconst e 17)) (bmul (bconst e 4) h)) (bmul grid (bpow h (uconst e 4)))
++  let cut := cutoff (uadd g (uconst e 1))
++  let h := bmax (bmul cut grid) (bmul (bconst e 2) grid)
++  exact bmul (badd (badd (bits r) (bconst e 17)) (bmul (bconst e 4) h)) (bmul grid (bpow cut (uconst e 4)))
+ 
+ private noncomputable def proj (d : U e a) (H : B e c) : B e
+-    (fun x => projectionCoefficientBound (a x) (fiberClearedRowBound (a x) (c x))) := by
+-  let row := bpow H (uadd d (uconst e 2))
++    (fun x => projectionCoefficientBound (a x) (c x)) := by
+   let t := uadd d (uconst e 1)
+-  let sq := bpow (bmax (bconst e 1) row) (uconst e 2)
+-  let w := bmul (factorialP.comp t) (bpow (bmul (bits t) sq) t)
+-  exact bmul (bits t) (bmul w row)
++  let w := bmul (factorialP.comp t) (bpow (bmax (bconst e 1) H) t)
++  exact bmul (bits t) (bmul w H)
+ 
+ private theorem list_sum_range (n : ℕ) (f : ℕ → ℕ) : ((List.range n).map f).sum=∑ i ∈ Finset.range n, f i := by
+   induction n with
+@@ -83,7 +82,7 @@
+     B e (fun x => fiberProjectionBudget (a x) (b x) (c x)) := by
+   let ctx := second unaryCode e
+   let item := proj (first unaryCode e) (H.comp ctx)
+-  let terms := tabulate (f := fun x i => projectionCoefficientBound i (fiberClearedRowBound i (c x))) 0 item
++  let terms := tabulate (f := fun x i => projectionCoefficientBound i (c x)) 0 item
+   let rows := terms.comp ((uadd w (uconst e 1)).pair (identity e))
+   exact (PriceGame.Control.Native.sumWeightScoresP.comp rows).congrFun (by intro x; exact list_sum_range _ _)
+ 

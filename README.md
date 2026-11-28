@@ -34,7 +34,8 @@ restriction: the theorems below are proved for the rounded algorithms, with the 
 most a factor `1 - 2^-40` per update absorbed by the constants. The general correctness
 theorem (`price_search_correct`) takes the rounding as a parameter and admits the identity
 (exact wealth); the four instances below fix it to 41 bits. The rounding is there because
-exact wealth values grow by about 21 bits per completed probe.
+exact wealth values grow with every completed probe (by about 21 bits each; an estimate,
+not formalized).
 
 | Theorem | Expert arity `k` | Probes per node `r` | Share `c` | Rate `η` | Label queries |
 | --- | --- | --- | --- | --- | --- |
@@ -72,10 +73,14 @@ step can only be run on aggregates. The following is proved for every valid run 
 before it:
 
 - **Cells.** For every test point `y'` of the market step, the experts fall into at most
-  `(2N)^k (2ND+1) · faceBound(pairs k · (t+1), k)` cells such that all experts of a cell have
+  `(2N)^k (2ND+1) · faceBound(pairs k · Q, k)` cells such that all experts of a cell have
   the same wealth, the same maximizing options at `y'`, and the same gain at `y'` for every
-  feedback. Here `pairs k = (k+1 choose 2)` and
-  `faceBound n k = ∑_{i ≤ k} 2^i (n choose i) ≤ (2n+1)^k`.
+  feedback. Here `Q` is the total number of probes of the run (in the instances, the bound
+  `2 r₀ (2N)^e` on it), `pairs k = (k+1 choose 2)` and
+  `faceBound n k = ∑_{i ≤ k} 2^i (n choose i) ≤ (2n+1)^k`. The cells are sign classes of
+  the `t + 1` probes made so far, so the count is really governed by `t + 1`; the theorem
+  about runs is stated with `Q`, and the form with `t + 1` is proved only for the
+  arrangement itself (`card_types_le`) and for exact arithmetic (`Exec.cells_relative`).
 - **Why that many.** Experts of one group (same slots and pivot) differ only by a point of
   `ℝ^k` (guessed demands relative to the pivot guess); each probe cuts `ℝ^k` by `pairs k`
   hyperplanes; `n` hyperplanes in `ℝ^k` have at most `faceBound n k` faces
@@ -105,8 +110,10 @@ before it:
   still never grows, and the loss enters the analysis exactly like the investment share `c`.
   Then every wealth value is a float `m · 2^j` with `m < 2^41`, lies in `(0, |E|]`, and is at
   least `ρ₀^t · c^l` with `ρ₀ = (1 - 2^-40)(1 - c)(1 - η)` (`Exec.wealth_float`,
-  `Exec.wealth_lower`). Its size is 41 bits plus an exponent of `O(log t)` bits. With exact
-  arithmetic, as in the preprint, the denominators grow by about 21 bits per completed probe.
+  `Exec.wealth_lower`). Its size is 41 bits plus an exponent which, by these two bounds,
+  has a number of bits logarithmic in `t`, the depth and `log |E|` (the size of the
+  exponent is not itself stated as a theorem). With exact arithmetic, as in the preprint,
+  the denominators grow by about 21 bits per completed probe (an estimate, not formalized).
   Caveat (not formalized): the exponents `j` of two experts can differ by an amount
   proportional to `t` (one lost at every probe, the other won), so an *exact sum* of wealth
   over many cells, which an exact evaluation of the potential needs, can still have a number
@@ -165,9 +172,11 @@ before it:
   [formal/SPLP/ArgmaxFactor.lean](formal/SPLP/ArgmaxFactor.lean)). The factor applied to an
   expert at a probe depends on which of its options is best. A nonvanishing function of the
   index of the maximum of three values that is a product of functions of the three pairwise
-  comparisons is constant. So the wealth measure is not a pairwise product model, and
-  dynamic programming along the comparisons (which would cost `t²` instead of `t^k`) is not
-  available; computing the maximum by a chain or a tournament does not change this.
+  comparisons is constant. The theorem is about three values and an exact product of three
+  pairwise factors. Not formalized: the conclusion drawn from it, that the wealth measure of
+  the algorithm (whose experts have `k + 1` options) is not a pairwise product model, so
+  that dynamic programming along the comparisons (which would cost `t²` instead of `t^k`)
+  is not available, also when the maximum is computed by a chain or a tournament.
 - **What a child must return** ([formal/SPLP/Returns.lean](formal/SPLP/Returns.lean)). The
   cells at a node depend on every probe below it because each child hands back each
   expert's own wealth. Two theorems say how much of that is needed.
@@ -218,11 +227,13 @@ Not in the preprint: two elementary algorithms with no experts and no markets
   `G` of the maximum surplus (`Hyp.ConsistentAtMargin`; `G = 0` is the preprint's notion,
   `Hyp.consistentAtMargin_zero`), steps of size `e₁ ≤ G/2` lower the maximum by `e₁` per
   query: `n₁ ≥ B₀/e₁` coarse steps and `e₁ - 1` unit steps suffice, where `B₀` bounds the
-  initial surplus.
+  initial surplus. Hypotheses: `e₁` is a positive integer and all surpluses at the starting
+  point are integers.
 
-What this says about the complexity: the price problem is trivial when cost may be linear
-in `R`. Everything the recursive market buys, including all the exponents above, is the
-replacement of `R` by `log R`. For linear programming that is the difference between a
+What this says about the complexity (an interpretation, not a theorem; no lower bound is
+proved here): the price problem is trivial when cost may be linear in `R`, so what the
+recursive market buys, including all the exponents above, is the replacement of `R` by
+`log R`. For linear programming that is the difference between a
 bound depending on the size of the numbers and a strongly polynomial one, so these
 algorithms do not replace the market in general (after compression `R` is exponential in
 `N`). They do replace it whenever `R` is polynomially bounded: `2R` trivial queries against
@@ -255,9 +266,11 @@ point at which it fails.
   integers require opposite labels at the origin. So no procedure that turns labels observed
   at grid points into labels for the rounded hypothesis is right for both.
 
-What this says: a rounded problem needs labels with a margin as large as the rounding, and a
-margin `G` costs either `2G` exact queries or one price search of range `G`. Scaling
-therefore multiplies the query count by the cost of a full price search at every level, and
+What this says (the theorems give the two directions separately; the conclusion about
+scaling is informal): a margin as large as the rounding suffices for a rounded problem,
+without any margin rounding fails in the example, and the two ways proved here to obtain a
+margin `G` cost `2G` exact queries or one price search of range `G`. Scaling by these
+means therefore multiplies the query count by the cost of a full price search at every level, and
 does not give `log R` cheap phases. The cause is that all slots in one rounded level look
 alike at grid points, while an exact label is guaranteed only for the single largest one.
 
@@ -274,10 +287,12 @@ proves, for the test on the true scaled space:
   witness to be invisible at `i` by that factor.
 - `exact_test_sound`: with `ε = 0` the test is never wrong.
 
-So the labels of the reduction are not merely correct at exact maxima. On the true scaled
-space they are correct within a margin of about `log₂ (θ / (N ε))` in the units of the
-demands, and that margin grows linearly with the bits of precision spent on the test. Not
-formalized: the preprint runs the test on a calibrated approximation and with compressed
+Read informally, the labels of the reduction are not merely correct at exact maxima: on the
+true scaled space they would be correct within a margin of about `log₂ (θ / (N ε))` in the
+units of the demands, growing linearly with the bits of precision spent on the test. No
+theorem here turns the ratio bound into a margin for the labels of the price search
+(`Hyp.ConsistentAtMargin`), and no test procedure is formalized, only the inequality. Also
+not formalized: the preprint runs the test on a calibrated approximation and with compressed
 demands (its Sections 4 and 5), and I have not checked that a margin survives those steps.
 By result 4 a margin `G` allows demands rounded by `G`, which divides the range by `G` and
 so changes `log R` only by `log G`; by result 3 it allows descent steps of `G/2`. Neither
@@ -397,8 +412,9 @@ bounds the clock, the reply bits and the height of the compression service at on
 actually used is far larger than the compression theorem's bound, and none of the
 reductions of the bit formula in this section reaches it yet. What the patches change is
 the bound proved by the compression theorems themselves (`minor_transcript_guarantees`,
-`onlineMinorCompression`). Decoupling the range from the clock is in progress; the
-top-level statements are existential in their polynomials and mention neither.
+`onlineMinorCompression`). The range patch described further down fixes this for the
+feasibility theorem. The top-level statements are existential in their polynomials and
+mention neither quantity.
 
 The constants of upstream's price search can also be lowered within its own proofs
 ([upstream-patches/clock.patch](upstream-patches/clock.patch), 27 files, applied on top of
@@ -426,6 +442,31 @@ variant of that recursion (by the agent's reading: depth `log₂ N + 1`, skeleto
 coordinates, majority votes over the rounds), so carrying the sharper analysis into
 upstream's development is not a local change; its machine-model layer implements that
 variant.
+
+The same constants were then retuned further
+([upstream-patches/sigma.patch](upstream-patches/sigma.patch), 69 files; constraint system
+and list of edits in [upstream-patches/SIGMA-REPORT.md](upstream-patches/SIGMA-REPORT.md)).
+The size of upstream's skeletons, 64 coordinates, enters its proof only through an
+inequality `(31/32)^d ≤ 1/4`, which already holds at `d = 44`; re-choosing three charging
+constants (the split of the quantile band, the gain fraction of a passing probe, and the
+failure threshold) allows `d = 12` and `σ = 2^-70`. The top-level theorems build with
+standard axioms.
+
+| Quantity | After the clock patch | Retuned |
+| --- | --- | --- |
+| skeleton size | 64 | 12 |
+| charging constant `σ` | `2^-272` | `2^-70` |
+| probes per node | `2^557 + 1` | `2^150 + 1` |
+| per-trial query bound | `(2(N+1))^561` | `(2(N+1))^154` |
+| rounds | `x^260` | `x^84` |
+| `recursive_query_bound` | `x^989` | `x^284` |
+
+The end results change only in their literals; the intermediate charging lemmas are
+restated with the new constants and are not comparable with the old versions. What remains
+(from the agent's report, not formalized): the exponent of the number of probes is still
+about `2 log₂ (1/σ)`, because upstream's moment bound for local experts forces the learning
+rate to be proportional to `σ`; removing that square needs a different lemma, not other
+numbers, and is the main distance to the `(2N)^46` of result 1.
 
 Upstream's precision can be lowered as well
 ([upstream-patches/radius.patch](upstream-patches/radius.patch), 25 files, on top of the two
@@ -471,10 +512,50 @@ commitment is an integer vector over one denominator), so theorems that assume i
 development supply the field, and one theorem (`validEpochCommit_of_encoded_signs`) gained
 a hypothesis. No theorem was deleted, the old bound is kept as
 `fiber_manuscript_value_height_coarse`, and the fuel formulas of the machine-model layer
-are unchanged. One more power of `w` is known to be lost (rows are cleared as if their
-entries had unrelated denominators, while the rows produced share one); removing it is in
-progress. By the correction above, this is a bound of the compression theorem and does not
-yet shrink the range used by the top-level procedure.
+are unchanged.
+
+One more power of `w` was then removed
+([upstream-patches/rows.patch](upstream-patches/rows.patch), 18 files, all in
+`Compression/`; [upstream-patches/ROWS-REPORT.md](upstream-patches/ROWS-REPORT.md)).
+Upstream cleared each row of the clipping system as if its entries had unrelated
+denominators, although the rows its algorithm produces share one. With that common
+denominator threaded through, and a square subsystem in place of a Gram matrix,
+`onlineMinorBitFormula` is about `6 w⁴`, of degree 12 in `N`:
+
+| `N` | 1 | 4 | 16 | 64 | 256 | 1024 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `⌊log₂⌋` of the bit formula | 20 | 38 | 61 | 85 | 109 | 133 |
+
+Statement changes: the hypothesis structure `GoodRequestRows` gained a field (a common
+denominator), which all three producers of request rows supply, and two internal theorems
+(`epoch_realization`, `epoch_commit_extends_accepted`) gained the matching parameters,
+supplied by their only callers. The files with the top-level theorems and with
+`onlineMinorCompression` are untouched. Lowering the degree below 12 needs a different
+rounding lemma (the remaining term is the commitment, of order `w²` times the number of
+cuts, as in the preprint's text).
+
+The top-level procedure now uses this bound for its range
+([upstream-patches/range.patch](upstream-patches/range.patch), 9 files;
+[upstream-patches/RANGE-REPORT.md](upstream-patches/RANGE-REPORT.md)). The range of the
+price search has to dominate only the magnitude of the compressed values (the costs), not
+the clock or the reply length of the compression service. With a separate polynomial for
+that magnitude, the program behind `strongly_polynomial_feasibility` runs its price search
+with range `2^(1 + onlineMinorBitPolynomial.eval n)`, and a new theorem records it, because
+the top-level statement hides the range:
+
+    theorem strongly_polynomial_feasibility_price_range :
+        ∃ spec : NormalSubspace.Spec,
+          NormalSubspace.PriceRange Compression.onlineMinorBitPolynomial spec ∧ ...
+
+(the remaining conjuncts repeat the conclusion of the feasibility theorem for the program
+built on `spec`). No existing statement changed. Before the patch the exponent of the range
+was a polynomial of degree at least 1260 in `n`; after it, it is the bit formula of degree
+12. Caveats: the record is about the literal program (`PriceRange` says which program
+`spec` is and which range its learner contract uses), not a statement about every
+invocation along a trace; there is no such record for `strongly_polynomial_optimization`,
+which is derived from feasibility as a black box; and one factor of the service clock
+remains in the time bound, so the overall running-time polynomial, which upstream leaves
+existential, is still dominated by clocks.
 
 How the upstream Lean development handles this constant (from reading its sources; apart
 from the core just described, nothing in this paragraph is checked by a compiler). Its `paperWidth N =
@@ -510,8 +591,9 @@ which every form of norm at most `n · A` that is nonnegative at `g` is nonnegat
 (`diff_feasible_of_type`). The preprint's Lemma 4.1, for a general system, needs agreement up
 to norm `(n+1) A^(n+1)`.
 
-[formal/SPLP/BlockMinors.lean](formal/SPLP/BlockMinors.lean) proves that this is the
-situation of the LP reduction. The preprint's inequalities (its Section 4.3) compare two
+[formal/SPLP/BlockMinors.lean](formal/SPLP/BlockMinors.lean) proves the determinant fact
+which, on my reading of the preprint (see "Not formalized" below), makes this the situation
+of the LP reduction. The preprint's inequalities (its Section 4.3) compare two
 slots `s = (i, h)`, `t = (i', h')` on the support of one cofactor vector
 `c_s = det B0[rows, (T, s)]`, through `h p_i - h' p_i'` with weak inequalities; they are
 difference constraints when `h = h'`. For a basis of `C × C⊥` that vanishes off its two
@@ -533,7 +615,9 @@ at a negative slot (`block_minors_one_sided`): `h = h'` always.
   coefficients at most `H`, entries in `[0, 1]` and an entry at least `1/3` makes the test
   pass at that slot. These are the two facts the preprint's "Deciding all coordinates" uses.
 
-So `2^-P` of order `1/(N r H)` with `H = 3^(r-1)` is enough for the label test: `P` about
+Putting the two together (this composition is arithmetic on the hypotheses of
+`label_test_sound`, with `r` of order `N`; it is not stated as one theorem): `2^-P` of
+order `1/(N r H)` with `H = 3^(r-1)` is enough for the label test, so `P` about
 `1.6 r + 2 log₂ N + 9`, linear in `N`, against `10⁴ N²`.
 
 Not formalized (the first item is my reading of Section 4.3; the others are readings of
@@ -582,7 +666,7 @@ imports upstream's unchanged `PriceGame/Model.lean` and this library, and proves
 `SPLPUpstream.exists_tree_explicit` for `OAI.Optimization.LinearProgramming.PriceGame.Tree`
 and `Tree.Correct`, with standard axioms only
 ([upstream-patches/port/build-port.sh](upstream-patches/port/build-port.sh)). The whole
-library in `formal/` builds unchanged under both toolchains.
+library in `formal/` now uses that toolchain itself.
 
 For comparison, upstream's own strategy in that model has the bound `x^1510` with
 `x = N + size R + 1` (`recursive_query_bound`; `x^989` after the patch of result 6). Here the
@@ -611,7 +695,8 @@ exact wealth (not formalized, since the preprint's count is not).
 ### What changed relative to the preprint's analysis of the probe count
 
 The algorithm is the preprint's (same experts, markets, feedback rule, investment recursion,
-medians); only `r`, `c`, `η` and the depth differ. The savings come from the accounting:
+medians) with two differences: the constants `r`, `c`, `η` and the depth, and the rounding
+of every updated wealth value to 41 significant bits (result 2). The savings come from the accounting:
 
 - Reserve masses for future pivot levels are a free geometric sequence `ω₀ θ^i` instead of
   `2^{-i}`. The transfer constant becomes `max(ρ^k / ((δ-γ) ω₀), ρ^{k+1} / θ)` (1437 for
@@ -702,8 +787,13 @@ command downloads prebuilt Mathlib instead of compiling it):
 cd formal && lake exe cache get && lake build
 ```
 
-Toolchain: Lean `v4.33.0-rc1` (`formal/lean-toolchain`), Mathlib `9e47bf70`
-(`formal/lake-manifest.json`).
+Toolchain: Lean `v4.34.1` (`formal/lean-toolchain`), Mathlib `d13f23b7`, the same pair as
+upstream (moved on 28 November 2026 from `v4.33.0-rc1`, which predates the kernel fixes of
+Lean 4.33.1). [scripts/check-formal.sh](scripts/check-formal.sh) runs the final check: a
+scan of the sources for constructs that could make a proof unsound or run code at build
+time, the build including [formal/FinalCheck.lean](formal/FinalCheck.lean) (which fails if
+any of 45 headline theorems depends on anything but the three standard axioms), and a
+replay of every module through the kernel with `leanchecker`.
 
 ## Not covered by the formal results
 

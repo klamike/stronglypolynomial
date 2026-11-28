@@ -1,0 +1,2758 @@
+--- a/OAI/Optimization/LinearProgramming/Geometry/DimensionBounds.lean
++++ b/OAI/Optimization/LinearProgramming/Geometry/DimensionBounds.lean
+@@ -39,7 +39,7 @@
+   rw [onlineMinorBitPolynomial_eval, minorCostMagnitude]
+ 
+ /-- Numeric clock evaluated before the first query, independently of coefficient sizes. -/
+-def subspaceQueryClock (n : ℕ) : ℕ := (n + onlineMinorBitFormula n + 3)^989
++def subspaceQueryClock (n : ℕ) : ℕ := (n + onlineMinorBitFormula n + 3)^284
+ 
+ theorem twice_minorCostMagnitude_size (n : ℕ) : (2 * minorCostMagnitude n).size = onlineMinorBitFormula n + 2 := by
+   rw [minorCostMagnitude, ← pow_succ', Nat.size_pow]
+@@ -54,7 +54,7 @@
+ 
+ /-- A single fixed polynomial bounds physical minor requests for every rational input
+ matrix pair. It counts the minor that triggers each discarded partial price query. -/
+-noncomputable def subspaceMinorCallsPolynomial : Polynomial ℕ := queryCostPolynomial onlineMinorBitPolynomial 989
++noncomputable def subspaceMinorCallsPolynomial : Polynomial ℕ := queryCostPolynomial onlineMinorBitPolynomial 284
+ 
+ theorem subspaceMinorCalls_bound (r n : ℕ) (hr : r ≤ n) :
+     (minorRestartBudget n + 1) * (subspaceQueryClock n + 1) * (r*n) ≤ subspaceMinorCallsPolynomial.eval n := by
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Campaign.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Campaign.lean
+@@ -123,9 +123,9 @@
+   have hb := rootWeights_interval_score_bound lists scores a n M e
+     (fun k _ => population_nonempty anchor R out k) (fun k _ => replay_ids_grow _ _ _ k)
+     he hM hmom
+-  have hτ : Moment.tau = 1 / (2 : ℝ)^275 := by
++  have hτ : Moment.tau = 1 / (2 : ℝ)^72 := by
+     unfold Moment.tau Moment.sigma
+-    rw [div_div, show 275 = 272 + 3 by decide, pow_add, show (2 : ℝ)^(3:ℕ)=8 by norm_num]
++    rw [div_div, show 72 = 70 + 2 by decide, pow_add, show (2 : ℝ)^(2:ℕ)=4 by norm_num]
+   have hγ : Moment.tau + Real.logb 2 (1 / (1 - (1 / 64 : ℝ))) ≤ 1/8 := by
+     rw [hτ]
+     exact source_gamma_bound.le
+--- a/OAI/Optimization/LinearProgramming/PriceGame/CampaignRecovery.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/CampaignRecovery.lean
+@@ -17,12 +17,12 @@
+ 
+ set_option exponentiation.threshold 300 in
+ theorem rounds_eq_source_exponent (N R : ℕ) :
+-    rounds N R = (inputSize N R)^(Pool.exceptionExponent + 1 + 34) :=
++    rounds N R = (inputSize N R)^(Pool.exceptionExponent + 1 + 26) :=
+   (rounds_eq N R).trans (congrArg (fun k : ℕ => (inputSize N R)^k)
+-    (show 260 = Pool.exceptionExponent + 1 + 34 by rfl))
++    (show 84 = Pool.exceptionExponent + 1 + 26 by rfl))
+ 
+ 
+-abbrev RootSkeleton (N : ℕ) := SelectedSkeleton (Vertex N 0) 64 (depth N)
++abbrev RootSkeleton (N : ℕ) := SelectedSkeleton (Vertex N 0) 12 (depth N)
+ 
+ def rootSkeleton {N R : ℕ} {anchor : Fin N} (h : Hidden N R anchor) (a : RootSkeleton N) : Skeleton N :=
+   absoluteSkeleton h.positive none (by simp : 0 + depth N ≤ depth N) a
+@@ -178,7 +178,7 @@
+   have hXpos : 0 < X := Nat.lt_of_lt_of_le (by decide : 0 < 2) hX
+   have htx := htime.symm.trans (rounds_eq_source_exponent N R)
+   have hTpos : 0 < T :=
+-    (Nat.mul_pos (Nat.pow_pos hXpos (n:=130)) (Nat.pow_pos hXpos (n:=130))).trans_eq htime
++    (Nat.mul_pos (Nat.pow_pos hXpos (n:=42)) (Nat.pow_pos hXpos (n:=42))).trans_eq htime
+   have hm : 1 ≤ M := Nat.one_le_pow _ _ (Nat.mul_pos hXpos hTpos)
+   have hE := Pool.exception_size_power N R X (Nat.zero_lt_of_lt anchor.isLt)
+     (size_facts (R:=R) anchor).2.1 (size_facts (R:=R) anchor).2.2 hX
+@@ -204,7 +204,7 @@
+       apply Real.logb_nonneg (by norm_num)
+       exact_mod_cast (show 1 ≤ 64 * M by omega)
+   have main := vote_at_time (X:=X) (e:=Pool.exceptionExponent) (c:=Pool.catalogueExponent)
+-    (j:=34) (E:=E) (m:=M) h htx hX hm hE le_rfl Pool.trial_exponent_adequate
++    (j:=26) (E:=E) (m:=M) h htx hX hm hE le_rfl Pool.trial_exponent_adequate
+     (fun i => (out i.val).prices) failed tag
+     ((Phases.exceptional_fiber exc).trans_le exc) (fun t ht => succeeds_of_not_failed h _ (by simpa [failed] using ht)) hB
+   exact main
+--- a/OAI/Optimization/LinearProgramming/PriceGame/CampaignRounds.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/CampaignRounds.lean
+@@ -9,15 +9,15 @@
+ 
+ def inputSize (N R : ℕ) : ℕ := N + R.size + 1
+ 
+-/-- Compute the fixed 260th power by squaring the 130th power. -/
+-def rounds (N R : ℕ) : ℕ := (inputSize N R)^130 * (inputSize N R)^130
++/-- Compute the fixed 84th power as the product of the 42th and the 42th power. -/
++def rounds (N R : ℕ) : ℕ := (inputSize N R)^42 * (inputSize N R)^42
+ 
+ private theorem join_powers (x a b c : ℕ) (h : a+b=c) : x^a * x^b = x^c :=
+   (Nat.pow_add x a b).symm.trans (congrArg (fun k : ℕ => x^k) h)
+ 
+-theorem rounds_eq (N R : ℕ) : rounds N R = (inputSize N R)^260 := by
++theorem rounds_eq (N R : ℕ) : rounds N R = (inputSize N R)^84 := by
+   unfold rounds
+-  exact join_powers (inputSize N R) 130 130 260 rfl
++  exact join_powers (inputSize N R) 42 42 84 rfl
+ 
+ end Campaign
+ end PriceGame
+--- a/OAI/Optimization/LinearProgramming/PriceGame/CampaignWeightCost.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/CampaignWeightCost.lean
+@@ -47,26 +47,26 @@
+     (fun _ _ => 0) _ p.nonnegative hD hd cap (Nat.zero_lt_of_lt anchor.isLt) le_rfl
+ 
+ /-- A single ordinary polynomial in `N + R.size + 1` that bounds every weight encoding
+-when the paper's fixed trial exponent 260 is used. -/
++when the paper's fixed trial exponent 84 is used. -/
+ noncomputable def registerWeightPolynomial : Polynomial ℕ :=
+-  registerPolynomialAt 260 274 probes learningRateBits Pool.catalogueExponent
++  registerPolynomialAt 84 274 probes learningRateBits Pool.catalogueExponent
+ 
+ set_option maxRecDepth 8192 in
+ set_option exponentiation.threshold 1024 in
+-theorem campaignWeightBits_polynomial (N R T : ℕ) (hT : T ≤ (N + R.size + 1)^260) :
++theorem campaignWeightBits_polynomial (N R T : ℕ) (hT : T ≤ (N + R.size + 1)^84) :
+     campaignWeightBits N R T ≤ registerWeightPolynomial.eval (N + R.size + 1) := by
+   let x := N + R.size + 1
+   have hwidth (n : ℕ) : n.size ≤ n := Nat.size_le.mpr n.lt_two_pow_self
+   have hn : N ≤ x := by dsimp [x]; omega
+   have hdepth : depth N ≤ x + 1 := Nat.succ_le_succ ((Nat.log2_le_self N).trans hn)
+-  have hcat : catalogueBits N R T ≤ (x + x^260 + 1) * Pool.catalogueExponent := by
++  have hcat : catalogueBits N R T ≤ (x + x^84 + 1) * Pool.catalogueExponent := by
+     unfold catalogueBits
+     apply Nat.mul_le_mul_right
+     have h1 : (N + R.size + 1).size ≤ x := hwidth _
+     have h2 := (hwidth (T+1)).trans (Nat.succ_le_succ hT)
+-    change (N + R.size + 1).size + (T+1).size ≤ x+x^260+1
+-    change (T+1).size ≤ x^260+1 at h2
+-    exact (Nat.add_le_add h1 h2).trans (le_of_eq (Nat.add_assoc x (x^260) 1).symm)
++    change (N + R.size + 1).size + (T+1).size ≤ x+x^84+1
++    change (T+1).size ≤ x^84+1 at h2
++    exact (Nat.add_le_add h1 h2).trans (le_of_eq (Nat.add_assoc x (x^84) 1).symm)
+   change campaignWeightBits N R T ≤ registerWeightPolynomial.eval x
+   rw [registerWeightPolynomial, eval_registerPolynomialAt]
+   unfold campaignWeightBits weightBits weightLayerBits
+@@ -118,7 +118,7 @@
+ /-- Register theorem usable by a suspended trajectory: an actual prefix supplies the
+ past moment and observation facts, even if no representation of its future is stored. -/
+ theorem prefix_weight_registers_polynomial {N : ℕ} (anchor : Fin N) (R T : ℕ)
+-    (hT : T ≤ (N+R.size+1)^260) (out : ℕ → RoundResult N) (t : ℕ) (ht : t≤T)
++    (hT : T ≤ (N+R.size+1)^84) (out : ℕ → RoundResult N) (t : ℕ) (ht : t≤T)
+     (hs : ∀ j<t, PublicRoundBounds (population R out j) (out j)) :
+     let p := population R out t
+     let D := populationDenominator R out t
+@@ -144,7 +144,7 @@
+ /-- The full recursive register guarantee with a fixed polynomial evaluated at the
+ original dimensions and the binary length of the cost bound. -/
+ theorem actual_round_weight_registers_polynomial {N : ℕ} (anchor : Fin N) (R T : ℕ)
+-    (hT : T ≤ (N + R.size + 1)^260)
++    (hT : T ≤ (N + R.size + 1)^84)
+     (reply : List (Query N × Bool) → Query N → Bool) (history : List (Query N × Bool))
+     (out : ℕ → RoundResult N)
+     (hx : ∀ j : Fin T, out j.val = ((trialLoop (Pool.batch N R)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/CatalogueGrid.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/CatalogueGrid.lean
+@@ -17,7 +17,7 @@
+   change (Compact.unpack s v i).den ∣ _
+   by_cases hs : i ∈ s.sources
+   · simpa only [Compact.unpack, ite_eq_left hs] using
+-      Bits.generated_common_denominator hv (Skeleton.card_sources_le s) (Compact.index s i)
++      Bits.generated_common_denominator hv (Skeleton.card_sources_le_machine s) (Compact.index s i)
+   · simp [Compact.unpack, hs]
+ 
+ theorem catalogue_entry_grid {N R : ℕ} (hist : ℕ → List (Probe N)) (T : ℕ) (e : Expert N)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Charging.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Charging.lean
+@@ -87,18 +87,20 @@
+     _ = weighted w s * C := by simp [weighted, sum_mul]; ring_nf
+ 
+ /-- Local probes may fail, in which case the only available gain bound is `-1`.
+-The loss relative to `v/2` is at most `3/2` per failed probe. -/
++The loss relative to `3v/128` is at most `131/128` per failed probe. -/
+ theorem expected_probe_gain {I : Type*} [Fintype I] (δ : ℚ)
+     (p v g : I → ℚ) (fails : I → Bool) (hp : ∀ i, 0 ≤ p i)
+-    (hv : ∀ i, v i ≤ 1) (hpass : ∀ i, fails i = false → v i / 2 ≤ g i)
++    (hv : ∀ i, v i ≤ 1) (hpass : ∀ i, fails i = false → 3 * v i / 128 ≤ g i)
+     (hfail : ∀ i, fails i = true → -1 ≤ g i)
+     (hmass : δ / 2 ≤ weighted p v)
+-    (hcount : weighted p (fun i => if fails i then 1 else 0) ≤ δ / 16) :
+-    δ / 8 ≤ weighted p g := by
+-  have h : ∀ i, (1/2 : ℚ) * v i - (3/2 : ℚ) * (if fails i then 1 else 0) ≤ g i := by
++    (hcount : weighted p (fun i => if fails i then 1 else 0) ≤ δ / 128) :
++    δ / 512 ≤ weighted p g := by
++  have h : ∀ i, (3/128 : ℚ) * v i - (131/128 : ℚ) * (if fails i then 1 else 0) ≤ g i := by
+     intro i
+     cases hi : fails i with
+-    | false => simpa [hi, div_eq_mul_inv, mul_comm] using hpass i hi
++    | false =>
++      simp only [Bool.false_eq_true, ↓reduceIte, mul_zero, sub_zero]
++      linarith only [hpass i hi]
+     | true => simp only [↓reduceIte, mul_one]; linarith [hfail i hi, hv i]
+   have h' := weighted_mono hp h
+   rw [weighted_sub, weighted_smul, weighted_smul] at h'
+@@ -109,18 +111,18 @@
+   linarith
+ 
+ /-- Local expert weights multiply the tuple distribution by `M^d/4`.
+-The paper fixes `σ = δ/(32 * (8/δ^(d+1)))`. -/
++Here `σ = δ/(256 * (64/δ^(d+1)))`. -/
+ theorem local_charge_threshold {δ M g : ℚ} (d : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+-    (hM : δ ≤ M) (hg : δ/8 ≤ g) :
+-    δ / (32 * (8 / δ^(d+1))) ≤ M^d / 4 * g := by
++    (hM : δ ≤ M) (hg : δ/512 ≤ g) :
++    δ / (256 * (64 / δ^(d+1))) ≤ M^d / 4 * g := by
+   have hp := pow_le_pow_left₀ hδ.le hM d
+-  have hfirst : δ / (32 * (8 / δ^(d+1))) ≤ δ^(d+1) / 32 := by
++  have hfirst : δ / (256 * (64 / δ^(d+1))) ≤ δ^(d+1) / 2048 := by
+     have hd : 0 < δ^(d+1) := pow_pos hδ _
+     field_simp [ne_of_gt hd]
+     nlinarith [mul_le_mul_of_nonneg_right hδ1 hd.le]
+   calc
+-    _ ≤ δ^(d+1) / 32 := hfirst
+-    _ = δ^d/4 * (δ/8) := by rw [pow_succ]; ring
++    _ ≤ δ^(d+1) / 2048 := hfirst
++    _ = δ^d/4 * (δ/512) := by rw [pow_succ]; ring
+     _ ≤ M^d/4 * g := mul_le_mul (by linarith) hg (by positivity) (by have := hδ.le.trans hM; positivity)
+ 
+ /-- Finite averaging of the induction hypothesis when a child has several
+@@ -144,8 +146,8 @@
+       · simp [← hj]
+       · simpa using mul_le_mul_of_nonneg_left (hchild j hj) (hp j)
+ 
+-/-- If a `δ/32` fraction of all calls fail in every state in their mixture,
+-then the deep experts reach the group threshold `δ/(32 C)`. The `wc` parent
++/-- If a `δ/256` fraction of all calls fail in every state in their mixture,
++then the deep experts reach the group threshold `δ/(256 C)`. The `wc` parent
+ comparison and child charge can use different mixtures for each call. -/
+ theorem deeper_charge_threshold {E B : Type*} [Fintype E] [Fintype B]
+     (C δ : ℚ) (hC : 0 < C) (w : E → ℚ) (p : B → ℚ) (wc s : B → E → ℚ)
+@@ -153,8 +155,8 @@
+     (hs : ∀ b e, 0 ≤ s b e)
+     (hle : ∀ b, failed b = true → ∀ e, wc b e ≤ C * w e)
+     (hchild : ∀ b, failed b = true → 1 ≤ weighted (wc b) (s b))
+-    (hmany : δ/32 ≤ weighted p (fun b => if failed b then 1 else 0)) :
+-    δ/(32*C) ≤ weighted w (fun e => weighted p (fun b => s b e)) := by
++    (hmany : δ/256 ≤ weighted p (fun b => if failed b then 1 else 0)) :
++    δ/(256*C) ≤ weighted w (fun e => weighted p (fun b => s b e)) := by
+   have hpoint (b : B) : (1/C) * (if failed b then 1 else 0) ≤ weighted w (s b) := by
+     cases hb : failed b with
+     | false => simpa [weighted] using (sum_nonneg fun e (_ : e ∈ (univ : Finset E)) => mul_nonneg (hw e) (hs b e))
+@@ -162,7 +164,7 @@
+   have h := weighted_mono hp hpoint
+   rw [weighted_smul, weighted_swap p w s] at h
+   calc
+-    _ = (1/C) * (δ/32) := by ring
++    _ = (1/C) * (δ/256) := by ring
+     _ ≤ (1/C) * weighted p (fun b => if failed b then 1 else 0) :=
+       mul_le_mul_of_nonneg_left hmany (by positivity)
+     _ ≤ _ := h
+@@ -172,11 +174,11 @@
+     (d : ℕ) (δ M : ℚ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hM : δ ≤ M)
+     (q : E → ℚ) (p v : B → ℚ) (g : B → E → ℚ) (fails : B → Bool)
+     (hp : ∀ b, 0 ≤ p b) (hv : ∀ b, v b ≤ 1)
+-    (hpass : ∀ b, fails b = false → v b/2 ≤ weighted q (g b))
++    (hpass : ∀ b, fails b = false → 3 * v b/128 ≤ weighted q (g b))
+     (hfail : ∀ b, fails b = true → -1 ≤ weighted q (g b))
+     (hmass : δ/2 ≤ weighted p v)
+-    (hcount : weighted p (fun b => if fails b then 1 else 0) ≤ δ/16) :
+-    δ / (32 * (8 / δ^(d+1))) ≤
++    (hcount : weighted p (fun b => if fails b then 1 else 0) ≤ δ/128) :
++    δ / (256 * (64 / δ^(d+1))) ≤
+       weighted (fun e => (M^d/4) * q e) (fun e => weighted p (fun b => g b e)) := by
+   have h := local_charge_threshold d hδ hδ1 hM
+     (expected_probe_gain δ p v (fun b => weighted q (g b)) fails hp hv hpass hfail hmass hcount)
+@@ -257,7 +259,7 @@
+     exact sum_congr rfl fun j _ => by ring
+ 
+ private theorem small_failure_fraction {a b δ : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+-    (hδ : δ ≤ 1) (h : (a+b)/2 < δ/32) : a ≤ δ/16 ∧ b < 1/2 := by
++    (hδ : δ ≤ 1) (h : (a+b)/2 < δ/256) : a ≤ δ/128 ∧ b < 1/2 := by
+   constructor <;> linarith
+ 
+ /-- The failed-node step of Lemma 6.2. `probeFail` and `finalFail` flag calls
+@@ -274,25 +276,25 @@
+     (hv : ∀ b, v b ≤ 1)
+     (hmedLarge : δ < med → δ/2 ≤ weighted p v)
+     (hmedSmall : med ≤ δ → 1/2 ≤ weighted p (fun b => if finalFail b then 1 else 0))
+-    (hpass : ∀ b, probeFail b = false → v b/2 ≤ weighted q (g b))
++    (hpass : ∀ b, probeFail b = false → 3 * v b/128 ≤ weighted q (g b))
+     (hfail : ∀ b, probeFail b = true → -1 ≤ weighted q (g b))
+     (hs : ∀ b e, 0 ≤ s b e)
+-    (hle : ∀ b, (Sum.elim probeFail finalFail) b = true → ∀ e, wc b e ≤ (8/δ^(d+1)) * w e)
++    (hle : ∀ b, (Sum.elim probeFail finalFail) b = true → ∀ e, wc b e ≤ (64/δ^(d+1)) * w e)
+     (hchild : ∀ b, (Sum.elim probeFail finalFail) b = true → 1 ≤ weighted (wc b) (s b)) :
+-    let σ := δ / (32 * (8 / δ^(d+1)))
++    let σ := δ / (256 * (64 / δ^(d+1)))
+     1 ≤ weighted (fun e => M^d/4 * q e) (fun e => (roundCharge σ (weighted p (fun b => g b e)) : ℚ))
+       + weighted w (fun e => (roundCharge σ (weighted (childWeights p) (fun b => s b e)) : ℚ)) := by
+   dsimp only
+-  let σ := δ / (32 * (8 / δ^(d+1)))
++  let σ := δ / (256 * (64 / δ^(d+1)))
+   have hσ : 0 < σ := by dsimp [σ]; positivity
+   have wloc (e : E) : 0 ≤ M^d/4*q e := mul_nonneg (by positivity) (hq e)
+   have wl0 : 0 ≤ weighted (fun e => M^d/4*q e) (fun e => (roundCharge σ (weighted p (fun b => g b e)) : ℚ)) :=
+     sum_nonneg fun e _ => mul_nonneg (wloc e) (by positivity)
+   have wd0 : 0 ≤ weighted w (fun e => (roundCharge σ (weighted (childWeights p) (fun b => s b e)) : ℚ)) :=
+     sum_nonneg fun e _ => mul_nonneg (hw e) (by positivity)
+-  by_cases hmany : δ/32 ≤ weighted (childWeights p) (fun b => if Sum.elim probeFail finalFail b then 1 else 0)
++  by_cases hmany : δ/256 ≤ weighted (childWeights p) (fun b => if Sum.elim probeFail finalFail b then 1 else 0)
+   · have hc (b : Sum B B) : 0 ≤ childWeights p b := by cases b <;> exact div_nonneg (hp _) (by norm_num)
+-    have hgate := deeper_charge_threshold (8/δ^(d+1)) δ (by positivity) w (childWeights p) wc s
++    have hgate := deeper_charge_threshold (64/δ^(d+1)) δ (by positivity) w (childWeights p) wc s
+       (Sum.elim probeFail finalFail) hc hw hs hle hchild hmany
+     exact le_add_of_nonneg_of_le wl0 (roundCharge_weighted hσ _ _ hw hmDeep hgate)
+   · have hboth := lt_of_not_ge hmany
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingActualProbe.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingActualProbe.lean
+@@ -57,7 +57,7 @@
+     (live : ∀ v, S (vertex v)) (m : V → ℚ) (P y : I → ℚ) (h : Bool) (t : ℚ)
+     (x : I × Bool → ℚ) (answer : I → Bool)
+     (valid : ∀ i, y i = parentPrices y x i → Extreme S P (parentPrices y x) h t i → answer i = h)
+-    (A : ProbeAllocation 64 (fun v => probeSurplus P y h t (vertex v)))
++    (A : ProbeAllocation 12 (fun v => probeSurplus P y h t (vertex v)))
+     (hm : ∀ v, 0 ≤ m v) (hM0 : 0 < ∑ v, m v) (hM1 : ∑ v, m v ≤ 1) :
+     Nonempty (ProbeTest m (fun v => probeSurplus P y h t (vertex v))
+       (actualSuccess vertex S P y h t x) (weighted (tupleDistribution m)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingColdLists.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingColdLists.lean
+@@ -83,7 +83,7 @@
+ /-- The general row combinator accepts only an ordinary list of addresses and their
+ ancestor table. Its runtime is polynomial even for an arbitrary, inconsistent table. -/
+ def rowExperts (rows : List Row) (r : Row) : List PackedExpert :=
+-  [false,true].flatMap fun h => (tupleWords 64 r.2).flatMap fun t =>
++  [false,true].flatMap fun h => (tupleWords 12 r.2).flatMap fun t =>
+     (pivotWords rows r.1).map fun p => ⟨r.1,h,t,p,[]⟩
+ 
+ private abbrev Frame := ℕ × Bool × List ℕ
+@@ -120,7 +120,7 @@
+   let r := first rowCode (listCode rowCode)
+   let rows := second rowCode (listCode rowCode)
+   let k := (first Nat.bits (listCode Nat.bits)).comp r
+-  let ts := (tupleWordsP Nat.bits 0 64).comp ((second Nat.bits (listCode Nat.bits)).comp r)
++  let ts := (tupleWordsP Nat.bits 0 12).comp ((second Nat.bits (listCode Nat.bits)).comp r)
+   let ps := pivotWordsP.comp (rows.pair k)
+   let atSign := fun sign => (flatContextP [] (default : PackedExpert) tupleEntriesP).comp
+     (ts.pair ((k.pair (constant arg boolCode sign)).pair ps))
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingColdSkeletons.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingColdSkeletons.lean
+@@ -33,13 +33,13 @@
+   rw [filter_range_lt,Nat.min_eq_right hk]
+ 
+ private theorem source_row (N : ℕ) (k : Fin (depth N)) :
+-    (([false,true] : List Bool).flatMap (fun h => (Skeleton.tuples (Skeleton.vertices N k) 64).flatMap
++    (([false,true] : List Bool).flatMap (fun h => (Skeleton.tuples (Skeleton.vertices N k) 12).flatMap
+       (fun t => (Skeleton.pivots N k).map (fun p => (⟨k,h,t,p⟩ : Skeleton N))))).map packShape =
+       rowExperts (rows N) (k.val,List.range (N*2^k.val)) := by
+-  have ht := tupleWords_eq_map (fun v : Vertex N k => (vertexEquivFin N k v).val) (Skeleton.vertices N k) 64
++  have ht := tupleWords_eq_map (fun v : Vertex N k => (vertexEquivFin N k v).val) (Skeleton.vertices N k) 12
+   rw [vertices_addresses] at ht
+   rw [rowExperts]
+-  change _ = ([false,true] : List Bool).flatMap (fun h => (tupleWords 64 (List.range (N*2^k.val))).flatMap
++  change _ = ([false,true] : List Bool).flatMap (fun h => (tupleWords 12 (List.range (N*2^k.val))).flatMap
+     (fun t => (pivotWords (rows N) k.val).map fun p => (⟨k.val,h,t,p,[]⟩ : PackedExpert)))
+   rw [← ht,pivotWords_rows N k k.isLt.le,List.map_flatMap]
+   apply List.flatMap_congr
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingDeep.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingDeep.lean
+@@ -13,8 +13,8 @@
+ /-- A child state's probability distribution induces a distribution on ambient
+ pivots from its active vertices. An absent or inactive pivot receives no mass. -/
+ theorem active_pivot_cap {V : Type*} [Fintype V] [DecidableEq V] (S : Finset V)
+-    (m : V → ℚ) (μ : Option S → ℚ) (hμ : ∀ i : S, μ (some i) ≤ 32*m i) (i : V) :
+-    (∑ o : Option S, if o.map Subtype.val = some i then μ o else 0) ≤ 32*maskedMass S m i := by
++    (m : V → ℚ) (μ : Option S → ℚ) (hμ : ∀ i : S, μ (some i) ≤ 256*m i) (i : V) :
++    (∑ o : Option S, if o.map Subtype.val = some i then μ o else 0) ≤ 256*maskedMass S m i := by
+   classical
+   rw [Fintype.sum_option]
+   simp only [Option.map_none, reduceCtorEq, ↓reduceIte, zero_add, Option.map_some, Option.some.injEq]
+@@ -32,9 +32,9 @@
+     (h : Bool) (S : Finset V) (m : V → ℚ) (hm : ∀ i, 0 ≤ m i)
+     (U : Option S → Finset V) (hU : ∀ o, U o ⊆ S)
+     (μ : Option S → ℚ) (hμ : ∀ o, 0 ≤ μ o) (hsum : ∑ o, μ o = 1)
+-    (hcap : ∀ i : S, μ (some i) ≤ 32 * m i) (a : DeeperSkeleton V d L) :
++    (hcap : ∀ i : S, μ (some i) ≤ 256 * m i) (a : DeeperSkeleton V d L) :
+     weighted μ (fun o => childDeeperWeight (transitionMass h S (U o) m) (o.map Subtype.val) a) ≤
+-      8 * 16^(d+1) * deeperWeight (maskedMass S m) a :=
++      64 * 16^(d+1) * deeperWeight (maskedMass S m) a :=
+   reindexedWeight_transfer μ hμ hsum h S U hU m hm (fun o => o.map Subtype.val)
+     (active_pivot_cap S m μ hcap) a.2.1 a.2.2
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingExpertsAllocation.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingExpertsAllocation.lean
+@@ -16,12 +16,12 @@
+ open Finset States.Mass TrialExecution
+ 
+ /-- Score of a tuple option, with zero for the outside option. -/
+-def slotValue (score : Fin 64 → ℚ) : Option (Fin 64) → ℚ
++def slotValue (score : Fin 12 → ℚ) : Option (Fin 12) → ℚ
+   | none => 0
+   | some j => score j
+ 
+ private theorem outside_mem {N : ℕ} (s : Skeleton N) (hist : History N)
+-    (y : Vertex N s.level → ℚ) (j : Fin 64) :
++    (y : Vertex N s.level → ℚ) (j : Fin 12) :
+     s.outsideTest hist y j ∈ s.testsAt ⟨s.level, y, hist⟩ := by
+   unfold Skeleton.testsAt
+   split
+@@ -30,7 +30,7 @@
+     exact (he rfl).elim
+ 
+ private theorem pair_mem {N : ℕ} (s : Skeleton N) (hist : History N)
+-    (y : Vertex N s.level → ℚ) (j k : Fin 64) :
++    (y : Vertex N s.level → ℚ) (j k : Fin 12) :
+     s.pairTest y j k ∈ s.testsAt ⟨s.level, y, hist⟩ := by
+   unfold Skeleton.testsAt
+   split
+@@ -40,13 +40,13 @@
+     exact (he rfl).elim
+ 
+ /-- Agreement of the three-way comparisons on the probe's actual emitted tests
+-preserves all weak rankings of the 64 slots and the outside option, including ties. -/
++preserves all weak rankings of the 12 slots and the outside option, including ties. -/
+ theorem preserves_option_rankings {N : ℕ} (s : Skeleton N) (raw truth : Fin N → ℚ)
+     (hist : History N) (y : Vertex N s.level → ℚ)
+     (keeps : ∀ t ∈ s.testsAt ⟨s.level, y, hist⟩,
+       compare (featureValue raw t.feature) t.threshold =
+       compare (featureValue truth t.feature) t.threshold) :
+-    ∀ a b : Option (Fin 64),
++    ∀ a b : Option (Fin 12),
+       slotValue ((⟨s,raw⟩ : Expert N).utility hist y) a ≤
+       slotValue ((⟨s,raw⟩ : Expert N).utility hist y) b →
+       slotValue ((⟨s,truth⟩ : Expert N).utility hist y) a ≤
+@@ -89,12 +89,12 @@
+   {hist : History N} {L : Weights ne}
+ 
+ private def marketSlot (M : MarketAnswer experts l hist L) (row : Fin ne)
+-    (g : Fin 64 → Vertex N l) (o : Option (Fin 64)) : ℚ :=
++    (g : Fin 12 → Vertex N l) (o : Option (Fin 12)) : ℚ :=
+   Market.score (fun e => (experts e).skeleton.positive) (fun e i => (experts e).intercept hist i)
+     M.prices row (o.map g)
+ 
+ private theorem fraction_zero_off_tuple (M : MarketAnswer experts l hist L) (row : Fin ne)
+-    (g : Fin 64 → Vertex N l)
++    (g : Fin 12 → Vertex N l)
+     (only : ∀ i, (experts row).accepts l i = true ↔ ∃ j, g j = i)
+     {i : Vertex N l} (off : ∀ j, g j ≠ i) : M.fractions row (some i) = 0 := by
+   apply le_antisymm _ (M.balanced.nonneg _ _)
+@@ -106,23 +106,23 @@
+ restricts the market to the active coordinates. Fractions outside the embedding vanish
+ because an expert accepts only the goods in its tuple. -/
+ def marketProbeAllocation (M : MarketAnswer experts l hist L) (v : V ↪ Vertex N l)
+-    (select : (Fin 64 → V) → Fin ne) (surplus : V → ℚ)
++    (select : (Fin 12 → V) → Fin ne) (surplus : V → ℚ)
+     (accepts : ∀ x i, (experts (select x)).accepts l i = true ↔ ∃ j, v (x j) = i)
+     (preserves : ∀ x a b,
+       marketSlot M (select x) (fun j => v (x j)) a ≤ marketSlot M (select x) (fun j => v (x j)) b →
+       slotValue (fun j => surplus (x j)) a ≤ slotValue (fun j => surplus (x j)) b) :
+-    ProbeAllocation 64 surplus := by
+-  let chosen (x : Fin 64 → V) (j : Fin 64) := v (x j)
+-  have eligible (x : Fin 64 → V) (o : Option (Fin 64)) :
++    ProbeAllocation 12 surplus := by
++  let chosen (x : Fin 12 → V) (j : Fin 12) := v (x j)
++  have eligible (x : Fin 12 → V) (o : Option (Fin 12)) :
+       Market.eligible (fun e i => (experts e).accepts l i = true) (select x) (o.map (chosen x)) := by
+     cases o with
+     | none => exact True.intro
+     | some j => exact (accepts x _).mpr ⟨j,rfl⟩
+-  have max (x : Fin 64 → V) {a : Option (Fin 64)}
+-      (hp : 0 < M.fractions (select x) (a.map (chosen x))) (b : Option (Fin 64)) :
++  have max (x : Fin 12 → V) {a : Option (Fin 12)}
++      (hp : 0 < M.fractions (select x) (a.map (chosen x))) (b : Option (Fin 12)) :
+       slotValue (fun j => surplus (x j)) b ≤ slotValue (fun j => surplus (x j)) a :=
+     preserves x b a (M.balanced.maximizes _ _ hp _ (eligible x a) (eligible x b))
+-  have supported (x : Fin 64 → V) (i : V) (hp : 0 < M.fractions (select x) (some (v i))) :
++  have supported (x : Fin 12 → V) (i : V) (hp : 0 < M.fractions (select x) (some (v i))) :
+       ∃ j, x j = i := by
+     obtain ⟨j,hj⟩ := (accepts x _).mp (M.balanced.allowed _ _ hp)
+     exact ⟨j,v.injective hj⟩
+@@ -149,7 +149,7 @@
+ 
+ /-- Local skeleton of one sampled tuple, with fixed sign and pivot. -/
+ def tupleSkeleton {N : ℕ} (k : Fin (depth N)) (h : Bool)
+-    (g : Fin 64 → Vertex N k) (pivot : Pivot N k) : Skeleton N :=
++    (g : Fin 12 → Vertex N k) (pivot : Pivot N k) : Skeleton N :=
+   ⟨k,h,g,pivot⟩
+ 
+ /-- The common shift of all sampled local experts when their raw values are replaced
+@@ -161,7 +161,7 @@
+   | some ⟨j,i⟩ => truth (rootVertex N j i) - States.signed h (hist j i)
+ 
+ private theorem selected_accepts {N : ℕ} (k : Fin (depth N)) (h : Bool)
+-    (g : Fin 64 → Vertex N k) (pivot : Pivot N k) (e : Expert N)
++    (g : Fin 12 → Vertex N k) (pivot : Pivot N k) (e : Expert N)
+     (hes : e.skeleton = tupleSkeleton k h g pivot) (i : Vertex N k) :
+     e.accepts k i = true ↔ ∃ j, g j = i := by
+   obtain ⟨s, raw⟩ := e
+@@ -173,8 +173,8 @@
+ 
+ private theorem selected_slot {N ne : ℕ} {experts : Fin ne → Expert N} {hist : History N}
+     {L : Weights ne} {k : Fin (depth N)} (M : MarketAnswer experts k hist L)
+-    (e : Fin ne) (h : Bool) (g : Fin 64 → Vertex N k) (pivot : Pivot N k)
+-    (hes : (experts e).skeleton = tupleSkeleton k h g pivot) (o : Option (Fin 64)) :
++    (e : Fin ne) (h : Bool) (g : Fin 12 → Vertex N k) (pivot : Pivot N k)
++    (hes : (experts e).skeleton = tupleSkeleton k h g pivot) (o : Option (Fin 12)) :
+     marketSlot M e g o =
+       slotValue ((⟨tupleSkeleton k h g pivot, (experts e).raw⟩ : Expert N).utility hist M.prices) o := by
+   cases o with
+@@ -185,8 +185,8 @@
+     cases h <;> simp
+ 
+ private theorem hidden_slot {N : ℕ} (k : Fin (depth N)) (h : Bool)
+-    (g : Fin 64 → Vertex N k) (pivot : Pivot N k) (truth : Fin N → ℚ)
+-    (hist : History N) (y : Vertex N k → ℚ) (o : Option (Fin 64)) :
++    (g : Fin 12 → Vertex N k) (pivot : Pivot N k) (truth : Fin N → ℚ)
++    (hist : History N) (y : Vertex N k → ℚ) (o : Option (Fin 12)) :
+     slotValue ((⟨tupleSkeleton k h g pivot, truth⟩ : Expert N).utility hist y) o =
+       slotValue (fun j => probeSurplus (fun i => truth (rootVertex N k i)) y h
+         (historyShift h pivot truth hist) (g j)) o := by
+@@ -200,13 +200,13 @@
+ values; all maximizing and exclusion properties follow from the market. -/
+ def selectedMarketAllocation {N ne : ℕ} {experts : Fin ne → Expert N} {hist : History N}
+     {L : Weights ne} {k : Fin (depth N)} (M : MarketAnswer experts k hist L)
+-    (v : V ↪ Vertex N k) (select : (Fin 64 → V) → Fin ne)
++    (v : V ↪ Vertex N k) (select : (Fin 12 → V) → Fin ne)
+     (h : Bool) (pivot : Pivot N k) (truth : Fin N → ℚ)
+     (hsk : ∀ x, (experts (select x)).skeleton = tupleSkeleton k h (fun j => v (x j)) pivot)
+     (keeps : ∀ x, ∀ t ∈ (tupleSkeleton k h (fun j => v (x j)) pivot).testsAt ⟨k,M.prices,hist⟩,
+         compare (featureValue (experts (select x)).raw t.feature) t.threshold =
+         compare (featureValue truth t.feature) t.threshold) :
+-    ProbeAllocation 64 (fun i => probeSurplus (fun i => truth (rootVertex N k i)) M.prices h
++    ProbeAllocation 12 (fun i => probeSurplus (fun i => truth (rootVertex N k i)) M.prices h
+       (historyShift h pivot truth hist) (v i)) :=
+   marketProbeAllocation M v select _ (fun x => selected_accepts k h _ pivot _ (hsk x))
+     (fun x a b hr => by
+@@ -226,13 +226,13 @@
+ is used for sampling. -/
+ theorem selectedMarket_gain {N ne : ℕ} {experts : Fin ne → Expert N} {hist : History N}
+     {L : Weights ne} {k : Fin (depth N)} (M : MarketAnswer experts k hist L)
+-    (v : V ↪ Vertex N k) (select : (Fin 64 → V) → Fin ne)
++    (v : V ↪ Vertex N k) (select : (Fin 12 → V) → Fin ne)
+     (h : Bool) (pivot : Pivot N k) (truth : Fin N → ℚ)
+     (hsk : ∀ x, (experts (select x)).skeleton = tupleSkeleton k h (fun j => v (x j)) pivot)
+     (keeps : ∀ x, ∀ t ∈ (tupleSkeleton k h (fun j => v (x j)) pivot).testsAt ⟨k,M.prices,hist⟩,
+         compare (featureValue (experts (select x)).raw t.feature) t.threshold =
+         compare (featureValue truth t.feature) t.threshold)
+-    (labels : Vertex N k → Bool) (x : Fin 64 → V) :
++    (labels : Vertex N k → Bool) (x : Fin 12 → V) :
+     probeGain (selectedMarketAllocation M v select h pivot truth hsk keeps)
+       (fun i => labelAgreement h (labels (v i))) x =
+       Moment.gainQ (fun e i => M.fractions e (some i)) (sides experts)
+@@ -251,7 +251,7 @@
+ feature comparison preservation are required in addition to the input market. -/
+ theorem selected_market_probe_test {N ne : ℕ} {experts : Fin ne → Expert N} {hist : History N}
+     {L : Weights ne} {k : Fin (depth N)} (M : MarketAnswer experts k hist L)
+-    (v : V ↪ Vertex N k) (select : (Fin 64 → V) → Fin ne) (m : V → ℚ)
++    (v : V ↪ Vertex N k) (select : (Fin 12 → V) → Fin ne) (m : V → ℚ)
+     (h : Bool) (pivot : Pivot N k) (truth : Fin N → ℚ)
+     (hsk : ∀ x, (experts (select x)).skeleton = tupleSkeleton k h (fun j => v (x j)) pivot)
+     (keeps : ∀ x, ∀ t ∈ (tupleSkeleton k h (fun j => v (x j)) pivot).testsAt ⟨k,M.prices,hist⟩,
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingInduction.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingInduction.lean
+@@ -20,12 +20,12 @@
+ 
+ /-- The group charge using the child induction hypothesis for each tested
+ state. The `transfer` premise is the pointwise one-step transfer of Lemma 6.1;
+-it uses only distributions on admissible pivots, with the cap `32mᵢ`.
++it uses only distributions on admissible pivots, with the cap `256mᵢ`.
+ The means, ceilings, and the probe/final call split are computed here. -/
+ theorem trial_charge_of_child_states {V F : Type*} [Fintype V] [Fintype F] [DecidableEq V]
+     {k : ℕ} (h : Bool) (m t : V → ℚ) (probe out : Calls k → V → ℚ)
+     (surplus : Sum (Calls k) (Calls k) → V → ℚ) (label : Calls k → V → ℚ)
+-    (alloc : ∀ b, ProbeAllocation 64 (surplus (.inl b)))
++    (alloc : ∀ b, ProbeAllocation 12 (surplus (.inl b)))
+     (success : Sum (Calls k) (Calls k) → Option V → Prop)
+     (w : F → ℚ) (wc : Sum (Calls k) (Calls k) → Option V → F → ℚ)
+     (s : Sum (Calls k) (Calls k) → F → ℚ)
+@@ -40,11 +40,11 @@
+     (returned : ∃ i, misses h (t i) (oddMedian fun b => out b i) = true)
+     (inheritPass : ∀ b, success (.inr b) none → ∀ i, misses h (t i) (out b i) = false)
+     (transfer : ∀ b (μ : Option V → ℚ), (∀ o, 0 ≤ μ o) → (∑ o, μ o) = 1 →
+-      (∀ i, μ (some i) ≤ 32 * m i) → (∀ o, 0 < μ o → admissibleTest m (surplus b) o) →
+-      ∀ e, weighted μ (fun o => wc b o e) ≤ (8/(1/16 : ℚ)^65) * w e)
++      (∀ i, μ (some i) ≤ 256 * m i) → (∀ o, 0 < μ o → admissibleTest m (surplus b) o) →
++      ∀ e, weighted μ (fun o => wc b o e) ≤ (64/(1/16 : ℚ)^13) * w e)
+     (childIH : ∀ b o, admissibleTest m (surplus b) o → ¬ success b o → 1 ≤ weighted (wc b o) (s b)) :
+-    let σ := (1/16 : ℚ) / (32 * (8/(1/16 : ℚ)^65))
+-    1 ≤ weighted (fun x => (∑ i, m i)^64/4 * tupleDistribution m x)
++    let σ := (1/16 : ℚ) / (256 * (64/(1/16 : ℚ)^13))
++    1 ≤ weighted (fun x => (∑ i, m i)^12/4 * tupleDistribution m x)
+         (fun x => (roundCharge σ (weighted (uniform k) (fun b => probeGain (alloc b) (label b) x)) : ℚ)) +
+       weighted w (fun e => (roundCharge σ (weighted (childWeights (uniform k)) (fun b => s b e)) : ℚ)) := by
+   classical
+@@ -61,7 +61,7 @@
+     cases b with
+     | inl b => exact (T b).normalized
+     | inr b => simp [mu, inheritDensity, Fintype.sum_option]
+-  have hμcap (b) (i : V) : mu b (some i) ≤ 32*m i := by
++  have hμcap (b) (i : V) : mu b (some i) ≤ 256*m i := by
+     cases b with
+     | inl b => exact (T b).cap i
+     | inr b => simpa [mu, inheritDensity] using (hm i)
+@@ -76,13 +76,13 @@
+       | some i => simp [mu, inheritDensity] at ho
+   let q := tupleDistribution m
+   obtain ⟨hp0, hp1⟩ := active_distribution hm hMpos
+-  have hq (x : Fin 64 → V) : 0 ≤ q x := drawWeight_nonneg hp0 x
++  have hq (x : Fin 12 → V) : 0 ≤ q x := drawWeight_nonneg hp0 x
+   have hqsum : ∑ x, q x = 1 := sum_drawWeight hp1
+-  have hloc : ∑ x, (∑ i, m i)^64/4*q x ≤ 1 := by
++  have hloc : ∑ x, (∑ i, m i)^12/4*q x ≤ 1 := by
+     rw [← mul_sum, hqsum, mul_one]
+-    have hp := pow_le_one₀ hMpos.le hM (n := 64)
++    have hp := pow_le_one₀ hMpos.le hM (n := 12)
+     linarith
+-  apply failed_price_trial 64 (1/16) (by norm_num) (by norm_num) h m t probe out q w
++  apply failed_price_trial 12 (1/16) (by norm_num) (by norm_num) h m t probe out q w
+     (fun b => probeGain (alloc b) (label b)) (fun b e => weighted (mu b) (fun o => wc b o e)) s
+     (fun b => (T b).failed) ff hm hM hq hw hloc hwSum returned _ _ _ hs _ _
+   · intro hsmall b hb
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingProbe.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingProbe.lean
+@@ -16,18 +16,18 @@
+ def positiveMass (m surplus : V → ℚ) : ℚ := ∑ i ∈ univ.filter (fun j => 0 < surplus j), m i
+ 
+ /-- The fixed normalized tuple distribution used at all probes in a state. -/
+-def tupleDistribution (m : V → ℚ) (x : Fin 64 → V) : ℚ := drawWeight (fun i => m i / ∑ j, m j) x
++def tupleDistribution (m : V → ℚ) (x : Fin 12 → V) : ℚ := drawWeight (fun i => m i / ∑ j, m j) x
+ 
+ /-- Signed gain of an expert, with its outside-option allocation excluded. -/
+-def probeGain {surplus : V → ℚ} (A : ProbeAllocation 64 surplus) (label : V → ℚ) (x : Fin 64 → V) : ℚ :=
++def probeGain {surplus : V → ℚ} (A : ProbeAllocation 12 surplus) (label : V → ℚ) (x : Fin 12 → V) : ℚ :=
+   ∑ i, A.weight x i * label i
+ 
+ omit [DecidableEq V] in
+-theorem probeGain_lower {m surplus label : V → ℚ} (A : ProbeAllocation 64 surplus)
++theorem probeGain_lower {m surplus label : V → ℚ} (A : ProbeAllocation 12 surplus)
+     (hm : ∀ i, 0 ≤ m i) (hM : 0 < ∑ i, m i) (hl : ∀ i, -1 ≤ label i) :
+     -1 ≤ weighted (tupleDistribution m) (probeGain A label) := by
+   obtain ⟨hp0, hp1⟩ := active_distribution hm hM
+-  have hq : ∑ x : Fin 64 → V, tupleDistribution m x = 1 := sum_drawWeight hp1
++  have hq : ∑ x : Fin 12 → V, tupleDistribution m x = 1 := sum_drawWeight hp1
+   calc
+     (-1 : ℚ) = ∑ x, tupleDistribution m x * (-1) := by rw [← sum_mul, hq, one_mul]
+     _ ≤ weighted (tupleDistribution m) (probeGain A label) := by
+@@ -51,15 +51,15 @@
+   failed : Bool
+   nonneg : ∀ j, 0 ≤ density j
+   normalized : ∑ j, density j = 1
+-  cap : ∀ i, density (some i) ≤ 32 * m i
++  cap : ∀ i, density (some i) ≤ 256 * m i
+   allowed : ∀ j, 0 < density j → admissibleTest m surplus j
+   all_fail : failed = true → ∀ j, 0 < density j → ¬ success j
+-  pass_gain : failed = false → positiveMass m surplus / 2 ≤ G
++  pass_gain : failed = false → 3 * positiveMass m surplus / 128 ≤ G
+ 
+ /-- Construction of both kinds of probe tests from extremal feedback and an
+ allocation on actual maximizing choices. The high test calls `high_probe_pivots`
+ so all its pivots and their admissibility follow from the input masses. -/
+-theorem exists_probe_test (m surplus label : V → ℚ) (A : ProbeAllocation 64 surplus)
++theorem exists_probe_test (m surplus label : V → ℚ) (A : ProbeAllocation 12 surplus)
+     (hm : ∀ i, 0 ≤ m i) (hM0 : 0 < ∑ i, m i) (hM1 : ∑ i, m i ≤ 1)
+     (hlabel : ∀ i, -1 ≤ label i) (success : Option V → Prop)
+     (inherit : success none → ∀ i, 0 ≤ surplus i → label i = 1)
+@@ -98,7 +98,7 @@
+       · exact (hbound j).1
+     · simpa [μ, Fintype.sum_option] using htotal
+     · intro i
+-      change p i ≤ 32 * m i
++      change p i ≤ 256 * m i
+       convert (hbound i).2 using 1; ring
+     · rintro (_ | j) hj
+       · exact (lt_irrefl 0 hj).elim
+@@ -112,7 +112,7 @@
+       have hg : good := by simpa using hf
+       have hv : positiveMass m surplus ≤ 1 :=
+         (sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun i _ _ => hm i)).trans hM1
+-      have hhalf : positiveMass m surplus / 2 ≤ 1/2 := by linarith
++      have hhalf : 3 * positiveMass m surplus / 128 ≤ 3/128 := by linarith
+       exact hhalf.trans (hpass hg)
+ 
+ end Charging
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingQuantile.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingQuantile.lean
+@@ -8,8 +8,8 @@
+ /-! # Weighted quantiles used to charge a failed price trial
+ 
+ The vertices with positive surplus are listed in decreasing surplus order. Their
+-masses subdivide an interval. The first half-band supplies a common feedback set,
+-and the next half-band distributes the pivot probability. -/
++masses subdivide an interval. The first fifteen sixteenths of the band supply a common
++feedback set, and the last sixteenth distributes the pivot probability. -/
+ 
+ namespace OAI
+ namespace Optimization
+@@ -66,57 +66,58 @@
+   simp only [clip, hzero, max_eq_right ha, min_eq_left hab,
+     min_eq_right (hb.trans (le_max_left _ a))]
+ 
+-/-- Normalized intersection length with the band `(δ/2, δ)`. -/
++/-- Normalized intersection length with the band `(15δ/16, δ)`. -/
+ def pivotProbability (w : ℕ → K) (δ : K) (i : ℕ) : K :=
+-  bandMass w (δ / 2) δ i / (δ / 2)
++  bandMass w (15 * δ / 16) δ i / (δ / 16)
+ 
+-/-- Positive-surplus vertices whose intervals meet `(0,δ/2)` in positive length. -/
++/-- Positive-surplus vertices whose intervals meet `(0,15δ/16)` in positive length. -/
+ def feedbackSet (w : ℕ → K) (δ : K) (n : ℕ) : Finset ℕ :=
+-  (range n).filter (fun i => 0 < bandMass w 0 (δ / 2) i)
++  (range n).filter (fun i => 0 < bandMass w 0 (15 * δ / 16) i)
+ 
+ /-- For every pivot in the probability support, mass strictly above its surplus is
+-less than `δ`. The same top set, of mass at least `δ/2`, is at least as good as
++less than `δ`. The same top set, of mass at least `15δ/16`, is at least as good as
+ *every* such pivot, even if equal surpluses were ordered arbitrarily. -/
+ theorem quantile_pivots {n : ℕ} {w surplus : ℕ → K} {δ : K}
+     (hw : ∀ i < n, 0 ≤ w i) (hs : ∀ i < n, ∀ j < n, i ≤ j → surplus j ≤ surplus i)
+     (hδ : 0 < δ) (hm : δ ≤ massBefore w n) :
+     (∑ i ∈ range n, pivotProbability w δ i) = 1 ∧
+-    (∀ i < n, 0 ≤ pivotProbability w δ i ∧ pivotProbability w δ i ≤ 2 * w i / δ) ∧
+-    δ / 2 ≤ ∑ i ∈ feedbackSet w δ n, w i ∧
++    (∀ i < n, 0 ≤ pivotProbability w δ i ∧ pivotProbability w δ i ≤ 16 * w i / δ) ∧
++    15 * δ / 16 ≤ ∑ i ∈ feedbackSet w δ n, w i ∧
+     ∀ i < n, 0 < pivotProbability w δ i →
+       (∑ j ∈ (range n).filter (fun j => surplus i < surplus j), w j) < δ ∧
+       ∀ j ∈ feedbackSet w δ n, surplus i ≤ surplus j := by
+-  have hd : 0 < δ / 2 := by positivity
+-  have hle : δ / 2 ≤ δ := by linarith
+-  have htop := sum_bandMass (w := w) (a := 0) (n := n) (b := δ / 2)
+-    le_rfl hd.le (hle.trans hm)
+-  have hmid := sum_bandMass (w := w) hd.le hle hm
++  have hd : 0 < δ / 16 := by positivity
++  have ha : 0 < 15 * δ / 16 := by positivity
++  have hle : 15 * δ / 16 ≤ δ := by linarith
++  have htop := sum_bandMass (w := w) (a := 0) (n := n) (b := 15 * δ / 16)
++    le_rfl ha.le (hle.trans hm)
++  have hmid := sum_bandMass (w := w) ha.le hle hm
+   refine ⟨?_, ?_, ?_, ?_⟩
+   · simp only [pivotProbability, ← sum_div, hmid]
+-    field_simp
++    rw [div_eq_one_iff_eq hd.ne']
+     ring
+   · intro i hi
+-    obtain ⟨hn, hu⟩ := bandMass_bounds (δ / 2) δ (hw i hi)
++    obtain ⟨hn, hu⟩ := bandMass_bounds (15 * δ / 16) δ (hw i hi)
+     refine ⟨div_nonneg hn hd.le, ?_⟩
+     calc
+-      pivotProbability w δ i ≤ w i / (δ / 2) := div_le_div_of_nonneg_right hu hd.le
+-      _ = 2 * w i / δ := by ring
++      pivotProbability w δ i ≤ w i / (δ / 16) := div_le_div_of_nonneg_right hu hd.le
++      _ = 16 * w i / δ := by ring
+   · rw [sub_zero] at htop
+     calc
+-      δ / 2 = ∑ i ∈ range n, bandMass w 0 (δ / 2) i := htop.symm
+-      _ = ∑ i ∈ feedbackSet w δ n, bandMass w 0 (δ / 2) i := by
++      15 * δ / 16 = ∑ i ∈ range n, bandMass w 0 (15 * δ / 16) i := htop.symm
++      _ = ∑ i ∈ feedbackSet w δ n, bandMass w 0 (15 * δ / 16) i := by
+         symm
+         apply sum_subset (filter_subset _ _)
+         intro i hi hnot
+-        have hnonneg := (bandMass_bounds 0 (δ / 2) (hw i (mem_range.mp hi))).1
+-        have hnonpos : ¬ 0 < bandMass w 0 (δ / 2) i := fun hp => hnot (mem_filter.mpr ⟨hi, hp⟩)
++        have hnonneg := (bandMass_bounds 0 (15 * δ / 16) (hw i (mem_range.mp hi))).1
++        have hnonpos : ¬ 0 < bandMass w 0 (15 * δ / 16) i := fun hp => hnot (mem_filter.mpr ⟨hi, hp⟩)
+         exact le_antisymm (le_of_not_gt hnonpos) hnonneg
+       _ ≤ _ := by
+         apply sum_le_sum
+         intro i hi
+-        exact (bandMass_bounds 0 (δ / 2) (hw i (mem_range.mp (mem_filter.mp hi).1))).2
++        exact (bandMass_bounds 0 (15 * δ / 16) (hw i (mem_range.mp (mem_filter.mp hi).1))).2
+   · intro i hi hp
+-    have hband : 0 < bandMass w (δ / 2) δ i :=
++    have hband : 0 < bandMass w (15 * δ / 16) δ i :=
+       (div_pos_iff_of_pos_right hd).mp hp
+     obtain ⟨hstart, hend⟩ := bandMass_pos hle hband
+     constructor
+@@ -129,7 +130,7 @@
+         exact hw j ((mem_range.mp hj).trans hi)
+     · intro j hj
+       obtain ⟨hjn, hbandj⟩ := mem_filter.mp hj
+-      have hbefore := (bandMass_pos hd.le hbandj).1
++      have hbefore := (bandMass_pos ha.le hbandj).1
+       apply hs j (mem_range.mp hjn) i hi
+       by_contra! hlt
+       have := massBefore_mono hw (show i + 1 ≤ j from hlt) (mem_range.mp hjn).le
+@@ -151,8 +152,8 @@
+     (w score : V → K) {δ : K} (hw : ∀ v, 0 ≤ w v) (hδ : 0 < δ)
+     (hm : δ ≤ ∑ v, w v) :
+     ∃ (p : V → K) (top : Finset V),
+-      ∑ v, p v = 1 ∧ (∀ v, 0 ≤ p v ∧ p v ≤ 2 * w v / δ) ∧
+-      δ / 2 ≤ ∑ v ∈ top, w v ∧
++      ∑ v, p v = 1 ∧ (∀ v, 0 ≤ p v ∧ p v ≤ 16 * w v / δ) ∧
++      15 * δ / 16 ≤ ∑ v ∈ top, w v ∧
+       ∀ v, 0 < p v →
+         (∑ j ∈ univ.filter (fun j => score v < score j), w j) < δ ∧
+         ∀ j ∈ top, score v ≤ score j := by
+@@ -212,8 +213,8 @@
+     (w score : V → K) {δ : K} (hw : ∀ v, 0 ≤ w v) (hδ : 0 < δ)
+     (hm : δ ≤ ∑ v ∈ univ.filter (fun v => 0 < score v), w v) :
+     ∃ (p : V → K) (top : Finset V),
+-      ∑ v, p v = 1 ∧ (∀ v, 0 ≤ p v ∧ p v ≤ 2 * w v / δ) ∧
+-      δ / 2 ≤ ∑ v ∈ top, w v ∧ (∀ j ∈ top, 0 < score j) ∧
++      ∑ v, p v = 1 ∧ (∀ v, 0 ≤ p v ∧ p v ≤ 16 * w v / δ) ∧
++      15 * δ / 16 ≤ ∑ v ∈ top, w v ∧ (∀ j ∈ top, 0 < score j) ∧
+       ∀ v, 0 < p v → 0 < score v ∧
+         (∑ j ∈ univ.filter (fun j => score v < score j), w j) < δ ∧
+         ∀ j ∈ top, score v ≤ score j := by
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingRecordedAllocation.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingRecordedAllocation.lean
+@@ -29,7 +29,7 @@
+ theorem recorded_probe_test {R : ℕ} {anchor : Fin N} (hidden : Hidden N R anchor)
+     {k : Fin (depth N)} {experts : Fin ne → Expert N} {L : Weights ne}
+     {event : RoundData N ne k} {snap : MarketSnapshot N ne k} (rec : RecordedProbe experts L event snap)
+-    (v : V ↪ Vertex N k) (select : (Fin 64 → V) → Fin ne) (m : V → ℚ)
++    (v : V ↪ Vertex N k) (select : (Fin 12 → V) → Fin ne) (m : V → ℚ)
+     (pivot : Pivot N k) (truth : Fin N → ℚ)
+     (hsk : ∀ x, (experts (select x)).skeleton = tupleSkeleton k hidden.positive (fun j => v (x j)) pivot)
+     (keeps : ∀ x, ∀ t ∈ (tupleSkeleton k hidden.positive (fun j => v (x j)) pivot).testsAt
+@@ -51,7 +51,7 @@
+   let t := historyShift h pivot truth snap.history
+   let surplus (i : V) := probeSurplus P event.baseline h t (v i)
+   let label (i : V) := labelAgreement h (event.labels (v i))
+-  let A : ProbeAllocation 64 surplus := selectedMarketAllocation (k := k) (recordedMarket rec)
++  let A : ProbeAllocation 12 surplus := selectedMarketAllocation (k := k) (recordedMarket rec)
+     v select h pivot truth hsk keeps
+   let success := actualSuccess v S P event.baseline h t event.childPrices
+   have correct (u : ℚ) (hu : t ≤ u) (pass : childPass S P event.baseline h u event.childPrices)
+@@ -90,15 +90,15 @@
+     (keeps : ∀ sk : Skeleton N, sk.positive = hidden.positive → ∀ test ∈ sk.testsAt ⟨l,event.baseline,hist⟩,
+       compare (featureValue (experts (sel sk)).raw test.feature) test.threshold =
+       compare (featureValue (States.priority hidden) test.feature) test.threshold) :
+-    ∃ A : ProbeAllocation 64 (fun i : s.active => s.surplus hidden hist event.baseline i),
+-      ∀ x : Fin 64 → s.active,
++    ∃ A : ProbeAllocation 12 (fun i : s.active => s.surplus hidden hist event.baseline i),
++      ∀ x : Fin 12 → s.active,
+         probeGain A (fun i => if event.labels i = hidden.positive then 1 else -1) x =
+         event.gain[sel (localSkeleton hidden.positive s.pivot hlt (fun j => x j))] := by
+   subst hist
+   let k : Fin (depth N) := ⟨l,hlt⟩
+   let v : s.active ↪ Vertex N l := Function.Embedding.subtype _
+-  let sk (x : Fin 64 → s.active) := localSkeleton hidden.positive s.pivot hlt (fun j => x j)
+-  let choose (x : Fin 64 → s.active) := sel (sk x)
++  let sk (x : Fin 12 → s.active) := localSkeleton hidden.positive s.pivot hlt (fun j => x j)
++  let choose (x : Fin 12 → s.active) := sel (sk x)
+   have hlo (x) : (experts (choose x)).skeleton = tupleSkeleton k hidden.positive (fun j => v (x j)) s.pivot :=
+     hsk (sk x) rfl
+   have agree (x) : ∀ test ∈ (tupleSkeleton k hidden.positive (fun j => v (x j)) s.pivot).testsAt
+@@ -114,7 +114,7 @@
+       unfold States.FiniteState.shift
+       cases s.pivot <;> rfl
+     simp only [raw, probeSurplus, hs, States.FiniteState.surplus, States.FiniteState.value, k]
+-  have result : ∃ A : ProbeAllocation 64 raw, ∀ x : Fin 64 → s.active,
++  have result : ∃ A : ProbeAllocation 12 raw, ∀ x : Fin 12 → s.active,
+       probeGain A (fun i => if event.labels i = hidden.positive then 1 else -1) x =
+       event.gain[choose x] := by
+     refine ⟨selectedMarketAllocation (k := k) (recordedMarket rec) v choose hidden.positive s.pivot
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingSampling.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingSampling.lean
+@@ -80,20 +80,20 @@
+   rw [tuple_miss_mass hp, tuple_hit_mass hp] at hsum
+   linarith
+ 
+-/-- In the high-surplus case the top band has probability at least δ/2 = 1/32. -/
++/-- In the high-surplus case the top band has probability at least 15δ/16 = 15/256. -/
+ theorem high_surplus_expected_gain (p : V → ℚ) (hp₀ : ∀ v, 0 ≤ p v)
+-    (hp : ∑ v, p v = 1) (good : Finset V) (mass : 1 / 32 ≤ ∑ v ∈ good, p v)
+-    (gain : (Fin 64 → V) → ℚ) (hit : ∀ x, (∃ j, x j ∈ good) → 1 ≤ gain x)
+-    (lb : ∀ x, -1 ≤ gain x) : 1 / 2 ≤ ∑ x, drawWeight p x * gain x := by
++    (hp : ∑ v, p v = 1) (good : Finset V) (mass : 15 / 256 ≤ ∑ v ∈ good, p v)
++    (gain : (Fin 12 → V) → ℚ) (hit : ∀ x, (∃ j, x j ∈ good) → 1 ≤ gain x)
++    (lb : ∀ x, -1 ≤ gain x) : 3 / 128 ≤ ∑ x, drawWeight p x * gain x := by
+   have hc := Finset.sum_add_sum_compl good p
+   rw [hp] at hc
+   have h₀ : 0 ≤ 1 - ∑ v ∈ good, p v := by
+     have hn : 0 ≤ ∑ v ∈ goodᶜ, p v := Finset.sum_nonneg fun v _ => hp₀ v
+     linarith
+-  have hw : 1 - ∑ v ∈ good, p v ≤ 31 / 32 := by linarith
+-  have hd := pow_le_pow_left₀ h₀ hw 64
++  have hw : 1 - ∑ v ∈ good, p v ≤ 241 / 256 := by linarith
++  have hd := pow_le_pow_left₀ h₀ hw 12
+   have he := expected_gain_of_hit p hp₀ hp good gain (-1) hit (fun x _ => lb x)
+-  have h64 : (31 / 32 : ℚ) ^ 64 ≤ 1 / 4 := by norm_num
++  have hmiss : (241 / 256 : ℚ) ^ 12 ≤ 125 / 256 := by norm_num
+   linarith
+ 
+ /-- A low-surplus passing probe never loses; all tuples with a positive-surplus draw win. -/
+@@ -188,22 +188,22 @@
+   beats_outside : ∀ x i, 0 < weight x i → 0 ≤ surplus i
+ 
+ /-- The local-expert estimate for either kind of passing probe. The high-surplus branch
+-uses the common top band of the quantile construction; its raw mass is at least 1/32.
++uses the common top band of the quantile construction; its raw mass is at least 15/256.
+ The labels are multiplied by the hidden sign, so correct feedback is represented by one. -/
+ theorem passing_probe_expected_gain [DecidableEq V] (m surplus label : V → ℚ)
+-    (A : ProbeAllocation 64 surplus) (hm : ∀ i, 0 ≤ m i) (hm₀ : 0 < ∑ i, m i)
++    (A : ProbeAllocation 12 surplus) (hm : ∀ i, 0 ≤ m i) (hm₀ : 0 < ∑ i, m i)
+     (hm₁ : ∑ i, m i ≤ 1) (hsign : ∀ i, -1 ≤ label i)
+     (pos : Finset V) (hpos : ∀ i, i ∈ pos ↔ 0 < surplus i)
+     (low : (∑ i ∈ pos, m i) ≤ 1 / 16 → ∀ i, 0 ≤ surplus i → label i = 1)
+     (high : 1 / 16 < ∑ i ∈ pos, m i → ∃ (band : Finset V) (pivot : ℚ),
+-      1 / 32 ≤ ∑ i ∈ band, m i ∧
++      15 / 256 ≤ ∑ i ∈ band, m i ∧
+       (∀ i ∈ band, pivot ≤ surplus i ∧ 0 < surplus i) ∧
+       (∀ i, pivot ≤ surplus i → label i = 1)) :
+-    (∑ i ∈ pos, m i) / 2 ≤
+-      ∑ x : Fin 64 → V, drawWeight (fun i => m i / ∑ j, m j) x *
++    3 * (∑ i ∈ pos, m i) / 128 ≤
++      ∑ x : Fin 12 → V, drawWeight (fun i => m i / ∑ j, m j) x *
+         ∑ i, A.weight x i * label i := by
+   let p (i : V) := m i / ∑ j, m j
+-  let gain (x : Fin 64 → V) := ∑ i, A.weight x i * label i
++  let gain (x : Fin 12 → V) := ∑ i, A.weight x i * label i
+   have ⟨hp₀, hp⟩ := active_distribution hm hm₀
+   have hraw : ∑ i ∈ pos, m i ≤ 1 :=
+     (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ pos)
+@@ -213,19 +213,19 @@
+     have uniform : ∀ x, 0 ≤ gain x := fun x =>
+       gain_nonneg_of_correct_maxima surplus label (A.weight x) (A.nonneg x)
+         (A.beats_outside x) (fun i _ hs => hl i hs)
+-    have wins : ∀ x : Fin 64 → V, (∃ j, x j ∈ pos) → 1 ≤ gain x := by
++    have wins : ∀ x : Fin 12 → V, (∃ j, x j ∈ pos) → 1 ≤ gain x := by
+       rintro x ⟨j, hj⟩
+       have hpos' := (hpos (x j)).mp hj
+       exact (gain_eq_one_of_pivot_hit x surplus label (A.weight x) (A.outside x) 0
+         (A.nonneg x) (A.outside_nonneg x) (A.total x) (A.outside_max x)
+         (A.inside_max x) (fun i _ h => hl i h) ⟨j, hpos'.le, hpos'⟩).ge
+-    have bound := low_surplus_expected_gain 63 p hp₀ hp pos gain wins uniform
+-    have half : (∑ i ∈ pos, m i) / 2 ≤ ∑ i ∈ pos, m i := by
++    have bound := low_surplus_expected_gain 11 p hp₀ hp pos gain wins uniform
++    have half : 3 * (∑ i ∈ pos, m i) / 128 ≤ ∑ i ∈ pos, m i := by
+       have hn := Finset.sum_nonneg (s := pos) (fun i _ => hm i)
+       linarith
+     exact (half.trans (active_subset_mass hm hm₀ hm₁ pos)).trans bound
+   · obtain ⟨band, pivot, hband, hhit, hlabel⟩ := high (lt_of_not_ge hlo)
+-    have wins : ∀ x : Fin 64 → V, (∃ j, x j ∈ band) → 1 ≤ gain x := by
++    have wins : ∀ x : Fin 12 → V, (∃ j, x j ∈ band) → 1 ≤ gain x := by
+       rintro x ⟨j, hj⟩
+       exact (gain_eq_one_of_pivot_hit x surplus label (A.weight x) (A.outside x) pivot
+         (A.nonneg x) (A.outside_nonneg x) (A.total x) (A.outside_max x)
+@@ -236,8 +236,8 @@
+       linarith [A.total x, A.outside_nonneg x]
+     have bound := high_surplus_expected_gain p hp₀ hp band
+       (hband.trans (active_subset_mass hm hm₀ hm₁ band)) gain wins uniform
+-    change (∑ i ∈ pos, m i) / 2 ≤ ∑ x, drawWeight p x * gain x
+-    exact (by linarith : (∑ i ∈ pos, m i) / 2 ≤ 1 / 2).trans bound
++    change 3 * (∑ i ∈ pos, m i) / 128 ≤ ∑ x, drawWeight p x * gain x
++    exact (by linarith : 3 * (∑ i ∈ pos, m i) / 128 ≤ 3 / 128).trans bound
+ 
+ end Charging
+ end PriceGame
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingSamplingBand.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingSamplingBand.lean
+@@ -11,31 +11,31 @@
+ 
+ /-- For a high-surplus probe, choose the pivot distribution before checking any successor.
+ Every pivot of positive probability is admissible. Success at any such pivot makes the
+-common upper band correctly labelled and forces the expected gain to be at least 1/2. -/
++common upper band correctly labelled and forces the expected gain to be at least 3/128. -/
+ theorem high_probe_pivots {V : Type*} [Fintype V] [DecidableEq V]
+-    (m surplus label : V → ℚ) (A : ProbeAllocation 64 surplus) (hm : ∀ i, 0 ≤ m i)
++    (m surplus label : V → ℚ) (A : ProbeAllocation 12 surplus) (hm : ∀ i, 0 ≤ m i)
+     (hm₀ : 0 < ∑ i, m i) (hm₁ : ∑ i, m i ≤ 1) (hsign : ∀ i, -1 ≤ label i)
+     (large : 1 / 16 < ∑ i ∈ Finset.univ.filter (fun i => 0 < surplus i), m i)
+     (succeeds : V → Prop)
+     (feedback : ∀ v, succeeds v → ∀ i, surplus v ≤ surplus i → label i = 1) :
+     ∃ p : V → ℚ, (∑ i, p i) = 1 ∧
+-      (∀ i, 0 ≤ p i ∧ p i ≤ 2 * m i / (1 / 16)) ∧
++      (∀ i, 0 ≤ p i ∧ p i ≤ 16 * m i / (1 / 16)) ∧
+       (∀ i, 0 < p i → 0 < surplus i ∧
+         (∑ j ∈ Finset.univ.filter (fun j => surplus i < surplus j), m j) < 1 / 16) ∧
+       ((∃ i, 0 < p i ∧ succeeds i) →
+-        1 / 2 ≤ ∑ x : Fin 64 → V, drawWeight (fun i => m i / ∑ j, m j) x *
++        3 / 128 ≤ ∑ x : Fin 12 → V, drawWeight (fun i => m i / ∑ j, m j) x *
+           ∑ i, A.weight x i * label i) := by
+   obtain ⟨p, band, hp, hcap, hmass, hpos, habove⟩ :=
+     positive_surplus_pivots m surplus hm (by norm_num : (0 : ℚ) < 1 / 16) large.le
+   refine ⟨p, hp, hcap, fun i hi => ⟨(habove i hi).1, (habove i hi).2.1⟩, ?_⟩
+   rintro ⟨v, hv, hwin⟩
+   let prob (i : V) := m i / ∑ j, m j
+-  let gain (x : Fin 64 → V) := ∑ i, A.weight x i * label i
++  let gain (x : Fin 12 → V) := ∑ i, A.weight x i * label i
+   have ⟨hprob₀, hprob⟩ := active_distribution hm hm₀
+-  have hband : 1 / 32 ≤ ∑ i ∈ band, prob i := by
+-    have hraw : 1 / 32 ≤ ∑ i ∈ band, m i := by linarith
++  have hband : 15 / 256 ≤ ∑ i ∈ band, prob i := by
++    have hraw : 15 / 256 ≤ ∑ i ∈ band, m i := by linarith
+     exact hraw.trans (active_subset_mass hm hm₀ hm₁ band)
+-  have wins : ∀ x : Fin 64 → V, (∃ j, x j ∈ band) → 1 ≤ gain x := by
++  have wins : ∀ x : Fin 12 → V, (∃ j, x j ∈ band) → 1 ≤ gain x := by
+     rintro x ⟨j, hj⟩
+     exact (gain_eq_one_of_pivot_hit x surplus label (A.weight x) (A.outside x) (surplus v)
+       (A.nonneg x) (A.outside_nonneg x) (A.total x) (A.outside_max x) (A.inside_max x)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingSkeleton.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingSkeleton.lean
+@@ -56,14 +56,14 @@
+ /-- Convert a relative tuple/pivot record into the public absolute skeleton
+ at that depth for the fixed hidden sign. -/
+ def absoluteSkeleton {N level levels : ℕ} (h : Bool) (current : Pivot N level)
+-    (bound : level + levels ≤ depth N) (a : SelectedSkeleton (Vertex N level) 64 levels) : Skeleton N :=
++    (bound : level + levels ≤ depth N) (a : SelectedSkeleton (Vertex N level) 12 levels) : Skeleton N :=
+   ⟨⟨destination a.1.val level, by simp only [destination_eq]; have := a.1.isLt; omega⟩,
+     h, (fun j => absoluteVertex a.1.val level (a.2.1 j)), absolutePivot a.1.val current a.2.2⟩
+ 
+ /-- Select once by global skeleton and use that identical identifier throughout
+ all child calls and pivot changes. -/
+ def absoluteSelection {N level levels : ℕ} {E : Type*} (h : Bool) (current : Pivot N level)
+-    (bound : level + levels ≤ depth N) (select : Skeleton N → E) (a : SelectedSkeleton (Vertex N level) 64 levels) : E :=
++    (bound : level + levels ≤ depth N) (select : Skeleton N → E) (a : SelectedSkeleton (Vertex N level) 12 levels) : E :=
+   select (absoluteSkeleton h current bound a)
+ 
+ /-- Selected expert identifiers agree for every child tuple and descriptor,
+@@ -87,10 +87,10 @@
+ /-- A current-level tuple is looked up at its original vertex coordinates and
+ at the actual current pivot, without dummy path data. -/
+ def localSkeleton {N level : ℕ} (h : Bool) (current : Pivot N level) (lt : level < depth N)
+-    (x : Fin 64 → Vertex N level) : Skeleton N := ⟨⟨level,lt⟩,h,x,current⟩
++    (x : Fin 12 → Vertex N level) : Skeleton N := ⟨⟨level,lt⟩,h,x,current⟩
+ 
+ theorem absoluteSkeleton_local {N level levels : ℕ} (h : Bool) (current : Pivot N level)
+-    (bound : level + (levels+1) ≤ depth N) (x : Fin 64 → Descendant (Vertex N level) 0) :
++    (bound : level + (levels+1) ≤ depth N) (x : Fin 12 → Descendant (Vertex N level) 0) :
+     absoluteSkeleton h current bound ⟨0,x,none⟩ = localSkeleton h current (by omega) (fun j => (x j).1) := by
+   cases current <;> rfl
+ 
+@@ -113,11 +113,11 @@
+ /-- Weight on a root skeleton is independent both of the trial and the selected
+ expert identifier. -/
+ def rootSkeletonWeight {N R : ℕ} {anchor : Fin N} (h : Hidden N R anchor)
+-    (a : SelectedSkeleton (Vertex N 0) 64 (depth N)) : ℚ :=
+-  expertWeight (maskedMass h.active (weight N 0 h.positive)) 64 a.1.val a.2.1 a.2.2
++    (a : SelectedSkeleton (Vertex N 0) 12 (depth N)) : ℚ :=
++  expertWeight (maskedMass h.active (weight N 0 h.positive)) 12 a.1.val a.2.1 a.2.2
+ 
+ theorem rootSkeletonWeight_nonneg {N R : ℕ} {anchor : Fin N} (h : Hidden N R anchor)
+-    (a : SelectedSkeleton (Vertex N 0) 64 (depth N)) : 0 ≤ rootSkeletonWeight h a :=
++    (a : SelectedSkeleton (Vertex N 0) 12 (depth N)) : 0 ≤ rootSkeletonWeight h a :=
+   expertWeight_nonneg _ (maskedMass_nonneg h.active _ (weight_nonneg N 0 h.positive)) _ _ _ _
+ 
+ theorem rootWeight_eq_skeleton_charge {N R : ℕ} {anchor : Fin N} {E : Type*} [Fintype E] [DecidableEq E]
+@@ -151,7 +151,7 @@
+ /-- Lift an identifier-indexed score family to the relative expert indices. -/
+ def stateScores {N R l L : ℕ} {anchor : Fin N} {E : Type*}
+     (h : Hidden N R anchor) (s : States.FiniteState N l) (bound : l+L ≤ depth N)
+-    (sel : Skeleton N → E) (v : E → ℚ) : ScoreFamily (Vertex N l) 64 L :=
++    (sel : Skeleton N → E) (v : E → ℚ) : ScoreFamily (Vertex N l) 12 L :=
+   fun k x ρ => v (absoluteSelection h.positive s.pivot bound sel ⟨k,x,ρ⟩)
+ 
+ theorem stateWeight_scores {N R l L : ℕ} {anchor : Fin N} {E : Type*} [DecidableEq E] [Fintype E]
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingState.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingState.lean
+@@ -14,8 +14,9 @@
+ def callBaseline {k : ℕ} {I : Type*} (probe : Calls k → I → ℚ) : Sum (Calls k) (Calls k) → I → ℚ :=
+   Sum.elim probe (fun _ i => oddMedian fun b => probe b i)
+ 
+-/-- The exact source threshold from `d₀=64` and `δ=1/16`. -/
+-def chargeSigma : ℚ := (1/16 : ℚ) / (32*(8/(1/16 : ℚ)^65))
++/-- The charging threshold `δ/(256·C₀)` for skeleton size `d₀=12` and `δ=1/16`, where
++`C₀ = 64/δ^(d₀+1) = 2·16^d₀·512` is the one-step transfer constant. -/
++def chargeSigma : ℚ := (1/16 : ℚ) / (256*(64/(1/16 : ℚ)^13))
+ 
+ /-- Section 6.2 at a nonleaf. The induction hypothesis is required only for
+ actual possible successors whose shared child prices fail. The indicated local
+@@ -29,14 +30,14 @@
+     (childPrices : Sum (Calls k) (Calls k) → Vertex N (l+1) → ℚ)
+     (labels : Calls k → Vertex N l → Bool)
+     (reads : ∀ b, Computation.Reaches h (feedbackAll path (probe b) (childPrices (.inl b))) (labels b))
+-    (alloc : ∀ b, ProbeAllocation 64 (fun i : s.active => s.surplus h history (probe b) i))
++    (alloc : ∀ b, ProbeAllocation 12 (fun i : s.active => s.surplus h history (probe b) i))
+     (parentScore : E → ℚ) (childScore : Sum (Calls k) (Calls k) → E → ℚ)
+     (hchildNonneg : ∀ b e, 0 ≤ childScore b e)
+-    (localScore : ∀ x : Fin 64 → s.active,
++    (localScore : ∀ x : Fin 12 → s.active,
+       parentScore (sel (localSkeleton h.positive s.pivot (by omega : l < depth N) (fun j => x j))) =
+         (roundCharge chargeSigma (weighted (uniform k) (fun b => probeGain (alloc b)
+           (fun i => if labels b i = h.positive then 1 else -1) x)) : ℚ))
+-    (deepScore : ∀ a : DeeperSkeleton (Vertex N l) 64 fuel,
++    (deepScore : ∀ a : DeeperSkeleton (Vertex N l) 12 fuel,
+       let id := sel (absoluteSkeleton h.positive s.pivot bound ⟨a.1.succ,a.2.1,a.2.2⟩)
+       parentScore id = (roundCharge chargeSigma
+         (weighted (childWeights (uniform k)) (fun b => childScore b id)) : ℚ))
+@@ -55,20 +56,20 @@
+   let y := callBaseline probe
+   let q := fun b => s.surplus h history (y b)
+   let c := fun b => stateScores h s bound sel (childScore b)
+-  let w := deeperWeight (arity := 64) (levels := fuel) (s.ambientMass h)
+-  let wc := fun b (o : Option s.active) => childDeeperWeight (arity := 64) (levels := fuel)
++  let w := deeperWeight (arity := 12) (levels := fuel) (s.ambientMass h)
++  let wc := fun b (o : Option s.active) => childDeeperWeight (arity := 12) (levels := fuel)
+     ((s.child h history (y b) (o.map Subtype.val)).ambientMass h) (o.map Subtype.val)
+   have hm (i) : 0 ≤ m i := weight_nonneg N l h.positive i
+   have hm0 : 0 < ∑ i, activeMass i := (s.sum_on_active h).trans_gt p.mass_pos
+   have hm1 : ∑ i, activeMass i ≤ 1 := (s.sum_on_active h).trans_le p.mass_le
+   have hmambient : ∑ i, s.ambientMass h i ≤ 1 := (sum_maskedMass s.active m).trans_le p.mass_le
+   have hwm (i) : 0 ≤ s.ambientMass h i := maskedMass_nonneg s.active m hm i
+-  have hresult := trial_charge_of_child_states (F := DeeperSkeleton (Vertex N l) 64 fuel) h.positive activeMass
++  have hresult := trial_charge_of_child_states (F := DeeperSkeleton (Vertex N l) 12 fuel) h.positive activeMass
+     (fun i : s.active => s.priceThreshold h history i) (fun b i => probe b i)
+     (fun b i => parentPrices (y (.inr b)) (childPrices (.inr b)) i)
+     (fun b i => q b i) (fun b i => if labels b i = h.positive then 1 else -1) alloc
+     (fun b => s.testPass h history (y b) (childPrices b)) w wc (fun b => deeperScores (c b))
+-    (fun i => hm i) hm1 hm0 (deeperWeight_nonneg _ hwm) (sum_deeperWeight_le_one _ hwm hmambient 64 fuel)
++    (fun i => hm i) hm1 hm0 (deeperWeight_nonneg _ hwm) (sum_deeperWeight_le_one _ hwm hmambient 12 fuel)
+     (fun b e => hchildNonneg b _) (fun b i => by split <;> norm_num)
+     (fun b => s.positiveMass_eq_violatedMass h history (probe b))
+     (fun b => s.positiveMass_eq_violatedMass h history (y (.inr b)))
+@@ -83,8 +84,8 @@
+     apply congrArg₂ (· + ·)
+     · apply sum_congr rfl; intro x _
+       have heq := absoluteSkeleton_local (levels := fuel) h.positive s.pivot bound
+-        (localTuple (fun j : Fin 64 => (x j : Vertex N l)))
+-      exact congrArg (fun z : ℚ => (∑ i, activeMass i)^64/4 * tupleDistribution activeMass x * z)
++        (localTuple (fun j : Fin 12 => (x j : Vertex N l)))
++      exact congrArg (fun z : ℚ => (∑ i, activeMass i)^12/4 * tupleDistribution activeMass x * z)
+         ((localScore x).symm.trans (congrArg (fun a => parentScore (sel a)) heq.symm))
+     · apply sum_congr rfl; intro a _
+       exact congrArg (fun z : ℚ => w a * z) (deepScore a).symm
+@@ -93,7 +94,7 @@
+       (fun o => s.strictSet h history (y b) (o.map Subtype.val)) (fun o => s.strictSet_subset ..)
+       μ hμ hμsum hcap e
+     simp only [wc, FiniteState.child_ambientMass]
+-    rw [show (8 : ℚ)/(1/16 : ℚ)^65 = 8*16^(64+1) by norm_num]
++    rw [show (64 : ℚ)/(1/16 : ℚ)^13 = 64*16^(12+1) by norm_num]
+     exact hcmp
+   · intro b o hadm hfail
+     obtain ⟨pnext,hn⟩ := p.failed_child (by omega : l < depth N) (y b) (childPrices b) o hadm hfail
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingTransfer.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingTransfer.lean
+@@ -142,9 +142,9 @@
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (w : J → V × Bool → ℚ)
+     (hw : ∀ t i, w t i ≤ 8 * m i.1)
+     (newPivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 32 * m i)
++    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 256 * m i)
+     (ρ : PivotSite V) :
+-    ∑ t, p t * childPivot (w t) (newPivot t) ρ ≤ 64 * parentPivot m ρ := by
++    ∑ t, p t * childPivot (w t) (newPivot t) ρ ≤ 512 * parentPivot m ρ := by
+   classical
+   cases ρ with
+   | otherPast => simp [parentPivot, childPivot]
+@@ -163,7 +163,7 @@
+       _ ≤ _ := by simp only [parentPivot]; linarith [hnew i]
+   | later r i =>
+     have hv : ∀ t, childPivot (w t) (newPivot t) (.later r i) ≤
+-        64 * parentPivot m (.later r i) := by
++        512 * parentPivot m (.later r i) := by
+       intro t
+       simp only [childPivot, parentPivot]
+       have h1 := spread_le_sixteen r (hw t i)
+@@ -174,24 +174,24 @@
+       rw [pow_succ (1 / 2 : ℚ) (r+2)]
+       linarith only [h2, h3]
+     calc
+-      _ ≤ ∑ t, p t * (64 * parentPivot m (.later r i)) := by
++      _ ≤ ∑ t, p t * (512 * parentPivot m (.later r i)) := by
+         exact Finset.sum_le_sum (fun t _ => mul_le_mul_of_nonneg_left (hv t) (hp t))
+       _ = _ := by rw [← Finset.sum_mul, hprob, one_mul]
+ 
+ /-- One-step transfer, including a random pivot or a single inherited pivot.
+ The child weights may depend on the sampled transition. Each destination
+ tuple is specified by its ancestor at the child level; its later signs do
+-not affect its mass. The bound is the paper's C₀ at δ = 1/16. -/
++not affect its mass. The bound is the constant C₀ at δ = 1/16 for pivots drawn from the last sixteenth of the band. -/
+ theorem one_step_transfer {V J : Type*} [DecidableEq V] [Fintype J]
+     (p : J → ℚ) (hp : ∀ t, 0 ≤ p t) (hprob : ∑ t, p t = 1)
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (w : J → V × Bool → ℚ)
+     (hw₀ : ∀ t i, 0 ≤ w t i) (hw : ∀ t i, w t i ≤ 8 * m i.1)
+     (newPivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 32 * m i)
++    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 256 * m i)
+     (arity r : ℕ) (x : Fin arity → V × Bool) (ρ : PivotSite V) :
+     ∑ t, p t * ((1 / 2 : ℚ) ^ (r + 1) *
+         slots arity (fun i => spread r (w t i)) x * childPivot (w t) (newPivot t) ρ) ≤
+-      8 * 16 ^ (arity + 1) * ((1 / 2 : ℚ) ^ (r + 2) *
++      64 * 16 ^ (arity + 1) * ((1 / 2 : ℚ) ^ (r + 2) *
+         slots arity (fun i : V × Bool => spread (r + 1) (m i.1)) x * parentPivot m ρ) := by
+   classical
+   let a := slots arity (fun i : V × Bool => spread (r + 1) (m i.1)) x
+@@ -218,7 +218,7 @@
+         _ = _ := by ring
+     _ = D * (16 ^ arity * a) * (∑ t, p t * childPivot (w t) (newPivot t) ρ) := by
+       rw [Finset.mul_sum]
+-    _ ≤ D * (16 ^ arity * a) * (64 * parentPivot m ρ) :=
++    _ ≤ D * (16 ^ arity * a) * (512 * parentPivot m ρ) :=
+       mul_le_mul_of_nonneg_left hP (mul_nonneg hD (mul_nonneg (by positivity) ha))
+     _ = _ := by simp only [a, D, pow_succ]; ring
+ 
+@@ -276,12 +276,12 @@
+     (p : J → ℚ) (hp : ∀ t, 0 ≤ p t) (hprob : ∑ t, p t = 1)
+     (h : Bool) (S : Finset V) (U : J → Finset V) (hU : ∀ t, U t ⊆ S)
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (newPivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 32 * maskedMass S m i)
++    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 256 * maskedMass S m i)
+     (arity r : ℕ) (x : Fin arity → V × Bool) (ρ : PivotSite V) :
+     let w := fun t => transitionMass h S (U t) m
+     let a := maskedMass S m
+     ∑ t, p t * ((1 / 2 : ℚ) ^ (r + 1) * slots arity (fun i => spread r (w t i)) x *
+-        childPivot (w t) (newPivot t) ρ) ≤ 8 * 16 ^ (arity + 1) *
++        childPivot (w t) (newPivot t) ρ) ≤ 64 * 16 ^ (arity + 1) *
+       ((1 / 2 : ℚ) ^ (r + 2) * slots arity (fun i : V × Bool => spread (r + 1) (a i.1)) x *
+         parentPivot a ρ) :=
+   one_step_transfer p hp hprob (maskedMass S m) (maskedMass_nonneg _ _ hm)
+@@ -361,10 +361,10 @@
+     (p : J → ℚ) (hp : ∀ t, 0 ≤ p t) (hprob : ∑ t, p t = 1)
+     (h : Bool) (S : Finset V) (U : J → Finset V) (hU : ∀ t, U t ⊆ S)
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (newPivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 32 * maskedMass S m i)
++    (hnew : ∀ i, (∑ t, if newPivot t = some i then p t else 0) ≤ 256 * maskedMass S m i)
+     {arity r : ℕ} (x : Fin arity → Descendant V (r+1)) (ρ : PivotChoice V (r+1)) :
+     ∑ t, p t * reindexedWeight (transitionMass h S (U t) m) (newPivot t) x ρ ≤
+-      8 * 16 ^ (arity + 1) * expertWeight (maskedMass S m) arity (r+1) x ρ := by
++      64 * 16 ^ (arity + 1) * expertWeight (maskedMass S m) arity (r+1) x ρ := by
+   simp_rw [reindexedWeight_eq]
+   have hv := transition_expertWeight_le p hp hprob h S U hU m hm newPivot hnew arity r
+     (fun c => (splitDescendant (x c)).1) (pivotSite ρ)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingTransferScores.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingTransferScores.lean
+@@ -86,14 +86,14 @@
+     (p : J → ℚ) (hp : ∀ t, 0 ≤ p t) (hprob : ∑ t, p t = 1)
+     (h : Bool) (S : Finset V) (U : J → Finset V) (hU : ∀ t, U t ⊆ S)
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (pivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if pivot t = some i then p t else 0) ≤ 32 * maskedMass S m i)
++    (hnew : ∀ i, (∑ t, if pivot t = some i then p t else 0) ≤ 256 * maskedMass S m i)
+     {arity levels : ℕ} (s : ScoreFamily V arity (levels+1))
+     (hs : ∀ k x ρ, 0 ≤ s k x ρ) :
+     ∑ t, p t * scoreMass (transitionMass h S (U t) m) (childScores (pivot t) s) ≤
+-      8 * 16 ^ (arity+1) * deeperScoreMass (maskedMass S m) s := by
++      64 * 16 ^ (arity+1) * deeperScoreMass (maskedMass S m) s := by
+   classical
+   let w := fun t => transitionMass h S (U t) m
+-  let c : ℚ := 8 * 16 ^ (arity+1)
++  let c : ℚ := 64 * 16 ^ (arity+1)
+   simp_rw [← sum_reindexedWeight_all]
+   calc
+     _ = ∑ k : Fin levels, ∑ x, ∑ ρ,
+@@ -122,12 +122,12 @@
+     (p : J → ℚ) (hp : ∀ t, 0 ≤ p t) (hprob : ∑ t, p t = 1)
+     (h : Bool) (S : Finset V) (U : J → Finset V) (hU : ∀ t, U t ⊆ S)
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (pivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if pivot t = some i then p t else 0) ≤ 32 * maskedMass S m i)
++    (hnew : ∀ i, (∑ t, if pivot t = some i then p t else 0) ≤ 256 * maskedMass S m i)
+     {arity levels : ℕ} (s : ScoreFamily V arity (levels+1))
+     (hs : ∀ k x ρ, 0 ≤ s k x ρ)
+     (hfail : ∀ t, 0 < p t → 1 ≤ scoreMass (transitionMass h S (U t) m) (childScores (pivot t) s)) :
+-    1 / (8 * 16 ^ (arity + 1)) ≤ deeperScoreMass (maskedMass S m) s := by
+-  apply (div_le_iff₀ (by positivity : (0:ℚ) < 8 * 16 ^ (arity+1))).mpr
++    1 / (64 * 16 ^ (arity + 1)) ≤ deeperScoreMass (maskedMass S m) s := by
++  apply (div_le_iff₀ (by positivity : (0:ℚ) < 64 * 16 ^ (arity+1))).mpr
+   rw [mul_comm]
+   apply le_trans _ (mixed_childScoreMass_le p hp hprob h S U hU m hm pivot hnew s hs)
+   rw [← hprob]
+@@ -197,10 +197,10 @@
+     [DecidableEq E] (p : J → ℚ) (hp : ∀ t, 0 ≤ p t) (hprob : ∑ t, p t = 1)
+     (h : Bool) (S : Finset V) (U : J → Finset V) (hU : ∀ t, U t ⊆ S)
+     (m : V → ℚ) (hm : ∀ i, 0 ≤ m i) (pivot : J → Option V)
+-    (hnew : ∀ i, (∑ t, if pivot t = some i then p t else 0) ≤ 32 * maskedMass S m i)
++    (hnew : ∀ i, (∑ t, if pivot t = some i then p t else 0) ≤ 256 * maskedMass S m i)
+     {arity levels : ℕ} (select : SelectedSkeleton V arity (levels+1) → E) (e : E) :
+     ∑ t, p t * selectedWeight (transitionMass h S (U t) m) (childSelection (pivot t) select) e ≤
+-      8 * 16 ^ (arity+1) * selectedWeight (maskedMass S m) select e := by
++      64 * 16 ^ (arity+1) * selectedWeight (maskedMass S m) select e := by
+   let s : ScoreFamily V arity (levels+1) := fun k x ρ => if select ⟨k,x,ρ⟩ = e then 1 else 0
+   have hs (k) (x) (ρ) : 0 ≤ s k x ρ := by unfold s; split <;> norm_num
+   calc
+@@ -208,9 +208,9 @@
+       apply Finset.sum_congr rfl; intro t _
+       rw [selectedWeight_occupancy]
+       rfl
+-    _ ≤ 8 * 16 ^ (arity+1) * deeperScoreMass (maskedMass S m) s :=
++    _ ≤ 64 * 16 ^ (arity+1) * deeperScoreMass (maskedMass S m) s :=
+       mixed_childScoreMass_le p hp hprob h S U hU m hm pivot hnew s hs
+-    _ ≤ 8 * 16 ^ (arity+1) * scoreMass (maskedMass S m) s :=
++    _ ≤ 64 * 16 ^ (arity+1) * scoreMass (maskedMass S m) s :=
+       mul_le_mul_of_nonneg_left (deeperScoreMass_le _ (maskedMass_nonneg S m hm) s hs) (by positivity)
+     _ = _ := by rw [selectedWeight_occupancy]
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ChargingTrial.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ChargingTrial.lean
+@@ -101,12 +101,12 @@
+     (hret : ∃ i, misses h (t i) (oddMedian fun b => final b i) = true)
+     (hfinal : violatedMass mass h t (fun i => oddMedian fun b => probe b i) ≤ δ →
+       ∀ b, ff b = false → ∀ i, misses h (t i) (final b i) = false)
+-    (hpass : ∀ b, pf b = false → violatedMass mass h t (probe b)/2 ≤ weighted q (g b))
++    (hpass : ∀ b, pf b = false → 3 * violatedMass mass h t (probe b)/128 ≤ weighted q (g b))
+     (hbad : ∀ b, pf b = true → -1 ≤ weighted q (g b))
+     (hs : ∀ b e, 0 ≤ s b e)
+-    (hle : ∀ b, Sum.elim pf ff b = true → ∀ e, wc b e ≤ (8/δ^(d+1)) * w e)
++    (hle : ∀ b, Sum.elim pf ff b = true → ∀ e, wc b e ≤ (64/δ^(d+1)) * w e)
+     (hchild : ∀ b, Sum.elim pf ff b = true → 1 ≤ weighted (wc b) (s b)) :
+-    let σ := δ / (32 * (8 / δ^(d+1)))
++    let σ := δ / (256 * (64 / δ^(d+1)))
+     1 ≤ weighted (fun e => (∑ i, mass i)^d/4 * q e)
+         (fun e => (roundCharge σ (weighted (uniform k) (fun b => g b e)) : ℚ)) +
+       weighted w (fun e => (roundCharge σ (weighted (childWeights (uniform k)) (fun b => s b e)) : ℚ)) := by
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Complexity.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Complexity.lean
+@@ -13,7 +13,7 @@
+ 
+ open States.Mass (depth)
+ 
+-def probes : ℕ := 2 ^ 557 + 1
++def probes : ℕ := 2 ^ 150 + 1
+ 
+ /-- Count every call, including the root and all leaf calls. -/
+ def nodeCount (b : ℕ) : ℕ → ℕ
+@@ -50,13 +50,13 @@
+   omega
+ 
+ theorem trial_nodes_le (n : ℕ) (hn : 0 < n) :
+-    nodeCount (2 * probes) (depth n) ≤ (2 * n) ^ 559 := by
++    nodeCount (2 * probes) (depth n) ≤ (2 * n) ^ 152 := by
+   unfold probes
+-  have hb := branching_pow_le 557 (by omega)
+-  have he : (2:ℕ)^(557+2) = 2^559 :=
+-    congrArg (fun k : ℕ => 2^k) (show (557:ℕ)+2 = 559 by rfl)
++  have hb := branching_pow_le 150 (by omega)
++  have he : (2:ℕ)^(150+2) = 2^152 :=
++    congrArg (fun k : ℕ => 2^k) (show (150:ℕ)+2 = 152 by rfl)
+   exact (nodeCount_le _ _).trans
+-    (const_pow_depth_le n _ 559 hn (hb.trans_eq he))
++    (const_pow_depth_le n _ 152 hn (hb.trans_eq he))
+ 
+ /-- Calls in an actual adaptive trial, including early leaves. -/
+ def calls {E : Type*} {r : ℕ} : Moment.Trial E r → ℕ
+@@ -84,14 +84,14 @@
+         _ = _ := by simp
+ 
+ theorem trial_calls_polynomial {E : Type*} (n : ℕ) (hn : 0 < n)
+-    (tr : Moment.Trial E probes) (hh : tr.height ≤ depth n) : calls tr ≤ (2*n)^559 :=
++    (tr : Moment.Trial E probes) (hh : tr.height ≤ depth n) : calls tr ≤ (2*n)^152 :=
+   (calls_le_nodeCount tr _ hh).trans (trial_nodes_le n hn)
+ 
+ /-- Every nonleaf makes `r` probes, querying at most the number of its coordinates
+ when computing feedback. Each such designated-label procedure uses one root query. -/
+ theorem trial_label_calls_le (n : ℕ) (hn : 0 < n) :
+     nodeCount (2 * probes) (depth n) * probes * (2*n^2) ≤
+-      (2*n)^559 * probes * (2*n^2) :=
++      (2*n)^152 * probes * (2*n^2) :=
+   Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (trial_nodes_le n hn))
+ 
+ /-- Bound for the largest baseline on the first `d` levels. -/
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignArrayBounds.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignArrayBounds.lean
+@@ -11,7 +11,7 @@
+ 
+ /-- All prepared allocation rows charge their denominators to this same physical local-weight
+ grid, including the incoming values after fixed sharing. -/
+-theorem actual_localGrid_bound {N : ℕ} (anchor : Fin N) (R T : ℕ) (hT : T ≤ (N+R.size+1)^260)
++theorem actual_localGrid_bound {N : ℕ} (anchor : Fin N) (R T : ℕ) (hT : T ≤ (N+R.size+1)^84)
+     (out : ℕ → RoundResult N) (t : ℕ) (ht : t ≤ T)
+     (obs : ∀ j < t, (out j).observations.length ≤ Pool.probeBudget N) :
+     populationDenominator R out t * etaQ.den^probes ≤ 2^(registerWeightPolynomial.eval (N+R.size+1)) := by
+@@ -37,7 +37,7 @@
+ /-- Inputs and physical prepared arrays at every reachable child/prefix of a run started
+ from the actual shared campaign weights. The shape parameters of the envelope are public. -/
+ theorem prefix_trial_array_bounds (env : Control.Wire.Envelope) {N : ℕ} (anchor : Fin N) (R T : ℕ)
+-    (hT : T ≤ (N+R.size+1)^260) (ed : depth N ≤ env.depth) (ev : 2*N^2 ≤ env.vertices)
++    (hT : T ≤ (N+R.size+1)^84) (ed : depth N ≤ env.depth) (ev : 2*N^2 ≤ env.vertices)
+     (ee : ((N+R.size+1)*(T+1))^Pool.catalogueExponent ≤ env.experts)
+     (ep : 2*trialPriceBits N (((N+R.size+1)*(T+1))^Pool.catalogueExponent) R Bits.commonDenominator
+       +4 ≤ env.width)
+@@ -70,7 +70,7 @@
+ 
+ /-- Every history-dependent run satisfies the prefix conditions for these arrays. -/
+ theorem actual_trial_array_bounds (env : Control.Wire.Envelope) {N : ℕ} (anchor : Fin N) (R T : ℕ)
+-    (hT : T ≤ (N+R.size+1)^260) (ed : depth N ≤ env.depth) (ev : 2*N^2 ≤ env.vertices)
++    (hT : T ≤ (N+R.size+1)^84) (ed : depth N ≤ env.depth) (ev : 2*N^2 ≤ env.vertices)
+     (ee : ((N+R.size+1)*(T+1))^Pool.catalogueExponent ≤ env.experts)
+     (ep : 2*trialPriceBits N (((N+R.size+1)*(T+1))^Pool.catalogueExponent) R Bits.commonDenominator
+       +4 ≤ env.width)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignData.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignData.lean
+@@ -21,7 +21,7 @@
+     s.testsAt ⟨level,prices,h⟩ = s.testsAt ⟨level,prices,g⟩ := by
+   by_cases hl : level = s.level
+   · subst level
+-    have outside (i : Fin 64) : s.outsideTest h prices i = s.outsideTest g prices i := by
++    have outside (i : Fin 12) : s.outsideTest h prices i = s.outsideTest g prices i := by
+       unfold Skeleton.outsideTest
+       cases hp : s.pivot with
+       | none => rfl
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignNative.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignNative.lean
+@@ -145,18 +145,18 @@
+ /-- The controller clock is a polynomial in the trial count and dimension and does
+ not inspect the adaptive computation or its unseen branches. -/
+ theorem controlClock_polynomial (T N : ℕ) (hN : 0 < N) :
+-    controlClock N T ≤ T * (5*(2*N)^559 + (2*(N+1))^561) + 1 := by
++    controlClock N T ≤ T * (5*(2*N)^152 + (2*(N+1))^154) + 1 := by
+   have hn := nodeTicks_le_nodeCount (2*Moment.probes) (States.Mass.depth N)
+-  have hcount : Complexity.nodeCount (2*Moment.probes) (States.Mass.depth N) ≤ (2*N)^559 :=
++  have hcount : Complexity.nodeCount (2*Moment.probes) (States.Mass.depth N) ≤ (2*N)^152 :=
+     Complexity.trial_nodes_le N hN
+   have hs := hn.trans (Nat.mul_le_mul_left 5 hcount)
+-  have hroot : Trial.nodeTicks (2*Moment.probes) (States.Mass.depth N) + 2 ≤ 5*(2*N)^559 := by omega
++  have hroot : Trial.nodeTicks (2*Moment.probes) (States.Mass.depth N) + 2 ≤ 5*(2*N)^152 := by omega
+   unfold controlClock
+   calc
+-    _ ≤ T*(5*(2*N)^559) + T*(2*(N+1))^561 + 1 :=
++    _ ≤ T*(5*(2*N)^152) + T*(2*(N+1))^154 + 1 :=
+       Nat.add_le_add_right (Nat.add_le_add (Nat.mul_le_mul_left T hroot)
+         (Nat.mul_le_mul_left T (TrialExecution.queryBound_polynomial N))) 1
+-    _ = _ := by rw [Nat.mul_add T (5*(2*N)^559) ((2*(N+1))^561)]
++    _ = _ := by rw [Nat.mul_add T (5*(2*N)^152) ((2*(N+1))^154)]
+ 
+ theorem emits_length_public {α : Type*} {p : Computation N α} {tr a} (e : Trial.Emits p tr a) :
+     tr.length ≤ p.height := by
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignWireGuard.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignWireGuard.lean
+@@ -17,7 +17,7 @@
+ attribute [local irreducible] Moment.probes runRound TrialExecution.runReference
+   TrialExecution.run TrialExecution.execute
+ 
+-private noncomputable def campaignWidthMarks {N : ℕ} (a : Fin N) (R T : ℕ) (hT : T ≤ (N+R.size+1)^260) :
++private noncomputable def campaignWidthMarks {N : ℕ} (a : Fin N) (R T : ℕ) (hT : T ≤ (N+R.size+1)^84) :
+     Driver.CampaignMarks R T a (fun pc => (combinedCode pc).length ≤ combinedPolynomial.eval (inputSize N R)) where
+   HistoryGood := HistoryGood a R T
+   initial := historyGood_start a R T
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignWirePolynomial.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlCampaignWirePolynomial.lean
+@@ -15,9 +15,9 @@
+ open Learning States.Mass OracleSpec
+ 
+ noncomputable def pricePolynomial : Polynomial ℕ :=
+-  Formula.price 260 Pool.catalogueExponent Bits.commonDenominator.log2
++  Formula.price 84 Pool.catalogueExponent Bits.commonDenominator.log2
+ 
+-noncomputable def queryPolynomial : Polynomial ℕ := Formula.query 260 561
++noncomputable def queryPolynomial : Polynomial ℕ := Formula.query 84 154
+ 
+ /-- Covers the echoed input, the retained replies, and the entire next price packet. -/
+ noncomputable def dialoguePolynomial : Polynomial ℕ := Formula.dialogue queryPolynomial pricePolynomial
+@@ -36,8 +36,8 @@
+     hn he hr hd
+   exact cap.trans_eq (Formula.price_eval time Pool.catalogueExponent Bits.commonDenominator.log2 x).symm
+ 
+-theorem campaignPriceBits_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^260) :
+-    campaignPriceBits N R T ≤ pricePolynomial.eval (N+R.size+1) := priceBits_at N R T 260 hT
++theorem campaignPriceBits_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^84) :
++    campaignPriceBits N R T ≤ pricePolynomial.eval (N+R.size+1) := priceBits_at N R T 84 hT
+ 
+ private theorem queryBound_at (N R T time branches : ℕ) (hT : T ≤ (N+R.size+1)^time)
+     (hq : TrialExecution.queryBound N Moment.probes (depth N) 0 ≤ (2*(N+1))^branches) :
+@@ -48,9 +48,9 @@
+   have h := Formula.query_growth branches hT hq hb
+   exact h.trans_eq (Formula.query_eval time branches x).symm
+ 
+-theorem campaignQueryBound_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^260) :
++theorem campaignQueryBound_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^84) :
+     T * TrialExecution.queryBound N Moment.probes (depth N) 0 ≤ queryPolynomial.eval (N+R.size+1) :=
+-  queryBound_at N R T 260 561 hT (TrialExecution.queryBound_polynomial N)
++  queryBound_at N R T 84 154 hT (TrialExecution.queryBound_polynomial N)
+ 
+ theorem padded_header_budget (i : PublicInput) :
+     (eiPad i).length ≤ 6*(i.goods+i.range.size+1)+4 := by
+@@ -63,7 +63,7 @@
+ /-- Both the physical word budget and the complete number of exchanges are bounded
+ by fixed polynomials, for every answer strategy and every prefix on the padded ABI. -/
+ theorem campaign_session_polynomial (trials : ℕ → ℕ → ℕ) (i : PublicInput)
+-    (hT : trials i.goods i.range ≤ (i.goods+i.range.size+1)^260)
++    (hT : trials i.goods i.range ≤ (i.goods+i.range.size+1)^84)
+     (reply : Transcript → Word → Bool) :
+     let x := i.goods+i.range.size+1
+     ∃ n ≤ queryPolynomial.eval x+1,
+@@ -93,7 +93,7 @@
+         (dialoguePolynomial.eval x) (.inl i) []
+         (wirePlay reply (campaignSolver Campaign.rounds i) []).1
+         (wirePlay reply (campaignSolver Campaign.rounds i) []).2 n := by
+-  have cap := input_cap i.goods i.range (Campaign.rounds i.goods i.range) 260 (Campaign.rounds_eq i.goods i.range)
++  have cap := input_cap i.goods i.range (Campaign.rounds i.goods i.range) 84 (Campaign.rounds_eq i.goods i.range)
+   simpa only [Campaign.inputSize] using campaign_session_polynomial Campaign.rounds i cap reply
+ 
+ end Wire
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlEncodingBounds.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlEncodingBounds.lean
+@@ -66,7 +66,7 @@
+   pairBound depth (pairBound (rowBound vertices width) (historyBound depth vertices width))
+ 
+ def expertBound (depth vertices coordinates rawWidth : ℕ) : ℕ :=
+-  pairBound depth (pairBound 1 (pairBound (listBound 64 vertices)
++  pairBound depth (pairBound 1 (pairBound (listBound 12 vertices)
+     (pairBound (1 + pairBound depth vertices) (rowBound coordinates rawWidth))))
+ 
+ def roundBound (vertices experts scoreWidth probes probeWidth priceWidth : ℕ) : ℕ :=
+@@ -109,7 +109,7 @@
+   have haddr {j : ℕ} (hj : j ≤ s.level) (i : Vertex N j) :
+       ((vertexEquivFin N j i).val).bits.length ≤ V :=
+     (nat_le_self _).trans ((vertexEquivFin N j i).isLt.le.trans (hV j hj))
+-  have ht : (listCode Nat.bits (packExpert e).tuple).length ≤ listBound 64 V := by
++  have ht : (listCode Nat.bits (packExpert e).tuple).length ≤ listBound 12 V := by
+     apply list_le
+     · simp [packExpert]
+     · intro i hi
+@@ -152,7 +152,7 @@
+     change 10 ≤ 28 + 2*(R+1).size
+     omega
+ 
+-/-- Real generated experts use only 64 vertex addresses and N encoded raw values. -/
++/-- Real generated experts use only 12 vertex addresses and N encoded raw values. -/
+ theorem batch_expert_length {N R : ℕ} (hN : 0 < N) {ps : List (Probe N)} {e : Expert N}
+     (he : e ∈ Pool.batch N R ps) :
+     (packedExpertCode (packExpert e)).length ≤
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlPrepareBudget.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlPrepareBudget.lean
+@@ -29,12 +29,12 @@
+   | succ n =>
+     let v := 2*(n+1)
+     have hv : 2 ≤ v := by dsimp [v]; omega
+-    have hcoef : 2*Moment.probes ≤ (2:ℕ)^559 := by
+-      simpa only [Moment.probes] using double_pow_succ_le 557
++    have hcoef : 2*Moment.probes ≤ (2:ℕ)^152 := by
++      simpa only [Moment.probes] using double_pow_succ_le 150
+     calc
+       scoreBudget (n+1) = (2*Moment.probes)*v^274 := rfl
+-      _ ≤ v^559*v^274 := Nat.mul_le_mul_right _ (hcoef.trans (Nat.pow_le_pow_left hv 559))
+-      _ = v^(559+274) := (pow_add v 559 274).symm
++      _ ≤ v^152*v^274 := Nat.mul_le_mul_right _ (hcoef.trans (Nat.pow_le_pow_left hv 152))
++      _ = v^(152+274) := (pow_add v 152 274).symm
+       _ ≤ v^1024 := Nat.pow_le_pow_right (by omega : 0 < v) (by decide)
+       _ = machineBudget (n+1) := rfl
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlReplayBound.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlReplayBound.lean
+@@ -23,12 +23,12 @@
+     (fuelWith a b c).eval x = x^a * (5 * (2*x)^b + (2*(x+1))^c) + 1 := by
+   simp only [fuelWith, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_one]
+ 
+-/-- A fixed degree-821 bound on source control transitions, in the encoded word length. -/
+-noncomputable def fuelPolynomial : Polynomial ℕ := fuelWith 260 559 561
++/-- A fixed degree-238 bound on source control transitions, in the encoded word length. -/
++noncomputable def fuelPolynomial : Polynomial ℕ := fuelWith 84 152 154
+ 
+ theorem fuelPolynomial_eval (x : ℕ) :
+-    fuelPolynomial.eval x = x^260 * (5 * (2*x)^559 + (2*(x+1))^561) + 1 :=
+-  fuelWith_eval 260 559 561 x
++    fuelPolynomial.eval x = x^84 * (5 * (2*x)^152 + (2*(x+1))^154) + 1 :=
++  fuelWith_eval 84 152 154 x
+ 
+ theorem inputSize_le_ecPad (t : Tape) :
+     Campaign.inputSize t.input.goods t.input.range ≤ (ecPad t).length := by
+@@ -54,8 +54,8 @@
+   have hn : t.input.goods ≤ x := by unfold Campaign.inputSize at hs; omega
+   have hn' : 0 < t.input.goods := Nat.zero_lt_of_lt t.input.anchor.isLt
+   refine (Driver.controlClock_polynomial _ _ hn').trans ?_
+-  let cost (T : ℕ) := T * (5*(2*t.input.goods)^559 + (2*(t.input.goods+1))^561) + 1
+-  exact (congrArg cost (Campaign.rounds_eq _ _)).le.trans (input_fuel_le hs hn 260 559 561)
++  let cost (T : ℕ) := T * (5*(2*t.input.goods)^152 + (2*(t.input.goods+1))^154) + 1
++  exact (congrArg cost (Campaign.rounds_eq _ _)).le.trans (input_fuel_le hs hn 84 152 154)
+ 
+ end Replay
+ end Native
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlSign.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlSign.lean
+@@ -24,7 +24,7 @@
+ the bit-machine comparator. -/
+ theorem campaignSolver_queryBound (i : PublicInput) :
+     (campaignSolver Campaign.rounds i).height ≤
+-      2^989 * (i.goods + (i.range+1).log2 + 1)^989 := by
++      2^284 * (i.goods + (i.range+1).log2 + 1)^284 := by
+   rw [← Computation.height_toTree, campaignSolver, Computation.toTree_ofTree]
+   exact Campaign.recursive_query_bound_machine i.range i.anchor
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlTrialCost.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlTrialCost.lean
+@@ -43,7 +43,7 @@
+     (solve : MarketSolver experts) (w : Weights ne) (hw : ∀ i, 0 ≤ w i) {tr out}
+     (e : Emits (run R experts solve w hw) tr out) :
+     nodeTicks (2*Complexity.probes) (depth N) + tr.length ≤
+-      5*(2*N)^559 + (2*(N+1))^561 := by
++      5*(2*N)^152 + (2*(N+1))^154 := by
+   have h1 := ticks_le_node_count (2*Complexity.probes) (depth N)
+   have h2 := Nat.mul_le_mul_left 5 (Complexity.trial_nodes_le N hN)
+   exact Nat.add_le_add (by omega) (e.length_le_height.trans (run_height_polynomial R experts solve w hw))
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlTrialEnvelope.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlTrialEnvelope.lean
+@@ -19,9 +19,9 @@
+   experts := expertCount N R T
+   width := (2*trialPriceBits N (expertCount N R T) R Learning.Bits.commonDenominator+4) + (2*(3+4*Campaign.registerWeightPolynomial.eval (N+R.size+1))+4)
+   score := (2*N)^274
+-  logSize := (2*(N+1))^560
++  logSize := (2*(N+1))^153
+ 
+-def totalTrialTicks (N : ℕ) : ℕ := 5*(2*N)^559+(2*(N+1))^561
++def totalTrialTicks (N : ℕ) : ℕ := 5*(2*N)^152+(2*(N+1))^154
+ 
+ private theorem prefix_log_cap (r k top cap : ℕ) (hk : k ≤ top) (hcap : (6*r+1)^top ≤ cap) :
+     probeLogBound r k ≤ cap :=
+@@ -31,7 +31,7 @@
+ 
+ theorem envelope_log_limit (N R T k : ℕ) (hk : k ≤ depth N) :
+     probeLogBound Moment.probes k ≤ (campaignEnvelope N R T).logSize :=
+-  prefix_log_cap Moment.probes k (depth N) ((2*(N+1))^560) hk (probeBranchPow_le N)
++  prefix_log_cap Moment.probes k (depth N) ((2*(N+1))^153) hk (probeBranchPow_le N)
+ 
+ end Wire
+ end Control
+--- a/OAI/Optimization/LinearProgramming/PriceGame/ControlTrialRoundWidth.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/ControlTrialRoundWidth.lean
+@@ -36,7 +36,7 @@
+   arrays := ⟨fits,registers⟩
+ 
+ private theorem history_root_marks {N : ℕ} (a : Fin N) (R T : ℕ)
+-    (hT : T ≤ (N+R.size+1)^260) (old : ℕ → RoundResult N) (t : ℕ) (ht : t ≤ T)
++    (hT : T ≤ (N+R.size+1)^84) (old : ℕ → RoundResult N) (t : ℕ) (ht : t ≤ T)
+     (sized : ∀ j < t, PublicRoundBounds (population R old j) (old j)) :
+     let p := population R old t
+     let Q := populationDenominator R old t
+@@ -82,7 +82,7 @@
+ 
+ /-- The real native round, started at any public prefix with its own observed population.
+ Its certified length is uniform on every internal program counter, including the final return. -/
+-theorem run_round_guarded_width {N : ℕ} (a : Fin N) (R T : ℕ) (hT : T ≤ (N+R.size+1)^260)
++theorem run_round_guarded_width {N : ℕ} (a : Fin N) (R T : ℕ) (hT : T ≤ (N+R.size+1)^84)
+     (old : ℕ → RoundResult N) (t : ℕ) (ht : t ≤ T)
+     (sized : ∀ j < t, PublicRoundBounds (population R old j) (old j)) (positive : ℕ)
+     {tr round} (actual : Emits (runRound R (Driver.commonMarkets N) (population R old t)) tr round) :
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Experts.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Experts.lean
+@@ -31,9 +31,9 @@
+ 
+ abbrev Pivot (N k : ℕ) := Option ((j : Fin k) × Vertex N j)
+ 
+-/-- Depth, sign, 64-tuple of vertices (with repetitions), and an ancestral pivot descriptor. -/
++/-- Depth, sign, 12-tuple of vertices (with repetitions), and an ancestral pivot descriptor. -/
+ abbrev Skeleton (N : ℕ) :=
+-  (k : Fin (depth N)) × Bool × ((Fin 64 → Vertex N k) × Pivot N k)
++  (k : Fin (depth N)) × Bool × ((Fin 12 → Vertex N k) × Pivot N k)
+ 
+ namespace Skeleton
+ 
+@@ -41,24 +41,29 @@
+ 
+ abbrev level (s : Skeleton N) : ℕ := s.1
+ abbrev positive (s : Skeleton N) : Bool := s.2.1
+-abbrev tuple (s : Skeleton N) : Fin 64 → Vertex N s.level := s.2.2.1
++abbrev tuple (s : Skeleton N) : Fin 12 → Vertex N s.level := s.2.2.1
+ abbrev pivot (s : Skeleton N) : Pivot N s.level := s.2.2.2
+ 
+-def origin (s : Skeleton N) (j : Fin 64) : Fin N := rootVertex N s.level (s.tuple j)
++def origin (s : Skeleton N) (j : Fin 12) : Fin N := rootVertex N s.level (s.tuple j)
+ 
+ /-- The only original cost coordinates that can affect this expert's comparisons. -/
+ def sources (s : Skeleton N) : Finset (Fin N) :=
+   (univ.image s.origin) ∪ s.pivot.toFinset.image (fun j => rootVertex N j.1 j.2)
+ 
+-theorem card_sources_le (s : Skeleton N) : s.sources.card ≤ 65 := by
+-  have hfirst : (univ.image s.origin).card ≤ 64 :=
+-    calc _ ≤ (univ : Finset (Fin 64)).card := card_image_le
+-         _ = 64 := by simp
++theorem card_sources_le (s : Skeleton N) : s.sources.card ≤ 13 := by
++  have hfirst : (univ.image s.origin).card ≤ 12 :=
++    calc _ ≤ (univ : Finset (Fin 12)).card := card_image_le
++         _ = 12 := by simp
+   have hsecond : (s.pivot.toFinset.image (fun j => rootVertex N j.1 j.2)).card ≤ 1 := by
+     apply card_image_le.trans
+     cases hp : s.pivot <;> simp
+   exact (card_union_le _ _).trans (by omega)
+ 
++/-- The machine layer dispatches on the 66 arities `0, …, 65` and uses the common
++denominator `lcm(1, …, 66)`; both are kept there as upper bounds. -/
++theorem card_sources_le_machine (s : Skeleton N) : s.sources.card ≤ 65 :=
++  s.card_sources_le.trans (by decide)
++
+ def signed (s : Skeleton N) (x : ℚ) : ℚ := if s.positive then x else -x
+ 
+ def shift (s : Skeleton N) (raw : Fin N → ℚ) (history : History N) : ℚ :=
+@@ -68,7 +73,7 @@
+ 
+ end Skeleton
+ 
+-/-- Values on unused coordinates are ignored, so an expert requires at most 65 raw entries. -/
++/-- Values on unused coordinates are ignored, so an expert requires at most 13 raw entries. -/
+ structure Expert (N : ℕ) where
+   skeleton : Skeleton N
+   raw : Fin N → ℚ
+@@ -80,14 +85,14 @@
+ 
+ /-- A repeated good in the tuple remains a single market option. -/
+ def accepts (e : Expert N) (k : ℕ) (i : Vertex N k) : Bool :=
+-  if h : k = e.skeleton.level then decide (∃ j : Fin 64, e.skeleton.tuple j = h ▸ i)
++  if h : k = e.skeleton.level then decide (∃ j : Fin 12, e.skeleton.tuple j = h ▸ i)
+   else false
+ 
+ def intercept (e : Expert N) (history : History N) {k : ℕ} (i : Vertex N k) : ℚ :=
+   e.raw (rootVertex N k i) - e.skeleton.shift e.raw history
+ 
+ def utility (e : Expert N) (history : History N) (y : Vertex N e.skeleton.level → ℚ)
+-    (j : Fin 64) : ℚ := e.intercept history (e.skeleton.tuple j) -
++    (j : Fin 12) : ℚ := e.intercept history (e.skeleton.tuple j) -
+   e.skeleton.signed (y (e.skeleton.tuple j))
+ 
+ end Expert
+@@ -114,10 +119,10 @@
+ namespace Skeleton
+ variable {N : ℕ} (s : Skeleton N)
+ 
+-def pairTest (y : Vertex N s.level → ℚ) (j j' : Fin 64) : Test N :=
++def pairTest (y : Vertex N s.level → ℚ) (j j' : Fin 12) : Test N :=
+   ⟨(s.origin j, some (s.origin j')), s.signed (y (s.tuple j) - y (s.tuple j'))⟩
+ 
+-def outsideTest (history : History N) (y : Vertex N s.level → ℚ) (j : Fin 64) : Test N :=
++def outsideTest (history : History N) (y : Vertex N s.level → ℚ) (j : Fin 12) : Test N :=
+   match s.pivot with
+   | none => ⟨(s.origin j, none), s.signed (y (s.tuple j))⟩
+   | some ⟨k, i⟩ =>
+@@ -127,19 +132,19 @@
+ def testsAt (probe : Probe N) : List (Test N) :=
+   if h : probe.level = s.level then
+     let y : Vertex N s.level → ℚ := h ▸ probe.prices
+-    (List.ofFn fun j : Fin 64 =>
+-      s.outsideTest probe.history y j :: List.ofFn fun j' : Fin 64 => s.pairTest y j j').flatten
++    (List.ofFn fun j : Fin 12 =>
++      s.outsideTest probe.history y j :: List.ofFn fun j' : Fin 12 => s.pairTest y j j').flatten
+   else []
+ 
+ theorem pairTest_difference (e : Expert N) (history : History N)
+-    (y : Vertex N e.skeleton.level → ℚ) (j j' : Fin 64) :
++    (y : Vertex N e.skeleton.level → ℚ) (j j' : Fin 12) :
+     let t := e.skeleton.pairTest y j j'
+     e.utility history y j - e.utility history y j' = featureValue e.raw t.feature - t.threshold := by
+   dsimp [Expert.utility, Expert.intercept, pairTest, featureValue, origin, signed]
+   split <;> ring
+ 
+ theorem outsideTest_difference (e : Expert N) (history : History N)
+-    (y : Vertex N e.skeleton.level → ℚ) (j : Fin 64) :
++    (y : Vertex N e.skeleton.level → ℚ) (j : Fin 12) :
+     let t := e.skeleton.outsideTest history y j
+     e.utility history y j = featureValue e.raw t.feature - t.threshold := by
+   dsimp only [Expert.utility, Expert.intercept, shift, outsideTest, featureValue, origin, signed]
+--- a/OAI/Optimization/LinearProgramming/PriceGame/FixedShareActualAllReplies.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/FixedShareActualAllReplies.lean
+@@ -41,7 +41,7 @@
+ /-- Query count of the full adaptive outer driver. Work performed inside market
+ clearings and on the generated catalogue is accounted for separately. -/
+ theorem strategy_height_explicit {N : ℕ} (R T : ℕ) (anchor : Fin N) (markets : AvailableMarkets N) :
+-    (strategy R T anchor markets).height ≤ T * (2*(N+1))^561 :=
++    (strategy R T anchor markets).height ≤ T * (2*(N+1))^154 :=
+   (strategy_height ..).trans (Nat.mul_le_mul_left T (TrialExecution.queryBound_polynomial N))
+ 
+ /-- The moment and log bounds used in sizing an outer update. Both concern public output data. -/
+--- a/OAI/Optimization/LinearProgramming/PriceGame/FixedShareActualBounds.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/FixedShareActualBounds.lean
+@@ -39,10 +39,10 @@
+   simpa only [Population.ids, card_range] using hcap
+ 
+ theorem moment_tau_le_one : Moment.tau ≤ 1 := by
+-  have hp : (1 : ℝ) ≤ 2 ^ 272 := one_le_pow₀ (by norm_num)
++  have hp : (1 : ℝ) ≤ 2 ^ 70 := one_le_pow₀ (by norm_num)
+   calc
+-    Moment.tau = (1 / (2 : ℝ)^272) / 8 := rfl
+-    _ ≤ (1 / (1 : ℝ)) / 8 := div_le_div_of_nonneg_right
++    Moment.tau = (1 / (2 : ℝ)^70) / 4 := rfl
++    _ ≤ (1 / (1 : ℝ)) / 4 := div_le_div_of_nonneg_right
+       (one_div_le_one_div_of_le zero_lt_one hp) (by norm_num)
+     _ ≤ 1 := by norm_num
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/FixedShareCombinedWire.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/FixedShareCombinedWire.lean
+@@ -18,7 +18,7 @@
+   goods : ℕ
+   range : ℕ
+   trials : ℕ
+-  cap : trials ≤ (goods+range.size+1)^260
++  cap : trials ≤ (goods+range.size+1)^84
+ 
+ private def argument (i : SizeInput) := i.goods+i.range.size+1
+ 
+@@ -93,7 +93,7 @@
+     ⟨Polynomial.X, fun i => by
+       rw [Polynomial.eval_X]
+       exact (Nat.succ_le_succ (Nat.log2_le_self i.goods)).trans (by unfold argument; omega)⟩
+-  let time := horizonBound 260 SizeInput.cap
++  let time := horizonBound 84 SizeInput.cap
+   let experts := powBound (mulBound x (addBound time (constantBound 1))) Pool.catalogueExponent
+   let prices : Bound (fun i => campaignPriceBits i.goods i.range i.trials) :=
+     ⟨pricePolynomial, fun i => campaignPriceBits_polynomial i.goods i.range i.trials i.cap⟩
+@@ -104,10 +104,10 @@
+   let getWidth := addBound priceWidth (addBound (mulBound (constantBound 2) registerBits) (constantBound 4))
+   let twice := mulBound (constantBound 2) goods
+   let branch := mulBound (constantBound 2) (addBound goods (constantBound 1))
+-  let ticks := addBound (mulBound (constantBound 5) (powBound twice 559)) (powBound branch 561)
++  let ticks := addBound (mulBound (constantBound 5) (powBound twice 152)) (powBound branch 154)
+   exact trialLayoutBound (fun i => campaignEnvelope i.goods i.range i.trials)
+     dep (mulBound (constantBound 2) (powBound goods 2)) experts getWidth
+-    (powBound twice 274) (powBound branch 560) (constantBound (2*Moment.probes)) ticks
++    (powBound twice 274) (powBound branch 153) (constantBound (2*Moment.probes)) ticks
+ 
+ private opaque taggedTrialBound : Bound (fun i => pairBound (cursorWidth i.goods i.range i.trials)
+     ((campaignEnvelope i.goods i.range i.trials).stateSize (2*Moment.probes) (totalTrialTicks i.goods))+1) :=
+@@ -116,19 +116,19 @@
+   addBound (pairSizeBound cursor trialStateBound) (constantBound 1)
+ 
+ private theorem bound_at_input {f : SizeInput → ℕ} (b : Bound f) (N R T : ℕ)
+-    (cap : T ≤ (N+R.size+1)^260) : f ⟨N,R,T,cap⟩ ≤ b.poly.eval (N+R.size+1) :=
++    (cap : T ≤ (N+R.size+1)^84) : f ⟨N,R,T,cap⟩ ≤ b.poly.eval (N+R.size+1) :=
+   b.le ⟨N,R,T,cap⟩
+ 
+ /-- The single polynomial used on both tags of the physical campaign interpreter. -/
+ def combinedPolynomial : Polynomial ℕ := taggedTrialBound.poly
+ 
+-theorem combined_trial_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^260) :
++theorem combined_trial_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^84) :
+     pairBound (cursorWidth N R T) ((campaignEnvelope N R T).stateSize (2*Moment.probes) (totalTrialTicks N))+1 ≤
+       combinedPolynomial.eval (N+R.size+1) := by
+   unfold combinedPolynomial
+   exact bound_at_input taggedTrialBound N R T hT
+ 
+-theorem combined_campaign_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^260) :
++theorem combined_campaign_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^84) :
+     cursorWidth N R T+1 ≤ combinedPolynomial.eval (N+R.size+1) := by
+   have lift (x y : ℕ) : x+1 ≤ pairBound x y+1 := by unfold pairBound; omega
+   exact (lift ..).trans (combined_trial_polynomial N R T hT)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/FixedShareCursorWire.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/FixedShareCursorWire.lean
+@@ -40,7 +40,7 @@
+ 
+ /-- A fixed polynomial bounding every public cursor in the campaign. -/
+ noncomputable def cursorPolynomial : Polynomial ℕ :=
+-  cursorPlan 260 559 Complexity.probes poolWordPolynomial pricePolynomial
++  cursorPlan 84 152 Complexity.probes poolWordPolynomial pricePolynomial
+ 
+ private theorem cursorWidth_le_envelope (N R T x U P W B : ℕ)
+     (hx : N+R.size+1 ≤ x) (hT : T ≤ U) (hp : poolWidth N R T ≤ P)
+@@ -57,12 +57,12 @@
+     c*(2*N)^k ≤ c*(2*x)^k :=
+   Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ h) _)
+ 
+-theorem cursorWidth_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^260) :
++theorem cursorWidth_polynomial (N R T : ℕ) (hT : T ≤ (N+R.size+1)^84) :
+     cursorWidth N R T ≤ cursorPolynomial.eval (N+R.size+1) := by
+   rw [cursorPolynomial, eval_cursorPlan]
+   exact cursorWidth_le_envelope N R T (N+R.size+1) _ _ _ _ le_rfl hT
+     (poolWidth_polynomial N R T hT) (campaignPriceBits_polynomial N R T hT)
+-    (scaledPower_mono Complexity.probes 559 N (N+R.size+1) (by omega))
++    (scaledPower_mono Complexity.probes 152 N (N+R.size+1) (by omega))
+ 
+ /-- After any number of completed rounds, the actual encoded cursor (including its
+ entire probe log) obeys the same fixed polynomial, for arbitrary reply histories. -/
+@@ -72,7 +72,7 @@
+     (hx : ∀ j : Fin T, out j.val =
+       ((trialLoop (Pool.batch N R) (runRound R (fun es => marketSolverAtCommonWeightUnit es))
+         T (Population.start (Pool.batch N R))).run reply history) j)
+-    (hT : T ≤ (N+R.size+1)^260) (t : ℕ) (ht : t ≤ T) :
++    (hT : T ≤ (N+R.size+1)^84) (t : ℕ) (ht : t ≤ T) :
+     (campaignCursorCode (replayCursor a R T out t)).length ≤ cursorPolynomial.eval (N+R.size+1) :=
+   (run_cursor_length a R T reply history out hx t ht).trans (cursorWidth_polynomial N R T hT)
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/FixedSharePopulationWire.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/FixedSharePopulationWire.lean
+@@ -38,12 +38,12 @@
+   let w := 10 + 2*t + 3*(size+(6+size)*t)
+   let v := 2*x^2
+   let raw := 28+2*x
+-  let expert := pair x (pair 1 (pair (list 64 v) (pair (1+pair x v) (list x raw))))
++  let expert := pair x (pair 1 (pair (list 12 v) (pair (1+pair x v) (list x raw))))
+   pair (list count expert) (list count w)
+ 
+ /-- Includes the catalogue, every expert descriptor and raw table, and all the incoming weights. -/
+ noncomputable def poolWordPolynomial : Polynomial ℕ :=
+-  poolEnvelope Polynomial.X (Polynomial.X^260) Pool.catalogueExponent
++  poolEnvelope Polynomial.X (Polynomial.X^84) Pool.catalogueExponent
+ 
+ private theorem eval_poolEnvelope (x t : Polynomial ℕ) (k a : ℕ) :
+     (poolEnvelope x t k).eval a = poolEnvelope (x.eval a) (t.eval a) k := by
+@@ -82,10 +82,10 @@
+     Nat.add_le_add_left (Nat.mul_le_mul_left _ hr) _)
+   exact populationBound_mono hc he hw
+ 
+-theorem poolWidth_polynomial (N R T : ℕ) (hT : T ≤ (N + R.size + 1)^260) :
++theorem poolWidth_polynomial (N R T : ℕ) (hT : T ≤ (N + R.size + 1)^84) :
+     poolWidth N R T ≤ poolWordPolynomial.eval (N + R.size + 1) := by
+   simp only [poolWordPolynomial, eval_poolEnvelope, Polynomial.eval_X, Polynomial.eval_pow]
+-  exact poolWidth_le_envelope N R T (N+R.size+1) ((N+R.size+1)^260) le_rfl hT
++  exact poolWidth_le_envelope N R T (N+R.size+1) ((N+R.size+1)^84) le_rfl hT
+ 
+ /-- A single polynomial in dimension and hidden-cost width bounds the actual
+ binary encoding of each public root state of the unrestricted campaign. -/
+@@ -94,7 +94,7 @@
+     (history : List (Query N × Bool)) (out : ℕ → RoundResult N)
+     (hx : ∀ j : Fin T, out j.val =
+       ((trialLoop (Pool.batch N R) (runRound R markets) T (Population.start (Pool.batch N R))).run reply history) j)
+-    (hT : T ≤ (N + R.size + 1)^260) (t : ℕ) (ht : t ≤ T) :
++    (hT : T ≤ (N + R.size + 1)^84) (t : ℕ) (ht : t ≤ T) :
+     (packedPopulationCode (packPopulation (population R out t))).length ≤
+       poolWordPolynomial.eval (N + R.size + 1) :=
+   (run_population_wire_length anchor R T markets reply history out hx t ht).trans (poolWidth_polynomial N R T hT)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningBatchMachine.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningBatchMachine.lean
+@@ -80,10 +80,10 @@
+   let p : Fin 66 := ⟨s.sources.card,by have := Skeleton.card_sources_le s; omega⟩
+   have h : arityOfRoots (canonicalSupport s) = p := by
+     apply Fin.ext
+-    simp [arityOfRoots,canonicalSupport,p,Nat.min_eq_left (Skeleton.card_sources_le s)]
++    simp [arityOfRoots,canonicalSupport,p,Nat.min_eq_left (Skeleton.card_sources_le_machine s)]
+   change GenerationCost.generatorAnswer ⟨arityOfRoots (canonicalSupport s), R, GenerationCost.historyRows f⟩ = _
+   rw [h]
+-  exact congrArg (List.map List.ofFn) (GenerationCost.generateWire_eq_generate (R := R) 0 (Skeleton.card_sources_le s) f)
++  exact congrArg (List.map List.ofFn) (GenerationCost.generateWire_eq_generate (R := R) 0 (Skeleton.card_sources_le_machine s) f)
+ 
+ /-- The local typed batch and the physical batch agree including entry order and all
+ coordinates of every saved raw assignment. -/
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningGroupingRows.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningGroupingRows.lean
+@@ -113,7 +113,7 @@
+     groupRows (canonicalSupport s) ((ps.flatMap s.testsAt).map packTest) =
+       GenerationCost.historyRows (Compact.thresholds s ps) := by
+   have hlen : (canonicalSupport s).length = s.sources.card := by simp [canonicalSupport]
+-  rw [groupRows, hlen, orderForWidth_eq (Skeleton.card_sources_le s)]
++  rw [groupRows, hlen, orderForWidth_eq (Skeleton.card_sources_le_machine s)]
+   unfold featureKeys GenerationCost.historyRows
+   rw [List.map_map]
+   apply List.map_congr_left
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningPackedTests.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningPackedTests.lean
+@@ -63,7 +63,7 @@
+   exact lookupTable_pack _ _ _ _
+ 
+ private theorem pairPacked_pack {N} (e : Expert N) (p : Probe N) (h : p.level = e.skeleton.level)
+-    (j j' : Fin 64) :
++    (j j' : Fin 12) :
+     pairPacked (packExpert e) (packProbe p) (vertexEquivFin N _ (e.skeleton.tuple j)).val
+       (vertexEquivFin N _ (e.skeleton.tuple j')).val = packTest (e.skeleton.pairTest (h ▸ p.prices) j j') := by
+   obtain ⟨l,y,hist⟩ := p
+@@ -73,7 +73,7 @@
+   rw [priceAt_pack,priceAt_pack]; rfl
+ 
+ private theorem outsidePacked_pack {N} (e : Expert N) (p : Probe N) (h : p.level = e.skeleton.level)
+-    (j : Fin 64) :
++    (j : Fin 12) :
+     outsidePacked (packExpert e) (packProbe p) (vertexEquivFin N _ (e.skeleton.tuple j)).val =
+       packTest (e.skeleton.outsideTest p.history (h ▸ p.prices) j) := by
+   obtain ⟨l,y,hist⟩ := p
+@@ -97,7 +97,7 @@
+   by_cases h : p.level = e.skeleton.level
+   · have hh : (packProbe p).level = (packExpert e).level := h
+     rw [packedTests,ite_eq_left hh,Skeleton.testsAt,dite_eq_left h,List.map_flatten]
+-    let addr (j : Fin 64) := (vertexEquivFin N e.skeleton.level (e.skeleton.tuple j)).val
++    let addr (j : Fin 12) := (vertexEquivFin N e.skeleton.level (e.skeleton.tuple j)).val
+     change ((List.ofFn addr).map (fun i => outsidePacked (packExpert e) (packProbe p) i ::
+       (List.ofFn addr).map (pairPacked (packExpert e) (packProbe p) i))).flatten = _
+     apply congrArg List.flatten
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningPolynomial.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningPolynomial.lean
+@@ -44,45 +44,49 @@
+ /-- The complete list includes both signs, all depths, all pivots and every ordered tuple
+ with its repetitions. -/
+ theorem skeleton_size_power (N B : ℕ) (hN : 0 < N) (hNB : N ≤ B) (hB : 2 ≤ B) :
+-    (Skeleton.enumerate N).length ≤ B^201 := by
++    (Skeleton.enumerate N).length ≤ B^43 := by
+   have hn := le_first_power hNB
+   have htwo := le_first_power hB
+-  have hD : depth N ≤ B^2 := by
+-    apply le_trans _ (succ_le_power hB hn)
++  have hD : depth N ≤ B^1 := by
++    apply le_trans _ hn
+     unfold depth
+-    have h := Nat.log2_le_self N
++    have h : N.log2 < N := (Nat.log2_lt hN.ne').2 Nat.lt_two_pow_self
+     omega
+   have hV : 2*N^2 ≤ B^3 := mul_le_power htwo (pow_le_power 2 hn)
+-  have hP : 1+depth N*(2*N^2) ≤ B^6 := succ_le_power hB (mul_le_power hD hV)
++  have hP : 1+depth N*(2*N^2) ≤ B^5 := succ_le_power hB (mul_le_power hD hV)
+   exact (Skeleton.length_enumerate_le N hN).trans
+-    (mul_le_power hD (mul_le_power htwo (mul_le_power (pow_le_power 64 hV) hP)))
++    (mul_le_power hD (mul_le_power htwo (mul_le_power (pow_le_power 12 hV) hP)))
+ 
+ /-- All raw costs are integral. This accounts for the per-feature shrinkages and all skeletons. -/
+-def exceptionExponent : ℕ := 225
++def exceptionExponent : ℕ := 57
+ 
+ theorem exception_size_power (N R X : ℕ) (hN : 0 < N) (hNX : N ≤ X)
+     (hR : R.size ≤ X) (hX : 2 ≤ X) :
+-    (Skeleton.enumerate N).length * 66^2 * (1+66*(1+R.size)) ≤ X^exceptionExponent := by
+-  have h66 : 66 ≤ X^7 := const_le_power hX (by decide)
+-  have hr : 1+R.size ≤ X^2 := succ_le_power hX (le_first_power hR)
+-  have hmult : 1+66*(1+R.size) ≤ X^10 := succ_le_power hX (mul_le_power h66 hr)
+-  exact mul_le_power (mul_le_power (skeleton_size_power N X hN hNX hX) (pow_le_power 2 h66)) hmult
++    (Skeleton.enumerate N).length * 14^2 * (1+14*(1+R.size)) ≤ X^exceptionExponent := by
++  have hcoord : 14 ≤ X^4 := const_le_power hX (by decide)
++  have hmult : 1+14*(1+R.size) ≤ X^6 := by
++    have hc : 32 ≤ X^5 := const_le_power hX (by decide)
++    calc
++      1+14*(1+R.size) ≤ 32*X := by omega
++      _ ≤ X^5*X := Nat.mul_le_mul_right X hc
++      _ = X^6 := (pow_succ X 5).symm
++  exact mul_le_power (mul_le_power (skeleton_size_power N X hN hNX hX) (pow_le_power 2 hcoord)) hmult
+ 
+ /-- One trial contains at most this many probe-price events. -/
+-def probeBudget (N : ℕ) : ℕ := Complexity.probes * (2*N)^559
++def probeBudget (N : ℕ) : ℕ := Complexity.probes * (2*N)^152
+ 
+ private theorem probeBudget_power (N B : ℕ) (hNB : N ≤ B) (hB : 2 ≤ B) :
+-    probeBudget N ≤ B^1676 := by
+-  have hprobes : Complexity.probes ≤ B^558 := by
++    probeBudget N ≤ B^455 := by
++  have hprobes : Complexity.probes ≤ B^151 := by
+     unfold Complexity.probes
+     rw [Nat.add_comm]
+-    have h := two_pow_succ_le_power hB 557
+-    exact h.trans_eq (congrArg (fun q : ℕ => B^q) (show 557+1=558 by rfl))
+-  have h := mul_le_power hprobes (pow_le_power 559 (mul_le_power (le_first_power hB) (le_first_power hNB)))
+-  exact h.trans_eq (congrArg (fun q : ℕ => B^q) (show 558+(1+1)*559 = 1676 by rfl))
++    have h := two_pow_succ_le_power hB 150
++    exact h.trans_eq (congrArg (fun q : ℕ => B^q) (show 150+1=151 by rfl))
++  have h := mul_le_power hprobes (pow_le_power 152 (mul_le_power (le_first_power hB) (le_first_power hNB)))
++  exact h.trans_eq (congrArg (fun q : ℕ => B^q) (show 151+(1+1)*152 = 455 by rfl))
+ 
+ /-- Joint fixed degree in the dimension/log-cost parameter and the number of trials. -/
+-def catalogueExponent : ℕ := 1 + (201 + 1692 * 66^2)
++def catalogueExponent : ℕ := 1 + (43 + 466 * 14^2)
+ 
+ theorem catalogue_size_power (N R X T : ℕ) (hN : 0 < N) (hNX : N ≤ X)
+     (hX : 2 ≤ X) (hT : 0 < T) (hist : ℕ → List (Probe N))
+@@ -98,19 +102,19 @@
+   have hB : 2 ≤ B := hX.trans hXB
+   have hNB := hNX.trans hXB
+   have ht := le_first_power hTB
+-  have h4160 : 4160 ≤ B^13 := const_le_power hB (by decide)
++  have htests : 156 ≤ B^8 := const_le_power hB (by decide)
+   have hhist := mul_le_power ht (probeBudget_power N B hNB hB)
+-  have hc : 2 * (T*probeBudget N*4160)+1 ≤ B^1692 := by
++  have hc : 2 * (T*probeBudget N*156)+1 ≤ B^466 := by
+     rw [Nat.add_comm]
+-    have h := succ_le_power hB (mul_le_power (le_first_power hB) (mul_le_power hhist h4160))
+-    exact h.trans_eq (congrArg (fun q : ℕ => B^q) (show (1+(1+1676+13))+1=1692 by rfl))
++    have h := succ_le_power hB (mul_le_power (le_first_power hB) (mul_le_power hhist htests))
++    exact h.trans_eq (congrArg (fun q : ℕ => B^q) (show (1+(1+455+8))+1=466 by rfl))
+   exact (catalogue_size N R T _ hist hh).trans
+-    (pool_le_power (B := B) 201 1692 (66^2) ht (skeleton_size_power N B hN hNB hB) hc)
++    (pool_le_power (B := B) 43 466 (14^2) ht (skeleton_size_power N B hN hNB hB) hc)
+ 
+-/-- A single fixed trial exponent `225+1+34=260` suffices for these catalogue bounds.
+-The gap `34` is the least `j` with `4 * (13 + 2 * catalogueExponent * (225 + 1 + j + 1)) < 2^j`. -/
++/-- A single fixed trial exponent `57+1+26=84` suffices for these catalogue bounds.
++The gap `26` is the least `j` with `4 * (13 + 2 * catalogueExponent * (57 + 1 + j + 1)) < 2^j`. -/
+ theorem trial_exponent_adequate :
+-    4 * (13 + 2 * catalogueExponent * (exceptionExponent + 1 + 34 + 1)) < 2^34 := by
++    4 * (13 + 2 * catalogueExponent * (exceptionExponent + 1 + 26 + 1)) < 2^26 := by
+   norm_num [catalogueExponent, exceptionExponent]
+ 
+ /-- The raw cost bit-width used in `X` is exactly the least binary exponent bounding `R+1`. -/
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningPool.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningPool.lean
+@@ -66,13 +66,13 @@
+   exact Compact.unpack_box s R v (Experts.generated_sound hv).2.1 i
+ 
+ /-- Number of possible expert entries for a skeleton, including inactive copied goods.
+-Only the fixed `66²` compact feature pairs contribute to the exponent. -/
++Only the fixed `14²` compact feature pairs contribute to the exponent. -/
+ theorem length_forSkeleton_le {N} (R : ℕ) (s : Skeleton N) (ps : List (Probe N)) :
+-    (forSkeleton R s ps).length ≤ (2 * (ps.length * 4160) + 1) ^ (66^2 : ℕ) := by
++    (forSkeleton R s ps).length ≤ (2 * (ps.length * 156) + 1) ^ (14^2 : ℕ) := by
+   rw [forSkeleton,List.length_map]
+   refine (Experts.length_generate_le R 0 _ _ (Compact.thresholds_card_le s ps)).trans ?_
+   apply Nat.pow_le_pow_right (by positivity)
+-  have hc : s.sources.card+1 ≤ 66 := by have := Skeleton.card_sources_le s; omega
++  have hc : s.sources.card+1 ≤ 14 := by have := Skeleton.card_sources_le s; omega
+   exact Nat.mul_le_mul hc hc
+ 
+ private theorem flatMap_length_le {α β : Type*} (xs : List α) (f : α → List β) (b : ℕ)
+@@ -84,19 +84,19 @@
+     exact (Nat.add_le_add (h x (by simp)) (ih (fun y hy => h y (by simp [hy])))).trans_eq (Nat.add_comm ..)
+ 
+ theorem length_batch_le (N R : ℕ) (ps : List (Probe N)) :
+-    (batch N R ps).length ≤ (Skeleton.enumerate N).length * (2 * (ps.length * 4160) + 1) ^ (66^2 : ℕ) :=
++    (batch N R ps).length ≤ (Skeleton.enumerate N).length * (2 * (ps.length * 156) + 1) ^ (14^2 : ℕ) :=
+   flatMap_length_le _ _ _ (fun s _ => length_forSkeleton_le R s ps)
+ 
+ /-- The total list size includes all previous entries as distinct permanent IDs. -/
+ theorem catalogue_size (N R T probesPerTrial : ℕ) (hist : ℕ → List (Probe N))
+     (hh : ∀ t < T, (hist t).length ≤ T*probesPerTrial) :
+     (Catalog.entries (fun t => batch N R (hist t)) T).length ≤
+-      T * ((Skeleton.enumerate N).length * (2 * (T*probesPerTrial*4160) + 1) ^ (66^2 : ℕ)) := by
++      T * ((Skeleton.enumerate N).length * (2 * (T*probesPerTrial*156) + 1) ^ (14^2 : ℕ)) := by
+   apply Catalog.entries_size_bound
+   intro t ht
+   refine (length_batch_le N R _).trans (Nat.mul_le_mul_left _ ?_)
+   apply Nat.pow_le_pow_left
+-  exact Nat.add_le_add_right (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right 4160 (hh t ht))) 1
++  exact Nat.add_le_add_right (Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right 156 (hh t ht))) 1
+ 
+ /-- The numerical ID returned here can still be read at every later trial, with the same
+ raw values and the same skeleton. No equality test on experts is required. -/
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningReset.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningReset.lean
+@@ -43,7 +43,7 @@
+       q ∈ (hist (t + 1)).flatMap s.testsAt ∧
+       compare (featureValue (Pool.selectedExpert R s (hist t) P).raw q.feature) q.threshold ≠
+       compare (featureValue (fun i => (P i : ℚ)) q.feature) q.threshold) :
+-    T ≤ (Skeleton.enumerate N).length * 66 ^ 2 * (1 + 66 * (1 + R.size)) := by
++    T ≤ (Skeleton.enumerate N).length * 14 ^ 2 * (1 + 14 * (1 + R.size)) := by
+   classical
+   by_cases hT : T = 0
+   · simp [hT]
+@@ -77,30 +77,30 @@
+   have hlog := log_range_le_bits hR
+   have hlog₀ : 0 ≤ Real.log (2 * (R : ℝ)) :=
+     Real.log_nonneg (by exact_mod_cast (show 1 ≤ 2 * R by omega))
+-  have htotal : (T : ℝ) ≤ (Fintype.card (Skeleton N) : ℝ) * 66^2 *
+-      (1 + 66 * (1 + (R.size : ℝ))) := by
++  have htotal : (T : ℝ) ≤ (Fintype.card (Skeleton N) : ℝ) * 14^2 *
++      (1 + 14 * (1 + (R.size : ℝ))) := by
+     calc
+       (T : ℝ) ≤ _ := hchanges
+-      _ ≤ ∑ _s : Skeleton N, (66 : ℝ)^2 * (1 + 66 * (1 + (R.size : ℝ))) := by
++      _ ≤ ∑ _s : Skeleton N, (14 : ℝ)^2 * (1 + 14 * (1 + (R.size : ℝ))) := by
+         apply sum_le_sum
+         intro s _
+-        have hpN : s.sources.card + 1 ≤ 66 := Nat.succ_le_succ s.card_sources_le
+-        have hp : (s.sources.card : ℝ) + 1 ≤ 66 := by exact_mod_cast hpN
++        have hpN : s.sources.card + 1 ≤ 14 := Nat.succ_le_succ s.card_sources_le
++        have hp : (s.sources.card : ℝ) + 1 ≤ 14 := by exact_mod_cast hpN
+         simp only [Nat.cast_add, Nat.cast_one]
+         apply mul_le_mul (pow_le_pow_left₀ (by positivity) hp 2)
+         · exact add_le_add le_rfl (mul_le_mul hp hlog hlog₀ (by norm_num))
+         · positivity
+         · norm_num
+       _ = _ := by simp; ring
+-  have hNat : T ≤ Fintype.card (Skeleton N) * 66^2 * (1 + 66 * (1 + R.size)) := by
++  have hNat : T ≤ Fintype.card (Skeleton N) * 14^2 * (1 + 14 * (1 + R.size)) := by
+     exact_mod_cast htotal
+   exact hNat.trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (all_skeletons_le N)))
+ 
+ /-- An explicit polynomial in the dimension and the binary length of the range. -/
+ theorem polynomial_bound {N : ℕ} (hN : 0 < N) (R : ℕ) :
+-    (Skeleton.enumerate N).length * 66^2 * (1 + 66 * (1 + R.size)) ≤
+-      ((N+1) * (2 * ((2*N^2)^64 * (1 + (N+1) * (2*N^2))))) *
+-        66^2 * (1 + 66 * (1 + R.size)) := by
++    (Skeleton.enumerate N).length * 14^2 * (1 + 14 * (1 + R.size)) ≤
++      ((N+1) * (2 * ((2*N^2)^12 * (1 + (N+1) * (2*N^2))))) *
++        14^2 * (1 + 14 * (1 + R.size)) := by
+   apply Nat.mul_le_mul_right
+   apply Nat.mul_le_mul_right
+   apply (Skeleton.length_enumerate_le _ hN).trans
+--- a/OAI/Optimization/LinearProgramming/PriceGame/LearningSkeleton.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/LearningSkeleton.lean
+@@ -68,7 +68,7 @@
+     simpa [boxLower, boxUpper, index_ne_zero s hi] using hv (index s i)
+   · simp [unpack, hi]
+ 
+-theorem coord_card_le (s : Skeleton N) : Fintype.card (Coord s) ≤ 66 := by
++theorem coord_card_le (s : Skeleton N) : Fintype.card (Coord s) ≤ 14 := by
+   simpa only [Fintype.card_fin] using Nat.succ_le_succ (s.card_sources_le)
+ 
+ theorem coordinate_bits (s : Skeleton N) (i : Coord s) : i.val.size ≤ 7 := by
+@@ -87,7 +87,7 @@
+ def Supported (s : Skeleton N) (f : Feature N) : Prop :=
+   f.1 ∈ s.sources ∧ ∀ i, f.2 = some i → i ∈ s.sources
+ 
+-private theorem origin_supported (s : Skeleton N) (j : Fin 64) : s.origin j ∈ s.sources := by
++private theorem origin_supported (s : Skeleton N) (j : Fin 12) : s.origin j ∈ s.sources := by
+   exact Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
+ 
+ private theorem pivot_supported (s : Skeleton N) {p : (k : Fin s.level) × States.Mass.Vertex N k}
+@@ -95,7 +95,7 @@
+   exact Finset.mem_union_right _ (Finset.mem_image_of_mem _ (by simp [hp]))
+ 
+ private theorem outside_supported (s : Skeleton N) (history : History N)
+-    (y : States.Mass.Vertex N s.level → ℚ) (j : Fin 64) :
++    (y : States.Mass.Vertex N s.level → ℚ) (j : Fin 12) :
+     Supported s (s.outsideTest history y j).feature := by
+   cases hp : s.pivot with
+   | none => simp [Skeleton.outsideTest, hp, Supported, origin_supported]
+@@ -104,7 +104,7 @@
+     simp [Skeleton.outsideTest, hp, Supported, origin_supported, pivot_supported s hp]
+ 
+ private theorem pair_supported (s : Skeleton N) (y : States.Mass.Vertex N s.level → ℚ)
+-    (j j' : Fin 64) : Supported s (s.pairTest y j j').feature := by
++    (j j' : Fin 12) : Supported s (s.pairTest y j j').feature := by
+   simp [Skeleton.pairTest, Supported, origin_supported]
+ 
+ theorem test_supported (s : Skeleton N) (probes : List (Probe N)) (t : Test N)
+@@ -179,10 +179,10 @@
+     simpa [List.flatten_cons, Nat.add_mul, Nat.add_comm, Nat.add_left_comm] using
+       Nat.add_le_add ha has
+ 
+-theorem testsAt_length_le (s : Skeleton N) (p : Probe N) : (s.testsAt p).length ≤ 4160 := by
++theorem testsAt_length_le (s : Skeleton N) (p : Probe N) : (s.testsAt p).length ≤ 156 := by
+   unfold Skeleton.testsAt
+   split
+-  · apply (flatten_length_le _ 65 _).trans
++  · apply (flatten_length_le _ 13 _).trans
+     · simp
+     · intro ys hys
+       obtain ⟨j, rfl⟩ := List.mem_ofFn.mp hys
+@@ -190,7 +190,7 @@
+   · simp
+ 
+ theorem recorded_length_le (s : Skeleton N) (ps : List (Probe N)) :
+-    (ps.flatMap s.testsAt).length ≤ ps.length * 4160 := by
++    (ps.flatMap s.testsAt).length ≤ ps.length * 156 := by
+   induction ps with
+   | nil => simp
+   | cons p ps ih =>
+@@ -198,7 +198,7 @@
+       Nat.add_le_add (testsAt_length_le s p) ih
+ 
+ theorem thresholds_card_le (s : Skeleton N) (ps : List (Probe N)) (ij : Coord s × Coord s) :
+-    (thresholds s ps ij).card ≤ ps.length * 4160 := by
++    (thresholds s ps ij).card ≤ ps.length * 156 := by
+   apply Finset.card_image_le.trans
+   apply (Finset.card_filter_le _ _).trans
+   exact (List.toFinset_card_le _).trans (recorded_length_le s ps)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Majority.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Majority.lean
+@@ -210,17 +210,17 @@
+ 
+ /-- Fixed share costs less than one eighth of a unit of average score. -/
+ theorem source_gamma_bound :
+-    1 / (2 : ℝ)^275 + Real.logb 2 (1 / (1 - (1 / 64 : ℝ))) < 1 / 8 := by
++    1 / (2 : ℝ)^72 + Real.logb 2 (1 / (1 - (1 / 64 : ℝ))) < 1 / 8 := by
+   have h := Real.logb_lt_logb (by norm_num : (1 : ℝ) < 2)
+     (by positivity : 0 < (64 / 63 : ℝ) ^ (16 : ℕ))
+     (by norm_num : (64 / 63 : ℝ) ^ (16 : ℕ) < 2)
+   rw [Real.logb_pow, Real.logb_self_eq_one (by norm_num)] at h
+   norm_num at h
+   rw [show 1 / (1 - (1 / 64 : ℝ)) = 64 / 63 by norm_num]
+-  have small : 1 / (2 : ℝ)^275 ≤ 1 / 16 := by
++  have small : 1 / (2 : ℝ)^72 ≤ 1 / 16 := by
+     apply one_div_le_one_div_of_le (by norm_num)
+     calc (16 : ℝ) = 2 ^ (4 : ℕ) := by norm_num
+-         _ ≤ 2 ^ (275 : ℕ) := pow_le_pow_right₀ (by norm_num) (by norm_num)
++         _ ≤ 2 ^ (72 : ℕ) := pow_le_pow_right₀ (by norm_num) (by norm_num)
+   calc
+     _ ≤ 1 / 16 + Real.logb 2 (64 / 63) := add_le_add small le_rfl
+     _ < 1 / 8 := by linarith only [h]
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Moment.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Moment.lean
+@@ -11,7 +11,7 @@
+ 
+ open Finset
+ 
+-def sigmaQ : ℚ := 1 / 2 ^ 272
++def sigmaQ : ℚ := 1 / 2 ^ 70
+ def scaleQ : ℚ := 2 / sigmaQ
+ 
+ @[simp] theorem sigmaQ_cast : (sigmaQ : ℝ) = sigma := by
+--- a/OAI/Optimization/LinearProgramming/PriceGame/MomentConstants.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/MomentConstants.lean
+@@ -10,11 +10,11 @@
+ namespace Moment
+ 
+ /-- The threshold used to round an expert's mean gain or child score. -/
+-noncomputable def sigma : ℝ := 1 / 2 ^ 272
+-noncomputable def tau : ℝ := sigma / 8
+-noncomputable def eta : ℝ := sigma / 8
++noncomputable def sigma : ℝ := 1 / 2 ^ 70
++noncomputable def tau : ℝ := sigma / 4
++noncomputable def eta : ℝ := sigma / 4
+ noncomputable def scale : ℝ := 2 / sigma
+-def probes : ℕ := 2 ^ 557 + 1
++def probes : ℕ := 2 ^ 150 + 1
+ 
+ theorem sigma_pos : 0 < sigma := by norm_num [sigma]
+ theorem tau_pos : 0 < tau := div_pos sigma_pos (by norm_num)
+@@ -22,46 +22,46 @@
+ theorem scale_pos : 0 < scale := div_pos (by norm_num) sigma_pos
+ private theorem pow_add_one_pos (a n : ℕ) : 0 < a ^ n + 1 := Nat.succ_pos _
+ 
+-theorem probes_pos : 0 < probes := pow_add_one_pos 2 557
++theorem probes_pos : 0 < probes := pow_add_one_pos 2 150
+ theorem probes_odd : Odd probes := by
+-  refine ⟨2 ^ 556, ?_⟩
+-  change 2 ^ 557 + 1 = 2 * 2 ^ 556 + 1
+-  rw [show 557 = 556 + 1 from rfl, pow_succ, Nat.mul_comm (2 ^ 556) 2]
++  refine ⟨2 ^ 149, ?_⟩
++  change 2 ^ 150 + 1 = 2 * 2 ^ 149 + 1
++  rw [show 150 = 149 + 1 from rfl, pow_succ, Nat.mul_comm (2 ^ 149) 2]
+ 
+-private theorem pow272 : (2 : ℝ) ^ 272 = 2 ^ 136 * 2 ^ 136 := pow_add 2 136 136
+-private theorem pow274 : (2 : ℝ) ^ 274 = 2 ^ 137 * 2 ^ 137 := pow_add 2 137 137
++private theorem powSigma : (2 : ℝ) ^ 70 = 2 ^ 35 * 2 ^ 35 := pow_add 2 35 35
++private theorem powScale : (2 : ℝ) ^ 72 = 2 ^ 36 * 2 ^ 36 := pow_add 2 36 36
+ private theorem pow325 : (2 : ℝ) ^ 325 = 2 ^ 162 * 2 ^ 163 := pow_add 2 162 163
+-private theorem pow277 : (2 : ℝ) ^ (277 : ℝ) = (2 : ℝ) ^ 138 * 2 ^ 139 :=
+-  (Real.rpow_natCast _ 277).trans (pow_add 2 138 139)
++private theorem powTail : (2 : ℝ) ^ (74 : ℝ) = (2 : ℝ) ^ 37 * 2 ^ 37 :=
++  (Real.rpow_natCast _ 74).trans (pow_add 2 37 37)
+ 
+ theorem sigma_eq_trial_constants :
+-    sigma = (1 / 16 : ℝ) / (32 * (8 * (1 / 16 : ℝ) ^ (-(64 + 1) : ℤ))) := by
+-  norm_num [sigma, pow272]
++    sigma = (1 / 16 : ℝ) / (256 * (64 * (1 / 16 : ℝ) ^ (-(12 + 1) : ℤ))) := by
++  norm_num [sigma, powSigma]
+ 
+ /-- At either exponent used in the trial, the tail paid for rounding is absorbed by
+-the exponential moment at the parent. The hypothesis is exactly `277 ≤ K * sigma / 4`,
++the exponential moment at the parent. The hypothesis is exactly `74 ≤ K * sigma / 4`,
+ the only property of `K` (besides `scale ≤ K`) that the argument uses. -/
+-theorem trialBranch_of_threshold {K : ℝ} (hK : 277 * 2 ^ 274 ≤ K) :
++theorem trialBranch_of_threshold {K : ℝ} (hK : 74 * 2 ^ 72 ≤ K) :
+     scale ≤ K ∧ 1 + 2 * (2 : ℝ) ^ (-K * sigma / 4) ≤ 2 ^ tau := by
+   constructor
+-  · exact le_trans (by norm_num [scale, sigma, pow274, pow272]) hK
+-  have hprod : 277 * (2 : ℝ) ^ 274 * sigma / 4 ≤ K * sigma / 4 := by
++  · exact le_trans (by norm_num [scale, sigma, powScale, powSigma]) hK
++  have hprod : 74 * (2 : ℝ) ^ 72 * sigma / 4 ≤ K * sigma / 4 := by
+     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hK sigma_pos.le) (by norm_num)
+-  have hexp : -K * sigma / 4 ≤ -(277 : ℝ) := by
+-    have hsmall : (277 : ℝ) ≤ 277 * 2 ^ 274 * sigma / 4 := by
+-      norm_num [sigma, pow274, pow272]
++  have hexp : -K * sigma / 4 ≤ -(74 : ℝ) := by
++    have hsmall : (74 : ℝ) ≤ 74 * 2 ^ 72 * sigma / 4 := by
++      norm_num [sigma, powScale, powSigma]
+     rw [neg_mul, neg_div]
+     exact neg_le_neg (hsmall.trans hprod)
+   have hrpow := Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hexp
+-  have htail : 2 * (2 : ℝ) ^ (-(277 : ℝ)) = tau / 2 := by
+-    rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), pow277]
+-    norm_num [tau, sigma, pow272]
++  have htail : 2 * (2 : ℝ) ^ (-(74 : ℝ)) = tau / 2 := by
++    rw [Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2), powTail]
++    norm_num [tau, sigma, powSigma]
+   have hlog : (1 / 2 : ℝ) ≤ Real.log 2 := by
+     exact le_trans (by norm_num) (Real.one_sub_inv_le_log_of_pos (by norm_num : (0 : ℝ) < 2))
+   have hlogmul := mul_le_mul_of_nonneg_right hlog tau_pos.le
+   calc
+     1 + 2 * (2 : ℝ) ^ (-K * sigma / 4)
+-        ≤ 1 + 2 * (2 : ℝ) ^ (-(277 : ℝ)) := by linarith only [hrpow]
++        ≤ 1 + 2 * (2 : ℝ) ^ (-(74 : ℝ)) := by linarith only [hrpow]
+     _ = 1 + tau / 2 := by rw [htail]
+     _ ≤ Real.log 2 * tau + 1 := by linarith only [hlogmul]
+     _ ≤ Real.exp (Real.log 2 * tau) := Real.add_one_le_exp _
+@@ -70,33 +70,33 @@
+ /-- The original threshold `2 ^ 325` is a special case. -/
+ theorem trialBranch_of_large {K : ℝ} (hK : 2 ^ 325 ≤ K) :
+     scale ≤ K ∧ 1 + 2 * (2 : ℝ) ^ (-K * sigma / 4) ≤ 2 ^ tau :=
+-  trialBranch_of_threshold (le_trans (by norm_num [pow325, pow274]) hK)
++  trialBranch_of_threshold (le_trans (by norm_num [pow325, powScale]) hK)
+ 
+-private theorem probes_coe : (probes : ℝ) = (2 : ℝ) ^ 200 * 2 ^ 200 * 2 ^ 157 + 1 := by
++private theorem probes_coe : (probes : ℝ) = (2 : ℝ) ^ 50 * 2 ^ 50 * 2 ^ 50 + 1 := by
+   simp only [probes, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+-  rw [show 557 = (200 + 200) + 157 from rfl, pow_add, pow_add]
++  rw [show 150 = (50 + 50) + 50 from rfl, pow_add, pow_add]
+ 
+ theorem trialBranch_deeper :
+     scale ≤ 2 * probes ∧
+       1 + 2 * (2 : ℝ) ^ (-(2 * probes : ℝ) * sigma / 4) ≤ 2 ^ tau := by
+   apply trialBranch_of_threshold
+   rw [probes_coe]
+-  norm_num [pow274]
++  norm_num [powScale]
+ 
+ theorem trialBranch_local :
+     scale ≤ eta * probes / Real.log 2 ∧
+       1 + 2 * (2 : ℝ) ^ (-(eta * probes / Real.log 2) * sigma / 4) ≤ 2 ^ tau := by
+   apply trialBranch_of_threshold
+   apply (le_div_iff₀ (Real.log_pos (by norm_num : (1 : ℝ) < 2))).2
+-  have hlog : Real.log 2 ≤ 9 / 10 := by
++  have hlog : Real.log 2 ≤ 4 / 5 := by
+     apply (Real.log_le_iff_le_exp (by norm_num : (0 : ℝ) < 2)).2
+-    exact le_trans (by norm_num) (Real.quadratic_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 9 / 10))
++    exact le_trans (by norm_num) (Real.quadratic_le_exp_of_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 5))
+   calc
+-    277 * (2 : ℝ) ^ 274 * Real.log 2 ≤ 277 * 2 ^ 274 * (9 / 10) :=
++    74 * (2 : ℝ) ^ 72 * Real.log 2 ≤ 74 * 2 ^ 72 * (4 / 5) :=
+       mul_le_mul_of_nonneg_left hlog (by positivity)
+     _ ≤ eta * probes := by
+       rw [probes_coe]
+-      norm_num [eta, sigma, pow274, pow272]
++      norm_num [eta, sigma, powScale, powSigma]
+ 
+ end Moment
+ end PriceGame
+--- a/OAI/Optimization/LinearProgramming/PriceGame/MomentGroups.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/MomentGroups.lean
+@@ -26,13 +26,13 @@
+     congr 1
+     field_simp [hbot, hr]
+   have hscale :
+-      (2 : ℝ) ^ ((eta * probes / Real.log 2) * sigma / 8) = Real.exp (eta ^ 2 * probes) := by
++      (2 : ℝ) ^ ((eta * probes / Real.log 2) * sigma / 4) = Real.exp (eta ^ 2 * probes) := by
+     rw [Real.rpow_def_of_pos (by norm_num)]
+     congr 1
+     unfold eta
+     field_simp [hbot]
+   have hhalf : eta ≤ 1 / 2 := by
+-    have hpow : 1 ≤ (2 : ℝ) ^ 272 := one_le_pow₀ (by norm_num)
++    have hpow : 1 ≤ (2 : ℝ) ^ 70 := one_le_pow₀ (by norm_num)
+     have hsig : sigma ≤ 1 := by
+       simpa [sigma] using (one_div_le_one_div_of_le zero_lt_one hpow)
+     dsimp [eta]
+@@ -57,7 +57,7 @@
+     rw [mul_comm (2 * (probes : ℝ)) _, div_mul_cancel₀ _ hn, ← Real.rpow_natCast]
+     push_cast
+     rfl
+-  have hrhs : (2 * (probes : ℝ)) * sigma / 8 = ((2 * probes : ℕ) : ℝ) * tau := by
++  have hrhs : (2 * (probes : ℝ)) * sigma / 4 = ((2 * probes : ℕ) : ℝ) * tau := by
+     push_cast
+     unfold tau
+     ring
+--- a/OAI/Optimization/LinearProgramming/PriceGame/MomentRational.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/MomentRational.lean
+@@ -9,7 +9,7 @@
+ 
+ open Finset
+ 
+-def etaQ : ℚ := sigmaQ / 8
++def etaQ : ℚ := sigmaQ / 4
+ 
+ @[simp] theorem etaQ_cast : (etaQ : ℝ) = eta := by simp [etaQ, eta]
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/MomentThreshold.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/MomentThreshold.lean
+@@ -48,17 +48,17 @@
+ 
+ /-- The incoming exponential estimate survives thresholding and rounding. -/
+ theorem roundedScore_moment {E : Type*} [Fintype E] (w H : E → ℝ) {C σ τ K : ℝ}
+-    (hw : ∀ e, 0 ≤ w e) (hC : 0 ≤ C) (hσ : 0 ≤ σ) (hK : C ≤ K)
++    (hw : ∀ e, 0 ≤ w e) (hC : 0 ≤ C) (_hσ : 0 ≤ σ) (hK : C ≤ K)
+     (hbranch : 1 + 2 * (2 : ℝ) ^ (-K * σ / 4) ≤ (2 : ℝ) ^ τ)
+-    (havg : (∑ e, w e * (2 : ℝ) ^ (K * H e)) ≤ (2 : ℝ) ^ (K * σ / 8) * ∑ e, w e) :
++    (havg : (∑ e, w e * (2 : ℝ) ^ (K * H e)) ≤ (2 : ℝ) ^ (K * σ / 4) * ∑ e, w e) :
+     (∑ e, w e * (2 : ℝ) ^ roundedScore C σ (H e)) ≤ (2 : ℝ) ^ τ * ∑ e, w e := by
+   let a : ℝ := 2 * (2 : ℝ) ^ (-(K * σ / 2))
+   have ha : 0 ≤ a := by dsimp [a]; positivity
+-  have hcoeff : 1 + a * (2 : ℝ) ^ (K * σ / 8) ≤ (2 : ℝ) ^ τ := by
++  have hcoeff : 1 + a * (2 : ℝ) ^ (K * σ / 4) ≤ (2 : ℝ) ^ τ := by
+     apply le_trans _ hbranch
+     dsimp [a]
+     rw [mul_assoc, ← Real.rpow_add (by norm_num)]
+-    gcongr <;> nlinarith [mul_nonneg (hC.trans hK) hσ]
++    gcongr <;> linarith
+   calc
+     (∑ e, w e * (2 : ℝ) ^ roundedScore C σ (H e)) ≤
+         ∑ e, (w e + a * (w e * (2 : ℝ) ^ (K * H e))) := by
+@@ -70,8 +70,8 @@
+             _ = _ := by ring
+     _ = (∑ e, w e) + a * ∑ e, w e * (2 : ℝ) ^ (K * H e) := by
+       rw [sum_add_distrib, mul_sum]
+-    _ ≤ (∑ e, w e) + a * ((2 : ℝ) ^ (K * σ / 8) * ∑ e, w e) := by gcongr
+-    _ = (1 + a * (2 : ℝ) ^ (K * σ / 8)) * ∑ e, w e := by ring
++    _ ≤ (∑ e, w e) + a * ((2 : ℝ) ^ (K * σ / 4) * ∑ e, w e) := by gcongr
++    _ = (1 + a * (2 : ℝ) ^ (K * σ / 4)) * ∑ e, w e := by ring
+     _ ≤ (2 : ℝ) ^ τ * ∑ e, w e :=
+       mul_le_mul_of_nonneg_right hcoeff (sum_nonneg (fun e _ => hw e))
+ 
+--- a/OAI/Optimization/LinearProgramming/PriceGame/OracleTrialCount.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/OracleTrialCount.lean
+@@ -39,8 +39,8 @@
+ 
+ /-- The fixed choice in the Section 7 campaign bound, ready for the outer loop and its
+ serialized counter. -/
+-noncomputable def trialCountUnaryP := sourcePowerUnaryP 260
+-noncomputable def trialCountBinaryP := sourcePowerBinaryP 260
++noncomputable def trialCountUnaryP := sourcePowerUnaryP 84
++noncomputable def trialCountBinaryP := sourcePowerBinaryP 84
+ 
+ end Native
+ end Control
+--- a/OAI/Optimization/LinearProgramming/PriceGame/PhasesTrace.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/PhasesTrace.lean
+@@ -77,7 +77,7 @@
+   · simpa using he
+ 
+ /-- The source's bound on the number of switches. Its exponent is independent of the trial count. -/
+-def budget (N R : ℕ) : ℕ := (Skeleton.enumerate N).length * 66^2 * (1 + 66 * (1 + R.size))
++def budget (N R : ℕ) : ℕ := (Skeleton.enumerate N).length * 14^2 * (1 + 14 * (1 + R.size))
+ 
+ theorem exception_count (T : ℕ) (hR : 0 < r.R)
+     (hP : ∀ i, 1 ≤ r.truth i ∧ r.truth i ≤ (r.R : ℤ)+1) :
+--- a/OAI/Optimization/LinearProgramming/PriceGame/RecursiveRecovery.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/RecursiveRecovery.lean
+@@ -66,25 +66,42 @@
+       _ = N^13 := (pow_add N 3 10).symm
+       _ ≤ (N+1)^13 := Nat.pow_le_pow_left (Nat.le_succ N) 13
+ 
+-/-- One trial in the size parameter: `N * (2*N)^560 ≤ x * (x^13)^56`. -/
++/-- The same for a block of three doublings (`4/3` instead of `13/10`). -/
++private theorem double_pow_three_le (N : ℕ) : (2*N)^3 ≤ (N+1)^4 := by
++  rcases Nat.lt_or_ge N 8 with h | h
++  · interval_cases N <;> norm_num
++  · calc
++      (2*N)^3 = 2^3 * N^3 := Nat.mul_pow 2 N 3
++      _ ≤ N^1 * N^3 := Nat.mul_le_mul_right _
++        ((by norm_num : 2^3 ≤ 8^1).trans (Nat.pow_le_pow_left h 1))
++      _ = N^4 := (pow_add N 1 3).symm
++      _ ≤ (N+1)^4 := Nat.pow_le_pow_left (Nat.le_succ N) 4
++
++/-- One trial in the size parameter: `N * (2*N)^153 ≤ x * ((x^13)^15 * x^4)`. -/
+ private theorem trial_queries_le_size {N x : ℕ} (hN : 0 < N) (hx : N+1 ≤ x) :
+-    TrialExecution.queryBound N Moment.probes (depth N) 0 ≤ x^729 := by
++    TrialExecution.queryBound N Moment.probes (depth N) 0 ≤ x^200 := by
+   have block : (2*N)^10 ≤ x^13 := (double_pow_ten_le N).trans (Nat.pow_le_pow_left hx 13)
++  have rest : (2*N)^3 ≤ x^4 := (double_pow_three_le N).trans (Nat.pow_le_pow_left hx 4)
+   calc
+-    _ ≤ N * (2*N)^560 := TrialExecution.queryBound_dimension N hN
+-    _ = N * ((2*N)^10)^56 := congrArg (fun q : ℕ => N*q)
+-      ((congrArg (fun k : ℕ => (2*N)^k) (show 560 = 10*56 from rfl)).trans (pow_mul (2*N) 10 56))
+-    _ ≤ x * (x^13)^56 := Nat.mul_le_mul (Nat.le_of_succ_le hx) (Nat.pow_le_pow_left block 56)
+-    _ = x^729 := ((congrArg (fun q : ℕ => x*q) (pow_mul x 13 56).symm).trans
+-      (pow_succ' x (13*56)).symm).trans (congrArg (fun k : ℕ => x^k) (show 13*56+1 = 729 from rfl))
++    _ ≤ N * (2*N)^153 := TrialExecution.queryBound_dimension N hN
++    _ = N * (((2*N)^10)^15 * (2*N)^3) := congrArg (fun q : ℕ => N*q)
++      ((congrArg (fun k : ℕ => (2*N)^k) (show 153 = 10*15+3 from rfl)).trans
++        ((pow_add (2*N) (10*15) 3).trans
++          (congrArg (fun q : ℕ => q * (2*N)^3) (pow_mul (2*N) 10 15))))
++    _ ≤ x * ((x^13)^15 * x^4) := Nat.mul_le_mul (Nat.le_of_succ_le hx)
++      (Nat.mul_le_mul (Nat.pow_le_pow_left block 15) rest)
++    _ = x^200 := (((congrArg (fun q : ℕ => x*(q*x^4)) (pow_mul x 13 15).symm).trans
++      (congrArg (fun q : ℕ => x*q) (pow_add x (13*15) 4).symm)).trans
++      (pow_succ' x (13*15+4)).symm).trans
++      (congrArg (fun k : ℕ => x^k) (show 13*15+4+1 = 200 from rfl))
+ 
+ set_option exponentiation.threshold 300 in
+ /-- With the fixed effective trial count, at most a fixed polynomial number of queries
+ are asked even when every reply is inconsistent. -/
+ theorem recursive_query_bound {N : ℕ} (R : ℕ) (anchor : Fin N) :
+-    (referenceStrategy R (rounds N R) anchor).height ≤ (inputSize N R)^989 := by
++    (referenceStrategy R (rounds N R) anchor).height ≤ (inputSize N R)^284 := by
+   have Xn : N+1 ≤ inputSize N R := by simp [inputSize, Nat.add_assoc]
+-  exact combine_query_bounds (x := inputSize N R) (T := rounds N R) 260 1 729 989
++  exact combine_query_bounds (x := inputSize N R) (T := rounds N R) 84 1 200 284
+     (strategy_height R (rounds N R) anchor (fun xs => TrialExecution.marketSolverAtCommonWeightUnit xs))
+     (rounds_eq N R) (trial_queries_le_size (Nat.zero_lt_of_lt anchor.isLt) Xn) (pow_one _).ge rfl
+ 
+@@ -105,8 +122,8 @@
+ 
+ theorem recursive_query_bound_machine {N : ℕ} (R : ℕ) (anchor : Fin N) :
+     (referenceStrategy R (rounds N R) anchor).height ≤
+-      2^989 * (N+(R+1).log2+1)^989 := by
+-  exact substitute_size 989 (recursive_query_bound R anchor) (inputSize_le_machine N R)
++      2^284 * (N+(R+1).log2+1)^284 := by
++  exact substitute_size 284 (recursive_query_bound R anchor) (inputSize_le_machine N R)
+ 
+ end Campaign
+ end PriceGame
+--- a/OAI/Optimization/LinearProgramming/PriceGame/Skeletons.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/Skeletons.lean
+@@ -102,7 +102,7 @@
+ def enumerate (N : ℕ) : List (Skeleton N) :=
+   (List.finRange (depth N)).flatMap fun k : Fin (depth N) =>
+     ([false, true] : List Bool).flatMap fun sign =>
+-      (tuples (vertices N k) 64).flatMap fun tuple =>
++      (tuples (vertices N k) 12).flatMap fun tuple =>
+         (pivots N k).map fun pivot => ⟨k, sign, tuple, pivot⟩
+ 
+ @[simp] theorem mem_enumerate {N : ℕ} (s : Skeleton N) : s ∈ enumerate N := by
+@@ -113,10 +113,10 @@
+   · exact mem_tuples _ _ _ (fun i => mem_vertices _ _ _)
+   · exact List.mem_map.mpr ⟨pivot, mem_pivots _ _ _, rfl⟩
+ 
+-/-- The fixed exponent 64 appears in the bound on the number of skeletons, not in a loop
++/-- The fixed exponent 12 appears in the bound on the number of skeletons, not in a loop
+ depending on the costs. -/
+ theorem length_enumerate_le (N : ℕ) (hN : 0 < N) :
+-    (enumerate N).length ≤ depth N * (2 * ((2*N^2)^64 * (1 + depth N * (2*N^2)))) := by
++    (enumerate N).length ≤ depth N * (2 * ((2*N^2)^12 * (1 + depth N * (2*N^2)))) := by
+   let v := 2*N^2
+   let D := depth N
+   have hv (k : Fin D) : N * 2^k.val ≤ v := by
+@@ -125,17 +125,17 @@
+   have hp (k : Fin D) : (pivots N k.val).length ≤ 1 + D*v :=
+     (length_pivots_le _ _).trans (Nat.add_le_add_left (Nat.mul_le_mul k.isLt.le (hv k)) 1)
+   let perSign (k : Fin D) (s : Bool) : List (Skeleton N) :=
+-    (tuples (vertices N k) 64).flatMap fun as =>
++    (tuples (vertices N k) 12).flatMap fun as =>
+       (pivots N k).map fun p => ⟨k, s, as, p⟩
+-  have hsign (k : Fin D) (s : Bool) : (perSign k s).length ≤ v^64 * (1+D*v) := by
++  have hsign (k : Fin D) (s : Bool) : (perSign k s).length ≤ v^12 * (1+D*v) := by
+     calc
+-      _ ≤ (tuples (vertices N k) 64).length * (1+D*v) :=
++      _ ≤ (tuples (vertices N k) 12).length * (1+D*v) :=
+         length_flatMap_le _ _ fun _ _ => by simpa using hp k
+       _ ≤ _ := by
+         rw [length_tuples, length_vertices]
+         exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (hv k) _)
+   have htwo (k : Fin D) : (([false,true] : List Bool).flatMap (perSign k)).length ≤
+-      2 * (v^64 * (1+D*v)) :=
++      2 * (v^12 * (1+D*v)) :=
+     length_flatMap_le _ _ (fun sign _ => hsign k sign)
+   have hall := length_flatMap_le (List.finRange D)
+     (fun k : Fin D => ([false,true] : List Bool).flatMap (perSign k)) (fun k _ => htwo k)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/StatesChargingScores.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/StatesChargingScores.lean
+@@ -41,7 +41,7 @@
+   ring
+ 
+ set_option exponentiation.threshold 512 in
+-theorem paper_sigma_eq : ((1/16 : ℚ) / (32*(8/(1/16 : ℚ)^65))) = sigmaQ := by
++theorem paper_sigma_eq : ((1/16 : ℚ) / (256*(64/(1/16 : ℚ)^13))) = sigmaQ := by
+   norm_num [sigmaQ]
+ 
+ theorem rationalScore_eq_roundCharge (q : ℚ) : rationalScore scaleQ sigmaQ q = roundCharge sigmaQ q :=
+--- a/OAI/Optimization/LinearProgramming/PriceGame/StatesReachable.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/StatesReachable.lean
+@@ -368,7 +368,7 @@
+ theorem probeTest_of_feedbackAll (p : Possible h history path s)
+     (y : Vertex N k → ℚ) (x : Vertex N (k+1) → ℚ) (labels : Vertex N k → Bool)
+     (run : Computation.Reaches h (feedbackAll path y x) labels)
+-    (A : Charging.ProbeAllocation 64 (fun i : s.active => s.surplus h history y i.val)) :
++    (A : Charging.ProbeAllocation 12 (fun i : s.active => s.surplus h history y i.val)) :
+     Nonempty (Charging.ProbeTest (fun i : s.active => weight N k h.positive i.val)
+       (fun i : s.active => s.surplus h history y i.val) (s.testPass h history y x)
+       (Charging.weighted (Charging.tupleDistribution (fun i : s.active => weight N k h.positive i.val))
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionCharge.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionCharge.lean
+@@ -52,8 +52,8 @@
+     have lt : l < depth N := by omega
+     have reached := (runSchedule_reaches_iff h _ _ _ _).mpr steps
+     have gives (b : Calls k) :
+-        ∃ A : ProbeAllocation 64 (fun i : s.active => s.surplus h hist (chargeProbes S b) i),
+-        ∀ x : Fin 64 → s.active,
++        ∃ A : ProbeAllocation 12 (fun i : s.active => s.surplus h hist (chargeProbes S b) i),
++        ∀ x : Fin 12 → s.active,
+           probeGain A (fun i => if lab b i = h.positive then 1 else -1) x =
+             callGain (S.val (probeIndex b)) (sel (localSkeleton h.positive s.pivot lt (fun j => x j))) := by
+       obtain ⟨snap, rec, hsnap, _⟩ := reached_probe_receipt h experts solve w hw hist path child S reached b
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionComplexity.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionComplexity.lean
+@@ -40,22 +40,22 @@
+     _ = _ := (pow_succ' _ k).symm
+ 
+ theorem queryBound_polynomial (N : ℕ) :
+-    queryBound N probes (depth N) 0 ≤ (2*(N+1))^561 :=
+-  (queryBound_at_base N probes (depth N) 560 (probeBranchPow_le N)).trans_eq
+-    (congrArg (fun k : ℕ => (2*(N+1))^k) (show 560+1 = 561 from rfl))
++    queryBound N probes (depth N) 0 ≤ (2*(N+1))^154 :=
++  (queryBound_at_base N probes (depth N) 153 (probeBranchPow_le N)).trans_eq
++    (congrArg (fun k : ℕ => (2*(N+1))^k) (show 153+1 = 154 from rfl))
+ 
+ /-- The same bound without rounding the dimension up: for a nonempty market the base
+ is `2*N`, and the leading factor is the number of goods itself. -/
+ theorem queryBound_dimension (N : ℕ) (hN : 0 < N) :
+-    queryBound N probes (depth N) 0 ≤ N * (2*N)^560 := by
++    queryBound N probes (depth N) 0 ≤ N * (2*N)^153 := by
+   calc
+     _ ≤ N * (6*probes+1)^(depth N) := by
+       simpa only [pow_zero, mul_one] using queryBound_le N probes (depth N) 0
+-    _ ≤ _ := Nat.mul_le_mul_left N (Complexity.const_pow_depth_le N _ 560 hN probeBranch_le)
++    _ ≤ _ := Nat.mul_le_mul_left N (Complexity.const_pow_depth_le N _ 153 hN probeBranch_le)
+ 
+ theorem run_height_polynomial (R : ℕ) (experts : Fin ne → Expert N) (solve : MarketSolver experts)
+     (w : Weights ne) (hw : ∀ e, 0 ≤ w e) :
+-    (run R experts solve w hw).height ≤ (2*(N+1))^561 :=
++    (run R experts solve w hw).height ≤ (2*(N+1))^154 :=
+   (run_height_le ..).trans (queryBound_polynomial N)
+ 
+ private theorem length_flatten_le {α : Type*} (L : List (List α)) (K : ℕ)
+@@ -130,7 +130,7 @@
+ theorem run_log_length_polynomial (R : ℕ) (experts : Fin ne → Expert N) (solve : MarketSolver experts)
+     (w : Weights ne) (hw : ∀ e, 0 ≤ w e)
+     (reply : List (Query N × Bool) → Query N → Bool) (h : List (Query N × Bool)) :
+-    ((run R experts solve w hw).run reply h).val.log.length ≤ (2*(N+1))^560 := by
++    ((run R experts solve w hw).run reply h).val.log.length ≤ (2*(N+1))^153 := by
+   unfold run
+   exact Nat.le_trans (execute_result_log_length probes R experts solve (depth N) 0 .root
+     (fun _ _ => 0) w hw reply h) (probeLogBound_polynomial N)
+@@ -138,7 +138,7 @@
+ theorem run_reaches_log_length {R H : ℕ} {anchor : Fin N} (hidden : Hidden N H anchor)
+     (experts : Fin ne → Expert N) (solve : MarketSolver experts) (w : Weights ne) (hw : ∀ e, 0 ≤ w e)
+     (out : Certified (N:=N) (r:=probes) (l:=0) w) (hr : Computation.Reaches hidden (run R experts solve w hw) out) :
+-    out.val.log.length ≤ (2*(N+1))^560 :=
++    out.val.log.length ≤ (2*(N+1))^153 :=
+   ((execute_log_length probes R experts solve (depth N) 0 .root (fun _ _ => 0) w hw).reaches hidden hr).trans
+     (probeLogBound_polynomial N)
+ 
+@@ -146,7 +146,7 @@
+     probeLogBound probes (depth N) ≤ Learning.Pool.probeBudget N := by
+   have heq : probes = Complexity.probes := rfl
+   rw [heq]
+-  change probeLogBound Complexity.probes (depth N) ≤ Complexity.probes * (2*N)^559
++  change probeLogBound Complexity.probes (depth N) ≤ Complexity.probes * (2*N)^152
+   have hpr : 1 ≤ Complexity.probes := heq ▸ probes_pos
+   have hlast (x : ℕ) : x ≤ Complexity.probes*x := by
+     simpa only [Nat.one_mul] using Nat.mul_le_mul_right x hpr
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionPackets.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionPackets.lean
+@@ -30,8 +30,8 @@
+     have hlo : -(1 : ℚ) ≤ (xs ⟨t,hj⟩).data.gain[e] := (abs_le.mp hb).1
+     have he : 0 ≤ etaQ := by unfold etaQ sigmaQ; positivity
+     have hle : etaQ ≤ 1 := by
+-      have hp : (1 : ℚ) ≤ 2 ^ 272 := one_le_pow₀ (by norm_num)
+-      have hs : sigmaQ ≤ 1 := (div_le_one (by positivity : (0:ℚ) < 2^272)).mpr hp
++      have hp : (1 : ℚ) ≤ 2 ^ 70 := one_le_pow₀ (by norm_num)
++      have hs : sigmaQ ≤ 1 := (div_le_one (by positivity : (0:ℚ) < 2^70)).mpr hp
+       unfold etaQ
+       linarith
+     simp only [probeAt, dite_eq_left hj, callGain]
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionSize.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionSize.lean
+@@ -132,7 +132,7 @@
+ theorem run_trial_calls_le (R : ℕ) (experts : Fin ne → Expert N)
+     (solve : MarketSolver experts) (w : Weights ne) (hw : ∀ e, 0 ≤ w e) (hN : 0 < N)
+     (reply : List (Query N × Bool) → Query N → Bool) (history : List (Query N × Bool)) :
+-    Complexity.calls ((run R experts solve w hw).run reply history).val.trace ≤ (2 * N)^559 :=
++    Complexity.calls ((run R experts solve w hw).run reply history).val.trace ≤ (2 * N)^152 :=
+   Complexity.trial_calls_polynomial N hN _ (run_trace_height R experts solve w hw reply history)
+ 
+ theorem certified_multiplier_size_le (C B : ℕ) (hC : scaleQ = (C : ℚ)) (hB : C + 2 ≤ 2 ^ B)
+@@ -163,12 +163,13 @@
+     _ = 2 ^ k * 2 := (mul_two _).symm
+     _ = 2 ^ (k + 1) := (pow_succ 2 k).symm
+ 
++set_option exponentiation.threshold 274 in
+ theorem exists_integral_scale : ∃ C : ℕ, scaleQ = (C : ℚ) ∧ C + 2 ≤ 2 ^ 274 := by
+-  refine ⟨2 ^ 273, ?_, ?_⟩
++  refine ⟨2 ^ 71, ?_, ?_⟩
+   · simp only [scaleQ, sigmaQ, one_div, div_inv_eq_mul, Nat.cast_pow, Nat.cast_ofNat]
+-    exact (mul_comm 2 ((2 : ℚ) ^ 272)).trans (pow_succ 2 272).symm
+-  · exact (binaryScale_bound 273 (by decide)).trans_eq
+-      (congrArg (fun k : ℕ => (2 : ℕ) ^ k) (show 273 + 1 = 274 from rfl))
++    exact (mul_comm 2 ((2 : ℚ) ^ 70)).trans (pow_succ 2 70).symm
++  · exact (binaryScale_bound 71 (by decide)).trans
++      (Nat.pow_le_pow_right (by decide) (by decide : 71 + 1 ≤ 274))
+ 
+ /-- Public dimension bound for any cached score in a certified output of suitable depth. -/
+ theorem certified_score_le_public (w : Weights ne) (out : Certified (N := N) (r := r) (l := l) w)
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionWeightCost.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialExecutionWeightCost.lean
+@@ -64,7 +64,7 @@
+ private theorem probe_growth (v g : ℚ) (hv : 0 ≤ v) (hg : |g| ≤ 1) :
+     v * (1 + etaQ * g) ≤ 2 * v := by
+   have he : 0 ≤ etaQ := by unfold etaQ sigmaQ; positivity
+-  have hs : sigmaQ ≤ 1 := (div_le_one (by positivity : (0 : ℚ) < 2^272)).mpr
++  have hs : sigmaQ ≤ 1 := (div_le_one (by positivity : (0 : ℚ) < 2^70)).mpr
+     (one_le_pow₀ (by norm_num))
+   have hη : etaQ ≤ 1 := by unfold etaQ; linarith
+   have hi := mul_le_mul_of_nonneg_left (abs_le.mp hg).2 he
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialMarketDataBounds.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialMarketDataBounds.lean
+@@ -41,7 +41,7 @@
+     by_contra h
+     simp [Expert.accepts, h] at hi
+   subst l
+-  obtain ⟨j, hj⟩ : ∃ j : Fin 64, e.skeleton.tuple j = i := by simpa [Expert.accepts] using hi
++  obtain ⟨j, hj⟩ : ∃ j : Fin 12, e.skeleton.tuple j = i := by simpa [Expert.accepts] using hi
+   have hsrc : rootVertex N e.skeleton.level i ∈ e.skeleton.sources := by
+     refine Finset.mem_union_left _ (Finset.mem_image.mpr ⟨j, mem_univ _, ?_⟩)
+     simp only [Skeleton.origin, hj]
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialQueryArithmetic.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialQueryArithmetic.lean
+@@ -45,9 +45,9 @@
+     6*p+1 ≤ (2 : ℕ)^(n+3) := hp ▸ six_times_probe_le n hn
+ 
+ /-- The branching base of the query recursion, as a power of two. -/
+-theorem probeBranch_le : 6*Moment.probes+1 ≤ 2^560 :=
+-  (six_times_fixed_probe_le Moment.probes 557 (by decide) rfl).trans_eq
+-    (congrArg (fun d : ℕ => 2^d) (show (557 : ℕ)+3 = 560 from rfl))
++theorem probeBranch_le : 6*Moment.probes+1 ≤ 2^153 :=
++  (six_times_fixed_probe_le Moment.probes 150 (by decide) rfl).trans_eq
++    (congrArg (fun d : ℕ => 2^d) (show (150 : ℕ)+3 = 153 from rfl))
+ 
+ private theorem pow_at_depth_le (N base k : ℕ) (hb : base ≤ 2^k) :
+     base^(States.Mass.depth N) ≤ (2*(N+1))^k := by
+@@ -57,8 +57,8 @@
+     _ ≤ _ := Nat.pow_le_pow_left (two_pow_trial_depth_le N) k
+ 
+ theorem probeBranchPow_le (N : ℕ) :
+-    (6*Moment.probes+1)^(States.Mass.depth N) ≤ (2*(N+1))^560 :=
+-  pow_at_depth_le N (6*Moment.probes+1) 560 probeBranch_le
++    (6*Moment.probes+1)^(States.Mass.depth N) ≤ (2*(N+1))^153 :=
++  pow_at_depth_le N (6*Moment.probes+1) 153 probeBranch_le
+ 
+ /-- One probe record per coordinate-price proposal, and no record at a leaf. -/
+ def probeLogBound (r : ℕ) : ℕ → ℕ
+@@ -90,7 +90,7 @@
+       _ = _ := (pow_succ _ _).symm
+ 
+ theorem probeLogBound_polynomial (N : ℕ) :
+-    probeLogBound Moment.probes (States.Mass.depth N) ≤ (2*(N+1))^560 :=
++    probeLogBound Moment.probes (States.Mass.depth N) ≤ (2*(N+1))^153 :=
+   (probeLogBound_le ..).trans (probeBranchPow_le N)
+ 
+ end TrialExecution
+--- a/OAI/Optimization/LinearProgramming/PriceGame/TrialWireBound.lean
++++ b/OAI/Optimization/LinearProgramming/PriceGame/TrialWireBound.lean
+@@ -156,7 +156,7 @@
+     (hw : ∀ e, 0 ≤ w e) (reply : List (Query N × Bool) → Query N → Bool)
+     (history : List (Query N × Bool)) :
+     ((runReference R experts w hw).runMetered (Computation.wireCost Wire.query) reply history).2 ≤
+-      (2*(N+1))^561 * (N*(2*trialPriceBits N ne R D+1)+(N.log2+1)+1) := by
++      (2*(N+1))^154 * (N*(2*trialPriceBits N ne R D+1)+(N.log2+1)+1) := by
+   unfold runReference
+   refine Nat.le_trans ?_ (Nat.mul_le_mul_right _
+     (run_height_polynomial R experts (marketSolverAtCommonWeightUnit experts) w hw))
