@@ -19,7 +19,8 @@ turns sign labels, reliable only at slots of maximum surplus, into prices meetin
 of every consistent hypothesis. Its cost is counted in *probes*: each probe makes one label
 query and one market step (minimize a potential over an implicit pool of experts, then update
 their wealth). `formal/` formalizes that algorithm with all numerical constants as parameters,
-and proves nine kinds of statements. The ones to read are in
+and proves nine kinds of statements about it, plus one result (10) that only borrows an
+idea from it. The ones to read are in
 [formal/SPLP/Summary.lean](formal/SPLP/Summary.lean) and, for results 4 to 7, in
 [formal/SPLP/Margin.lean](formal/SPLP/Margin.lean),
 [formal/SPLP/LabelTest.lean](formal/SPLP/LabelTest.lean),
@@ -906,6 +907,56 @@ size. The number of queries is linear in `log κ` (or in the log-range `R`, or i
 unbounded for a fixed number of coordinates. Getting the logarithm of that is what the
 market of result 1 is for. Whether the ratio bound `2^(R-1)` is sharp is not proved.
 
+### 10. Reweighting with predicted and tracked weights (inspired by the algorithm, not part of it)
+
+This result is not about the preprint's algorithm. It takes one idea from it (weights on
+hypotheses, where the weight of a correct one grows while the total grows slowly) and
+applies it to a classical method for linear programs with many more constraints than
+variables: sample constraints with probability proportional to weights, solve the small
+problem, double the weights of the constraints its solution violates (Clarkson's
+iterative reweighting). **Novelty is not established.** The argument is the standard
+potential argument with a prior, and the tracking version is the fixed-share idea from
+online learning; this may well be folklore. What is here is a machine-checked statement
+with explicit constants ([formal/SPLP/Reweight.lean](formal/SPLP/Reweight.lean),
+[ReweightConst.lean](formal/SPLP/ReweightConst.lean),
+[ReweightTrack.lean](formal/SPLP/ReweightTrack.lean),
+[ReweightFixedShare.lean](formal/SPLP/ReweightFixedShare.lean),
+[ReweightTrackFalse.lean](formal/SPLP/ReweightTrackFalse.lean),
+[ReweightLPType.lean](formal/SPLP/ReweightLPType.lean)).
+
+Setting: a finite set `H` of constraints with positive initial weights `w₀`, a set `B` of
+`d` constraints (an optimal basis), and rounds in which a set `V_t` has its weights
+doubled. A round counts if it is *light* (`w(V_t) ≤ ρ · W`) and *hits* the basis
+(`V_t ∩ B ≠ ∅`).
+
+- `reweight_rounds`: the number `T` of such rounds satisfies
+  `T · (log 2 − d · log(1 + ρ)) ≤ ∑_{h ∈ B} log(W₀ / (d · w₀(h)))`. With `q = w₀ / W₀` the
+  right-hand side is `d` times the Kullback–Leibler divergence from the uniform
+  distribution on `B` to `q` (`sum_log_eq_kl`, as an explicit sum).
+- Constants: `T ≤ 2.78 · Φ` for `ρ = 1/(3d)` and `T ≤ 2.13 · Φ` for Clarkson's
+  `ρ = 2/(9d − 1)`, where `Φ` is that right-hand side (`reweight_rounds_third`,
+  `reweight_rounds_clarkson`).
+- Uniform weights on `n` constraints give the classical `C · d · log(n/d)`. *Predictions*:
+  if every constraint of the basis has initial weight at least `1/(c·d)` of the total, then
+  `T ≤ C · d · log c`, independent of the number of constraints.
+- *Tracking a sequence of problems* (`track_fixed_share`,
+  `track_uniform_fixed_share_third`): let the basis in force change over time, and after
+  each change mix a share `1/(d+1)` of uniform weight back in. Then from uniform weights
+  `T ≤ 2.78 · (d · log(n/d) + S + K · log(n(d+1)))`, with `S` the number of changes and
+  `K` the total number of constraints entering a basis. Without the mixing step the
+  natural bound, charging an entering constraint its initial weight, is false
+  (`initial_weight_candidate_false`, a counterexample with 6 constraints).
+- The hitting hypothesis is justified abstractly (`LPType.exists_basis_violator`): for a
+  monotone, local objective on sets of constraints with optimal basis `B`, if the optimum
+  of a sample differs from the global one, some constraint of `B` violates it.
+
+What this does not say. It is the deterministic core only: that a random sample makes a
+round light with constant probability (the sampling lemma), the expected running time, and
+linear programming itself are not formalized; "light" is a hypothesis. The constants are
+those of this argument, not lower bounds. Simulations (not formalized) suggest that without
+mixing the rounds per problem can grow geometrically along a sequence of problems with
+fresh bases.
+
 ### Which arity
 
 Arity 4. In the table above it has the smallest exponent of `N` and a smaller power of `r₀`
@@ -1019,10 +1070,16 @@ formal/SPLP/SidesPredict.lean side decisions from predicted prices; the factor t
 formal/SPLP/SidesTrack.lean   tracking a family of subspaces
 formal/SPLP/SidesMargin.lean  larger steps from the margin of the tolerant test
 formal/SPLP/SidesExample.lean small examples used by the files above
+formal/SPLP/Reweight.lean     iterative reweighting with arbitrary initial weights: bound on the rounds
+formal/SPLP/ReweightConst.lean  explicit constants; uniform weights; predictions
+formal/SPLP/ReweightTrack.lean  reweighting along a sequence of bases
+formal/SPLP/ReweightFixedShare.lean  the same with a share of uniform weight mixed in after each change
+formal/SPLP/ReweightTrackFalse.lean  the bound without mixing is false
+formal/SPLP/ReweightLPType.lean  why a violator set meets the optimal basis (abstract LP-type problems)
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 22200 lines in 79 files. No `sorry`; every headline theorem depends only on `propext`,
+About 23800 lines in 85 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:

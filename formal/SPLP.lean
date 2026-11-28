@@ -77,3 +77,9 @@ import SPLP.SidesFrom
 import SPLP.SidesPredict
 import SPLP.SidesTrack
 import SPLP.SidesMargin
+import SPLP.Reweight
+import SPLP.ReweightConst
+import SPLP.ReweightTrack
+import SPLP.ReweightFixedShare
+import SPLP.ReweightTrackFalse
+import SPLP.ReweightLPType

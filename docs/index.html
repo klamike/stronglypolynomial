@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>79</b> Lean files, about 22,200 lines</li>
+    <li><b>85</b> Lean files, about 23,800 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Nine results, in the order they were found</h2>
+      <h2>Ten results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -637,6 +637,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </aside>
       </div>
 
+      <div class="result">
+        <div class="num">10</div>
+        <div class="body">
+          <h3>Reweighting with predicted and tracked weights</h3>
+          <p>This one is not about the preprint's algorithm; it borrows an idea from it. For linear programs with many more constraints than variables there is a classical method: sample constraints in proportion to weights, solve the small problem, double the weights of the constraints its solution violates. Proved for arbitrary initial weights: the number of rounds is at most a constant times <var>d</var> times the divergence between the uniform distribution on an optimal basis and the initial weights. So if a prediction puts weight at least 1/(<var>cd</var>) on each of the <var>d</var> basis constraints, about 2.13·<var>d</var>·ln <var>c</var> rounds suffice, however many constraints there are.</p>
+          <p>Along a sequence of related problems, carrying the weights over and mixing a little uniform weight back in after each change costs a logarithm per constraint that enters the basis. Without that mixing the natural bound is false, and the counterexample is a theorem.</p>
+          <p>Limits: this is the deterministic core only. That a random sample makes a round count with constant probability is assumed, not proved. Novelty is not established; the argument is a standard one with a prior, and may be folklore.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Reweight.lean"><code>reweight_rounds</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ReweightConst.lean"><code>reweight_rounds_clarkson</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ReweightFixedShare.lean"><code>track_fixed_share</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ReweightTrackFalse.lean"><code>initial_weight_candidate_false</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
     </div>
   </div>
 </section>
@@ -703,9 +722,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="now">
       <article>
         <span class="state">In progress</span>
-        <h3>Could an algorithm of this kind be practical?</h3>
-        <p>The half-step walk of result 3 needs 2<var>R</var> label queries, and the whole market exists only to turn <var>R</var> into log <var>R</var>. On instances people solve, with tolerances and scaled data, <var>R</var> may be small. Then the questions are how big <var>R</var> really is, and whether one label query can cost one linear solve.</p>
-        <p>A first numerical experiment is measuring both on generated instances. It is an experiment, not a proof, and practical competitiveness is not claimed.</p>
+        <h3>The algorithm as inspiration, not as a solver</h3>
+        <p>Numerical experiments on generated instances and on the Netlib set say two things. Implemented as written, the algorithm is far slower than existing solvers. And the variant that uses one linear solve per step is exactly a primal-dual interior-point step. These are experiments, not proofs, and their details are not published here.</p>
+        <p>The direction now is to borrow ideas rather than implement the algorithm: learned rescalings for first-order methods, certificates for a guessed optimal partition, and weights or partitions carried along families of related problems. Result 10 is the first theorem of that kind.</p>
       </article>
     </div>
 

@@ -648,3 +648,96 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.exists_margin_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.exists_margin_walk
+
+/-- info: 'SPLP.Reweight.reweight_rounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.reweight_rounds
+
+/-- info: 'SPLP.Reweight.reweight_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.reweight_pow
+
+/-- info: 'SPLP.Reweight.reweight_geom_mean' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.reweight_geom_mean
+
+/-- info: 'SPLP.Reweight.total_weights_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.total_weights_le
+
+/-- info: 'SPLP.Reweight.prod_weights_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.prod_weights_ge
+
+/-- info: 'SPLP.Reweight.witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.witness
+
+/-- info: 'SPLP.Reweight.gap_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.gap_third
+
+/-- info: 'SPLP.Reweight.gap_clarkson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.gap_clarkson
+
+/-- info: 'SPLP.Reweight.log_two_sub_third_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.log_two_sub_third_lt
+
+/-- info: 'SPLP.Reweight.reweight_rounds_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.reweight_rounds_third
+
+/-- info: 'SPLP.Reweight.reweight_rounds_clarkson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.reweight_rounds_clarkson
+
+/-- info: 'SPLP.Reweight.uniform_rounds_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.uniform_rounds_third
+
+/-- info: 'SPLP.Reweight.uniform_rounds_clarkson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.uniform_rounds_clarkson
+
+/-- info: 'SPLP.Reweight.prediction_rounds_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.prediction_rounds_third
+
+/-- info: 'SPLP.Reweight.prediction_rounds_clarkson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.prediction_rounds_clarkson
+
+/-- info: 'SPLP.Reweight.sum_log_eq_kl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.sum_log_eq_kl
+
+/-- info: 'SPLP.Reweight.potential_switch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.potential_switch
+
+/-- info: 'SPLP.Reweight.track_rounds_no_mixing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_rounds_no_mixing
+
+/-- info: 'SPLP.Reweight.block_rounds_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.block_rounds_le
+
+/-- info: 'SPLP.Reweight.track_rounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_rounds
+
+/-- info: 'SPLP.Reweight.track_fixed_share' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_fixed_share
+
+/-- info: 'SPLP.Reweight.switches_le_entering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.switches_le_entering
+
+/-- info: 'SPLP.Reweight.track_fixed_share_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_fixed_share_third
+
+/-- info: 'SPLP.Reweight.track_fixed_share_clarkson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_fixed_share_clarkson
+
+/-- info: 'SPLP.Reweight.track_uniform_fixed_share_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_uniform_fixed_share_third
+
+/-- info: 'SPLP.Reweight.track_fixed_share_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.track_fixed_share_witness
+
+/-- info: 'SPLP.Reweight.initial_weight_candidate_false' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.initial_weight_candidate_false
+
+/-- info: 'SPLP.Reweight.LPType.exists_basis_violator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.LPType.exists_basis_violator
+
+/-- info: 'SPLP.Reweight.lptype_rounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.lptype_rounds
+
+/-- info: 'SPLP.Reweight.lptype_rounds_clarkson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.lptype_rounds_clarkson
+
+/-- info: 'SPLP.Reweight.lptype_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Reweight.lptype_witness
