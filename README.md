@@ -58,22 +58,46 @@ the probe in the recursion and of the queried point, not of the earlier answers;
 that depend on the whole transcript are covered by the strategy of result 8.
 
 **Scope: which hypotheses can be consistent (found by an independent review on
-28 November 2026).** Consistency is the preprint's (its Theorem 2): a slot of maximum
-surplus must carry its own sign as label whenever that maximum is *nonnegative*, so the
-label is constrained even at a point where every demand is already met with surplus
-exactly zero. A hypothesis that pins a coordinate (demands `x_i ≥ a` and `x_i ≤ a`) then
-has two slots of surplus zero at every solution and no label can serve both. Checked in
-Lean by the reviewer, in a scratch copy that is being brought into the library: no label is
-consistent with such a hypothesis at any point meeting its demands, and no valid arity-4
-run is consistent with the pinned hypothesis on one coordinate. So the correctness theorems
-here, like the preprint's theorem as stated, say nothing about pinned hypotheses. They are
-not vacuous: when every two-sided coordinate has room (its two demands sum to less than
-zero) a truthful rule is consistent at every point, a consistent valid run exists, and the
-theorem applies (also checked by the reviewer). In upstream's query model (result 8)
-hypotheses are one-sided and the issue does not arise.
-[formal/SPLP/Strict.lean](formal/SPLP/Strict.lean) defines the weaker requirement that
-constrains labels only at positive surplus; whether the search stays correct under it is
-being worked on.
+28 November 2026, now in [formal/SPLP/Scope.lean](formal/SPLP/Scope.lean)).** Consistency
+is the preprint's (its Theorem 2): a slot of maximum surplus must carry its own sign as
+label whenever that maximum is *nonnegative*, so the label is constrained even at a point
+where every demand is already met with surplus exactly zero. A hypothesis that pins a
+coordinate (demands `x_i ≥ a` and `x_i ≤ a`) then has two slots of surplus zero at every
+solution and no label can serve both: `no_label_at_solution`, and `no_consistent_run_k4`
+(no valid arity-4 run is consistent with the pinned hypothesis on one coordinate). So the
+correctness theorems above, like the preprint's theorem as stated, say nothing about pinned
+hypotheses. They are not vacuous: a hypothesis has room in every two-sided coordinate (its
+two demands sum to less than zero) exactly when some label is consistent with it at every
+point (`Hyp.openBoxes_iff`), and for every such hypothesis a consistent valid run exists
+and the theorem applies (`k4_nonvacuous`, `k4_approx_const_nonvacuous`,
+`strategy_nonvacuous`). In upstream's query model (result 8) hypotheses are one-sided and
+the issue does not arise.
+
+**Labels constrained only while a demand is unmet**
+([formal/SPLP/Strict.lean](formal/SPLP/Strict.lean),
+[StrictMain.lean](formal/SPLP/StrictMain.lean),
+[StrictFail.lean](formal/SPLP/StrictFail.lean)). `Hyp.ConsistentAtPos` is the weaker
+requirement that constrains a label only when the maximum surplus is positive; it admits
+pinned hypotheses. Two results:
+
+- The theorem does not hold verbatim under the weaker requirement. For a set of good
+  constants (`KD1`: arity 16, depth 1, one coordinate, `KD1_good`), the hypothesis `x ≥ 1`
+  and the rule "label `+` iff `x < 1`", every valid run is consistent in the weak sense and
+  returns `x < 1` (`strict_fails_d1_every_run`, `strict_verbatim_fails_d1`). The proof needs
+  the zero case in exactly one place: a label at a child's point that meets all demands, on
+  a tight slot (`feedback_correct_pos_fails`). For the arity-4 constants the verbatim
+  statement is not decided; a simulation with toy probe counts fails in the same way (not
+  formalized).
+- A small change repairs it for integer demands, with the same query bound
+  (`price_search_k4_total_pos`): run the unchanged algorithm on the demands lowered by
+  `1/3` and round the output to the nearest integers. Then the result meets every demand of
+  every hypothesis consistent in the weak sense, within `2 r₀ (2N)^46` queries. The reason
+  is one lemma, `Hyp.ConsistentAtPos.shift`: weak consistency for the true demands is the
+  preprint's consistency for demands lowered by any `μ > 0`. Pinned hypotheses are covered:
+  for demands tight at an integer point, a natural rule is weakly consistent everywhere and
+  the rounded output equals every pinned coordinate (`price_search_k4_pinned`).
+  `exists_strategy_k4_pos` is the same as one adaptive strategy. Not restated under the weak
+  requirement: the approximate-market theorems, the other arities and the tree of result 8.
 
 The general statement is `Consts.price_search`
 ([formal/SPLP/Final.lean](formal/SPLP/Final.lean)): any rational constants satisfying
@@ -97,9 +121,9 @@ before it:
   feedback. Here `Q` is the total number of probes of the run (in the instances, the bound
   `2 r₀ (2N)^e` on it), `pairs k = (k+1 choose 2)` and
   `faceBound n k = ∑_{i ≤ k} 2^i (n choose i) ≤ (2n+1)^k`. The cells are sign classes of
-  the `t + 1` probes made so far, so the count is really governed by `t + 1`; the theorem
-  about runs is stated with `Q`, and the form with `t + 1` is proved only for the
-  arrangement itself (`card_types_le`) and for exact arithmetic (`Exec.cells_relative`).
+  the `t + 1` probes made so far, and the sharper statement with `t + 1` in place of `Q`
+  is proved as well (`probe_cost_k4_local`, `cells_at_every_probe_local`, in
+  [formal/SPLP/CellsLocal.lean](formal/SPLP/CellsLocal.lean)).
 - **Why that many.** Experts of one group (same slots and pivot) differ only by a point of
   `ℝ^k` (guessed demands relative to the pivot guess); each probe cuts `ℝ^k` by `pairs k`
   hyperplanes; `n` hyperplanes in `ℝ^k` have at most `faceBound n k` faces
@@ -196,6 +220,9 @@ before it:
   the algorithm (whose experts have `k + 1` options) is not a pairwise product model, so
   that dynamic programming along the comparisons (which would cost `t²` instead of `t^k`)
   is not available, also when the maximum is computed by a chain or a tournament.
+  [formal/SPLP/ArgmaxGeneral.lean](formal/SPLP/ArgmaxGeneral.lean) extends the theorem from
+  factors that depend on the Boolean comparisons to factors that depend on the two values
+  compared (`argmax_pairwise_general`).
 - **What a child must return** ([formal/SPLP/Returns.lean](formal/SPLP/Returns.lean)). The
   cells at a node depend on every probe below it because each child hands back each
   expert's own wealth. Two theorems say how much of that is needed.
@@ -243,9 +270,14 @@ Not in the preprint: two elementary algorithms with no experts and no markets
   cannot overtake it, so the maximum surplus drops by `1/2` per query while it is nonnegative.
   The scope remark of result 1 applies with more force here: the theorem assumes consistency
   at every step, including the steps after the demands are met, and for a hypothesis with a
-  pinned coordinate that assumption cannot hold (reviewer's Lean check), so the statement is
-  empty for such hypotheses. A version that assumes consistency only while a demand is
-  unmet is being proved.
+  pinned coordinate that assumption cannot hold (`lockstep_2R_vacuous_of_pin`), so the
+  statement is empty for such hypotheses.
+  [formal/SPLP/DescentScope.lean](formal/SPLP/DescentScope.lean) proves the version that
+  covers them (`lockstep_2R_pos`): if labels are constrained only while a demand is unmet,
+  and only for the first `2R` queries, the point reached after `2R` half-steps meets every
+  demand. Later points need not: for the single demand `x ≥ 0` every odd step misses
+  (`lockstep_pos_later_fails`), while every even step meets the demands and every later
+  step is within `1/2` (`lockstep_2R_pos_later`).
 - **Labels with a margin, `n₁ + e₁ - 1` queries** (`descent_meets_demands`,
   `descent_step_decrease`). If labels are correct at every slot within an additive margin
   `G` of the maximum surplus (`Hyp.ConsistentAtMargin`; `G = 0` is the preprint's notion,
@@ -253,8 +285,11 @@ Not in the preprint: two elementary algorithms with no experts and no markets
   query: `n₁ ≥ B₀/e₁` coarse steps and `e₁ - 1` unit steps suffice, where `B₀` bounds the
   initial surplus. Hypotheses: `e₁` is a positive integer and all surpluses at the starting
   point are integers. The margin assumption cannot hold for a two-sided coordinate narrower
-  than the margin (reviewer's Lean check for `0 ≤ x ≤ 1`), so this statement is about
-  one-sided or wide hypotheses.
+  than the margin (`descent_vacuous_boxH`, for `0 ≤ x ≤ 1`), so this statement is about
+  one-sided or wide hypotheses. With the margin requirement imposed only while a demand is
+  unmet ([formal/SPLP/DescentScopeMargin.lean](formal/SPLP/DescentScopeMargin.lean)), some
+  point among the first `n₁ + 1` meets every demand (`descent_meets_demands_pos`, no
+  integrality needed), but no fixed step is guaranteed to (`descent_pos_no_fixed_step`).
 
 What this says about the complexity (an interpretation, not a theorem; no lower bound is
 proved here): the price problem is trivial when cost may be linear in `R`, so what the
@@ -304,8 +339,41 @@ suffices for a rounded problem, and the two ways proved here to obtain a margin 
 `2G` exact queries or one price search of range `G`, which would multiply the query count
 by the cost of a full price search at every level. The informal obstacle is that all slots
 in one rounded level look alike at grid points, while an exact label is guaranteed only for
-the single largest one. Whether that is a real obstruction at positive surplus, or whether
-some rounding rule avoids it, is not settled and is being worked on.
+the single largest one.
+
+**Settled the same day, with the weaker convention and at positive surplus**
+([formal/SPLP/RoundingStrict.lean](formal/SPLP/RoundingStrict.lean),
+[RoundingGrid.lean](formal/SPLP/RoundingGrid.lean),
+[RoundingLower.lean](formal/SPLP/RoundingLower.lean)). The obstruction is real.
+
+- A non-degenerate counterexample (`single_fail`, `common_oracle_off_line`,
+  `onGrid_off_line`, `no_common_label` in `RoundingStrict`): for a grid step `g` and
+  `0 < d < g`, the hypotheses `{x₀ ≥ g, x₁ ≥ g + d}` and `{x₀ ≤ -(g + d), x₁ ≤ -g}` share a
+  label rule that is consistent with both at every grid point, and their demands rounded
+  down to multiples of `g` admit no common label at the origin, where both rounded
+  surpluses equal `g > 0`. Already one hypothesis and its own consistent rule suffice: the
+  rule's label at the origin is not a label for the rounded hypothesis.
+- A lower bound for a phase (`round_phase_lower_bound`, `phase_lower_bound`,
+  `label_lower_bound`): if `2^q ≤ g`, then for every deterministic rule that makes `q`
+  label queries at real points of its choice and returns a point, there are a hypothesis
+  on two coordinates with integer demands in `[g, 2g)` and a label rule consistent with it
+  at every real point such that the returned point misses a demand rounded down to
+  multiples of `g`, and misses a true demand by at least `g`. So a phase that brings the
+  maximum surplus from below `2g` to below `g` cannot cost a number of queries that depends
+  only on `N`.
+- What does hold at grid points (`RoundingGrid`): exact labels are right on at least one
+  rounded maximizer (`Hyp.exists_label_floorTo`); they are valid labels for the rounded
+  hypothesis when the rounded maximizer is unique (`Hyp.floorTo_consistentAtPos_of_unique`);
+  and demands of the form `g·m + rank`, with ranks at most the number of slots, are
+  label-equivalent to the true ones (`Hyp.rankTo_consistentAtPos_iff`). Off the grid these
+  fail (`halfGrid_fail`, `rank_offGrid_fail`), and the market's proposals for rounded
+  demands lie on the half grid.
+
+Upshot: range reduction with cheap phases is ruled out for deterministic schemes. Not
+excluded by these theorems (and not formalized): randomized rules, a multi-phase scheme
+whose phase cost grows like `log g`, and a scheme that never needs a label at a tie of the
+rounded hypothesis. The search over small cases that led to the counterexample (exact
+integers, two coordinates) is evidence only.
 
 ### 5. The label test has a margin governed by its tolerance (new, first step outside Theorem 2)
 
@@ -500,6 +568,22 @@ restated with the new constants and are not comparable with the old versions. Wh
 about `2 log₂ (1/σ)`, because upstream's moment bound for local experts forces the learning
 rate to be proportional to `σ`; removing that square needs a different lemma, not other
 numbers, and is the main distance to the `(2N)^46` of result 1.
+
+The square has since been removed
+([upstream-patches/moment.patch](upstream-patches/moment.patch), 51 files;
+[upstream-patches/MOMENT-REPORT.md](upstream-patches/MOMENT-REPORT.md)). The learning rate
+had to be below `σ/2` because the score threshold on the mean gain was charged to a full
+unit of weight. Scoring the local experts with their own threshold and scale makes the
+learning rate a constant (`3/2^15`). **This changes upstream's algorithm (its scoring
+procedure, including the program on its machine model), not only its analysis**; the
+top-level theorems keep their statements and build with standard axioms.
+
+| Quantity | Retuned | After the moment patch |
+| --- | --- | --- |
+| probes per node | `2^150 + 1` | `2^77 + 1` |
+| per-trial query bound | `(2(N+1))^154` | `(2(N+1))^81` |
+| rounds | `x^84` | `x^83` |
+| `recursive_query_bound` | `x^284` | `x^188` |
 
 Upstream's precision can be lowered as well
 ([upstream-patches/radius.patch](upstream-patches/radius.patch), 25 files, on top of the two
@@ -795,10 +879,24 @@ formal/SPLP/Precision.lean    coefficient bound 3^j; the label test with explici
 formal/SPLP/Strategy.lean     the search as one adaptive strategy; every branch is a valid run
 formal/SPLP/UpstreamModel.lean a short correct tree in a copy of upstream's query model
 formal/SPLP/Compat.lean       lemmas stated locally so the library builds under two Mathlib revisions
+formal/SPLP/Strict.lean       consistency with labels constrained only at positive surplus
+formal/SPLP/Scope.lean        which hypotheses the correctness theorems cover
+formal/SPLP/DescentScope.lean      the half-step walk under the weaker convention; counterexamples
+formal/SPLP/DescentScopeMargin.lean  the margin descent under the weaker convention
+formal/SPLP/ArgmaxGeneral.lean  the argmax result for value-dependent pairwise factors
+formal/SPLP/CellsLocal.lean   the cell count in terms of the probes made so far
+formal/SPLP/RoundingScope.lean  the old rounding example under the weaker convention
+formal/SPLP/RoundingGrid.lean   what exact labels give for rounded demands at grid points
+formal/SPLP/RoundingStrict.lean counterexamples to rounding at positive surplus
+formal/SPLP/RoundingLower.lean  lower bound on the queries of one rounding phase
+formal/SPLP/StrictMain.lean   the search for integer demands under the weaker convention
+formal/SPLP/StrictFeedback.lean  the one invariant that needs the zero-surplus case
+formal/SPLP/StrictGains.lean  the instance of the counterexample
+formal/SPLP/StrictFail.lean   the verbatim theorem fails under the weaker convention
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 13100 lines. No `sorry`; every headline theorem depends only on `propext`,
+About 17500 lines in 64 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:
@@ -878,8 +976,8 @@ market could be cleared for approximate weights.
 Ideas tried on 25 November 2026 for a structurally cheaper scheme, none formalized unless
 stated:
 
-- *Range reduction by rounding (reopened on 28 November 2026, see the correction in
-  result 4; what follows was written before it).* For small `R` the number of cells is
+- *Range reduction by rounding (reopened and then settled on 28 November 2026, see
+  result 4; what follows was written before that).* For small `R` the number of cells is
   at most the size of the pool, about `N^(k+1) D R^(k+1)`, whatever the number of probes, so
   `log R` phases of bounded range would replace the exponent 234 by roughly `46 + 5`. It
   fails for exact labels: rounded demands need a margin as large as the rounding

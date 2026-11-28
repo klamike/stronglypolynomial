@@ -274,10 +274,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>51</b> Lean files, about 13,100 lines</li>
+    <li><b>64</b> Lean files, about 17,500 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
-    <li><b>7</b> patches compiled through upstream's top-level theorems</li>
+    <li><b>8</b> patches compiled through upstream's top-level theorems</li>
   </ul>
 </div>
 
@@ -336,8 +336,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
       <div class="tile">
         <p class="what">Upstream's formal query bound <var>x</var><sup><var>e</var></sup>, with <var>x</var> = <var>N</var> + size <var>R</var> + 1</p>
-        <div class="delta"><span class="old">1510</span><span class="arr">→</span><span class="new">284</span></div>
-        <p class="note">By re-choosing parameters inside upstream's own proofs. Probes per node go from 2<sup>600</sup>+1 to 2<sup>150</sup>+1.</p>
+        <div class="delta"><span class="old">1510</span><span class="arr">→</span><span class="new">188</span></div>
+        <p class="note">Probes per node go from 2<sup>600</sup>+1 to 2<sup>77</sup>+1. Mostly by re-choosing parameters inside upstream's proofs; the last step also changes how its algorithm scores local experts.</p>
         <div class="foot"><span class="tag comp"><i>⚙</i> Compiled patch</span></div>
       </div>
       <div class="tile">
@@ -412,7 +412,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <tr>
           <td class="rail indent-3"><span class="lvl">Market step per probe</span><span class="sub">minimize a potential over an exponential pool of experts</span></td>
           <td>The number of cells of experts "remains polynomial".</td>
-          <td>At most (2<var>N</var>)<sup><var>k</var></sup>(2<var>ND</var>+1) · <var>O</var>(<var>Q</var><sup><var>k</var></sup>) cells at every probe, <var>Q</var> the number of probes of the run and <var>k</var> the arity; summed over a run, 2<var>r</var><sub>0</sub>(40<var>r</var><sub>0</sub>+1)<sup>4</sup>(2<var>ND</var>+1)(2<var>N</var>)<sup>234</sup> for arity 4. <strong>This is the dominant cost and the main open problem.</strong></td>
+          <td>At most (2<var>N</var>)<sup><var>k</var></sup>(2<var>ND</var>+1) · <var>O</var>((<var>t</var>+1)<sup><var>k</var></sup>) cells at a probe preceded by <var>t</var> others, <var>k</var> the arity; summed over a run, 2<var>r</var><sub>0</sub>(40<var>r</var><sub>0</sub>+1)<sup>4</sup>(2<var>ND</var>+1)(2<var>N</var>)<sup>234</sup> for arity 4. <strong>This is the dominant cost and the main open problem.</strong></td>
           <td><span class="tag lean"><i>✓</i> Lean theorem</span></td>
         </tr>
       </tbody>
@@ -447,7 +447,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <tr><td>6</td><td>1,352,300</td><td class="val">35</td><td class="barcell"><div class="bar" style="width:53%"></div></td></tr>
             </tbody>
           </table>
-          <p><strong>Scope, found by an independent review.</strong> Consistency is the preprint's: a slot of maximum surplus must carry its own sign as label whenever that maximum is nonnegative, even when it is exactly zero and every demand is already met. A hypothesis that pins a coordinate then has two slots at zero at every solution, and no label serves both. So this theorem, like the preprint's as stated, says nothing about pinned hypotheses. It does apply whenever every two-sided coordinate has room. Both facts were checked in Lean by the reviewer and are being added to the library.</p>
+          <p><strong>Scope, found by an independent review.</strong> Consistency is the preprint's: a slot of maximum surplus must carry its own sign as label whenever that maximum is nonnegative, even when it is exactly zero and every demand is already met. A hypothesis that pins a coordinate then has two slots at zero at every solution, and no label serves both. So this theorem, like the preprint's as stated, says nothing about pinned hypotheses. It applies exactly when every two-sided coordinate has room. Both facts are now theorems.</p>
+          <p><strong>Under a weaker convention</strong>, where labels are constrained only while some demand is unmet, pinned hypotheses are admitted. The theorem then fails verbatim: for one set of good constants every valid run is consistent with a hypothesis whose demand it misses. A small change repairs it for integer demands with the same bound: run the algorithm on demands lowered by ⅓ and round the output. Whether the arity-4 constants fail verbatim is not decided.</p>
           <p>Arity 4 is kept even though higher arities need fewer queries, because the market step gets more expensive with the arity (result 2). A numerical search over the constraints suggests that within this analysis the arity-4 exponent cannot go below about 45.5; that is not a theorem.</p>
         </div>
         <aside>
@@ -456,6 +457,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Summary.lean"><code>price_search_k4_total</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Final.lean"><code>Consts.price_search</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Instances.lean"><code>K4_good</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Scope.lean"><code>Hyp.openBoxes_iff</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/StrictMain.lean"><code>price_search_k4_total_pos</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/StrictFail.lean"><code>strict_verbatim_fails_d1</code></a></li>
           </ul>
         </aside>
       </div>
@@ -464,7 +468,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">2</div>
         <div class="body">
           <h3>What a market step has to handle</h3>
-          <p>The pool of experts is exponentially large, so a market step can only work on aggregates. The experts of one group fall into cells with common wealth and common best options, cut out of ℝ<sup><var>k</var></sup> by a fixed number of hyperplanes per probe, so their number is polynomial of degree <var>k</var> in the number of probes. The theorem about runs bounds it at every probe by <var>O</var>(<var>Q</var><sup><var>k</var></sup>), <var>Q</var> the total number of probes of the run. The product of the preprint's interval partitions would give degree 15 in <var>t</var> for arity 4, against degree 4.</p>
+          <p>The pool of experts is exponentially large, so a market step can only work on aggregates. The experts of one group fall into cells with common wealth and common best options, cut out of ℝ<sup><var>k</var></sup> by a fixed number of hyperplanes per probe, so their number is polynomial of degree <var>k</var> in the number of probes. At a probe preceded by <var>t</var> others the bound is <var>O</var>((<var>t</var>+1)<sup><var>k</var></sup>) per group. The product of the preprint's interval partitions would give degree 15 in <var>t</var> for arity 4, against degree 4.</p>
           <p>Three changes to the algorithm are proved correct. <strong>Wealth can be rounded</strong> to 41 significant bits with the same query bound (exact wealth grows with every probe, by an estimated 21 bits). <strong>Markets can be cleared approximately</strong>, with a tolerance that is a constant; here the root makes twice as many probes and the bound is 4<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup>. And, with that same bound, <strong>only the aggregate gain matters</strong>: a proposal is certified by <var>N</var> signed slot masses whose absolute values sum to at most 2<sup>−25</sup> of the wealth.</p>
         </div>
         <aside>
@@ -483,13 +487,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>Linear in <var>R</var>, the problem is trivial</h3>
           <p>In the preprint's model, with integer demands in [−<var>R</var>, <var>R</var>], a trivial algorithm works: move every price by ½ in the direction of its label. After 2<var>R</var> queries every demand of every consistent hypothesis is met. No experts and no markets.</p>
-          <p>A limit found by an independent review: the theorem assumes consistency at every step, also after the demands are met, and a hypothesis that pins a coordinate can never satisfy that. For such hypotheses the statement is empty. A version that assumes consistency only while a demand is unmet is being proved.</p>
+          <p>A limit found by an independent review: that theorem assumes consistency at every step, also after the demands are met, which a hypothesis with a pinned coordinate can never satisfy. The repaired version covers every hypothesis: if labels are constrained only while a demand is unmet, the point reached after 2<var>R</var> half-steps meets every demand. Later points need not; for the single demand <var>x</var> ≥ 0 every odd step misses.</p>
           <p>So the price problem is easy when cost may be linear in <var>R</var>. Our interpretation, which is not a theorem since no lower bound is proved: what the recursive market buys is the replacement of <var>R</var> by log <var>R</var>. For LP that is the difference between polynomial and strongly polynomial, since <var>R</var> is exponential in <var>N</var> after compression.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Summary.lean"><code>lockstep_2R</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DescentScope.lean"><code>lockstep_2R_pos</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Descent.lean"><code>descent_meets_demands</code></a></li>
           </ul>
         </aside>
@@ -498,15 +503,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="result">
         <div class="num">4</div>
         <div class="body">
-          <h3>Range reduction by rounding: reopened</h3>
-          <p>Scaling would be the largest saving available: solve a coarse problem, then refine. Proved: labels correct within a margin as large as the rounding are enough for a rounded problem, and the two ways found to get a margin <var>G</var> cost 2<var>G</var> queries or a full price search of range <var>G</var>.</p>
-          <p><strong>Correction, 28 November.</strong> These notes said that with exact labels rounding is impossible, on the strength of one example: two hypotheses and one label rule on the integer points, consistent with both, whose rounded demands need opposite labels at the same point. An independent review showed the example is degenerate. At that point both rounded hypotheses are already met, with surplus exactly zero, and the conflict exists only because the preprint's convention constrains labels at zero surplus. With labels constrained only at positive surplus, the same rule is consistent with both. So the example is not an obstruction to rounding, and the question is open again.</p>
+          <h3>Range reduction by rounding has no cheap phases</h3>
+          <p>Scaling would be the largest saving available: solve a coarse problem, then refine. It does not work with cheap phases. If 2<sup><var>q</var></sup> ≤ <var>g</var>, then against every deterministic rule that makes <var>q</var> label queries there are a hypothesis on two coordinates, with demands in [<var>g</var>, 2<var>g</var>), and a consistent label rule for which the returned point misses a demand rounded to the grid <var>g</var>. So the coarsest phase alone needs more than log<sub>2</sub><var>g</var> queries.</p>
+          <p>The reason is the one suspected: slots that tie after rounding look alike, and an exact label is guaranteed only for the true maximizer. There is a two-hypothesis counterexample at positive surplus, and already a single hypothesis whose own consistent rule gives a wrong label for its rounded version. What does hold: exact labels are valid for the rounded problem at grid points when the rounded maximizer is unique.</p>
+          <p><strong>Correction history, 28 November.</strong> These notes first claimed impossibility on the strength of an example that an independent review showed to be degenerate (the conflict sat at surplus exactly zero). The question was reopened and then settled the same day by the theorems above. Not excluded: randomized rules, and schemes whose phase cost grows like log <var>g</var>.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
           <ul>
-            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Margin.lean"><code>RoundingExample.no_common_label</code></a></li>
-            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Strict.lean"><code>Hyp.ConsistentAtPos</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/RoundingLower.lean"><code>round_phase_lower_bound</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/RoundingStrict.lean"><code>no_common_label</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/RoundingGrid.lean"><code>Hyp.floorTo_consistentAtPos_of_unique</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Margin.lean"><code>consistentAt_of_margin_of_round</code></a></li>
           </ul>
         </aside>
@@ -533,7 +540,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>The compression constant, here and in upstream's development</h3>
           <p>The range <var>R</var> is not a property of the linear program. It is the size of the short substitutes that Section 5 computes for logarithms of minors, and it is governed by one constant <var>D</var>, a bound on dissociated sets of minors. The preprint fixes <var>D</var> = (<var>d</var>+1)<sup>6</sup>. Lemma 5.1 is formalized here with 12<var>d</var>²⌈log<sub>2</sub>(<var>d</var>+1)⌉, and for a transcription of the preprint's formulas for the bound <var>F</var> (<var>R</var> = 4<var>F</var>) it is shown that <var>D</var><sup>4</sup><var>K</var> ≤ log<sub>2</sub><var>F</var> ≤ 64<var>D</var><sup>4</sup>(<var>K</var> + ⌈log<sub>2</sub><var>D</var>⌉ + 3).</p>
-          <p>The same change is carried into upstream's Lean development by seven patches, applied in order. After all of them its two top-level theorems build with standard axioms.</p>
+          <p>The same change is carried into upstream's Lean development by eight patches, applied in order. After all of them its two top-level theorems build with standard axioms.</p>
           <table class="bars" aria-label="Quantities in upstream's development before and after the patches">
             <thead><tr><th>Quantity in upstream</th><th>Before</th><th>After</th></tr></thead>
             <tbody>
@@ -542,13 +549,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <tr><td>Bit formula in the width <var>w</var></td><td>≈ 80<var>w</var><sup>8</sup></td><td>≈ 6<var>w</var><sup>4</sup></td></tr>
               <tr><td>Exponent of the price range, degree in <var>n</var></td><td>≥ 1260</td><td>12</td></tr>
               <tr><td>Skeleton size</td><td>64</td><td>12</td></tr>
-              <tr><td>Probes per node</td><td>2<sup>600</sup>+1</td><td>2<sup>150</sup>+1</td></tr>
-              <tr><td>Query bound</td><td><var>x</var><sup>1510</sup></td><td><var>x</var><sup>284</sup></td></tr>
+              <tr><td>Probes per node</td><td>2<sup>600</sup>+1</td><td>2<sup>77</sup>+1</td></tr>
+              <tr><td>Query bound</td><td><var>x</var><sup>1510</sup></td><td><var>x</var><sup>188</sup></td></tr>
               <tr><td>Precision radius</td><td>100(<var>N</var>+1)³</td><td>6<var>N</var>+16</td></tr>
             </tbody>
           </table>
           <p><strong>Correction, 28 November.</strong> An earlier version of these notes said the smaller bit bound shrinks the range of upstream's price search. At the time it did not: the procedure behind upstream's top-level theorem took its range from one polynomial that bounds the clock, the reply bits and the height of the compression service at once, of degree at least 1260. The range patch fixes this for the feasibility theorem. The range only has to dominate the size of the compressed values, so it now gets its own polynomial, and a new theorem, <span class="mono">strongly_polynomial_feasibility_price_range</span>, records that the price search runs with range 2<sup>1+bits</sup>.</p>
           <p>Limits of that record: it describes the literal program, not every invocation along a run; there is none for the optimization theorem, which is derived from feasibility as a black box; and the overall running-time polynomial, which upstream leaves existential, is still dominated by clocks.</p>
+          <p>The last patch changes upstream's algorithm, not only its analysis: local experts are scored with their own threshold, which lets the learning rate be a constant and removes a square from the probe count.</p>
           <p>Two of the patches add mathematics, not just arithmetic: a common-denominator version of the Cramer argument (a 388-line file) and a common denominator for the rows of the clipping system. Two hypothesis structures of the compression theorems gained a field each, which every producer in the development supplies.</p>
         </div>
         <aside>
@@ -563,6 +571,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/ROWS-REPORT.md">Row-clearing report</a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/SIGMA-REPORT.md">Retuning report</a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/RANGE-REPORT.md">Price-range report</a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/upstream-patches/MOMENT-REPORT.md">Probe-count report</a></li>
           </ul>
         </aside>
       </div>
@@ -611,9 +620,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="sec-head">
       <p class="kicker">Dead ends</p>
       <h2>What does not work, and why</h2>
-      <p>Most of the effort after the first results went into looking for a structurally cheaper market step. None was found. The reasons are recorded so that nobody has to find them twice. One entry was removed on 28 November: scaling the range is no longer ruled out (see result 4).</p>
+      <p>Most of the effort after the first results went into looking for a structurally cheaper market step. None was found. The reasons are recorded so that nobody has to find them twice.</p>
     </div>
     <div class="dead">
+      <article>
+        <h3>Scaling the range with cheap phases</h3>
+        <p>A phase that halves the maximum surplus at scale <var>g</var> needs more than log<sub>2</sub><var>g</var> label queries against some consistent label rule, already on two coordinates. Result 4.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
+      </article>
       <article>
         <h3>Children that return one number</h3>
         <p>If a child node returned the same multiple <var>G</var> of every expert's input, the charge a failed child must pay could not be met unless <var>G</var> were enormous (above 10<sup>6</sup> for arity 4). The proof does survive a thresholded return. Not formalized: the experts above the threshold can hold most of the wealth, so the cell count does not drop.</p>
@@ -621,7 +635,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </article>
       <article>
         <h3>Dynamic programming over pairwise comparisons</h3>
-        <p>The factor applied to an expert depends on which of its options is best. A nonvanishing function of the index of the maximum of three values that is a product of functions of the three pairwise comparisons is constant. The inference that the wealth is not a pairwise product model is ours, not a theorem.</p>
+        <p>The factor applied to an expert depends on which of its options is best. A nonvanishing function of the index of the maximum of three values that is a product of functions of the three pairwise comparisons is constant. The same holds for factors that depend on the two values compared. The inference that the wealth is not a pairwise product model is ours, not a theorem.</p>
         <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
       </article>
       <article>
@@ -663,27 +677,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="now">
       <article>
         <span class="state">In progress</span>
-        <h3>Labels constrained only while a demand is unmet</h3>
-        <p>The preprint's convention constrains labels at zero surplus, which excludes pinned hypotheses from every correctness theorem here.</p>
-        <p>Goal: decide whether the price search stays correct under the weaker convention. Either answer is a theorem.</p>
+        <h3>Could an algorithm of this kind be practical?</h3>
+        <p>The half-step walk of result 3 needs 2<var>R</var> label queries, and the whole market exists only to turn <var>R</var> into log <var>R</var>. On instances people solve, with tolerances and scaled data, <var>R</var> may be small. Then the questions are how big <var>R</var> really is, and whether one label query can cost one linear solve.</p>
+        <p>A first numerical experiment is measuring both on generated instances. It is an experiment, not a proof.</p>
       </article>
       <article>
         <span class="state">In progress</span>
-        <h3>Range reduction by rounding, again</h3>
-        <p>The example that seemed to rule it out was degenerate. If some rounding rule keeps exact labels valid for the rounded problem, a search with log <var>R</var> phases of bounded range becomes possible, and that would be the largest saving in sight.</p>
-        <p>Goal: a genuine counterexample at positive surplus, or a rounding rule that works.</p>
-      </article>
-      <article>
-        <span class="state">In progress</span>
-        <h3>Scope theorems and restatements</h3>
-        <p>The review's Lean witnesses are being added to the library: which hypotheses the theorems cover, restated versions of the 2<var>R</var>-query descent, and the cell count in terms of the probes made so far.</p>
-        <p>Goal: the limits stated in Lean, not in prose.</p>
-      </article>
-      <article>
-        <span class="state">In progress</span>
-        <h3>The square in upstream's probe count</h3>
-        <p>After retuning, upstream's search makes 2<sup>150</sup>+1 probes per node, about the square of 1/<var>σ</var> for its charging constant <var>σ</var>, because its moment bound ties the learning rate to <var>σ</var>.</p>
-        <p>Goal: a different moment lemma, the main distance to the (2<var>N</var>)<sup>46</sup> of result 1.</p>
+        <h3>What theory says about practical speed</h3>
+        <p>A survey of work on why real LP algorithms are fast, starting from Sophie Huiberts' papers and blog: smoothed and "by the book" analysis, condition measures tied to diagonal rescaling, and what solvers do about scaling.</p>
+        <p>Also in scope: whether prices could serve as a warm start along a parametric family of LPs.</p>
       </article>
     </div>
 
@@ -759,7 +761,7 @@ lake exe cache get &amp;&amp; lake build</pre>
 git -C src sparse-checkout add lean/OAI/Computability
 <span class="c"># 54-module compression core, smaller width</span>
 upstream-patches/build-core.sh
-<span class="c"># all seven patches, up to the top-level theorems</span>
+<span class="c"># all eight patches, up to the top-level theorems</span>
 upstream-patches/build-full.sh
 <span class="c"># the short strategy against upstream's query model</span>
 upstream-patches/port/build-port.sh</pre>

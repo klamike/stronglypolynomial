@@ -204,7 +204,13 @@ theorem descentBound_phase2 (n₁ e₁ : ℕ) (B₀ : ℤ)
 /-- **Descent meets all demands.** Integer demands and prices, an oracle with margin `G`,
 a coarse step `e₁` with `1 ≤ e₁ ≤ G / 2`, and `n₁` coarse steps with `B₀ ≤ n₁ e₁`, where `B₀`
 bounds every initial surplus. Then after `n₁ + e₁ - 1` queries, and at every later step, the
-current prices meet every demand of every hypothesis consistent with the answers. -/
+current prices meet every demand of every hypothesis consistent with the answers.
+What is assumed literally is that the initial surpluses of the hypothesis are integers
+(`hint : H.IntAt val p₀`), which holds for integer demands and integer starting prices, and
+that the labels are consistent with margin `G` at every step, also at points that already meet
+the demands. The hypothesis `0 ≤ x ≤ 1` cannot satisfy the second assumption
+(`descent_vacuous_boxH` in `SPLP/DescentScope.lean`); for labels constrained only at positive
+surplus see `descent_meets_demands_pos` in `SPLP/DescentScopeMargin.lean`. -/
 theorem descent_meets_demands {val : V → ℝ} {H : Hyp ι V} {G : ℝ} (n₁ e₁ : ℕ) (he₁ : 1 ≤ e₁)
     (heG : 2 * (e₁ : ℝ) ≤ G) (z : ℕ → ι → Bool) (p₀ : ι → ℝ)
     (hcons : ∀ n, H.ConsistentAtMargin val G (descentRun (twoPhase n₁ e₁) z p₀ n) (z n))

@@ -49,3 +49,16 @@ import SPLP.Summary
 import SPLP.Strategy
 import SPLP.UpstreamModel
 import SPLP.Strict
+import SPLP.Scope
+import SPLP.DescentScope
+import SPLP.DescentScopeMargin
+import SPLP.ArgmaxGeneral
+import SPLP.CellsLocal
+import SPLP.RoundingScope
+import SPLP.RoundingGrid
+import SPLP.RoundingStrict
+import SPLP.RoundingLower
+import SPLP.StrictMain
+import SPLP.StrictFeedback
+import SPLP.StrictGains
+import SPLP.StrictFail

@@ -143,3 +143,199 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.exists_tree_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.exists_tree_explicit
+
+/-! ### Scope of the theorems (`SPLP/Scope.lean`, `SPLP/DescentScope.lean`,
+`SPLP/DescentScopeMargin.lean`, `SPLP/RoundingScope.lean`) -/
+
+/-- info: 'SPLP.no_label_at_solution' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.no_label_at_solution
+
+/-- info: 'SPLP.Hyp.not_meets_of_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.not_meets_of_sum_pos
+
+/-- info: 'SPLP.no_consistent_run_k4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.no_consistent_run_k4
+
+/-- info: 'SPLP.no_consistent_run_of_sum_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.no_consistent_run_of_sum_pos
+
+/-- info: 'SPLP.truthful_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.truthful_consistent
+
+/-- info: 'SPLP.Hyp.openBoxes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.openBoxes_iff
+
+/-- info: 'SPLP.k4_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.k4_nonvacuous
+
+/-- info: 'SPLP.k4_approx_const_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.k4_approx_const_nonvacuous
+
+/-- info: 'SPLP.strategy_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strategy_nonvacuous
+
+/-- info: 'SPLP.concrete_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.concrete_run
+
+/-- info: 'SPLP.lockstep_2R_vacuous_of_pin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lockstep_2R_vacuous_of_pin
+
+/-- info: 'SPLP.descent_vacuous_boxH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.descent_vacuous_boxH
+
+/-- info: 'SPLP.lockstep_2R_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lockstep_2R_pos
+
+/-- info: 'SPLP.lockstep_2R_pos_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lockstep_2R_pos_exists
+
+/-- info: 'SPLP.lockstep_2R_pos_later' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lockstep_2R_pos_later
+
+/-- info: 'SPLP.lockstep_pos_later_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lockstep_pos_later_fails
+
+/-- info: 'SPLP.lockstep_pos_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lockstep_pos_nonvacuous
+
+/-- info: 'SPLP.descent_meets_demands_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.descent_meets_demands_pos
+
+/-- info: 'SPLP.descent_pos_later_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.descent_pos_later_le_one
+
+/-- info: 'SPLP.descent_pos_no_fixed_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.descent_pos_no_fixed_step
+
+/-- info: 'SPLP.descent_pos_boxH_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.descent_pos_boxH_witness
+
+/-- info: 'SPLP.RoundingExample.origin_meets_hypFloor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingExample.origin_meets_hypFloor
+
+/-- info: 'SPLP.RoundingExample.oracle_consistentAtPos_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingExample.oracle_consistentAtPos_floor
+
+/-! ### Pairwise factors of the values (`SPLP/ArgmaxGeneral.lean`) -/
+
+/-- info: 'SPLP.argmax_pairwise_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.argmax_pairwise_general
+
+/-- info: 'SPLP.argmax_pairwise_general_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.argmax_pairwise_general_pos
+
+/-! ### Cells in terms of the probes made so far (`SPLP/CellsLocal.lean`) -/
+
+/-- info: 'SPLP.cells_at_every_probe_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cells_at_every_probe_local
+
+/-- info: 'SPLP.probe_cost_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.probe_cost_local
+
+/-- info: 'SPLP.Consts.probe_cost_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Consts.probe_cost_local
+
+/-- info: 'SPLP.probe_cost_k4_local' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.probe_cost_k4_local
+
+/-- info: 'SPLP.Hyp.exists_label_floorTo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.exists_label_floorTo
+
+/-- info: 'SPLP.Hyp.floorTo_consistentAtPos_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.floorTo_consistentAtPos_of_unique
+
+/-- info: 'SPLP.Hyp.floorTo_consistentAtPos_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.floorTo_consistentAtPos_of_near
+
+/-- info: 'SPLP.Hyp.surplus_lt_of_floorTo_meets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.surplus_lt_of_floorTo_meets
+
+/-- info: 'SPLP.Hyp.rankTo_consistentAtPos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.rankTo_consistentAtPos_iff
+
+/-- info: 'SPLP.Hyp.rankTo_consistentAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.rankTo_consistentAt_iff
+
+/-- info: 'SPLP.Hyp.surplus_lt_of_rankTo_meets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.surplus_lt_of_rankTo_meets
+
+/-- info: 'SPLP.rankFor_remRank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.rankFor_remRank
+
+/-- info: 'SPLP.remRank_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.remRank_le
+
+/-- info: 'SPLP.floorTo_labels_of_lockstep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.floorTo_labels_of_lockstep
+
+/-- info: 'SPLP.RoundingStrict.oraA_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.oraA_consistent
+
+/-- info: 'SPLP.RoundingStrict.oraB_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.oraB_consistent
+
+/-- info: 'SPLP.RoundingStrict.single_fail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.single_fail
+
+/-- info: 'SPLP.RoundingStrict.halfGrid_fail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.halfGrid_fail
+
+/-- info: 'SPLP.RoundingStrict.rank_offGrid_fail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.rank_offGrid_fail
+
+/-- info: 'SPLP.RoundingStrict.common_oracle_off_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.common_oracle_off_line
+
+/-- info: 'SPLP.RoundingStrict.onGrid_off_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.onGrid_off_line
+
+/-- info: 'SPLP.RoundingStrict.no_common_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.no_common_label
+
+/-- info: 'SPLP.RoundingLower.phase_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingLower.phase_lower_bound
+
+/-- info: 'SPLP.RoundingLower.round_phase_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingLower.round_phase_lower_bound
+
+/-- info: 'SPLP.RoundingLower.label_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingLower.label_lower_bound
+
+/-- info: 'SPLP.RoundingStrict.not_both_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.RoundingStrict.not_both_near
+
+/-- info: 'SPLP.Hyp.ConsistentAtPos.shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.ConsistentAtPos.shift
+
+/-- info: 'SPLP.Consts.price_search_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Consts.price_search_pos
+
+/-- info: 'SPLP.price_search_k4_total_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.price_search_k4_total_pos
+
+/-- info: 'SPLP.exists_strategy_k4_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_strategy_k4_pos
+
+/-- info: 'SPLP.price_search_k4_pos_or_query' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.price_search_k4_pos_or_query
+
+/-- info: 'SPLP.feedback_correct_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feedback_correct_pos
+
+/-- info: 'SPLP.feedback_correct_pos_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feedback_correct_pos_fails
+
+/-- info: 'SPLP.KD1_good' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.KD1_good
+
+/-- info: 'SPLP.strict_fails_d1_every_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strict_fails_d1_every_run
+
+/-- info: 'SPLP.strict_verbatim_fails_d1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strict_verbatim_fails_d1
+
+/-- info: 'SPLP.price_search_k4_pinned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.price_search_k4_pinned
+
+/-- info: 'SPLP.strict_fails_d1_queryMeets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strict_fails_d1_queryMeets

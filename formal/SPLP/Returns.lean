@@ -181,7 +181,11 @@ variable {ι V : Type*} {k D : ℕ} [Fintype ι] [DecidableEq ι] [Fintype V]
 of every expert's input wealth, its weighted bonus is at most `Pm · κ G`. The charging step of
 the proof (`probe_step`) needs a failed child's weighted bonus to be at least `σ r`, which is
 at least `C (ε + λ)`. For the arity-4 constants `Pm κ ≈ 5.6 · 10^-5` and `C (ε + λ) ≈ 97`, so
-this would need a growth factor `G` above `10^6`, while the market keeps `G` near one. -/
+this would need a growth factor `G` above `10^6`, while the market keeps `G` near one.
+Literally: under the hypothesis `hsmall : Pm · κ G < C (ε + λ)` the weighted bonus is below
+`σ r`. That `G` stays near one is not proved, and the conclusion is the failure of one
+inequality used by the charging proof, not a statement about an algorithm with scalar
+returns. -/
 theorem scalar_return_cannot_pay (P : Params ι V k D) (H : Hyp ι V) (l : ℕ)
     (m : Slot ι → ℝ) (hm : ∑ s, m s = 1) (d₀ : Option (Fin D × Slot ι)) {G : ℝ} (hG0 : 0 ≤ G)
     (wc cOut : Expert ι V k D → ℝ) (hwc : ∀ e, 0 < wc e) (h : ∀ e, cOut e = G * wc e)
@@ -895,12 +899,13 @@ end Consts
 
 variable [Nonempty ι]
 
-/-- **Arity 4 with thresholded returns.** The update of every expert's wealth may be anything
-between `(1 - ep) (1 - c) w (1 + η g) · max 1 (κ · out / (c w))` and `(1 - c) w (1 + η g) + out`.
-Original statement for additive returns: With `2 r₀` probes at the root, every run in which
-at each proposal no feedback gives the market an aggregate gain above `2^-25` times its
-wealth, and whose wealth is rounded to 41 significant bits after every update, meets all
-demands of every consistent hypothesis and makes at most `4 r₀ (2N)^46` label queries. -/
+/-- **Arity 4 with thresholded returns.** Let the root make `2 r₀` probes. Every run in which
+each updated wealth lies between `(1 - ep) (1 - c) w (1 + η g) · max 1 (κ · out / (c w))` and
+`(1 - c) w (1 + η g) + out` (`Exec.ValidThr` with `κ = K4.κ`, `ep = K4.ep`), and in which at
+each proposal no feedback gives the market an aggregate gain above `2^-25` times its wealth,
+meets all demands of every consistent hypothesis and makes at most `4 r₀ (2N)^46` label
+queries. The rounding map of the algorithm does not occur in `Exec.ValidThr`; a rounding loss
+is allowed only through the factor `1 - ep` of the lower bound. -/
 theorem price_search_k4_thr_const (val : V → ℝ)
     (X : Exec ι (Expert ι V 4 (K4.depth K4_good (Fintype.card ι)))) (hist₀ : ℕ → ι → ℝ)
     (hX : X.ValidThr (gainMarket val (1 / 2 ^ 25))

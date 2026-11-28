@@ -32,6 +32,12 @@ the same expert pool but different numerical constants and a sharper accounting.
   independent of `N`, of the range and of the pool. The error is charged level by level: a
   child only receives the invested share of the wealth (`Exec.wealth_approx_level`,
   `growthAt_zero_le_exp` in `SPLP/ApproxLevel.lean`).
+
+Scope. "Consistent" is `Exec.Consistent`, which constrains every slot of maximum surplus also
+when that maximum is zero. `SPLP/Scope.lean` proves which hypotheses this covers
+(`k4_nonvacuous`, `no_label_at_solution`, `no_consistent_run_k4`), `SPLP/DescentScope.lean`
+does the same for `lockstep_2R` and `descent_meets_demands`, and `SPLP/CellsLocal.lean` has the
+cell bound of `probe_cost_k4` in terms of the probes made so far.
 -/
 
 namespace SPLP
@@ -50,7 +56,11 @@ theorem Consts.exists_run {k : ℕ} (K : Consts k) (hK : K.Good) (hk : 0 < k) [N
 variable [Nonempty ι] [Nonempty V]
 
 /-- **Arity 4, end to end.** Against any rule answering label queries the algorithm has a run,
-and every run is correct with at most `2 r₀ (2N)^46` label queries. -/
+and every run is correct with at most `2 r₀ (2N)^46` label queries.
+A rule is a function of the position of the probe and of the query point (`Exec.LabelsFrom`).
+Consistency (`Exec.Consistent`) constrains every slot of maximum surplus, also when that
+maximum is zero; `SPLP/Scope.lean` has theorems on which hypotheses a run can be consistent
+with (`k4_nonvacuous`, `no_consistent_run_k4`). -/
 theorem price_search_k4_total (val : V → ℝ) (hist₀ : ℕ → ι → ℝ) :
     (∀ oracle : List ℕ → (ι → ℝ) → (ι → Bool),
       ∃ X : Exec ι (Expert ι V 4 (K4.depth K4_good (Fintype.card ι))),
@@ -115,8 +125,11 @@ omit [Nonempty V] in
 /-- **Arity 4: every probe.** At most `classBound N 4 D Qmax` cells, with
 `Qmax = 2 r₀ (2N)^46`. Wealth values are floats with `41` significant bits (`K4.p = 40`), lie
 in `(0, |E|]` and are at least `ρ₀^t · 2^(-17 l)` with
-`ρ₀ = (1 - 2^-40)(1 - 2^-17)(15/16)`, so their binary exponent has size logarithmic in the
-number `t` of completed probes. -/
+`ρ₀ = (1 - 2^-40)(1 - 2^-17)(15/16)`. The statement bounds the values and does not mention
+exponents: the bounds allow a binary exponent of absolute value linear in the number `t` of
+completed probes, so it is the bit length of the exponent that is logarithmic in `t`. The cell
+bound does not depend on `|V|`; the statement does not compare it with the `|E|` cells of the
+partition into singletons. -/
 theorem probe_cost_k4 (val : V → ℝ)
     (X : Exec ι (Expert ι V 4 (K4.depth K4_good (Fintype.card ι)))) (hist₀ : ℕ → ι → ℝ)
     (hX : X.Valid (K4.alg K4_good ι V val) 0 hist₀ (fun _ => 1)) :
@@ -129,8 +142,10 @@ theorem probe_cost_k4 (val : V → ℝ)
       0 hist₀ [] :=
   K4.probe_cost K4_good 46 K4_exp val X hist₀ hX
 
-/-- **Arity 4: all probes.** The cell bound summed over the probes of a run is at most
-`2 r₀ (40 r₀ + 1)^4 (2ND + 1) (2N)^234`. -/
+/-- **Arity 4: all probes.** An arithmetic inequality in free `N`, `D`, `ρ`:
+`Q · classBound N 4 D Q ≤ 2 ρ (40 ρ + 1)^4 (2ND + 1) (2N)^234` for `Q = 2 ρ (2N)^46`.
+No run occurs in the statement; with `ρ = r₀` the left side is the number of probes allowed
+by `probe_cost_k4` times its cell bound for one probe. -/
 theorem total_cells_k4 (N D ρ : ℕ) (hN : 1 ≤ N) :
     (2 * ρ * (2 * N) ^ 46) * classBound N 4 D (2 * ρ * (2 * N) ^ 46)
       ≤ 2 * ρ * (40 * ρ + 1) ^ 4 * (D * (2 * N) + 1) * (2 * N) ^ 234 := by
@@ -153,7 +168,9 @@ theorem probe_cost_k3 (val : V → ℝ)
   K3.probe_cost K3_good 66 K3_exp val X hist₀ hX
 
 set_option exponentiation.threshold 300 in
-/-- **Arity 3: all probes.** At most `2 r₀ (24 r₀ + 1)^3 (2ND + 1) (2N)^267`. -/
+/-- **Arity 3: all probes.** An arithmetic inequality in free `N`, `D`, `ρ` (no run occurs in
+the statement): `Q · classBound N 3 D Q ≤ 2 ρ (24 ρ + 1)^3 (2ND + 1) (2N)^267` for
+`Q = 2 ρ (2N)^66`. -/
 theorem total_cells_k3 (N D ρ : ℕ) (hN : 1 ≤ N) :
     (2 * ρ * (2 * N) ^ 66) * classBound N 3 D (2 * ρ * (2 * N) ^ 66)
       ≤ 2 * ρ * (24 * ρ + 1) ^ 3 * (D * (2 * N) + 1) * (2 * N) ^ 267 := by
@@ -175,7 +192,9 @@ theorem probe_cost_k5 (val : V → ℝ)
       0 hist₀ [] :=
   K5.probe_cost K5_good 39 K5_exp val X hist₀ hX
 
-/-- **Arity 5: all probes.** At most `2 r₀ (60 r₀ + 1)^5 (2ND + 1) (2N)^239`. -/
+/-- **Arity 5: all probes.** An arithmetic inequality in free `N`, `D`, `ρ` (no run occurs in
+the statement): `Q · classBound N 5 D Q ≤ 2 ρ (60 ρ + 1)^5 (2ND + 1) (2N)^239` for
+`Q = 2 ρ (2N)^39`. -/
 theorem total_cells_k5 (N D ρ : ℕ) (hN : 1 ≤ N) :
     (2 * ρ * (2 * N) ^ 39) * classBound N 5 D (2 * ρ * (2 * N) ^ 39)
       ≤ 2 * ρ * (60 * ρ + 1) ^ 5 * (D * (2 * N) + 1) * (2 * N) ^ 239 := by
@@ -197,7 +216,9 @@ theorem probe_cost_k6 (val : V → ℝ)
       0 hist₀ [] :=
   K6.probe_cost K6_good 35 K6_exp val X hist₀ hX
 
-/-- **Arity 6: all probes.** At most `2 r₀ (84 r₀ + 1)^6 (2ND + 1) (2N)^251`. -/
+/-- **Arity 6: all probes.** An arithmetic inequality in free `N`, `D`, `ρ` (no run occurs in
+the statement): `Q · classBound N 6 D Q ≤ 2 ρ (84 ρ + 1)^6 (2ND + 1) (2N)^251` for
+`Q = 2 ρ (2N)^35`. -/
 theorem total_cells_k6 (N D ρ : ℕ) (hN : 1 ≤ N) :
     (2 * ρ * (2 * N) ^ 35) * classBound N 6 D (2 * ρ * (2 * N) ^ 35)
       ≤ 2 * ρ * (84 * ρ + 1) ^ 6 * (D * (2 * N) + 1) * (2 * N) ^ 251 := by
@@ -218,7 +239,9 @@ def intVal (R : ℕ) : Fin (2 * R + 1) → ℝ := fun v => (v : ℝ) - R
 omit [Nonempty ι] [Nonempty V] in
 /-- **Runs with half-integral bounded proposals exist**, for good constants, integer demands in
 `[-R, R]` and every labelling rule. They are valid runs, so the correctness and cost theorems
-above apply to them. -/
+above apply to them. A labelling rule is a function of the position of the probe in the tree
+and of the query point (`Exec.LabelsFrom`), fixed before the run. The statement is about the
+proposals `y` only, not about the points at which labels are queried. -/
 theorem Consts.exists_vertex_run {k : ℕ} (K : Consts k) (hK : K.Good) (hk : 0 < k) (R : ℕ)
     (oracle : List ℕ → (ι → ℝ) → (ι → Bool)) (hist₀ : ℕ → ι → ℝ) :
     ∃ X : Exec ι (Expert ι (Fin (2 * R + 1)) k (K.depth hK (Fintype.card ι))),
@@ -260,7 +283,10 @@ label oracle (correct only at slots of maximum surplus). Start at the origin and
 price by `1/2` in the direction of its label. After `2R` queries, and at every later step, the
 prices meet every demand of every hypothesis consistent with the answers. Compare
 `price_search_k4`: at most `2 r₀ (2N)^46` queries with `r₀` logarithmic in `R`, each with a
-market step. -/
+market step. The assumption asks for consistency at every step, also at points that already
+meet the demands; a hypothesis with a pinned coordinate cannot satisfy it
+(`lockstep_2R_vacuous_of_pin` in `SPLP/DescentScope.lean`, which also has the version for
+labels constrained only at positive surplus, `lockstep_2R_pos`). -/
 theorem lockstep_2R (R : ℕ) (H : Hyp ι (Fin (2 * R + 1))) (z : ℕ → ι → Bool)
     (hcons : ∀ n, H.ConsistentAt (intVal R) (halfRun z (fun _ => 0) n) (z n)) :
     ∀ n, 2 * R ≤ n → ∀ s ∈ H.S, H.surplus (intVal R) (halfRun z (fun _ => 0) n) s ≤ 0 := by

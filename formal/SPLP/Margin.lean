@@ -218,7 +218,11 @@ theorem hypFloor_eq_floor (b : Bool) (s : Slot (Fin 2)) :
 def oracle (p : Fin 2 → ℤ) : Fin 2 → Bool :=
   fun i => if i = 0 then decide (p 0 < 0) else decide (p 1 ≤ 0)
 
-/-- The rule is consistent with both hypotheses at every integer point. -/
+/-- The rule is consistent with both hypotheses at every integer point. Together with
+`no_common_label` this rests on the convention that a label is constrained when the maximum
+surplus is exactly zero: with `Hyp.ConsistentAtPos` the same rule is consistent with both
+rounded hypotheses at every integer point. Counterexamples at positive surplus are in
+`SPLP/RoundingStrict.lean`, a lower bound in `SPLP/RoundingLower.lean`. -/
 theorem oracle_consistent (b : Bool) (p : Fin 2 → ℤ) :
     (hyp b).ConsistentAt id (fun i => (p i : ℝ)) (oracle p) := by
   intro s hs hmax h0
@@ -263,7 +267,10 @@ theorem oracle_consistent (b : Bool) (p : Fin 2 → ℤ) :
       omega
     simp [oracle, h2]
 
-/-- The rounded hypotheses require opposite labels at the origin. -/
+/-- The rounded hypotheses require opposite labels at the origin. This rests on the
+zero-surplus convention of `Hyp.ConsistentAt`: the origin meets every demand of both rounded
+hypotheses (their maximum surplus there is exactly zero), and with `Hyp.ConsistentAtPos` they
+constrain no label at the origin (`SPLP/RoundingScope.lean`). -/
 theorem no_common_label (z : Fin 2 → Bool) :
     ¬ ((hypFloor true).ConsistentAt id (fun _ => 0) z ∧
        (hypFloor false).ConsistentAt id (fun _ => 0) z) := by

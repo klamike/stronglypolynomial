@@ -44,4 +44,9 @@ if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "$
 # denominator (onlineMinorBitFormula from about 10 w^5 to about 6 w^4, degree 15 -> 12 in N).
 # Needs the fourth.
 if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "${ROWS:-1}" = 1 ]; then patch -p1 < "$HERE/rows.patch"; fi
+# Optional eighth patch: score local experts with their own threshold, so that the learning
+# rate no longer has to be proportional to the charging constant (probes per node
+# 2^150+1 -> 2^77+1, query bound x^284 -> x^188). This changes upstream's scoring procedure,
+# not only its analysis. Needs all the patches above.
+if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "${SIGMA:-1}" = 1 ] && [ "${RANGE:-1}" = 1 ] && [ "${ROWS:-1}" = 1 ] && [ "${MOMENT:-1}" = 1 ]; then patch -p1 < "$HERE/moment.patch"; fi
 lake build OAI.Optimization.LinearProgramming.Optimization OAI.Optimization.LinearProgramming.Feasibility

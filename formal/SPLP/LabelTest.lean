@@ -53,7 +53,9 @@ theorem falsePositive_bound (c u d : ι → ℝ) (i : ι) {ε θ : ℝ}
     _ ≤ ∑ j ∈ univ.erase i, ε * (u j / d j) := Finset.sum_le_sum (fun j _ => h2 j)
     _ = ε * ∑ j ∈ univ.erase i, u j / d j := by rw [Finset.mul_sum]
 
-/-- The same bound against the largest scaled entry `M` of `u`. -/
+/-- The same bound against the largest scaled entry `M` of `u`. This is an inequality between
+vectors; no test procedure is formalized, and the "label test" and its margin are readings of
+the inequality given in the module docstring. -/
 theorem falsePositive_bound_max (c u d : ι → ℝ) (i : ι) {ε θ M : ℝ} (hε : 0 ≤ ε)
     (hd : ∀ j, 0 < d j) (hu : ∀ j, 0 ≤ u j) (horth : ∑ j, c j * u j = 0)
     (hneg : ∀ j, -ε ≤ c j * d j) (hi : θ ≤ c i * d i) (hM : ∀ j, u j / d j ≤ M) :
@@ -68,7 +70,8 @@ theorem falsePositive_bound_max (c u d : ι → ℝ) (i : ι) {ε θ M : ℝ} (h
 
 /-- With no tolerance the test is never wrong: if a nonnegative vector of the space has a
 positive `i`th entry, every nonnegative vector orthogonal to it vanishes at `i`. All errors of
-the label test come from its tolerance. -/
+the label test come from its tolerance. Literally: `c, u ≥ 0`, `c ⟂ u` and `c i > 0` give
+`u i = 0`; no test procedure is formalized, so the last sentence is a reading of this fact. -/
 theorem exact_test_sound (c u : ι → ℝ) (i : ι) (hc : ∀ j, 0 ≤ c j) (hu : ∀ j, 0 ≤ u j)
     (horth : ∑ j, c j * u j = 0) (hi : 0 < c i) : u i = 0 := by
   have h := falsePositive_bound c u (fun _ => 1) i (ε := 0) (θ := c i)

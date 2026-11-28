@@ -4,7 +4,7 @@
 #   2. Build, including FinalCheck.lean, which fails if a headline theorem depends on
 #      anything but the axioms propext, Classical.choice and Quot.sound.
 #   3. Replay every module of the library through the kernel with leanchecker (part of the
-#      Lean toolchain). Skip with NOCHECKER=1; it takes a few minutes.
+#      Lean toolchain), one module at a time. Skip with NOCHECKER=1; it is slow.
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/formal"
@@ -21,8 +21,11 @@ echo "source gate: ok"
 lake build
 
 if [ "${NOCHECKER:-0}" != 1 ]; then
-  MODS="$(ls SPLP/*.lean | sed 's|/|.|;s|\.lean$||' | tr '\n' ' ')"
-  # shellcheck disable=SC2086
-  lake env leanchecker $MODS SPLP FinalCheck
+  # One module per process: a single process for the whole library needs more than 8 GB.
+  for f in SPLP/*.lean; do
+    m="$(echo "$f" | sed 's|/|.|;s|\.lean$||')"
+    lake env leanchecker "$m"
+    echo "leanchecker: $m ok"
+  done
   echo "leanchecker: ok"
 fi

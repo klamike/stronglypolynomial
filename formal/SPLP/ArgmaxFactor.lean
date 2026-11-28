@@ -15,6 +15,9 @@ factoring.
 
 namespace SPLP
 
+/-- The factors `g01`, `g02`, `g12` are functions of the Boolean outcome of one comparison
+each, not of the compared values. For arbitrary functions of the two values see
+`argmax_pairwise_general` in `SPLP/ArgmaxGeneral.lean`. -/
 theorem argmax_factor_const (F0 F1 F2 : ℝ) (h0 : F0 ≠ 0) (h1 : F1 ≠ 0) (h2 : F2 ≠ 0)
     (g01 g02 g12 : Bool → ℝ)
     (h : ∀ (x0 x1 x2 : ℝ) (b01 b02 b12 : Bool),

@@ -128,8 +128,12 @@ theorem exists_Phi_min [Nonempty V] (hk : 0 < k) (val : V → ℝ) (l : ℕ) (hi
 /-! ### Runs against an arbitrary labelling rule -/
 
 /-- The labels recorded in a run are produced by the rule `oracle`: the probe reached from
-this node by the path `pos` receives `oracle pos x` when it queries at `x`. Since the path
-determines everything that happened before the query, this covers adaptive label oracles. -/
+this node by the path `pos` receives `oracle pos x` when it queries at `x`. The rule is a
+function of the position of the probe in the tree and of the query point, fixed before the
+run; it is not a function of the transcript (the earlier queries and answers are not
+determined by the position). For answers that depend on the transcript see
+`exists_strategy_k4` in `SPLP/Strategy.lean`, which quantifies over all branches of one
+decision tree. -/
 def Exec.LabelsFrom {E : Type*} (oracle : List ℕ → (ι → ℝ) → (ι → Bool)) :
     Exec ι E → List ℕ → Prop
   | .leaf _ _, _ => True
