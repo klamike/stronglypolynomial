@@ -192,7 +192,7 @@ p { margin: 0 0 14px; }
 .dead p:last-child { margin-bottom: 0; }
 
 /* directions */
-.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 44px; }
+.now { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 44px; }
 .now article { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px 4px 14px 14px; background: var(--surface); padding: 20px 24px 22px; }
 .now .state { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
 .now .state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
@@ -447,6 +447,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <tr><td>6</td><td>1,352,300</td><td class="val">35</td><td class="barcell"><div class="bar" style="width:53%"></div></td></tr>
             </tbody>
           </table>
+          <p><strong>Scope, found by an independent review.</strong> Consistency is the preprint's: a slot of maximum surplus must carry its own sign as label whenever that maximum is nonnegative, even when it is exactly zero and every demand is already met. A hypothesis that pins a coordinate then has two slots at zero at every solution, and no label serves both. So this theorem, like the preprint's as stated, says nothing about pinned hypotheses. It does apply whenever every two-sided coordinate has room. Both facts were checked in Lean by the reviewer and are being added to the library.</p>
           <p>Arity 4 is kept even though higher arities need fewer queries, because the market step gets more expensive with the arity (result 2). A numerical search over the constraints suggests that within this analysis the arity-4 exponent cannot go below about 45.5; that is not a theorem.</p>
         </div>
         <aside>
@@ -482,6 +483,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>Linear in <var>R</var>, the problem is trivial</h3>
           <p>In the preprint's model, with integer demands in [−<var>R</var>, <var>R</var>], a trivial algorithm works: move every price by ½ in the direction of its label. After 2<var>R</var> queries every demand of every consistent hypothesis is met. No experts and no markets.</p>
+          <p>A limit found by an independent review: the theorem assumes consistency at every step, also after the demands are met, and a hypothesis that pins a coordinate can never satisfy that. For such hypotheses the statement is empty. A version that assumes consistency only while a demand is unmet is being proved.</p>
           <p>So the price problem is easy when cost may be linear in <var>R</var>. Our interpretation, which is not a theorem since no lower bound is proved: what the recursive market buys is the replacement of <var>R</var> by log <var>R</var>. For LP that is the difference between polynomial and strongly polynomial, since <var>R</var> is exponential in <var>N</var> after compression.</p>
         </div>
         <aside>
@@ -496,14 +498,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="result">
         <div class="num">4</div>
         <div class="body">
-          <h3>The range cannot be reduced by rounding</h3>
-          <p>Scaling would be the largest saving available: solve a coarse problem, then refine. The route tried here fails. Labels correct within a margin as large as the rounding are enough for a rounded problem, but the two ways proved here to get a margin <var>G</var> cost 2<var>G</var> queries or a full price search of range <var>G</var>.</p>
-          <p>Without a margin it can be impossible: there are two hypotheses and one label rule on the integer points, consistent with both, whose rounded demands need opposite labels at the same point. That every scaling scheme must fail is not proved.</p>
+          <h3>Range reduction by rounding: reopened</h3>
+          <p>Scaling would be the largest saving available: solve a coarse problem, then refine. Proved: labels correct within a margin as large as the rounding are enough for a rounded problem, and the two ways found to get a margin <var>G</var> cost 2<var>G</var> queries or a full price search of range <var>G</var>.</p>
+          <p><strong>Correction, 28 November.</strong> These notes said that with exact labels rounding is impossible, on the strength of one example: two hypotheses and one label rule on the integer points, consistent with both, whose rounded demands need opposite labels at the same point. An independent review showed the example is degenerate. At that point both rounded hypotheses are already met, with surplus exactly zero, and the conflict exists only because the preprint's convention constrains labels at zero surplus. With labels constrained only at positive surplus, the same rule is consistent with both. So the example is not an obstruction to rounding, and the question is open again.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Margin.lean"><code>RoundingExample.no_common_label</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Strict.lean"><code>Hyp.ConsistentAtPos</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Margin.lean"><code>consistentAt_of_margin_of_round</code></a></li>
           </ul>
         </aside>
@@ -608,14 +611,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="sec-head">
       <p class="kicker">Dead ends</p>
       <h2>What does not work, and why</h2>
-      <p>Most of the effort after the first results went into looking for a structurally cheaper market step. None was found. The reasons are recorded so that nobody has to find them twice.</p>
+      <p>Most of the effort after the first results went into looking for a structurally cheaper market step. None was found. The reasons are recorded so that nobody has to find them twice. One entry was removed on 28 November: scaling the range is no longer ruled out (see result 4).</p>
     </div>
     <div class="dead">
-      <article>
-        <h3>Scaling the range</h3>
-        <p>A margin as large as the rounding is enough for rounded demands, but obtaining one costs a full price search, and without a margin rounding fails in an example. Result 4. The conclusion about all scaling schemes is informal.</p>
-        <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
-      </article>
       <article>
         <h3>Children that return one number</h3>
         <p>If a child node returned the same multiple <var>G</var> of every expert's input, the charge a failed child must pay could not be met unless <var>G</var> were enormous (above 10<sup>6</sup> for arity 4). The proof does survive a thresholded return. Not formalized: the experts above the threshold can hold most of the wealth, so the cell count does not drop.</p>
@@ -665,21 +663,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="now">
       <article>
         <span class="state">In progress</span>
-        <h3>Independent review of the statements</h3>
-        <p>Every failure of machine-written formal mathematics reported this year passed the kernel; the statement is the weak point. A first audit compared this page and the README with the theorems and found claims that said more than the Lean. Those are corrected.</p>
-        <p>Goal: an adversarial check of each headline theorem for vacuous hypotheses and degenerate definitions.</p>
+        <h3>Labels constrained only while a demand is unmet</h3>
+        <p>The preprint's convention constrains labels at zero surplus, which excludes pinned hypotheses from every correctness theorem here.</p>
+        <p>Goal: decide whether the price search stays correct under the weaker convention. Either answer is a theorem.</p>
       </article>
       <article>
-        <span class="state">Next</span>
+        <span class="state">In progress</span>
+        <h3>Range reduction by rounding, again</h3>
+        <p>The example that seemed to rule it out was degenerate. If some rounding rule keeps exact labels valid for the rounded problem, a search with log <var>R</var> phases of bounded range becomes possible, and that would be the largest saving in sight.</p>
+        <p>Goal: a genuine counterexample at positive surplus, or a rounding rule that works.</p>
+      </article>
+      <article>
+        <span class="state">In progress</span>
+        <h3>Scope theorems and restatements</h3>
+        <p>The review's Lean witnesses are being added to the library: which hypotheses the theorems cover, restated versions of the 2<var>R</var>-query descent, and the cell count in terms of the probes made so far.</p>
+        <p>Goal: the limits stated in Lean, not in prose.</p>
+      </article>
+      <article>
+        <span class="state">In progress</span>
         <h3>The square in upstream's probe count</h3>
-        <p>After retuning, upstream's search makes 2<sup>150</sup>+1 probes per node, about the square of 1/<var>σ</var> for its charging constant <var>σ</var>, because its moment bound for local experts ties the learning rate to <var>σ</var>.</p>
-        <p>Goal: a different moment lemma, which is the main distance to the (2<var>N</var>)<sup>46</sup> of result 1.</p>
-      </article>
-      <article>
-        <span class="state">Next</span>
-        <h3>The <var>N</var>² log <var>N</var> width, end to end</h3>
-        <p>The bit formula is now about 6<var>w</var><sup>4</sup> and is used as the price range. With the smaller width it would be of order <var>N</var><sup>8</sup> log<sup>4</sup><var>N</var> instead of <var>N</var><sup>12</sup>.</p>
-        <p>Goal: run the algorithm with the smaller width while the machine layer keeps a polynomial over-estimate.</p>
+        <p>After retuning, upstream's search makes 2<sup>150</sup>+1 probes per node, about the square of 1/<var>σ</var> for its charging constant <var>σ</var>, because its moment bound ties the learning rate to <var>σ</var>.</p>
+        <p>Goal: a different moment lemma, the main distance to the (2<var>N</var>)<sup>46</sup> of result 1.</p>
       </article>
     </div>
 
@@ -700,6 +704,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div>
           <h3>Close the gaps in the precision argument</h3>
           <p>Formalize that Section 4.3 of the preprint is exactly a system of two-slot comparisons, that calibration's rows have the form the coefficient bound assumes, and that the smaller constant <var>D</var> propagates through Lemmas 5.2 to 5.4. Until then the estimates log <var>R</var> ≈ <var>N</var><sup>11</sup> and <var>N</var><sup>9</sup> stay estimates.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>The <var>N</var>² log <var>N</var> width, end to end</h3>
+          <p>Upstream's bit formula is now about 6<var>w</var><sup>4</sup> and is used as the price range. With the smaller width, which so far compiles only for the mathematical core, it would be of order <var>N</var><sup>8</sup> log<sup>4</sup><var>N</var> instead of <var>N</var><sup>12</sup>. A non-polynomial bit budget on the machine model needs a new program for the range exponent. Scoped by reading, not started.</p>
         </div>
       </li>
       <li>

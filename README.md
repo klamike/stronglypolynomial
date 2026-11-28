@@ -50,11 +50,30 @@ not formalized).
 `|E| = (2N)^k |V|^k (2DN|V| + 1)` the size of the expert pool (`card_expert`). For integer
 demands in `[-R, R]` this is `O(N^46 log(NR))` against the preprint's `O(N^60 log(NR+1))`.
 
-Each `*_total` theorem says: for every rule answering the label queries (it may depend on the
-position of the probe in the recursion, hence on the whole past) a run of the algorithm
-exists; and **every** run returns prices `x` with `val (a s) ≤ ± x_i` for every slot
-`s = (i, ±)` of every hypothesis consistent with the labels it received, within the stated
-number of queries.
+Each `*_total` theorem says: for every rule answering the label queries a run of the
+algorithm exists; and **every** run returns prices `x` with `val (a s) ≤ ± x_i` for every
+slot `s = (i, ±)` of every hypothesis consistent with the labels it received, within the
+stated number of queries. The rule in the existence part is a function of the position of
+the probe in the recursion and of the queried point, not of the earlier answers; answers
+that depend on the whole transcript are covered by the strategy of result 8.
+
+**Scope: which hypotheses can be consistent (found by an independent review on
+28 November 2026).** Consistency is the preprint's (its Theorem 2): a slot of maximum
+surplus must carry its own sign as label whenever that maximum is *nonnegative*, so the
+label is constrained even at a point where every demand is already met with surplus
+exactly zero. A hypothesis that pins a coordinate (demands `x_i ≥ a` and `x_i ≤ a`) then
+has two slots of surplus zero at every solution and no label can serve both. Checked in
+Lean by the reviewer, in a scratch copy that is being brought into the library: no label is
+consistent with such a hypothesis at any point meeting its demands, and no valid arity-4
+run is consistent with the pinned hypothesis on one coordinate. So the correctness theorems
+here, like the preprint's theorem as stated, say nothing about pinned hypotheses. They are
+not vacuous: when every two-sided coordinate has room (its two demands sum to less than
+zero) a truthful rule is consistent at every point, a consistent valid run exists, and the
+theorem applies (also checked by the reviewer). In upstream's query model (result 8)
+hypotheses are one-sided and the issue does not arise.
+[formal/SPLP/Strict.lean](formal/SPLP/Strict.lean) defines the weaker requirement that
+constrains labels only at positive surplus; whether the search stays correct under it is
+being worked on.
 
 The general statement is `Consts.price_search`
 ([formal/SPLP/Final.lean](formal/SPLP/Final.lean)): any rational constants satisfying
@@ -222,13 +241,20 @@ Not in the preprint: two elementary algorithms with no experts and no markets
   every consistent hypothesis. Reason: all prices move in lockstep, so all surpluses stay in
   one residue class modulo 1; a slot that is not maximal is a full unit below the maximum and
   cannot overtake it, so the maximum surplus drops by `1/2` per query while it is nonnegative.
+  The scope remark of result 1 applies with more force here: the theorem assumes consistency
+  at every step, including the steps after the demands are met, and for a hypothesis with a
+  pinned coordinate that assumption cannot hold (reviewer's Lean check), so the statement is
+  empty for such hypotheses. A version that assumes consistency only while a demand is
+  unmet is being proved.
 - **Labels with a margin, `n₁ + e₁ - 1` queries** (`descent_meets_demands`,
   `descent_step_decrease`). If labels are correct at every slot within an additive margin
   `G` of the maximum surplus (`Hyp.ConsistentAtMargin`; `G = 0` is the preprint's notion,
   `Hyp.consistentAtMargin_zero`), steps of size `e₁ ≤ G/2` lower the maximum by `e₁` per
   query: `n₁ ≥ B₀/e₁` coarse steps and `e₁ - 1` unit steps suffice, where `B₀` bounds the
   initial surplus. Hypotheses: `e₁` is a positive integer and all surpluses at the starting
-  point are integers.
+  point are integers. The margin assumption cannot hold for a two-sided coordinate narrower
+  than the margin (reviewer's Lean check for `0 ≤ x ≤ 1`), so this statement is about
+  one-sided or wide hypotheses.
 
 What this says about the complexity (an interpretation, not a theorem; no lower bound is
 proved here): the price problem is trivial when cost may be linear in `R`, so what the
@@ -239,7 +265,7 @@ algorithms do not replace the market in general (after compression `R` is expone
 `N`). They do replace it whenever `R` is polynomially bounded: `2R` trivial queries against
 `2 r₀ (2N)^46` queries with a market step each.
 
-### 4. Why the range cannot simply be reduced by rounding (new)
+### 4. Range reduction by rounding: what is and is not proved (new)
 
 Range reduction would be the largest saving available: for a bounded range the number of
 cells is at most the size of the pool, whatever the number of probes. The statements below
@@ -260,19 +286,26 @@ point at which it fails.
   hypothesis with demands within `r` of `y`, consistent with the original labels after an
   explicit override outside the cube. Any point meeting it yields feedback at `y` that is
   correct on every slot of surplus at least `τ`.
-- **With exact labels, rounding is impossible** (`RoundingExample.oracle_consistent`,
-  `RoundingExample.no_common_label`). There are two hypotheses on two coordinates and one
-  label rule on the integer points, consistent with both, whose demands rounded down to
-  integers require opposite labels at the origin. So no procedure that turns labels observed
-  at grid points into labels for the rounded hypothesis is right for both.
+- **An example where rounding fails, which rests on the zero-surplus convention**
+  (`RoundingExample.oracle_consistent`, `RoundingExample.no_common_label`). There are two
+  hypotheses on two coordinates and one label rule on the integer points, consistent with
+  both, whose demands rounded down to integers require opposite labels at the origin.
+  **Correction (28 November 2026).** This was presented here as "with exact labels,
+  rounding is impossible". The independent review showed that the example is degenerate: at
+  the origin both rounded hypotheses are already met, with surplus exactly zero, and the
+  conflict exists only because the convention constrains labels at zero surplus. If labels
+  are constrained only at positive surplus, the same rule is consistent with both rounded
+  hypotheses at every integer point (reviewer's Lean check). So the example shows a failure
+  in the preprint's model as stated, not an obstruction to rounding in general.
 
-What this says (the theorems give the two directions separately; the conclusion about
-scaling is informal): a margin as large as the rounding suffices for a rounded problem,
-without any margin rounding fails in the example, and the two ways proved here to obtain a
-margin `G` cost `2G` exact queries or one price search of range `G`. Scaling by these
-means therefore multiplies the query count by the cost of a full price search at every level, and
-does not give `log R` cheap phases. The cause is that all slots in one rounded level look
-alike at grid points, while an exact label is guaranteed only for the single largest one.
+What this says (the theorems give sufficient conditions only; the conclusion about scaling
+is informal and, after the correction above, open): a margin as large as the rounding
+suffices for a rounded problem, and the two ways proved here to obtain a margin `G` cost
+`2G` exact queries or one price search of range `G`, which would multiply the query count
+by the cost of a full price search at every level. The informal obstacle is that all slots
+in one rounded level look alike at grid points, while an exact label is guaranteed only for
+the single largest one. Whether that is a real obstruction at positive surplus, or whether
+some rounding rule avoids it, is not settled and is being worked on.
 
 ### 5. The label test has a margin governed by its tolerance (new, first step outside Theorem 2)
 
@@ -845,7 +878,8 @@ market could be cleared for approximate weights.
 Ideas tried on 25 November 2026 for a structurally cheaper scheme, none formalized unless
 stated:
 
-- *Range reduction by rounding (closed, see result 4).* For small `R` the number of cells is
+- *Range reduction by rounding (reopened on 28 November 2026, see the correction in
+  result 4; what follows was written before it).* For small `R` the number of cells is
   at most the size of the pool, about `N^(k+1) D R^(k+1)`, whatever the number of probes, so
   `log R` phases of bounded range would replace the exponent 234 by roughly `46 + 5`. It
   fails for exact labels: rounded demands need a margin as large as the rounding
