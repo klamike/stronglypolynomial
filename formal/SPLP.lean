@@ -48,3 +48,4 @@ import SPLP.Precision
 import SPLP.Summary
 import SPLP.Strategy
 import SPLP.UpstreamModel
+import SPLP.Strict
