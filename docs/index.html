@@ -679,13 +679,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="state">In progress</span>
         <h3>Could an algorithm of this kind be practical?</h3>
         <p>The half-step walk of result 3 needs 2<var>R</var> label queries, and the whole market exists only to turn <var>R</var> into log <var>R</var>. On instances people solve, with tolerances and scaled data, <var>R</var> may be small. Then the questions are how big <var>R</var> really is, and whether one label query can cost one linear solve.</p>
-        <p>A first numerical experiment is measuring both on generated instances. It is an experiment, not a proof.</p>
+        <p>A first numerical experiment is measuring both on generated instances. It is an experiment, not a proof, and practical competitiveness is not claimed.</p>
       </article>
       <article>
         <span class="state">In progress</span>
-        <h3>What theory says about practical speed</h3>
-        <p>A survey of work on why real LP algorithms are fast, starting from Sophie Huiberts' papers and blog: smoothed and "by the book" analysis, condition measures tied to diagonal rescaling, and what solvers do about scaling.</p>
-        <p>Also in scope: whether prices could serve as a warm start along a parametric family of LPs.</p>
+        <h3>The walk on an actual subspace</h3>
+        <p>Everything about the walk so far is in the abstract query model. This track formalizes the link to linear algebra: with an ideal visibility test as the source of labels, the walk decides the side of every coordinate of a subspace at once, in a number of queries set by the log-range of the witnesses.</p>
+        <p>Goal: the first theorem here about subspaces rather than abstract hypotheses.</p>
+      </article>
+      <article>
+        <span class="state">In progress</span>
+        <h3>Warm starts and predictions</h3>
+        <p>The walk should pay only for how far its starting prices are from where they need to be. That would make it a natural fit for families of related problems, such as a linear program whose data depend on a parameter.</p>
+        <p>Goal: theorems for starting anywhere and for tracking along a sequence of hypotheses, in the abstract model.</p>
       </article>
     </div>
 
