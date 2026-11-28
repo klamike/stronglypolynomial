@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>85</b> Lean files, about 23,800 lines</li>
+    <li><b>91</b> Lean files, about 25,700 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Ten results, in the order they were found</h2>
+      <h2>Eleven results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -656,6 +656,26 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </aside>
       </div>
 
+      <div class="result">
+        <div class="num">11</div>
+        <div class="body">
+          <h3>A hybrid: predicted prices, a verifier, and the search as a fallback</h3>
+          <p>The formal core of a hybrid algorithm. Some practical method supplies predicted prices. A verifier can check an answer. A corrector repairs the prediction at a cost that depends on how wrong it is, and never costs more than the full search.</p>
+          <p>Proved in the abstract query model: if no demand is unmet at the prediction by more than <var>E</var>, the recursive search recentred there needs about <var>N</var><sup>46</sup> log(<var>NE</var>) label queries, with no dependence on the global range. When <var>E</var> is unknown, doubling the radius until the verifier accepts costs one more logarithm. Running the half-step walk first settles small errors in 2<var>E</var> queries. For subspaces the verifier is a certificate: every claimed side comes with a witness, which is sound whatever the labels were.</p>
+          <p>The honest reading: the recentred search beats the walk only when the error exceeds roughly <var>N</var><sup>46</sup>. For any realistic error the corrector is the walk, and the search is a worst-case guarantee. The verifier and the certificates are assumptions here, and nothing bounds the cost of a label.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HybridSearch.lean"><code>hybridSearch_correct</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HybridDoubling.lean"><code>hybridDoubling_correct</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HybridWalk.lean"><code>hybrid_correct</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HybridSides.lean"><code>hybridSides_sound</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Dovetail.lean"><code>Proc.time_dovetail_le</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
     </div>
   </div>
 </section>
@@ -724,7 +744,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <span class="state">In progress</span>
         <h3>The algorithm as inspiration, not as a solver</h3>
         <p>Numerical experiments on generated instances and on the Netlib set say two things. Implemented as written, the algorithm is far slower than existing solvers. And the variant that uses one linear solve per step is exactly a primal-dual interior-point step. These are experiments, not proofs, and their details are not published here.</p>
-        <p>The direction now is to borrow ideas rather than implement the algorithm: learned rescalings for first-order methods, certificates for a guessed optimal partition, and weights or partitions carried along families of related problems. Result 10 is the first theorem of that kind.</p>
+        <p>The direction now is to borrow ideas rather than implement the algorithm, and to look for a hybrid: a practical engine such as an interior-point method, an exact certificate for its answer, and the strongly polynomial search only as a corrector and worst-case guarantee. Results 10 and 11 are the first theorems of that kind.</p>
       </article>
     </div>
 

@@ -741,3 +741,114 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.Reweight.lptype_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.Reweight.lptype_witness
+
+/-- info: 'SPLP.hybrid_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_search
+
+/-- info: 'SPLP.hybridSearch_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSearch_height
+
+/-- info: 'SPLP.hybridSearch_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSearch_correct
+
+/-- info: 'SPLP.Hyp.recentre_consistentAtPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.recentre_consistentAtPos
+
+/-- info: 'SPLP.Hyp.recentre_meets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.recentre_meets
+
+/-- info: 'SPLP.hybridR₀_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridR₀_le
+
+/-- info: 'SPLP.hybridQ_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridQ_le
+
+/-- info: 'SPLP.hybridQ_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridQ_mono
+
+/-- info: 'SPLP.hybridSearch_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSearch_witness
+
+/-- info: 'SPLP.Strat.attempts_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.attempts_spec
+
+/-- info: 'SPLP.Strat.attempts_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.attempts_height
+
+/-- info: 'SPLP.Strat.attempts_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.attempts_sound
+
+/-- info: 'SPLP.hybridDoubling_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridDoubling_correct
+
+/-- info: 'SPLP.hybridDoubling_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridDoubling_height
+
+/-- info: 'SPLP.hybridDoubling_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridDoubling_robust
+
+/-- info: 'SPLP.hybridDoubling_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridDoubling_sound
+
+/-- info: 'SPLP.hybridDoubling_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridDoubling_witness
+
+/-- info: 'SPLP.walkStrat_meets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkStrat_meets
+
+/-- info: 'SPLP.walkStrat_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkStrat_height
+
+/-- info: 'SPLP.hybrid_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_height
+
+/-- info: 'SPLP.hybrid_robust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_robust
+
+/-- info: 'SPLP.hybrid_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_sound
+
+/-- info: 'SPLP.hybrid_walk_stops' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_walk_stops
+
+/-- info: 'SPLP.hybrid_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_correct
+
+/-- info: 'SPLP.hybrid_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybrid_witness
+
+/-- info: 'SPLP.Proc.time_dovetail_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Proc.time_dovetail_le
+
+/-- info: 'SPLP.Proc.checks_dovetail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Proc.checks_dovetail
+
+/-- info: 'SPLP.Proc.dovetail_checks_le_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Proc.dovetail_checks_le_two
+
+/-- info: 'SPLP.Proc.dovetail_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Proc.dovetail_spec
+
+/-- info: 'SPLP.Proc.dovetail_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Proc.dovetail_witness
+
+/-- info: 'SPLP.Proc.dovetail_right_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Proc.dovetail_right_sharp
+
+/-- info: 'SPLP.SideCert.decides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.SideCert.decides
+
+/-- info: 'SPLP.search_sides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.search_sides
+
+/-- info: 'SPLP.hybridSides_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSides_correct
+
+/-- info: 'SPLP.hybridSides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSides
+
+/-- info: 'SPLP.hybridSides_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSides_sound
+
+/-- info: 'SPLP.hybridSides_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSides_witness

@@ -20,7 +20,7 @@ of every consistent hypothesis. Its cost is counted in *probes*: each probe make
 query and one market step (minimize a potential over an implicit pool of experts, then update
 their wealth). `formal/` formalizes that algorithm with all numerical constants as parameters,
 and proves nine kinds of statements about it, plus one result (10) that only borrows an
-idea from it. The ones to read are in
+idea from it and one (11) that wraps it in a hybrid scheme. The ones to read are in
 [formal/SPLP/Summary.lean](formal/SPLP/Summary.lean) and, for results 4 to 7, in
 [formal/SPLP/Margin.lean](formal/SPLP/Margin.lean),
 [formal/SPLP/LabelTest.lean](formal/SPLP/LabelTest.lean),
@@ -957,6 +957,54 @@ those of this argument, not lower bounds. Simulations (not formalized) suggest t
 mixing the rounds per problem can grow geometrically along a sequence of problems with
 fresh bases.
 
+### 11. A hybrid: predicted prices, a verifier, and the search as a fallback (new)
+
+The formal core of a hybrid algorithm, in the abstract query model
+([formal/SPLP/HybridSearch.lean](formal/SPLP/HybridSearch.lean),
+[HybridBound.lean](formal/SPLP/HybridBound.lean),
+[HybridDoubling.lean](formal/SPLP/HybridDoubling.lean),
+[HybridWalk.lean](formal/SPLP/HybridWalk.lean),
+[HybridSides.lean](formal/SPLP/HybridSides.lean),
+[Dovetail.lean](formal/SPLP/Dovetail.lean)). The picture: some practical method supplies
+predicted prices `p⁰`; a verifier can check an answer; a corrector repairs the prediction
+at a cost that depends on how wrong it is, and never costs more than the full search.
+
+- **The search from a prediction** (`hybridSearch_correct`, `hybridSearch_height`). Let
+  `p⁰` be integral and let `E` bound the surpluses of the hypothesis at `p⁰`, that is, how
+  far any demand is unmet there (a one-sided error: demands that are over-met do not
+  count). The recursive search of result 1, recentred at `p⁰` with radius `E`, returns
+  prices meeting every demand within `Q(N, E) = 2 r₀(E) (2N)^46` label queries, where
+  `r₀(E) ≤ 125801 + 10112 · log(1 + (2N)^4 (2E+1)^4 (8N² · 2N(2E+1) + 1))` (`hybridR₀_le`).
+  No global range occurs. Labels are assumed consistent only in the weak sense, and the
+  relabelling the recentring needs uses only `p⁰`, the query point and `E`.
+- **Unknown error: doubling with a verifier** (`hybridDoubling_correct`,
+  `hybridDoubling_robust`). The verifier is an assumed decidable predicate `ok` on
+  outputs, sound for some notion of acceptable answer and complete in the sense that an
+  output meeting the demands passes. Attempts with radii `1, 2, 4, …` stop at the latest
+  at the first radius above the true error, after at most
+  `(⌈log₂ E⌉ + 1) · Q(N, 2E)` queries, and never more than `(⌈log₂ R⌉ + 1) · Q(N, 2R)`
+  for range `R`, whatever the prediction.
+- **A cheap first stage** (`hybrid_walk_stops`, `hybrid_correct`, `hybrid_robust`). Run the
+  half-step walk of result 3 from `p⁰` for `2B₀` queries first. If the error is at most
+  `B₀`, the hybrid stops there after one verification; otherwise the total is at most
+  `2B₀` plus the doubling bound.
+- **For subspaces** (`hybridSides_correct`, `hybridSides_sound`). The verifier becomes a
+  certificate: every side read off the answer comes with a witness. It is sound whatever
+  the labels were, because no coordinate is on both sides.
+- **Dovetailing** (`Proc.time_dovetail_le`, `Proc.dovetail_right_sharp`). Running two
+  procedures alternately and stopping at the first verified output takes at most twice
+  the faster one, and the factor two is attained. This is the trivial hybrid: a practical
+  solver raced against the strongly polynomial algorithm.
+
+What this does and does not buy. The recentred search costs about `N^46 · log E` queries
+against `2E` for the walk, so it is the better corrector only when the error `E` exceeds
+roughly `N^46`. For any realistic error the corrector is the walk, and the search is a
+worst-case guarantee. Nothing here is about the cost of a label, of a verification or of
+the market step inside the search; the verifier and the production of certificates are
+assumptions; predictions are integral; and no lower bound is proved. Numerical experiments
+on what the engine's predictions look like on real instances are not part of this
+repository's public results.
+
 ### Which arity
 
 Arity 4. In the table above it has the smallest exponent of `N` and a smaller power of `r₀`
@@ -1076,10 +1124,16 @@ formal/SPLP/ReweightTrack.lean  reweighting along a sequence of bases
 formal/SPLP/ReweightFixedShare.lean  the same with a share of uniform weight mixed in after each change
 formal/SPLP/ReweightTrackFalse.lean  the bound without mixing is false
 formal/SPLP/ReweightLPType.lean  why a violator set meets the optimal basis (abstract LP-type problems)
+formal/SPLP/HybridSearch.lean the recursive search recentred at predicted prices
+formal/SPLP/HybridBound.lean  its query bound in closed form
+formal/SPLP/HybridDoubling.lean  unknown error: doubling radii with a verifier
+formal/SPLP/HybridWalk.lean   the walk as a cheap first stage of the hybrid
+formal/SPLP/HybridSides.lean  the hybrid for subspaces, with side certificates
+formal/SPLP/Dovetail.lean     alternating two procedures costs at most twice the faster
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 23800 lines in 85 files. No `sorry`; every headline theorem depends only on `propext`,
+About 25700 lines in 91 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:

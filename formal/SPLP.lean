@@ -83,3 +83,9 @@ import SPLP.ReweightTrack
 import SPLP.ReweightFixedShare
 import SPLP.ReweightTrackFalse
 import SPLP.ReweightLPType
+import SPLP.HybridSearch
+import SPLP.HybridBound
+import SPLP.HybridDoubling
+import SPLP.HybridWalk
+import SPLP.Dovetail
+import SPLP.HybridSides
