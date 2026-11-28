@@ -64,3 +64,6 @@ import SPLP.StrictGains
 import SPLP.StrictFail
 import SPLP.WalkFrom
 import SPLP.WalkTrack
+import SPLP.Sides
+import SPLP.SidesWalk
+import SPLP.SidesTest

@@ -192,7 +192,7 @@ p { margin: 0 0 14px; }
 .dead p:last-child { margin-bottom: 0; }
 
 /* directions */
-.now { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 44px; }
+.now { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 44px; max-width: 70ch; }
 .now article { border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px 4px 14px 14px; background: var(--surface); padding: 20px 24px 22px; }
 .now .state { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
 .now .state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>66</b> Lean files, about 18,400 lines</li>
+    <li><b>69</b> Lean files, about 19,300 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Eight results, in the order they were found</h2>
+      <h2>Nine results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -614,6 +614,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </aside>
       </div>
 
+      <div class="result">
+        <div class="num">9</div>
+        <div class="body">
+          <h3>The simple walk decides every side of a subspace</h3>
+          <p>The first result here about subspaces rather than abstract hypotheses. For a subspace <var>C</var>, each coordinate is on the + side if a nonnegative vector of <var>C</var> is positive there, and on the − side if such a vector lies in the orthogonal complement. Deciding sides is what linear programming reduces to. A coordinate is <em>visible</em> at given prices if some witness, after rescaling by the prices, has an entry there at least half its largest.</p>
+          <p>Proved: if every label is right at the visible coordinates, the half-step walk of result 3 reaches, after 2<var>R</var> queries, a point whose sign at each coordinate is its side, for all coordinates at once. Here <var>R</var> − 1 bounds the log<sub>2</sub> of the ratio between the entries of a witness. The labels can be read off feasibility tests, exact or with a tolerance <var>ε</var> below about <var>θ</var>/(2<var>N</var>).</p>
+          <p>What it does not say: the tests are predicates, so nothing bounds the cost of a label, and each is itself a feasibility problem of the same size. The query count is linear in <var>R</var>, which is exactly what the market of result 1 improves to log <var>R</var>.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesWalk.lean"><code>sides_of_ideal_walk</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesWalk.lean"><code>sign_eq_side_of_ideal_walk</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesTest.lean"><code>sides_of_tolerant_test_walk</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
     </div>
   </div>
 </section>
@@ -683,12 +701,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h3>Could an algorithm of this kind be practical?</h3>
         <p>The half-step walk of result 3 needs 2<var>R</var> label queries, and the whole market exists only to turn <var>R</var> into log <var>R</var>. On instances people solve, with tolerances and scaled data, <var>R</var> may be small. Then the questions are how big <var>R</var> really is, and whether one label query can cost one linear solve.</p>
         <p>A first numerical experiment is measuring both on generated instances. It is an experiment, not a proof, and practical competitiveness is not claimed.</p>
-      </article>
-      <article>
-        <span class="state">In progress</span>
-        <h3>The walk on an actual subspace</h3>
-        <p>Everything about the walk so far is in the abstract query model. This track formalizes the link to linear algebra: with an ideal visibility test as the source of labels, the walk decides the side of every coordinate of a subspace at once, in a number of queries set by the log-range of the witnesses.</p>
-        <p>Goal: the first theorem here about subspaces rather than abstract hypotheses.</p>
       </article>
     </div>
 

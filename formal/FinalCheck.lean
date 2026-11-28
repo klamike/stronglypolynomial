@@ -396,3 +396,75 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.track_new_slot_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.track_new_slot_witness
+
+/-- info: 'SPLP.not_plusSide_and_minusSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.not_plusSide_and_minusSide
+
+/-- info: 'SPLP.not_visPlus_and_visMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.not_visPlus_and_visMinus
+
+/-- info: 'SPLP.exists_idealLabel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_idealLabel
+
+/-- info: 'SPLP.Hyp.IsWitness.visPlus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.IsWitness.visPlus
+
+/-- info: 'SPLP.Hyp.IsWitness.visMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.IsWitness.visMinus
+
+/-- info: 'SPLP.IdealLabel.consistentAt_plus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IdealLabel.consistentAt_plus
+
+/-- info: 'SPLP.IdealLabel.consistentAt_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IdealLabel.consistentAt_minus
+
+/-- info: 'SPLP.witnessHyp_isWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.witnessHyp_isWitness
+
+/-- info: 'SPLP.exists_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_shift
+
+/-- info: 'SPLP.sides_of_ideal_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_walk
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_walk
+
+/-- info: 'SPLP.exists_ideal_walk_labels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_ideal_walk_labels
+
+/-- info: 'SPLP.figure1_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_walk
+
+/-- info: 'SPLP.figure1_walk_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_walk_minus
+
+/-- info: 'SPLP.testPlus_iff_visPlus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.testPlus_iff_visPlus
+
+/-- info: 'SPLP.testMinus_iff_visMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.testMinus_iff_visMinus
+
+/-- info: 'SPLP.tolPlus_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolPlus_margin
+
+/-- info: 'SPLP.tolMinus_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolMinus_margin
+
+/-- info: 'SPLP.testLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.testLabel_ideal
+
+/-- info: 'SPLP.tolLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolLabel_ideal
+
+/-- info: 'SPLP.sides_of_exact_test_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_exact_test_walk
+
+/-- info: 'SPLP.sides_of_tolerant_test_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_tolerant_test_walk
+
+/-- info: 'SPLP.tolLabel_consistentAtMargin_plus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolLabel_consistentAtMargin_plus
+
+/-- info: 'SPLP.tolLabel_consistentAtMargin_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tolLabel_consistentAtMargin_minus

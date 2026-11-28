@@ -19,7 +19,7 @@ turns sign labels, reliable only at slots of maximum surplus, into prices meetin
 of every consistent hypothesis. Its cost is counted in *probes*: each probe makes one label
 query and one market step (minimize a potential over an implicit pool of experts, then update
 their wealth). `formal/` formalizes that algorithm with all numerical constants as parameters,
-and proves eight kinds of statements. The ones to read are in
+and proves nine kinds of statements. The ones to read are in
 [formal/SPLP/Summary.lean](formal/SPLP/Summary.lean) and, for results 4 to 7, in
 [formal/SPLP/Margin.lean](formal/SPLP/Margin.lean),
 [formal/SPLP/LabelTest.lean](formal/SPLP/LabelTest.lean),
@@ -816,6 +816,51 @@ short in the query model: its proposals are chosen by `Classical.choose`, so not
 proved about the cost of computing them (that is the market-step cost of result 2), and it
 is not connected to upstream's machine-model layer.
 
+### 9. The simple walk decides every side of a subspace (new, first result about subspaces)
+
+Results 1 to 4 and 8 live in the abstract query model. This one connects the simple walk of
+result 3 to linear algebra, following Sections 1 and 2 of the preprint
+([formal/SPLP/Sides.lean](formal/SPLP/Sides.lean),
+[SidesWalk.lean](formal/SPLP/SidesWalk.lean), [SidesTest.lean](formal/SPLP/SidesTest.lean)).
+
+For a subspace `C` of `ℝ^N`, coordinate `i` is on the `+` side if some nonnegative vector
+of `C` is positive at `i`, and on the `-` side if such a vector lies in the orthogonal
+complement; no coordinate is on both (`not_plusSide_and_minusSide`). At prices `p`,
+coordinate `i` is *visible* on the `+` side if some nonnegative `c ∈ C` has scaled entry
+`c_i 2^(-p_i)` positive and at least half of each of its scaled entries, and similarly on
+the `-` side with `u_i 2^(p_i)`. A label vector is *ideal* at `p` if it is `+` at every
+coordinate visible on the `+` side and `-` at every coordinate visible on the `-` side;
+this is never contradictory, so ideal labels exist at every `p` (`exists_idealLabel`).
+
+- **Ideal labels are consistent with every witness at once**
+  (`Hyp.IsWitness.visPlus`, `IdealLabel.consistentAt_plus`, and the `-` versions). For a
+  nonnegative witness `c` and a shift `b`, take the hypothesis with a slot for each
+  coordinate in the support of `c` and demand `⌊log₂ c_j⌋ + b`. At any prices, a slot of
+  maximum surplus is visible, because the floor loses less than a factor two. This is the
+  preprint's "the label is therefore correct at every such maximizer".
+- **Main theorem** (`sides_of_ideal_walk`). Let `R ≥ 1` and let the labels be ideal at the
+  first `2R` points of the half-step walk from the origin. Then at the point `x` reached
+  after `2R` steps: `x_i ≥ 1` for every coordinate with a `+` witness whose positive
+  entries are within a factor `2^(R-1)` of each other, and `x_i ≤ -1` for every coordinate
+  with such a `-` witness. If every coordinate has such a witness, the sign of `x` is the
+  side, for all coordinates at once (`sign_eq_side_of_ideal_walk`). The preprint's Figure 1
+  is an instance (`figure1_walk`, `R = 5`).
+- **The labels can come from feasibility tests** (`sides_of_exact_test_walk`,
+  `sides_of_tolerant_test_walk`). The exact test "the scaled space has a vector with entries
+  in `[0, 1]` and `i`-th entry at least `1/2`" passes exactly when `i` is visible
+  (`testPlus_iff_visPlus`), so labels read off it are ideal. The same holds for the
+  tolerant test with entries in `[-ε, 1]` and threshold `θ ≤ 1/2`, provided
+  `(N - 1) ε < θ / 2` (`tolLabel_ideal`). With a larger gap between `ε` and `θ` the
+  tolerant labels are correct within a margin (`tolLabel_consistentAtMargin_plus`); no walk
+  theorem is derived from that yet.
+
+What this does not say. The tests are predicates, not procedures: nothing here bounds the
+cost of producing a label, and each test is itself a linear feasibility problem of the same
+size. The number of queries is `2R`, linear in the log-range `R` of the witnesses, not
+polynomial in `log R`; getting `log R` is what the market of result 1 is for. That every
+coordinate has a side (Farkas' lemma) and that it has a witness of bounded ratio are
+hypotheses, not theorems. Whether the ratio bound `2^(R-1)` is sharp is not proved.
+
 ### Which arity
 
 Arity 4. In the table above it has the smallest exponent of `N` and a smaller power of `r₀`
@@ -916,10 +961,13 @@ formal/SPLP/StrictGains.lean  the instance of the counterexample
 formal/SPLP/StrictFail.lean   the verbatim theorem fails under the weaker convention
 formal/SPLP/WalkFrom.lean     the half-step walk from any start: 2B queries for surpluses at most B
 formal/SPLP/WalkTrack.lean    tracking a sequence of hypotheses: queries proportional to the increases
+formal/SPLP/Sides.lean        sides of a subspace, visibility at prices, ideal labels
+formal/SPLP/SidesWalk.lean    the half-step walk with ideal labels decides every side
+formal/SPLP/SidesTest.lean    ideal labels from exact and tolerant feasibility tests
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 18400 lines in 66 files. No `sorry`; every headline theorem depends only on `propext`,
+About 19300 lines in 69 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:
