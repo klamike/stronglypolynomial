@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>102</b> Lean files, about 29,200 lines</li>
+    <li><b>106</b> Lean files, about 30,400 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twelve results, in the order they were found</h2>
+      <h2>Thirteen results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -695,6 +695,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimLower.lean"><code>two_dim_lower_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Refute.lean"><code>Strat.exists_of_refuter</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CoarseFail.lean"><code>coarse_lockstep_fails</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">13</div>
+        <div class="body">
+          <h3>Deciding sides with a query count doubly logarithmic in the condition number</h3>
+          <p>Result 9 connected only the simple walk to subspaces, at about 2 log<sub>2</sub><var>κ</var> label queries. This joins the faster searches to it. Any search that is correct in the abstract model, run with correct labels for a subspace, ends at a point whose sign at each coordinate is its side, for all coordinates at once.</p>
+          <p>With <var>R</var> = ⌈log<sub>2</sub><var>κ</var>⌉+1: the recursive search of result 1 needs at most 2(125801 + 91008 ln 2<var>N</var> + 50560 ln(2<var>R</var>+1))(2<var>N</var>)<sup>46</sup> label vectors, and the halving search of result 12 at most 2<var>N</var>(⌈log<sub>2</sub><var>R</var>⌉+3)+1, about 2<var>N</var> log<sub>2</sub> log<sub>2</sub><var>κ</var>. For the kernel or row space of an integer matrix, <var>κ</var> can be replaced by the largest minor. The labels may come from the exact test, the tolerant test or an analytic centre.</p>
+          <p>What it does not say: these count label vectors, not time. The labels are assumed correct, the halving search is not an algorithm (its queries are not computed), <var>R</var> has to be known in advance, and for small <var>R</var> the simple walk asks fewer queries.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesSearchKappa.lean"><code>exists_sides_strategy</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesSearch.lean"><code>sides_of_ideal_strategy</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesSearchKappa.lean"><code>sign_eq_side_of_ideal_halving_loglog</code></a></li>
           </ul>
         </aside>
       </div>
