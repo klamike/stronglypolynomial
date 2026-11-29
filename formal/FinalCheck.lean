@@ -962,3 +962,102 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.coarse_lockstep_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.coarse_lockstep_fails
+
+/-- info: 'SPLP.approx_sum_negParts_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approx_sum_negParts_le
+
+/-- info: 'SPLP.approx_cut_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approx_cut_minus
+
+/-- info: 'SPLP.isApproxCentrePair_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isApproxCentrePair_iff_residual
+
+/-- info: 'SPLP.IsApproxCentrePair.mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsApproxCentrePair.mono
+
+/-- info: 'SPLP.isApproxCentrePair_of_localNorm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isApproxCentrePair_of_localNorm
+
+/-- info: 'SPLP.isApproxCentrePair_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isApproxCentrePair_one_zero
+
+/-- info: 'SPLP.IsCentre.isApproxCentrePair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCentre.isApproxCentrePair
+
+/-- info: 'SPLP.isCentre_iff_isApproxCentre_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isCentre_iff_isApproxCentre_zero
+
+/-- info: 'SPLP.idealLabel_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.idealLabel_of_checks
+
+/-- info: 'SPLP.pairLabel_ideal_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pairLabel_ideal_of_checks
+
+/-- info: 'SPLP.IsApproxCentrePair.checks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsApproxCentrePair.checks
+
+/-- info: 'SPLP.IsApproxCentrePair.check_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsApproxCentrePair.check_cover
+
+/-- info: 'SPLP.not_isApproxCentrePair_of_check_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.not_isApproxCentrePair_of_check_fails
+
+/-- info: 'SPLP.approxCentreLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approxCentreLabel_ideal
+
+/-- info: 'SPLP.approxCentre_pairLabel_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approxCentre_pairLabel_ideal
+
+/-- info: 'SPLP.approxCentreLabel_ideal_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approxCentreLabel_ideal_third
+
+/-- info: 'SPLP.centreLabel_ideal_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.centreLabel_ideal_four
+
+/-- info: 'SPLP.exists_isApproxCentre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_isApproxCentre
+
+/-- info: 'SPLP.isApproxCentrePair_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isApproxCentrePair_example
+
+/-- info: 'SPLP.not_isCentre_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.not_isCentre_example
+
+/-- info: 'SPLP.approxCentreLabel_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approxCentreLabel_example
+
+/-- info: 'SPLP.sides_of_approxCentre_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_approxCentre_walk
+
+/-- info: 'SPLP.sides_of_approxCentre_walk_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_approxCentre_walk_third
+
+/-- info: 'SPLP.sides_of_checked_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_checked_walk
+
+/-- info: 'SPLP.sides_at_tolerance_approxCentre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_at_tolerance_approxCentre
+
+/-- info: 'SPLP.sides_at_tolerance_checked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_at_tolerance_checked
+
+/-- info: 'SPLP.exists_approxCentre_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_approxCentre_walk
+
+/-- info: 'SPLP.warmStart_feasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.warmStart_feasible
+
+/-- info: 'SPLP.slackProd_le_warmStart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.slackProd_le_warmStart
+
+/-- info: 'SPLP.IsCentre.slackProd_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsCentre.slackProd_le
+
+/-- info: 'SPLP.warmStart_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.warmStart_gap
+
+/-- info: 'SPLP.warmStart_isApproxCentre_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.warmStart_isApproxCentre_one
+
+/-- info: 'SPLP.approxCentre_example_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.approxCentre_example_ideal

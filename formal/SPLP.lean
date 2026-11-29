@@ -97,3 +97,6 @@ import SPLP.TwoDim
 import SPLP.TwoDimLower
 import SPLP.Halving
 import SPLP.CoarseFail
+import SPLP.SidesApproxCentre
+import SPLP.SidesCentreWalk
+import SPLP.SidesWarmStart

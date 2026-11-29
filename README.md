@@ -916,11 +916,34 @@ The preprint's test is run once per coordinate. A single computation suffices.
   "scaled entry of `y` larger than `2 (N - 1) ε`" are ideal, for all `N` coordinates at
   once. `sides_of_centre_walk` and `exists_centre_walk` plug this into the walk theorem.
 
+- *Approximate centres suffice, and the labels can be checked without trusting the centre*
+  ([SidesApproxCentre.lean](formal/SPLP/SidesApproxCentre.lean),
+  [SidesCentreWalk.lean](formal/SPLP/SidesCentreWalk.lean),
+  [SidesWarmStart.lean](formal/SPLP/SidesWarmStart.lean)). Call `(y, g)` an approximate
+  centre pair with parameter `δ` if `y` is in the space with scaled entries in `(-ε, 1)`,
+  `g` is in the orthogonal complement, and at every coordinate the barrier gradient differs
+  from the scaled `g` by at most `δ` times the sum of the two barrier terms
+  (`IsApproxCentrePair`; `δ = 0` is the exact centre, and the usual Hessian-norm proximity
+  at most `δ` implies it). If `4 (1 + δ) N² ε ≤ 1 - δ`, the same label rule is ideal
+  (`approxCentreLabel_ideal`); for instance `δ = 1/3` with `8 N² ε ≤ 1`. For the exact
+  centre this improves the condition to `4 N² ε ≤ 1` (`centreLabel_ideal_four`).
+  `idealLabel_of_checks`: for ANY `y` in the space and `g` in the complement, however
+  obtained, labels that pass two explicit inequalities per coordinate (`PlusCheck`,
+  `MinusCheck`) are ideal; and an approximate centre pair passes them at every coordinate
+  (`IsApproxCentrePair.checks`). So an implementation can run any centring heuristic,
+  check `2N` inequalities, and either hold ideal labels or know it must continue.
+  `sides_of_approxCentre_walk` and `sides_at_tolerance_approxCentre` are the walk theorems
+  with such labels.
+
 What this buys and what it does not. It replaces `N` feasibility problems per query by one
 centring problem on a well-conditioned set, and it makes each label checkable by an
-explicit cut. The theorems are about the exact centre. Not formalized: how many Newton
-steps an approximate centre needs (order `√N log N` by the standard short-step theory, as
-recalled), and that an approximate centre still gives ideal labels. And it does not make
+explicit cut. Not formalized: how many Newton steps an approximate centre needs. The hoped
+for statement that the previous centre stays an approximate centre with small `δ` after one
+half-step of the walk is not supported by the numerics; what is proved is that the
+previous centre, rescaled, stays feasible and within `2 N log 2` of the optimum in barrier
+value (`warmStart_feasible`, `warmStart_gap`), which by the standard theory (recalled)
+means on the order of `N` damped Newton steps per query, not a constant. The checks are
+exact real inequalities involving `2^p`; nothing is proved about rounding. And it does not make
 the method fast: the walk with centre labels is a condition-number-dependent interior
 point method, with about `√N · log N · log κ` linear systems, no better than existing
 ones. A single orthogonal projection of the all-ones vector, by contrast, does not give
@@ -1208,10 +1231,13 @@ formal/SPLP/TwoDimLabels.lean what one label vector says about a hypothesis on t
 formal/SPLP/TwoDim.lean       two coordinates: three bisections, at most 4k + 7 queries
 formal/SPLP/TwoDimLower.lean  two coordinates: at least 2k - 1 queries
 formal/SPLP/CoarseFail.lean   a common step that halves fails
+formal/SPLP/SidesApproxCentre.lean  approximate centres give ideal labels; the 2N-inequality check
+formal/SPLP/SidesCentreWalk.lean    the walk with approximate centres or checked labels
+formal/SPLP/SidesWarmStart.lean     the previous centre as a starting point for the next query
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 28200 lines in 99 files. No `sorry`; every headline theorem depends only on `propext`,
+About 29200 lines in 102 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:
