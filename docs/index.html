@@ -264,7 +264,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <main id="top">
 
 <div class="wrap hero">
-  <p class="eyebrow">Working notes · status as of <b>28 November 2026</b></p>
+  <p class="eyebrow">Working notes · status as of <b>29 November 2026</b></p>
   <h1>How low can the polynomial <em>go?</em></h1>
   <p class="lede">On 24 November 2026 an OpenAI preprint announced a <strong>strongly polynomial algorithm for linear programming</strong>, with a Lean development behind it. Its running time is a polynomial of very high degree. This project works on lowering that degree.</p>
   <p class="lede">One rule: <strong>an argument counts only if it is formalized in Lean.</strong> Everything else on this page is labelled as not formalized.</p>
@@ -923,9 +923,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <div class="sec-head">
       <p class="kicker">Current directions</p>
       <h2>In progress and open</h2>
-      <p>Status as of 28 November 2026. This section is updated when tracks land or fail.</p>
+      <p>Status as of 29 November 2026. This section is updated when tracks land or fail.</p>
     </div>
     <div class="now">
+      <article>
+        <span class="state">In progress</span>
+        <h3>The search itself: how many queries, and what a query costs</h3>
+        <p>In the abstract model the number of queries is now known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (result 19). Open: that factor, and ranges between about <var>N</var>/2 and 2<var>N</var><sup>2</sup>.</p>
+        <p>What is left to gain is the cost of computing a query. Results 18 and 20 state what a cheap family of weights must deliver. Simple families fail; experts on a few slots work if a child search makes the feedback right on more than the top slot. A cheap child of that kind, other than the preprint's recursion, is not known.</p>
+      </article>
       <article>
         <span class="state">In progress</span>
         <h3>The algorithm as inspiration, not as a solver</h3>
@@ -1021,7 +1027,7 @@ upstream-patches/port/build-port.sh</pre>
 <footer>
   <div class="wrap">
     <span>Starting point: <a href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026"><em>Strongly polynomial linear programming</em></a>, OpenAI preprint, 24 November 2026.</span>
-    <span><a href="https://github.com/klamike/stronglypolynomial">github.com/klamike/stronglypolynomial</a> · last updated 28 November 2026</span>
+    <span><a href="https://github.com/klamike/stronglypolynomial">github.com/klamike/stronglypolynomial</a> · last updated 29 November 2026</span>
   </div>
 </footer>
 
