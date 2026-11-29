@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>113</b> Lean files, about 33,200 lines</li>
+    <li><b>117</b> Lean files, about 34,600 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Fifteen results, in the order they were found</h2>
+      <h2>Sixteen results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -751,6 +751,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HalvingRobust.lean"><code>value_approx_keeps_all</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLower.lean"><code>dim_lower_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Subfamily.lean"><code>full_support_of_consistent</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">16</div>
+        <div class="body">
+          <h3>Contractions in max norm: any correct search finds the fixed point</h3>
+          <p>The preprint's Section 8 turns the search into an algorithm for a classical problem: approximate the fixed point of a map that contracts in the max norm. Query a point, look only at the signs of <var>f</var>(<var>x</var>) − <var>x</var>, and treat them as labels. This is now a theorem about any correct search: if <var>f</var> contracts towards its fixed point with factor 1 − 2<sup>−<var>b</var></sup>, every branch answered with those signs ends within 2<sup>−<var>k</var></sup> of the fixed point. The signs have to be right only where the movement is large; all others may be adversarial.</p>
+          <p>With the halving strategy of result 12 this takes at most 2<var>N</var>(<var>b</var> + <var>k</var> + 8) + 1 evaluations with the preprint's constants, and 2<var>N</var>(<var>b</var> + <var>k</var> + 5) + 1 with smaller ones. The same holds for self-maps of the cube (where the fixed point is shown to exist), for nonexpansive maps with a small residual as the target, and for the value operator of a discounted deterministic game.</p>
+          <p>What this is not: a bound of this order on evaluations is known (Chen, Li and Yannakakis), and the preprint's claim is about bit time. Only evaluations are counted here, and the halving query points are not computed.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Contraction.lean"><code>contraction_of_strategy</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionBounds.lean"><code>contraction_halving</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionBounds.lean"><code>theorem8_halving</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionGame.lean"><code>game_value_halving</code></a></li>
           </ul>
         </aside>
       </div>

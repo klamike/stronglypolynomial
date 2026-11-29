@@ -70,6 +70,7 @@ or the script that rebuilds a patch.
 | 13 | Any search that is correct in the abstract model, run with ideal labels of a subspace `C`, decides the sides. With `R = ⌈log₂ κ(C)⌉ + 1`: the recursive search within `2 (125801 + 91008 ln (2N) + 50560 ln (2R + 1)) (2N)^46` label vectors, the halving search within `2N (⌈log₂ R⌉ + 3) + 1`. These count label vectors, not time; the labels are assumed ideal and `R` must be known. | Lean theorem | `exists_sides_strategy` | [C](RESULTS.md#result-13) |
 | 14 | From side decisions to exact certificates. With a truthful oracle for side decisions on restricted subspaces, `N - 1` calls recover a circuit witness. A system `Ax ≤ b` is feasible exactly when the homogenizing coordinate of its slack space is on the `+` side. For every real `A`, `b`, `c` one of the three outcomes of the preprint's main theorem exists. The oracle is assumed and nothing bounds its cost. | Lean theorem | `recover_circuit`, `feasible_iff_plusSide`, `lp_trichotomy` | [C](RESULTS.md#result-14) |
 | 15 | What computing the halving query of result 12 would take. The query need not be exact: if at the query point the net masses of the coordinates sum, in absolute value, to at most `β` times the total weight, every answer keeps at most `(1 + β)/2` of the weight. For integer demands in `[-R, R]` with `R ≥ N + 1`, every strategy of height at most `N` fails. | Lean theorem | `halving_of_balance`, `dim_lower_intVal_misses` | [A](RESULTS.md#result-15) |
+| 16 | Contractions in max norm (the preprint's Section 8, in the query model). If `f` contracts towards `v` with factor `1 - 1/2^b` in the max norm and `v` lies in `[-1, 1]^N`, any correct search, answered with the signs of `f(x) - x` (right only where they exceed `7/2^(b+k+4)`), returns a point within `1/2^k` of `v`; with the halving strategy of result 12 that takes at most `2N(b + k + 8) + 1` evaluations, and `2N(b + k + 5) + 1` with smaller constants. Evaluations are counted, not bit time; a bound of this order is known. | Lean theorem | `contraction_of_strategy`, `contraction_halving`, `theorem8_halving` | [G](RESULTS.md#result-16) |
 
 ## Corrections
 
@@ -195,9 +196,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=113 lines=33171 pinned=465 -->
-Size on 29 November 2026: 113 files in `formal/SPLP` and 33171 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 465
+<!-- counts: files=117 lines=34596 pinned=503 -->
+Size on 29 November 2026: 117 files in `formal/SPLP` and 34596 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 503
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

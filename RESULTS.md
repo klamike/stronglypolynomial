@@ -64,6 +64,7 @@ history refer to them).
 | 13. Any correct search, run with ideal labels, decides the sides | [C](#result-13) |
 | 14. From side decisions to exact certificates for a linear program | [C](#result-14) |
 | 15. What computing the halving query would take | [A](#result-15) |
+| 16. Contractions in max norm: any correct search finds the fixed point | [G](#result-16) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -1220,6 +1221,90 @@ model and accounts for the cost of every step. The tree here is only shown to ex
 short in the query model: its proposals are chosen by `Classical.choose`, so nothing is
 proved about the cost of computing them (that is the market-step cost of result 2), and it
 is not connected to upstream's machine-model layer.
+
+<a id="result-16"></a>
+## G. Contractions in max norm (result 16): any correct search finds the fixed point (new, the preprint's Section 8 in the query model)
+
+Status: Lean theorems. Added on 29 November 2026
+([formal/SPLP/Contraction.lean](formal/SPLP/Contraction.lean),
+[ContractionCube.lean](formal/SPLP/ContractionCube.lean),
+[ContractionBounds.lean](formal/SPLP/ContractionBounds.lean),
+[ContractionGame.lean](formal/SPLP/ContractionGame.lean)).
+
+Section 8 of the preprint (its Theorem 8) reduces the approximation of the fixed point `v` of
+a contraction in the max norm to the price problem: at a price vector `p` the point is
+`x = δp`, and the labels are the signs of `f(x) - x`. This is that reduction as a theorem
+about an arbitrary strategy, like results 13 and 14 for linear programming. The metric on
+`ι → ℝ` is Mathlib's, which is the max norm. What is counted is label vectors, one
+evaluation of the map each; nothing is said about bits or about the cost of computing a
+query point.
+
+- **The reduction** (`fixHyp_consistentAt`, `contraction_of_strategy`,
+  `contraction_of_strategy_pos`, `contraction_of_strategy_trace`, `contraction_run`). Let
+  `f` contract towards `v`: `dist (f x) v ≤ (1 - γ) dist x v` for all `x`, with
+  `0 ≤ γ ≤ 1` and `|v i| ≤ 1` (a `(1 - γ)`-Lipschitz map with fixed point `v` satisfies
+  this). Let `ε ≥ 0`, `δ > 0`, `1 + ε/2 ≤ δR` and `η + (1 - γ)δ < γε/2`. Call a label vector
+  admissible at `p` if it is `+` in every coordinate where `f(δp) - δp > η` and `-` where
+  it is `< -η`; the other coordinates are arbitrary (`SignLabel`). Then the hypothesis with
+  demands `⌊(h·v_i - ε/2)/δ⌋` on both slots of every coordinate is consistent with every
+  admissible label vector at every point, under the preprint's convention and hence under
+  the weaker one. So for any strategy that is correct for integer demands in `[-R, R]`,
+  every result `x` of a branch whose answers are admissible satisfies
+  `dist (δ x) v < ε/2 + δ`, after at most as many label vectors as the height of the
+  strategy. The signs of `g(δp) - δp`, for any `g` within `η` of `f`, are admissible
+  (`signLabel_of_approx`), and following the strategy with them gives such a branch.
+- **Explicit counts for `γ = 1/2^b` and target `1/2^k`**
+  ([ContractionBounds.lean](formal/SPLP/ContractionBounds.lean)). `N` is the number of
+  coordinates.
+
+  | Strategy | Label vectors at most | Theorem |
+  | --- | --- | --- |
+  | halving (result 12), the preprint's constants `δ = 1/2^(b+k+4)`, `R = 2^(b+k+5)` | `2N(b + k + 8) + 1` | `contraction_halving` |
+  | halving, `δ = 1/2^(b+k+1)`, labels right above `1/2^(b+k+2)` | `2N(b + k + 5) + 1` | `contraction_halving_tight` |
+  | any rule that keeps at most `3/4` (result 15) | `5N(b + k + 8) + 1` | `contraction_of_shrinks` |
+  | two coordinates (result 12) | `4(b + k) + 27` | `contraction_two_dim` |
+  | the recursive search of result 1 | `2 r₀ (2N)^46`, at most `2(125801 + 91008 ln(2N) + 50560 (b + k + 7) ln 2)(2N)^46` | `contraction_search`, `contraction_search_height_le` |
+
+  With the preprint's constants the labels have to be right only where `|f(x) - x|`
+  exceeds `7δ` (`consts_preprint`); the preprint's oracle accounting delivers them above
+  `2δ`. Its constants check as written; the second row shows they are not tight.
+- **On the cube, with existence of the fixed point** (`exists_unique_fixedPoint_cube`,
+  `contraction_cube_of_strategy`, `theorem8_halving`, `theorem8_halving_run`). For a
+  self-map of `[-1, 1]^N` that is `(1 - 1/2^b)`-Lipschitz on the cube, the fixed point
+  exists and is unique; with labels from `f ∘ clip`, the clipped result of the halving
+  strategy, and every point within `δ/2` of it, is within `1/2^k` of the fixed point. As a
+  run: with any `g` within `7δ` of `f ∘ clip`, at most `2N(b + k + 8) + 1` evaluations of
+  `g`.
+- **Nonexpansive maps** (`residual_of_strategy`, `residual_halving`). For a nonexpansive
+  self-map of the cube, running the same search on `(1 - 1/2^(k+1)) f` returns a point with
+  `dist x (f x) < 1/2^k` after at most `2N(2k + 11) + 1` label vectors.
+- **Discounted deterministic games** (`DGame.dist_op_le`, `DGame.exists_unique_fixedPoint`,
+  `game_value_halving`). The operator of a two-player game on a finite graph (maximum or
+  minimum over the actions at a vertex of reward plus `β` times the value at the target) is
+  `β`-Lipschitz in the max norm. For discount `1 - 1/2^b` and rewards of absolute value at
+  most `1/2^b`, its fixed point exists, is unique, lies in the cube, and is approximated to
+  `1/2^k` with at most `2N(b + k + 8) + 1` label vectors.
+- **A non-degenerate instance** (`exMap_lipschitz`, `exMap_fixed`, `exMap_approx`): the map
+  `(x₀, x₁) ↦ ((x₁ + 1)/2, x₀/2)` with fixed point `(2/3, 1/3)`; a branch exists and every
+  admissible branch of the two-coordinate strategy, of at most `4k + 31` queries, ends
+  within `1/2^k`.
+
+What is and is not new. A bound of order `n log(1/ε)` evaluations for max-norm contractions
+is known: the preprint attributes it to Chen, Li and Yannakakis, and its own Theorem 8 is
+the reduction formalized here. New here: the Lean proof; the statement for an arbitrary
+correct strategy with every constant; that it needs only contraction towards the fixed
+point and only signs, with all signs below the threshold adversarial; and the smaller
+constants of the second row (a constant, not a structural change).
+
+Not covered. The preprint's Theorem 8 is a statement about bit time; here only label
+vectors are counted, and the halving strategy's query points are not computed (results 12
+and 15). The preprint's rounding of the query point is proved as a lemma
+(`signLabel_of_rounded`: labels with `η = 3δ/2`) but is not composed into the final
+statements. Its Corollary 9 (exact fixed points of rational circuits) is not formalized.
+The game statement is about the operator: that its fixed point is the value of the game in
+terms of strategies is not proved. In the row for result 1, the search is correct under
+the preprint's convention, and the hypothesis used here has room in every coordinate, so
+the restriction of the [scope section](#scope) does not bite.
 
 <a id="not-covered"></a>
 ## Not covered by the formal results

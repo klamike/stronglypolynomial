@@ -77,6 +77,17 @@ Statements: [RESULTS.md, result 15](RESULTS.md#result-15).
 | [DimLower.lean](formal/SPLP/DimLower.lean) | The number of queries grows with the number of coordinates |
 | [Subfamily.lean](formal/SPLP/Subfamily.lean) | Which subfamilies of hypotheses suffice |
 
+## Contractions in max norm (result 16)
+
+Statements: [RESULTS.md, result 16](RESULTS.md#result-16).
+
+| File | Contents |
+| --- | --- |
+| [Contraction.lean](formal/SPLP/Contraction.lean) | Any correct search finds an approximate fixed point of a max-norm contraction from the signs of `f(x) - x` |
+| [ContractionCube.lean](formal/SPLP/ContractionCube.lean) | Self-maps of the cube: clipping, existence of the fixed point, nonexpansive maps and residuals |
+| [ContractionBounds.lean](formal/SPLP/ContractionBounds.lean) | Explicit numbers of evaluations with the strategies of results 1, 12 and 15; an instance |
+| [ContractionGame.lean](formal/SPLP/ContractionGame.lean) | The operator of a discounted deterministic game is a max-norm contraction |
+
 ## The simple walk (result 3)
 
 Statements: [RESULTS.md, result 3](RESULTS.md#result-3).

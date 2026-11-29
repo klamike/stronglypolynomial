@@ -111,3 +111,7 @@ import SPLP.HalvingRobust
 import SPLP.HalvingRobustTree
 import SPLP.Subfamily
 import SPLP.DimLower
+import SPLP.Contraction
+import SPLP.ContractionCube
+import SPLP.ContractionBounds
+import SPLP.ContractionGame
