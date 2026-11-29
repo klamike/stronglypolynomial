@@ -103,6 +103,15 @@ Statements: [RESULTS.md, result 19](RESULTS.md#result-19).
 | --- | --- |
 | [WalkOptimal.lean](formal/SPLP/WalkOptimal.lean) | At least `min(N, 2R - 1) + 1` queries; exactly `2R` when `2R ≤ N + 1` |
 
+## Weight schemes whose step is a sub-search (result 20)
+
+Statements: [RESULTS.md, result 20](RESULTS.md#result-20).
+
+| File | Contents |
+| --- | --- |
+| [Amortized.lean](formal/SPLP/Amortized.lean) | The specification with composite steps and blocks of answers; the walk in blocks of two as an instance |
+| [ChildFeedback.lean](formal/SPLP/ChildFeedback.lean) | What a child search must guarantee; the gain of experts on `k` slots with every constant |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

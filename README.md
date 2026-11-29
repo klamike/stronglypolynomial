@@ -74,6 +74,7 @@ or the script that rebuilds a patch.
 | 17 | About `N log₂ R` queries are necessary. For integer demands in `[-R, R]` with `N² (N k + 1) 2^k ≤ R`, every strategy of height at most `N k - 3` fails, under both label conventions; result 12 has `2N(k' + 3) + 1` for `R ≤ 2^k'`. So the query count of the abstract problem is of order `N log R` when `log R` is large compared with `log N` (this comparison is not a theorem). Nothing new for `R < 2N²`. | Lean theorem | `dim_log_lower_sharp_intVal_misses`, `dim_log_lower_general` | [A](RESULTS.md#result-17) |
 | 18 | What a tractable replacement for the weight on all surviving hypotheses must satisfy: if every answer multiplies the total weight by at most `ρ`, the weight attached to each agreeing infeasible hypothesis shrinks by at most `θ`, and initially it exceeds `(ρθ)^n` times the total, there is a strategy of height `n`. Weights that are a product over coordinates cannot: on the `(2R)²` pinned hypotheses of two coordinates, any product update after one diagonal answer has `ρθ ≥ (1 - 1/(2R))²`, against `1/2` for keeping the agreeing members (one state, one answer). No tractable family tested met the properties (not formalized). | Lean theorem | `WeightScheme.strategy`, `product_update_rho_theta` | [A](RESULTS.md#result-18) |
 | 19 | Small ranges. For integer demands in `[-R, R]` on `N` coordinates, every strategy of height `h` with `h ≤ N` and `h + 1 ≤ 2R` fails, under both label conventions. So with `2R ≤ N + 1` the number of queries is exactly `2R`: the half-step walk of result 3 is optimal. Open: `N + 1 < 2R < 4N²`. | Lean theorem | `walk_optimal_intVal`, `walk_lower_intVal_misses` | [A](RESULTS.md#result-19) |
+| 20 | Weight schemes whose step is a sub-search. The specification of result 18 holds with the two properties required only across a step of height at most `m`, giving height `m·n`. If a child search brings a hypothesis under `t' > 0`, the feedback is right on every slot with surplus at least `t'`, not only the top one. For experts on `k` slots drawn from a distribution `m`, with `γ` the mass above that level and `q = 1 - (1 - γ)^k`, the family's weight after one update is at least `1 - η + 2ηq`. This is the gain of one probe, not the exponent 46. | Lean theorem | `CompScheme.strategy`, `feedback_of_childBrings`, `attached_mass_heavy` | [A](RESULTS.md#result-20) |
 
 ## Corrections
 
@@ -202,9 +203,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=125 lines=37253 pinned=565 -->
-Size on 29 November 2026: 125 files in `formal/SPLP` and 37253 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 565
+<!-- counts: files=127 lines=38399 pinned=594 -->
+Size on 29 November 2026: 127 files in `formal/SPLP` and 38399 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 594
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

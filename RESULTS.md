@@ -68,6 +68,7 @@ history refer to them).
 | 17. About `N log₂ R` queries are necessary | [A](#result-17) |
 | 18. What a tractable weight scheme must satisfy, and why product weights cannot | [A](#result-18) |
 | 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries | [A](#result-19) |
+| 20. Weight schemes whose step is a sub-search, and what the child search must guarantee | [A](#result-20) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -424,7 +425,14 @@ sizes, in the study's notes). No tractable family tested met the three propertie
   the preprint's recursion (child calls whose results serve as feedback) is for;
 - the uniform weight on the product hull of the survivors can repeat one query forever;
 - a Markov chain on adjacent coordinates is exact for two coordinates and was not shown
-  to fail for three (heuristic adversaries only; tables of size `(2R + 1)^4`).
+  to fail for three (heuristic adversaries only; tables of size `(2R + 1)^4`). Later on 29
+  November 2026: it fails under exhaustive search ([result 20](#result-20)).
+
+Correction of 29 November 2026 (later the same day): the script behind the item on experts
+charged an expert differently from the library's market when its best slot ties with
+abstaining, and the total weight could then grow. Re-run with the library's rule, the
+numbers change and the verdict does not: pairs charged directly by the labels still stall
+from `R = 4` for two coordinates.
 
 Heuristic adversaries were too weak in these tests: schemes that needed 6 to 10 queries
 against them have exhaustive worst cases of 16 or more.
@@ -470,6 +478,82 @@ at `(N, n) = (3, 5), (3, 6), (3, 7), (4, 6)`; for two coordinates it equals
 `round(2 log₂ n)` for `n ≤ 14`. A better counting in the adversary of result 17 does not
 lower its range condition: for the sets the adversary is left with, the tied centres can be
 spread evenly over about `2N²` hyperplanes.
+
+<a id="result-20"></a>
+### Result 20. Weight schemes whose step is a sub-search, and what the child search must guarantee (new)
+
+Status: Lean theorems for the three items; the two closing paragraphs are not formalized.
+Added on 29 November 2026 ([formal/SPLP/Amortized.lean](formal/SPLP/Amortized.lean),
+[ChildFeedback.lean](formal/SPLP/ChildFeedback.lean)).
+
+[Result 18](#result-18) asks a weight scheme to gain at every single answer, and found that
+experts on few slots, charged directly by the labels at the query, cannot: only the top
+slot of a hypothesis has a right label. The preprint's algorithm charges its experts with
+the result of a child search instead. This result gives the specification in that form and
+isolates what the child has to deliver.
+
+- **The specification with composite steps** (`Strat.iter_no_reach_of_share`,
+  `schemeTree_no_reach_of_block`, `CompScheme`, `CompScheme.strategy`). A step of the
+  scheme may itself be a strategy (a sub-search) whose result is the next state. The two
+  properties of result 18 are then required only between the two ends of a step, and only
+  along branches that an infeasible hypothesis agrees with: the total weight is multiplied
+  by at most `ρ`, the weight attached to that hypothesis shrinks by at most `θ`. If every
+  step has height at most `m` and initially every attached weight exceeds `(ρθ)^n` times
+  the total, there is a strategy of height at most `m·n`. Instances: `m` answers of any
+  one-answer scheme as one step (`WeightScheme.toComp`, `bayesBlock`); and the `2R` walk in
+  blocks of two answers (`walk_block_grow`, `walk_refutes_by_blocks`,
+  `walk_strategy_by_blocks`), with a share that is defined only at block ends and for which
+  the one-answer condition of result 18 fails for every factor
+  (`walkShare_not_one_answer`), so the block form is strictly more general.
+- **What the child must guarantee** (`ChildBrings`, `feedback_of_childBrings`,
+  `walkChild_brings`, `walkChild_feedback`). Say a child search brings a hypothesis under
+  `t'` if on every branch the hypothesis agrees with, the child's final point has every
+  surplus of the hypothesis at most `t'`, and the hypothesis agrees with the final label.
+  Then for `t' > 0` the feedback at the proposal `y` (the direction from `y` to the child's
+  point, or the final label where they coincide) is the right sign for every slot of the
+  hypothesis whose surplus at `y` is at least `t'`, not only for the top slot. The lemma
+  behind it (`feedback_correct_pos`) is the one inside the proof of result 1; here it is
+  stated for an arbitrary child strategy. An instance: `n` half steps from a point with
+  integer surpluses of doubles at most `B₀`, followed by one label, bring the hypothesis
+  under `max(B₀ - n, 1)/2`.
+- **The gain of experts on `k` slots, with every constant** (`attached_mass_light`,
+  `attached_mass_heavy`, `attached_mass_of_child_light`, `attached_mass_of_child_heavy`,
+  `walk_child_mass_root`). Take the experts that guess `k` slots of a hypothesis correctly,
+  the slots drawn independently from a distribution `m` on its slots, all with threshold
+  `t`, updated by `w ↦ w(1 + η·gain)`. Let `γ` be the `m`-mass of the slots whose surplus
+  at the proposal is above the level down to which the feedback is right, and
+  `q = 1 - (1 - γ)^k`. Then the total weight of the family after the update is at least
+  `1 + ηq` when the feedback is right down to the threshold `t`, and at least
+  `1 - η + 2ηq` when it is right only above some `t' > t`. In the second case the family
+  gains exactly when `(1 - γ)^k < 1/2`.
+
+What this explains of result 1 (a reading of the constants, not a theorem). `q` is the only
+place where the arity enters the gain of one probe, and `1 - η + 2ηq` is the
+arithmetic-mean form of the constant `ε` of the analysis. It does not explain why the mass
+`γ` above the threshold can be kept bounded below (the boosting invariant), the number of
+probes per node, or the growth of the potential per level; the exponent 46 comes from
+those. Not done: a `CompScheme` instance whose step is a child search followed by a
+feedback update; property (i) for such a step.
+
+Not formalized (exhaustive search over the adversary's feedback at the smallest sizes, in
+the study's notes).
+
+- One level with pairs of slots behaves like exact halving at these sizes when the
+  feedback is right on the two largest slots of every hypothesis in play: 8, 9, 10, 11
+  top-level steps against 8, 10, 12, 13 queries of exact halving at `R = 4, 6, 8, 10` for
+  two coordinates, with no attached family losing weight. With labels at the query (right
+  on the top slot only) it stalls from `R = 4`. This matches the threshold
+  `(1 - γ)^k < 1/2`: for pairs it needs `γ > 0.293`, and with uniform `m` the top two
+  slots have mass 0.5 for two coordinates and 0.333 for three, the top slot alone 0.25
+  and 0.167. Whether the number of steps is logarithmic in `R` cannot be decided at
+  `R ≤ 10`.
+- No cheap child with that guarantee is known. A walk delivers a fixed margin below the
+  top surplus, which matches the two-largest-slots guarantee only while the second slot is
+  within the margin, and costs more queries in total than the plain walk at these sizes.
+  Supplying that guarantee cheaply is what the recursion has to do.
+- The Markov-chain posterior on adjacent coordinates, left open in result 18, fails for
+  three coordinates: at least 15 queries against 8 at `R = 3`, with the same 39 hypotheses
+  in play at three successive queries.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)

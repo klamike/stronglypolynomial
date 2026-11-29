@@ -123,3 +123,5 @@ import SPLP.GameValue
 import SPLP.GameValuePlays
 import SPLP.GameValueSearch
 import SPLP.WalkOptimal
+import SPLP.Amortized
+import SPLP.ChildFeedback

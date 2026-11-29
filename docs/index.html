@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>125</b> Lean files, about 37,300 lines</li>
+    <li><b>127</b> Lean files, about 38,400 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Nineteen results, in the order they were found</h2>
+      <h2>Twenty results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -824,6 +824,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/WalkOptimal.lean"><code>walk_optimal_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/WalkOptimal.lean"><code>walk_lower_intVal_misses</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">20</div>
+        <div class="body">
+          <h3>Weight schemes whose step is a sub-search, and what the child must guarantee</h3>
+          <p>Result 18 found that experts on a few slots cannot be charged by the labels at the query: only the top slot of a hypothesis has a right label. The preprint charges its experts with the result of a child search instead. Here the specification is proved in that form: a step may itself be a search, and the two properties are needed only across a step.</p>
+          <p>What the child has to deliver is isolated. If it ends at a point where every surplus of a hypothesis is at most <var>t′</var>, then the direction from the proposal to that point is the right sign for <em>every</em> slot above <var>t′</var>. With that feedback, experts on <var>k</var> slots gain: if the slots above the level carry a share <var>γ</var> of the weight and <var>q</var> = 1 − (1 − <var>γ</var>)<sup><var>k</var></sup>, the family's weight after one update is at least 1 − <var>η</var> + 2<var>ηq</var>. It gains exactly when (1 − <var>γ</var>)<sup><var>k</var></sup> &lt; 1/2.</p>
+          <p>Not formalized: in exhaustive tests at small sizes, one level with pairs of slots behaves like exact halving when the feedback is right on the two largest slots, and stalls when it is right on the top slot only. No cheap child with that guarantee is known; supplying it is the job of the recursion. This explains the gain of one probe, not the exponent 46.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Amortized.lean"><code>CompScheme.strategy</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ChildFeedback.lean"><code>feedback_of_childBrings</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ChildFeedback.lean"><code>attached_mass_heavy</code></a></li>
           </ul>
         </aside>
       </div>

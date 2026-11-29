@@ -1717,3 +1717,90 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.walk_optimal_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.walk_optimal_intVal_nonneg
+
+/-- info: 'SPLP.Strat.reaches_bind_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.reaches_bind_iff
+
+/-- info: 'SPLP.Strat.height_bind_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.height_bind_le
+
+/-- info: 'SPLP.Strat.iter_height_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.iter_height_le
+
+/-- info: 'SPLP.Strat.iter_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.iter_mul
+
+/-- info: 'SPLP.Strat.iter_no_reach_of_share' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.iter_no_reach_of_share
+
+/-- info: 'SPLP.schemeTree_eq_iter_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.schemeTree_eq_iter_map
+
+/-- info: 'SPLP.schemeTree_no_reach_of_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.schemeTree_no_reach_of_block
+
+/-- info: 'SPLP.CompScheme.share_grow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CompScheme.share_grow
+
+/-- info: 'SPLP.CompScheme.no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CompScheme.no_reach
+
+/-- info: 'SPLP.CompScheme.strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CompScheme.strategy
+
+/-- info: 'SPLP.WeightScheme.toComp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WeightScheme.toComp
+
+/-- info: 'SPLP.bayesBlock' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.bayesBlock
+
+/-- info: 'SPLP.walk_block_grow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_block_grow
+
+/-- info: 'SPLP.walk_refutes_by_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_refutes_by_blocks
+
+/-- info: 'SPLP.walk_strategy_by_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_strategy_by_blocks
+
+/-- info: 'SPLP.walk_reaches_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_reaches_exists
+
+/-- info: 'SPLP.walkChild_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkChild_height
+
+/-- info: 'SPLP.feedback_of_childBrings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feedback_of_childBrings
+
+/-- info: 'SPLP.walkChild_brings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkChild_brings
+
+/-- info: 'SPLP.walkChild_feedback' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkChild_feedback
+
+/-- info: 'SPLP.gain_trueExp_nonneg_of_right' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_trueExp_nonneg_of_right
+
+/-- info: 'SPLP.gain_trueExp_eq_one_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_trueExp_eq_one_of_hit
+
+/-- info: 'SPLP.gain_trueExp_eq_one_of_hit_above' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_trueExp_eq_one_of_hit_above
+
+/-- info: 'SPLP.attached_mass_light' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.attached_mass_light
+
+/-- info: 'SPLP.attached_mass_heavy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.attached_mass_heavy
+
+/-- info: 'SPLP.attached_mass_of_child_light' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.attached_mass_of_child_light
+
+/-- info: 'SPLP.attached_mass_of_child_heavy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.attached_mass_of_child_heavy
+
+/-- info: 'SPLP.walk_child_mass_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_child_mass_root
+
+/-- info: 'SPLP.walkShare_not_one_answer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkShare_not_one_answer
