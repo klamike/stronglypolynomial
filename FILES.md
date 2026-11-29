@@ -95,6 +95,14 @@ Statements: [RESULTS.md, result 18](RESULTS.md#result-18).
 | [WeightScheme.lean](formal/SPLP/WeightScheme.lean) | The multiplicative-weights specification: three properties that give a strategy; the uniform weight as an instance |
 | [ProductFail.lean](formal/SPLP/ProductFail.lean) | Ruled out: a product weight cannot follow a diagonal answer |
 
+## Small ranges: the walk is optimal (result 19)
+
+Statements: [RESULTS.md, result 19](RESULTS.md#result-19).
+
+| File | Contents |
+| --- | --- |
+| [WalkOptimal.lean](formal/SPLP/WalkOptimal.lean) | At least `min(N, 2R - 1) + 1` queries; exactly `2R` when `2R ≤ N + 1` |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

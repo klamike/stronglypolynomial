@@ -67,6 +67,7 @@ history refer to them).
 | 16. Contractions in max norm: any correct search finds the fixed point | [G](#result-16) |
 | 17. About `N log₂ R` queries are necessary | [A](#result-17) |
 | 18. What a tractable weight scheme must satisfy, and why product weights cannot | [A](#result-18) |
+| 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries | [A](#result-19) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -348,8 +349,9 @@ Comparison with the upper bound (not a theorem). For `R` the least power of two 
 `2N(k + log₂(N²(Nk + 1)) + 4) + 1`. So it is `Θ(N log R)` when `log R` is large compared
 with `log N`, with a factor of about 2 between the two bounds.
 
-What this does not settle. Nothing new for `N + 1 ≤ R < 2N²`, where the `2R`-query walk of
-[result 3](#result-3) can beat `N log₂ R`. The factor 2 is open: the pinned family alone
+What this does not settle. Nothing for `R < 2N²`; [result 19](#result-19) settles the case
+`2R ≤ N + 1` exactly (the `2R`-query walk of [result 3](#result-3) is optimal there), and
+the range in between is open. The factor 2 is open: the pinned family alone
 cannot give more, since it has `(2R)^N` members. For two coordinates the earlier bound
 `2k - 1` (`two_dim_lower_intVal`) is better. Randomized strategies are not considered.
 Whether a bound of this kind is known for the fixed point problem of
@@ -426,6 +428,48 @@ sizes, in the study's notes). No tractable family tested met the three propertie
 
 Heuristic adversaries were too weak in these tests: schemes that needed 6 to 10 queries
 against them have exhaustive worst cases of 16 or more.
+
+<a id="result-19"></a>
+### Result 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries (new)
+
+Status: Lean theorems; the last paragraph is not formalized. Added on 29 November 2026
+([formal/SPLP/WalkOptimal.lean](formal/SPLP/WalkOptimal.lean)).
+
+[Result 17](#result-17) says nothing when the range is below `2N²`. For ranges that are
+small compared with the number of coordinates the answer is exact, and the simple walk of
+[result 3](#result-3) is optimal.
+
+- **Lower bound** (`walk_lower_intVal_misses`, `walk_lower_intVal_misses_nonneg`). For
+  integer demands in `[-R, R]` on `N` coordinates, every strategy of height `h` with
+  `h ≤ N` and `h + 1 ≤ 2R` fails, under both label conventions. So at least
+  `min(N, 2R - 1) + 1` queries are needed. This contains the bound `N + 1` of
+  [result 15](#result-15) and weakens its range condition from `N + 1 ≤ R` to
+  `N + 1 ≤ 2R`. An instance: three coordinates, demands in `[-2, 2]`, every strategy of
+  height at most 3 fails (`walk_lower_fin_three`).
+- **Exact value** (`walk_optimal_intVal`, `walk_optimal_intVal_nonneg`). If
+  `2R ≤ N + 1`, a strategy of height at most `2R` is correct (`walk_strategy_intVal`, the
+  half-step walk as a strategy) and every strategy of height at most `2R - 1` fails. So
+  with at least `2R - 1` coordinates the number of queries is exactly `2R`, and no
+  strategy that exploits ties does better than the walk there. For `R ≤ N` in general the
+  walk is within a factor 2 of optimal.
+
+How it is proved (`WalkLower.step`, `WalkLower.adversary`). The adversary keeps a box of
+centres of pinned hypotheses. At a query it answers every coordinate with the direction of
+the end of its interval that is farther from the query, and moves one coordinate with the
+largest far distance to that end. Then that coordinate is a farthest one for every
+remaining centre, and a coordinate at the same distance on the wrong side has to be the
+near end of an interval that the query bisects; that single point is removed. So one answer
+costs one coordinate and at most one point of every other interval.
+
+Still open: `N + 1 < 2R < 4N²`, where the lower bound is `N + 1` and the upper bound is
+the smaller of `2R` and `2N(k + 3) + 1`.
+
+Not formalized (exact game values of the pinned family by exhaustive search, in the study's
+notes): the value equals the number `n` of centres per axis also outside the proved range,
+at `(N, n) = (3, 5), (3, 6), (3, 7), (4, 6)`; for two coordinates it equals
+`round(2 log₂ n)` for `n ≤ 14`. A better counting in the adversary of result 17 does not
+lower its range condition: for the sets the adversary is left with, the tied centres can be
+spread evenly over about `2N²` hyperplanes.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)

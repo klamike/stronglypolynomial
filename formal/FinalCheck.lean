@@ -1687,3 +1687,33 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.exGame₂_payoff_dev' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.exGame₂_payoff_dev
+
+/-- info: 'SPLP.WalkLower.step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WalkLower.step
+
+/-- info: 'SPLP.WalkLower.adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WalkLower.adversary
+
+/-- info: 'SPLP.walk_lower_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_lower_intVal_nonneg
+
+/-- info: 'SPLP.walk_lower_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_lower_intVal
+
+/-- info: 'SPLP.walk_lower_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_lower_intVal_misses
+
+/-- info: 'SPLP.walk_lower_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_lower_intVal_misses_nonneg
+
+/-- info: 'SPLP.walk_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_strategy_intVal
+
+/-- info: 'SPLP.walk_optimal_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_optimal_intVal
+
+/-- info: 'SPLP.walk_lower_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_lower_fin_three
+
+/-- info: 'SPLP.walk_optimal_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walk_optimal_intVal_nonneg

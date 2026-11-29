@@ -73,6 +73,7 @@ or the script that rebuilds a patch.
 | 16 | Contractions in max norm (the preprint's Section 8, in the query model). If `f` contracts towards `v` with factor `1 - 1/2^b` in the max norm and `v` lies in `[-1, 1]^N`, any correct search, answered with the signs of `f(x) - x` (right only where they exceed `7/2^(b+k+4)`), returns a point within `1/2^k` of `v`; with the halving strategy of result 12 that takes at most `2N(b + k + 8) + 1` evaluations, and `2N(b + k + 5) + 1` with smaller constants. Evaluations are counted, not bit time; a bound of this order is known. | Lean theorem | `contraction_of_strategy`, `contraction_halving`, `theorem8_halving` | [G](RESULTS.md#result-16) |
 | 17 | About `N log₂ R` queries are necessary. For integer demands in `[-R, R]` with `N² (N k + 1) 2^k ≤ R`, every strategy of height at most `N k - 3` fails, under both label conventions; result 12 has `2N(k' + 3) + 1` for `R ≤ 2^k'`. So the query count of the abstract problem is of order `N log R` when `log R` is large compared with `log N` (this comparison is not a theorem). Nothing new for `R < 2N²`. | Lean theorem | `dim_log_lower_sharp_intVal_misses`, `dim_log_lower_general` | [A](RESULTS.md#result-17) |
 | 18 | What a tractable replacement for the weight on all surviving hypotheses must satisfy: if every answer multiplies the total weight by at most `ρ`, the weight attached to each agreeing infeasible hypothesis shrinks by at most `θ`, and initially it exceeds `(ρθ)^n` times the total, there is a strategy of height `n`. Weights that are a product over coordinates cannot: on the `(2R)²` pinned hypotheses of two coordinates, any product update after one diagonal answer has `ρθ ≥ (1 - 1/(2R))²`, against `1/2` for keeping the agreeing members (one state, one answer). No tractable family tested met the properties (not formalized). | Lean theorem | `WeightScheme.strategy`, `product_update_rho_theta` | [A](RESULTS.md#result-18) |
+| 19 | Small ranges. For integer demands in `[-R, R]` on `N` coordinates, every strategy of height `h` with `h ≤ N` and `h + 1 ≤ 2R` fails, under both label conventions. So with `2R ≤ N + 1` the number of queries is exactly `2R`: the half-step walk of result 3 is optimal. Open: `N + 1 < 2R < 4N²`. | Lean theorem | `walk_optimal_intVal`, `walk_lower_intVal_misses` | [A](RESULTS.md#result-19) |
 
 ## Corrections
 
@@ -130,7 +131,7 @@ on 29 November 2026 are listed in [RESULTS.md](RESULTS.md#reorganization).
   reduction from LP are not formalized here, and `r₀` depends on `log R`, which they
   determine. The figures for `log R` in results 6 and 7 are estimates, not formalized.
 - **No lower bound on the cost of the algorithm.** The comparison between arities compares
-  proved upper bounds. The lower bounds of results 3, 4, 12, 15 and 17 are on numbers of label
+  proved upper bounds. The lower bounds of results 3, 4, 12, 15, 17 and 19 are on numbers of label
   queries in the abstract model.
 - **Nothing about the cost of a label.** In results 9, 13 and 14 the tests, centres and
   oracles are predicates or assumptions, not procedures.
@@ -201,9 +202,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=124 lines=36876 pinned=555 -->
-Size on 29 November 2026: 124 files in `formal/SPLP` and 36876 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 555
+<!-- counts: files=125 lines=37253 pinned=565 -->
+Size on 29 November 2026: 125 files in `formal/SPLP` and 37253 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 565
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build
