@@ -104,3 +104,6 @@ import SPLP.SidesSearch
 import SPLP.SidesSearchKappa
 import SPLP.SidesSearchLabels
 import SPLP.SidesSearchPredict
+import SPLP.SidesRecover
+import SPLP.SidesFeasibility
+import SPLP.SidesComplementary

@@ -1222,3 +1222,99 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.figure1_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.figure1_imbalance
+
+-- Witness recovery from side decisions, feasibility, strictly complementary pairs
+-- (SPLP/SidesRecover.lean, SPLP/SidesFeasibility.lean, SPLP/SidesComplementary.lean)
+
+/-- info: 'SPLP.length_greedyQueries' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.length_greedyQueries
+
+/-- info: 'SPLP.greedy_congr' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.greedy_congr
+
+/-- info: 'SPLP.length_otherCoords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.length_otherCoords
+
+/-- info: 'SPLP.recover_circuit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.recover_circuit
+
+/-- info: 'SPLP.recover_circuit_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.recover_circuit_queries
+
+/-- info: 'SPLP.recover_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.recover_unique
+
+/-- info: 'SPLP.restrictZero_greedy_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.restrictZero_greedy_eq_span
+
+/-- info: 'SPLP.recover_circuit_minus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.recover_circuit_minus
+
+/-- info: 'SPLP.restrictZero_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.restrictZero_orth
+
+/-- info: 'SPLP.exRecover_greedy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exRecover_greedy
+
+/-- info: 'SPLP.exRecover_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exRecover_witness
+
+/-- info: 'SPLP.feasible_iff_plusSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feasible_iff_plusSide
+
+/-- info: 'SPLP.mem_orth_slackSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mem_orth_slackSpace
+
+/-- info: 'SPLP.minusSide_iff_farkas' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.minusSide_iff_farkas
+
+/-- info: 'SPLP.infeasible_iff_minusSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.infeasible_iff_minusSide
+
+/-- info: 'SPLP.farkas' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.farkas
+
+/-- info: 'SPLP.farkas_support_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.farkas_support_le
+
+/-- info: 'SPLP.exists_farkas_small_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_farkas_small_support
+
+/-- info: 'SPLP.feasible_recover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feasible_recover
+
+/-- info: 'SPLP.farkas_recover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.farkas_recover
+
+/-- info: 'SPLP.exInfeasible_minusSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exInfeasible_minusSide
+
+/-- info: 'SPLP.exInfeasible_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exInfeasible_support
+
+/-- info: 'SPLP.sum_side_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sum_side_witnesses
+
+/-- info: 'SPLP.exists_strictly_complementary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_strictly_complementary
+
+/-- info: 'SPLP.swap_mem_pdSpace_of_mem_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.swap_mem_pdSpace_of_mem_orth
+
+/-- info: 'SPLP.pdSpace_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pdSpace_pair
+
+/-- info: 'SPLP.pair_of_side_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pair_of_side_witnesses
+
+/-- info: 'SPLP.goldman_tucker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.goldman_tucker
+
+/-- info: 'SPLP.lp_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lp_trichotomy
+
+/-- info: 'SPLP.IsStrictCompPair.optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.IsStrictCompPair.optimal
+
+/-- info: 'SPLP.exPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exPair

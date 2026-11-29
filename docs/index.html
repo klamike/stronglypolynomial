@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>106</b> Lean files, about 30,400 lines</li>
+    <li><b>109</b> Lean files, about 31,700 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Thirteen results, in the order they were found</h2>
+      <h2>Fourteen results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -713,6 +713,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesSearchKappa.lean"><code>exists_sides_strategy</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesSearch.lean"><code>sides_of_ideal_strategy</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesSearchKappa.lean"><code>sign_eq_side_of_ideal_halving_loglog</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">14</div>
+        <div class="body">
+          <h3>From side decisions to exact certificates for a linear program</h3>
+          <p>The preprint turns side decisions into certificates. That step is now formal. Given a truthful oracle for "is this coordinate still on the + side when these other coordinates are forced to zero", go through the other coordinates once, zeroing each one whenever the oracle still says yes. After <var>N</var>−1 calls the whole restricted subspace is a line, spanned by a nonnegative vector of minimal support, and that vector is recovered by linear algebra.</p>
+          <p>For a system <var>Ax</var> ≤ <var>b</var>: it is feasible exactly when the homogenizing coordinate of its slack space is on the + side, and infeasible exactly when it is on the − side, in which case a Farkas certificate exists with support at most rank <var>A</var> + 1, the preprint's bound. And for every real <var>A</var>, <var>b</var>, <var>c</var>, one of the three outcomes of the preprint's main theorem exists: a strictly complementary primal-dual pair, a feasible point with an improving ray, or a Farkas certificate.</p>
+          <p>What it does not say: the oracle is assumed and nothing bounds its cost or the size of the numbers. These are existence statements and a recovery procedure relative to an oracle, not an algorithm with a running time.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesRecover.lean"><code>recover_circuit</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesFeasibility.lean"><code>feasible_iff_plusSide</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesFeasibility.lean"><code>farkas_support_le</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesComplementary.lean"><code>lp_trichotomy</code></a></li>
           </ul>
         </aside>
       </div>
