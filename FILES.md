@@ -86,6 +86,15 @@ Statements: [RESULTS.md, result 17](RESULTS.md#result-17).
 | [DimLogAdversary.lean](formal/SPLP/DimLogAdversary.lean) | The adversary: pinned hypotheses in an affine subspace, ties between coordinates, restriction to a tie hyperplane |
 | [DimLogLower.lean](formal/SPLP/DimLogLower.lean) | Lower bounds in both `N` and `R` for integer demands, and an instance |
 
+## What a tractable weight scheme must satisfy (result 18)
+
+Statements: [RESULTS.md, result 18](RESULTS.md#result-18).
+
+| File | Contents |
+| --- | --- |
+| [WeightScheme.lean](formal/SPLP/WeightScheme.lean) | The multiplicative-weights specification: three properties that give a strategy; the uniform weight as an instance |
+| [ProductFail.lean](formal/SPLP/ProductFail.lean) | Ruled out: a product weight cannot follow a diagonal answer |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

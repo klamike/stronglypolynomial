@@ -66,6 +66,7 @@ history refer to them).
 | 15. What computing the halving query would take | [A](#result-15) |
 | 16. Contractions in max norm: any correct search finds the fixed point | [G](#result-16) |
 | 17. About `N log₂ R` queries are necessary | [A](#result-17) |
+| 18. What a tractable weight scheme must satisfy, and why product weights cannot | [A](#result-18) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -361,6 +362,70 @@ two coordinates track `2 log₂ n` up to `n = 16` centres per axis; the adversar
 by a script lowered the dimension on every restriction; at the central query of the full
 box the tied fraction is about `N/n`, which suggests that the `N²` in the range condition
 is an artifact of the proof.
+
+<a id="result-18"></a>
+### Result 18. What a tractable weight scheme must satisfy, and why product weights cannot (new)
+
+Status: Lean theorems for the two items; the paragraph on experiments is not formalized.
+Added on 29 November 2026
+([formal/SPLP/WeightScheme.lean](formal/SPLP/WeightScheme.lean),
+[ProductFail.lean](formal/SPLP/ProductFail.lean)).
+
+After [result 17](#result-17) the number of queries is settled up to a factor, and what is
+left of open problem 1 is the cost of computing a query. The halving argument of results 12
+and 15 puts weight on all surviving hypotheses. The preprint's market is, in effect, a
+family of weights that can be handled in polynomial time. This result states exactly what
+such a family has to deliver, and rules out the simplest one.
+
+- **The specification** (`WeightScheme`, `WeightScheme.strategy`,
+  `schemeTree_no_reach_of_share`, `total_le_of_balance`). A scheme has states, a query
+  point and nonnegative weights on a finite set of experts for each state, an update for
+  each answer, and a set of experts attached to each hypothesis. Suppose (i) every answer
+  multiplies the total weight by at most `ρ`, and (ii) for every infeasible hypothesis that
+  agrees with the answer, the weight attached to it shrinks by at most the factor `θ`
+  (new attached weight at least old over `θ`). If (iii) at the initial state the weight
+  attached to every infeasible hypothesis exceeds `(ρθ)^n` times the total, then there is a
+  strategy of height at most `n` that meets every demand of every consistent hypothesis.
+  Property (i) with `ρ = (1 + β)/2` follows from the balance certificate of result 15 for
+  any update whose new total is at most the weight of the agreeing members. The uniform
+  weight on the surviving infeasible hypotheses, updated by keeping the agreeing ones, is
+  an instance with `ρ = 1/2`, `θ = 1` (`bayesScheme`), and gives back `2N(k + 3) + 1`
+  (`weightScheme_strategy_intVal`). The properties are required at every state; a scheme
+  that has them on reachable states is covered by restricting the type of states.
+- **Product weights cannot follow a diagonal answer** (`product_update_rho_theta`,
+  `product_majorant_mass`, `pinZ_agree_half`). Two coordinates, the `(2R)²` pinned
+  hypotheses `x_i ≥ c_i + 1`, `x_i ≤ c_i` with `-R ≤ c_i < R`, weight 1 on each. Let the
+  new weight of the hypothesis with centre `c` be `f(c_0) g(c_1)` with `f, g ≥ 0`. If no
+  hypothesis that agrees with the answer `(+, +)` at the point 0 gets less than `1/θ`, and
+  the new total is at most `ρ (2R)²`, then `ρθ ≥ (1 - 1/(2R))²`. At most half of the family
+  agrees with that answer, so keeping exactly the agreeing members has `ρ ≤ 1/2`,
+  `θ = 1`. The reason: the agreeing set is the half-plane `c_0 + c_1 ≥ 0`, and a product
+  that is at least 1 on the `2R - 1` pairs `(c, -c)` has total at least `(2R - 1)²`. So a
+  scheme whose weights are a product over coordinates needs about `R` queries where
+  halving needs about `log R`. The theorem is about one state, one query and one answer;
+  it is not a lower bound for every product scheme, and that 0 is the halving query of
+  this family is not formalized.
+
+Not formalized (scripts with exhaustive search over all answer sequences at the smallest
+sizes, in the study's notes). No tractable family tested met the three properties:
+
+- a product posterior re-fitted after every answer either lost a consistent hypothesis
+  (its share fell doubly exponentially) or needed about `2R` queries for two coordinates
+  (16 and 19 against 9 and 10 for exact halving at `R = 5, 6`); mixtures of `N` products
+  behaved the same;
+- experts on tuples of `k` slots with abstention, charged directly by the labels at the
+  query, stall for `k ≤ N` and grow faster than halving for larger `k` below `2N`. With
+  equal weights, an answer that a hypothesis agrees with charges rightly, in the worst
+  case, `C(2N-1, k-1) + C(N-1, k)` of its `C(2N, k)` tuples, which is more than half
+  exactly when `k ≥ N + 1`. Only the top slot of a hypothesis is guaranteed a right label;
+  the adversary owns the labels of the larger slots of the other coordinates. This is what
+  the preprint's recursion (child calls whose results serve as feedback) is for;
+- the uniform weight on the product hull of the survivors can repeat one query forever;
+- a Markov chain on adjacent coordinates is exact for two coordinates and was not shown
+  to fail for three (heuristic adversaries only; tables of size `(2R + 1)^4`).
+
+Heuristic adversaries were too weak in these tests: schemes that needed 6 to 10 queries
+against them have exhaustive worst cases of 16 or more.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -1420,6 +1485,12 @@ recorded so that they are not tried again without a new idea.
 
 ### With a Lean theorem
 
+- **Weights that are a product over coordinates, as a replacement for the weight on all
+  surviving hypotheses** ([result 18](#result-18)). On the `(2R)²` pinned hypotheses of two
+  coordinates, any product reweighting after the answer `(+, +)` at the centre has
+  `ρθ ≥ (1 - 1/(2R))²`, against `1/2` for keeping the agreeing members
+  (`product_update_rho_theta`). One state and one answer; not a lower bound for every
+  product scheme.
 - **Range reduction by rounding with cheap phases, for deterministic schemes**
   ([result 4](#result-4)). If `2^q ≤ g`, every deterministic rule that makes `q` label
   queries fails on some two-coordinate hypothesis with integer demands in `[g, 2g)` and a
@@ -1483,6 +1554,11 @@ recorded so that they are not tried again without a new idea.
 Ideas tried on 25 November 2026 for a structurally cheaper scheme, and later findings on a
 cheaper market step.
 
+- **Tractable weight families tested for the halving query** ([result 18](#result-18)):
+  product posterior re-fitted after every answer, mixtures of `N` products, experts on
+  `k < 2N` slots with abstention charged directly by the labels, uniform weight on the
+  product hull. Each loses a consistent hypothesis, stalls, or needs a number of queries
+  growing like `R`. Exhaustive search at the smallest sizes only.
 - *Independent per-slot pools* (a product-form market over single guesses, which would need
   no recursion and only `O(N log R)` queries). Refuted by simulation: labels that always
   push the non-maximal coordinates away from the box keep it from converging even for
@@ -1525,7 +1601,8 @@ Nothing in this section is a result. Estimates are not formalized.
 1. **A polynomial-time search simpler than the market, for three or more coordinates.**
    By [result 12](#result-12) the query complexity of the abstract problem is `O(N log R)`
    and the whole difficulty is computational. By [result 17](#result-17) about `N log₂ R` queries are also necessary once the range is
-   large compared with `N²`. [Result 15](#result-15) says what computing
+   large compared with `N²`. [Result 18](#result-18) states what a tractable weight family must satisfy and rules out
+   products over coordinates. [Result 15](#result-15) says what computing
    the halving query would take; whether it can be done efficiently is open. No simple polynomial-computation strategy was
    found for three or more coordinates; the set of hypotheses kept by one answer is not
    convex, which is what blocks a centre-of-mass method; multi-phase scaling with

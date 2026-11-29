@@ -117,3 +117,5 @@ import SPLP.ContractionBounds
 import SPLP.ContractionGame
 import SPLP.DimLogAdversary
 import SPLP.DimLogLower
+import SPLP.WeightScheme
+import SPLP.ProductFail

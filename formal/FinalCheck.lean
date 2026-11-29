@@ -1570,3 +1570,51 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.dim_log_lower_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.dim_log_lower_fin_three
+
+/-- info: 'SPLP.schemeTree_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.schemeTree_height
+
+/-- info: 'SPLP.schemeTree_no_reach_of_share' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.schemeTree_no_reach_of_share
+
+/-- info: 'SPLP.WeightScheme.share_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WeightScheme.share_le_one
+
+/-- info: 'SPLP.WeightScheme.share_grow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WeightScheme.share_grow
+
+/-- info: 'SPLP.WeightScheme.no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WeightScheme.no_reach
+
+/-- info: 'SPLP.WeightScheme.strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.WeightScheme.strategy
+
+/-- info: 'SPLP.total_le_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.total_le_of_balance
+
+/-- info: 'SPLP.bayesScheme' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.bayesScheme
+
+/-- info: 'SPLP.weightScheme_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.weightScheme_strategy_intVal
+
+/-- info: 'SPLP.sq_card_le_sum_mul_sum_of_matching' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sq_card_le_sum_mul_sum_of_matching
+
+/-- info: 'SPLP.pinZ_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinZ_infeasible
+
+/-- info: 'SPLP.pinZ_demand_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinZ_demand_range
+
+/-- info: 'SPLP.pinZ_consistent_pp_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinZ_consistent_pp_iff
+
+/-- info: 'SPLP.product_majorant_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.product_majorant_mass
+
+/-- info: 'SPLP.product_update_rho_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.product_update_rho_theta
+
+/-- info: 'SPLP.pinZ_agree_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinZ_agree_half

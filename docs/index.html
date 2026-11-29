@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>119</b> Lean files, about 35,400 lines</li>
+    <li><b>121</b> Lean files, about 36,000 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Seventeen results, in the order they were found</h2>
+      <h2>Eighteen results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -788,6 +788,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLogLower.lean"><code>dim_log_lower_sharp_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLogLower.lean"><code>dim_log_lower_general</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLogAdversary.lean"><code>DimLogLower.adversary</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">18</div>
+        <div class="body">
+          <h3>What a tractable weight scheme must satisfy, and why product weights cannot</h3>
+          <p>With result 17 the number of queries is settled up to a factor. What is left is the cost of computing a query. Halving puts weight on every surviving hypothesis, which is exponentially many; the preprint's market is a family of weights that can be handled in polynomial time. This states exactly what such a family has to deliver: every answer shrinks the total weight by a factor <var>ρ</var>, the weight attached to each hypothesis that agrees with the answer shrinks by at most <var>θ</var>, and <var>ρθ</var> is below one. Then a short strategy exists.</p>
+          <p>The simplest tractable family fails, and that is a theorem too. For two coordinates, weights that are a product over the coordinates cannot follow one diagonal answer: any such update has <var>ρθ</var> at least (1 − 1/(2<var>R</var>))<sup>2</sup>, where keeping exactly the agreeing hypotheses has 1/2. This is about one state and one answer, not about every product scheme.</p>
+          <p>Not formalized: in exhaustive tests at the smallest sizes, no tractable family met the properties. Experts on small groups of slots, charged directly by the labels, fail because only the top slot of a hypothesis is guaranteed a right label. That is the job of the recursion in the preprint.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/WeightScheme.lean"><code>WeightScheme.strategy</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/WeightScheme.lean"><code>total_le_of_balance</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ProductFail.lean"><code>product_update_rho_theta</code></a></li>
           </ul>
         </aside>
       </div>

@@ -72,6 +72,7 @@ or the script that rebuilds a patch.
 | 15 | What computing the halving query of result 12 would take. The query need not be exact: if at the query point the net masses of the coordinates sum, in absolute value, to at most `β` times the total weight, every answer keeps at most `(1 + β)/2` of the weight. For integer demands in `[-R, R]` with `R ≥ N + 1`, every strategy of height at most `N` fails. | Lean theorem | `halving_of_balance`, `dim_lower_intVal_misses` | [A](RESULTS.md#result-15) |
 | 16 | Contractions in max norm (the preprint's Section 8, in the query model). If `f` contracts towards `v` with factor `1 - 1/2^b` in the max norm and `v` lies in `[-1, 1]^N`, any correct search, answered with the signs of `f(x) - x` (right only where they exceed `7/2^(b+k+4)`), returns a point within `1/2^k` of `v`; with the halving strategy of result 12 that takes at most `2N(b + k + 8) + 1` evaluations, and `2N(b + k + 5) + 1` with smaller constants. Evaluations are counted, not bit time; a bound of this order is known. | Lean theorem | `contraction_of_strategy`, `contraction_halving`, `theorem8_halving` | [G](RESULTS.md#result-16) |
 | 17 | About `N log₂ R` queries are necessary. For integer demands in `[-R, R]` with `N² (N k + 1) 2^k ≤ R`, every strategy of height at most `N k - 3` fails, under both label conventions; result 12 has `2N(k' + 3) + 1` for `R ≤ 2^k'`. So the query count of the abstract problem is of order `N log R` when `log R` is large compared with `log N` (this comparison is not a theorem). Nothing new for `R < 2N²`. | Lean theorem | `dim_log_lower_sharp_intVal_misses`, `dim_log_lower_general` | [A](RESULTS.md#result-17) |
+| 18 | What a tractable replacement for the weight on all surviving hypotheses must satisfy: if every answer multiplies the total weight by at most `ρ`, the weight attached to each agreeing infeasible hypothesis shrinks by at most `θ`, and initially it exceeds `(ρθ)^n` times the total, there is a strategy of height `n`. Weights that are a product over coordinates cannot: on the `(2R)²` pinned hypotheses of two coordinates, any product update after one diagonal answer has `ρθ ≥ (1 - 1/(2R))²`, against `1/2` for keeping the agreeing members (one state, one answer). No tractable family tested met the properties (not formalized). | Lean theorem | `WeightScheme.strategy`, `product_update_rho_theta` | [A](RESULTS.md#result-18) |
 
 ## Corrections
 
@@ -155,6 +156,8 @@ are in [RESULTS.md](RESULTS.md#ruled-out). None of the following is a result.
    The query complexity is `O(N log R)` (result 12); whether the halving query can be
    computed efficiently is open (result 15 narrows it). About `N log₂ R` queries are
    also necessary for large ranges (result 17), so only the computation is left to gain.
+   Result 18 states what a tractable weight family must deliver; products over coordinates
+   cannot.
 2. A market step whose cost does not grow with the number of completed probes. The total
    cost is roughly (probes)^(k+1) (an estimate), so this would matter more than any further
    tuning of constants.
@@ -198,9 +201,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=119 lines=35377 pinned=516 -->
-Size on 29 November 2026: 119 files in `formal/SPLP` and 35377 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 516
+<!-- counts: files=121 lines=35983 pinned=532 -->
+Size on 29 November 2026: 121 files in `formal/SPLP` and 35983 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 532
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build
