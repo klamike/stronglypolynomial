@@ -1,0 +1,234 @@
+# Files of the Lean library
+
+Every file of [formal/SPLP/](formal/SPLP/), once, grouped by the result it belongs to. The
+descriptions are those of the previous README's listing or of the file's own module
+docstring; each file's docstring says what it proves. The statements of the results are in
+[RESULTS.md](RESULTS.md).
+
+Besides these, [formal/SPLP.lean](formal/SPLP.lean) imports every module, and
+[formal/FinalCheck.lean](formal/FinalCheck.lean) pins the axioms of the headline theorems.
+`scripts/check-readme-names.py` fails if a tracked file of `formal/SPLP` is missing from
+this page or listed twice.
+
+## Where to start
+
+| File | Contents |
+| --- | --- |
+| [Summary.lean](formal/SPLP/Summary.lean) | The statements to read |
+
+## The recursive price search (result 1)
+
+Statements: [RESULTS.md, result 1](RESULTS.md#result-1).
+
+| File | Contents |
+| --- | --- |
+| [Defs.lean](formal/SPLP/Defs.lean) | Hypotheses, experts, runs (`Exec.Valid`, `Exec.Consistent`) |
+| [Market.lean](formal/SPLP/Market.lean) | Market lemma (no profit at a minimizer) |
+| [Median.lean](formal/SPLP/Median.lean) | Weak medians |
+| [Boost.lean](formal/SPLP/Boost.lean) | Boost profile, pivot selection |
+| [Product.lean](formal/SPLP/Product.lean) | Product measures on tuples, hit probability |
+| [Bonus.lean](formal/SPLP/Bonus.lean) | Bonus inequality along the probes of a node |
+| [Experts.lean](formal/SPLP/Experts.lean) | Utilities, payoffs, gains of experts |
+| [Weights.lean](formal/SPLP/Weights.lean) | Weights of aligned experts, transfer lemmas |
+| [Invariant.lean](formal/SPLP/Invariant.lean) | Node invariant, leaf lemma, gain bounds |
+| [Main.lean](formal/SPLP/Main.lean) | `Params`, charging induction, `price_search_correct` |
+| [Float.lean](formal/SPLP/Float.lean) | Rounding to a fixed number of significant bits |
+| [Consts.lean](formal/SPLP/Consts.lean) | Rational constants -> `Params` (log bounds) |
+| [Count.lean](formal/SPLP/Count.lean) | Query count, least depth |
+| [Final.lean](formal/SPLP/Final.lean) | `Consts.price_search` |
+| [Instances.lean](formal/SPLP/Instances.lean) | `K3`, `K4`, `K5`, `K6` |
+| [Total.lean](formal/SPLP/Total.lean) | Valid runs exist (market clears, medians exist) |
+| [Compat.lean](formal/SPLP/Compat.lean) | Lemmas stated locally so the library builds under two Mathlib revisions |
+
+## Scope of the theorems and the weaker label convention (result 1)
+
+Statements: [RESULTS.md, scope](RESULTS.md#scope).
+
+| File | Contents |
+| --- | --- |
+| [Scope.lean](formal/SPLP/Scope.lean) | Which hypotheses the correctness theorems cover |
+| [Strict.lean](formal/SPLP/Strict.lean) | Consistency with labels constrained only at positive surplus |
+| [StrictMain.lean](formal/SPLP/StrictMain.lean) | The search for integer demands under the weaker convention |
+| [StrictFeedback.lean](formal/SPLP/StrictFeedback.lean) | The one invariant that needs the zero-surplus case |
+| [StrictGains.lean](formal/SPLP/StrictGains.lean) | The instance of the counterexample |
+| [StrictFail.lean](formal/SPLP/StrictFail.lean) | The verbatim theorem fails under the weaker convention |
+
+## The search without the market (result 12)
+
+Statements: [RESULTS.md, result 12](RESULTS.md#result-12).
+
+| File | Contents |
+| --- | --- |
+| [Refute.lean](formal/SPLP/Refute.lean) | The search problem is to refute every infeasible hypothesis |
+| [Halving.lean](formal/SPLP/Halving.lean) | A query that halves the consistent infeasible hypotheses; `O(N log R)` queries |
+| [TwoDimLabels.lean](formal/SPLP/TwoDimLabels.lean) | What one label vector says about a hypothesis on two coordinates |
+| [TwoDim.lean](formal/SPLP/TwoDim.lean) | Two coordinates: three bisections, at most `4k + 7` queries |
+| [TwoDimLower.lean](formal/SPLP/TwoDimLower.lean) | Two coordinates: at least `2k - 1` queries |
+| [CoarseFail.lean](formal/SPLP/CoarseFail.lean) | A common step that halves fails |
+
+## What computing the halving query would take (result 15)
+
+Statements: [RESULTS.md, result 15](RESULTS.md#result-15).
+
+| File | Contents |
+| --- | --- |
+| [HalvingRobust.lean](formal/SPLP/HalvingRobust.lean) | Robust halving: how accurate the query point must be |
+| [HalvingRobustTree.lean](formal/SPLP/HalvingRobustTree.lean) | Robust halving as a strategy |
+| [DimLower.lean](formal/SPLP/DimLower.lean) | The number of queries grows with the number of coordinates |
+| [Subfamily.lean](formal/SPLP/Subfamily.lean) | Which subfamilies of hypotheses suffice |
+
+## The simple walk (result 3)
+
+Statements: [RESULTS.md, result 3](RESULTS.md#result-3).
+
+| File | Contents |
+| --- | --- |
+| [Descent.lean](formal/SPLP/Descent.lean) | Descent without experts: exact labels in 2R queries, margins |
+| [DescentScope.lean](formal/SPLP/DescentScope.lean) | The half-step walk under the weaker convention; counterexamples |
+| [DescentScopeMargin.lean](formal/SPLP/DescentScopeMargin.lean) | The margin descent under the weaker convention |
+| [WalkFrom.lean](formal/SPLP/WalkFrom.lean) | The half-step walk from any start: 2B queries for surpluses at most B |
+| [WalkTrack.lean](formal/SPLP/WalkTrack.lean) | Tracking a sequence of hypotheses: queries proportional to the increases |
+
+## Rounding and range reduction (result 4)
+
+Statements: [RESULTS.md, result 4](RESULTS.md#result-4).
+
+| File | Contents |
+| --- | --- |
+| [Margin.lean](formal/SPLP/Margin.lean) | Margins, rounded demands, localization; rounding counterexample |
+| [RoundingScope.lean](formal/SPLP/RoundingScope.lean) | The old rounding example under the weaker convention |
+| [RoundingGrid.lean](formal/SPLP/RoundingGrid.lean) | What exact labels give for rounded demands at grid points |
+| [RoundingStrict.lean](formal/SPLP/RoundingStrict.lean) | Counterexamples to rounding at positive surplus |
+| [RoundingLower.lean](formal/SPLP/RoundingLower.lean) | Lower bound on the queries of one rounding phase |
+
+## The hybrid (result 11)
+
+Statements: [RESULTS.md, result 11](RESULTS.md#result-11).
+
+| File | Contents |
+| --- | --- |
+| [HybridSearch.lean](formal/SPLP/HybridSearch.lean) | The recursive search recentred at predicted prices |
+| [HybridBound.lean](formal/SPLP/HybridBound.lean) | Its query bound in closed form |
+| [HybridDoubling.lean](formal/SPLP/HybridDoubling.lean) | Unknown error: doubling radii with a verifier |
+| [HybridWalk.lean](formal/SPLP/HybridWalk.lean) | The walk as a cheap first stage of the hybrid |
+| [HybridSides.lean](formal/SPLP/HybridSides.lean) | The hybrid for subspaces, with side certificates |
+| [Dovetail.lean](formal/SPLP/Dovetail.lean) | Alternating two procedures costs at most twice the faster |
+
+## The market step (result 2)
+
+Statements: [RESULTS.md, result 2](RESULTS.md#result-2).
+
+| File | Contents |
+| --- | --- |
+| [Arrangement.lean](formal/SPLP/Arrangement.lean) | Sign vectors of n affine forms in dimension k |
+| [Cells.lean](formal/SPLP/Cells.lean) | Probes of a run, cells of experts, wealth constant on cells |
+| [CellsMax.lean](formal/SPLP/CellsMax.lean) | Wealth depends only on the best options at past probes |
+| [CellsLocal.lean](formal/SPLP/CellsLocal.lean) | The cell count in terms of the probes made so far |
+| [Bits.lean](formal/SPLP/Bits.lean) | Wealth values are floats of logarithmic size |
+| [Cost.lean](formal/SPLP/Cost.lean) | `ProbeCost` at every probe, totals |
+| [Vertex.lean](formal/SPLP/Vertex.lean) | Vertex minimizers of the potential exist |
+| [HalfInt.lean](formal/SPLP/HalfInt.lean) | Vertices are half-integral and bounded |
+| [VertexRun.lean](formal/SPLP/VertexRun.lean) | Runs with vertex proposals |
+| [Eval.lean](formal/SPLP/Eval.lean) | The potential as a sum over cells |
+| [Local.lean](formal/SPLP/Local.lean) | Wealth relative to a node's input wealth (exact arithmetic) |
+| [Approx.lean](formal/SPLP/Approx.lean) | Approximately cleared markets: correctness and query bound |
+| [ApproxLevel.lean](formal/SPLP/ApproxLevel.lean) | The same with a constant tolerance (errors weighted by invested share) |
+| [GainMarket.lean](formal/SPLP/GainMarket.lean) | The market condition reduced to the aggregate gain; N-number certificate |
+| [ArityConst.lean](formal/SPLP/ArityConst.lean) | Constant tolerance and gain condition for arities 3, 5, 6 |
+| [Returns.lean](formal/SPLP/Returns.lean) | What a child must return: scalar returns fail, thresholded returns suffice |
+| [ArgmaxFactor.lean](formal/SPLP/ArgmaxFactor.lean) | The factor of the best option is not a product of pairwise comparisons |
+| [ArgmaxGeneral.lean](formal/SPLP/ArgmaxGeneral.lean) | The argmax result for value-dependent pairwise factors |
+
+## Subspaces: sides, the walk, labels from tests and centres (result 9)
+
+Statements: [RESULTS.md, result 9](RESULTS.md#result-9).
+
+| File | Contents |
+| --- | --- |
+| [Sides.lean](formal/SPLP/Sides.lean) | Sides of a subspace, visibility at prices, ideal labels |
+| [SidesWalk.lean](formal/SPLP/SidesWalk.lean) | The half-step walk with ideal labels decides every side |
+| [SidesTest.lean](formal/SPLP/SidesTest.lean) | Ideal labels from exact and tolerant feasibility tests |
+| [SidesExist.lean](formal/SPLP/SidesExist.lean) | Every coordinate has a side (Farkas); circuit witnesses |
+| [SidesKappa.lean](formal/SPLP/SidesKappa.lean) | The circuit imbalance; the walk theorem without assumptions on witnesses |
+| [SidesDual.lean](formal/SPLP/SidesDual.lean) | The imbalance of the orthogonal complement |
+| [SidesMinors.lean](formal/SPLP/SidesMinors.lean) | Kernels and row spaces of integer matrices: imbalance at most the largest minor |
+| [SidesTol.lean](formal/SPLP/SidesTol.lean) | Sides at a tolerance |
+| [SidesFrom.lean](formal/SPLP/SidesFrom.lean) | The walk on a subspace from arbitrary starting prices |
+| [SidesPredict.lean](formal/SPLP/SidesPredict.lean) | Side decisions from predicted prices; the factor two is needed |
+| [SidesTrack.lean](formal/SPLP/SidesTrack.lean) | Tracking a family of subspaces |
+| [SidesMargin.lean](formal/SPLP/SidesMargin.lean) | Larger steps from the margin of the tolerant test |
+| [SidesExample.lean](formal/SPLP/SidesExample.lean) | Small examples used by the files above |
+| [SidesCut.lean](formal/SPLP/SidesCut.lean) | Cut certificates for labels; one analytic centre gives ideal labels |
+| [SidesCentre.lean](formal/SPLP/SidesCentre.lean) | The centre exists at every price vector; the walk with centre labels |
+| [SidesApproxCentre.lean](formal/SPLP/SidesApproxCentre.lean) | Approximate centres give ideal labels; the 2N-inequality check |
+| [SidesCentreWalk.lean](formal/SPLP/SidesCentreWalk.lean) | The walk with approximate centres or checked labels |
+| [SidesWarmStart.lean](formal/SPLP/SidesWarmStart.lean) | The previous centre as a starting point for the next query |
+
+## Subspaces: the other searches with ideal labels (result 13)
+
+Statements: [RESULTS.md, result 13](RESULTS.md#result-13).
+
+| File | Contents |
+| --- | --- |
+| [SidesSearch.lean](formal/SPLP/SidesSearch.lean) | Any price search, run with ideal labels, decides the sides of a subspace |
+| [SidesSearchKappa.lean](formal/SPLP/SidesSearchKappa.lean) | Deciding all sides with a number of label queries logarithmic in `log₂ κ` |
+| [SidesSearchLabels.lean](formal/SPLP/SidesSearchLabels.lean) | The searches with labels from tests and from analytic centres |
+| [SidesSearchPredict.lean](formal/SPLP/SidesSearchPredict.lean) | The recursive search from predicted prices decides sides |
+
+## Subspaces: exact certificates from side decisions (result 14)
+
+Statements: [RESULTS.md, result 14](RESULTS.md#result-14).
+
+| File | Contents |
+| --- | --- |
+| [SidesRecover.lean](formal/SPLP/SidesRecover.lean) | From side decisions to an exact witness |
+| [SidesFeasibility.lean](formal/SPLP/SidesFeasibility.lean) | Feasibility of a linear system from side decisions |
+| [SidesComplementary.lean](formal/SPLP/SidesComplementary.lean) | A strictly complementary pair from the sides of one subspace |
+
+## The label test and the precision constants (results 5 and 7)
+
+Statements: [RESULTS.md, result 5](RESULTS.md#result-5).
+
+| File | Contents |
+| --- | --- |
+| [LabelTest.lean](formal/SPLP/LabelTest.lean) | The label test: tolerance gives a margin, exact tests are sound |
+| [PairTest.lean](formal/SPLP/PairTest.lean) | Lemma 3.1 of the preprint with explicit constants |
+| [DiffConstraints.lean](formal/SPLP/DiffConstraints.lean) | Difference constraints: negative-cycle criterion, sign transfer |
+| [BlockMinors.lean](formal/SPLP/BlockMinors.lean) | Cofactor vectors of a block-diagonal basis are one-sided |
+| [Precision.lean](formal/SPLP/Precision.lean) | Coefficient bound `3^j`; the label test with explicit precision |
+
+## The compression constant (result 6)
+
+Statements: [RESULTS.md, result 6](RESULTS.md#result-6).
+
+| File | Contents |
+| --- | --- |
+| [Dissociated.lean](formal/SPLP/Dissociated.lean) | Lemma 5.1 of the preprint with the constant `12 d² ⌈log₂ (d+1)⌉` |
+| [SubsetSums.lean](formal/SPLP/SubsetSums.lean) | Subset sums of numbers separated by factors of two are distinct |
+| [PolyCount.lean](formal/SPLP/PolyCount.lean) | Counting integer polynomials of bounded degree and 1-norm |
+| [Norm1.lean](formal/SPLP/Norm1.lean) | The coefficient 1-norm |
+| [Minors.lean](formal/SPLP/Minors.lean) | Minors as integer polynomials in the matrix entries |
+| [CountArith.lean](formal/SPLP/CountArith.lean) | The counting inequality of Lemma 5.1 holds for a much smaller constant (module docstring) |
+| [RangeBound.lean](formal/SPLP/RangeBound.lean) | Size of the preprint's demand bound as a function of its constant |
+
+## Reweighting (result 10)
+
+Statements: [RESULTS.md, result 10](RESULTS.md#result-10).
+
+| File | Contents |
+| --- | --- |
+| [Reweight.lean](formal/SPLP/Reweight.lean) | Iterative reweighting with arbitrary initial weights: bound on the rounds |
+| [ReweightConst.lean](formal/SPLP/ReweightConst.lean) | Explicit constants; uniform weights; predictions |
+| [ReweightTrack.lean](formal/SPLP/ReweightTrack.lean) | Reweighting along a sequence of bases |
+| [ReweightFixedShare.lean](formal/SPLP/ReweightFixedShare.lean) | The same with a share of uniform weight mixed in after each change |
+| [ReweightTrackFalse.lean](formal/SPLP/ReweightTrackFalse.lean) | The bound without mixing is false |
+| [ReweightLPType.lean](formal/SPLP/ReweightLPType.lean) | Why a violator set meets the optimal basis (abstract LP-type problems) |
+
+## The strategy and upstream's query model (result 8)
+
+Statements: [RESULTS.md, result 8](RESULTS.md#result-8).
+
+| File | Contents |
+| --- | --- |
+| [Strategy.lean](formal/SPLP/Strategy.lean) | The search as one adaptive strategy; every branch is a valid run |
+| [UpstreamModel.lean](formal/SPLP/UpstreamModel.lean) | A short correct tree in a copy of upstream's query model |

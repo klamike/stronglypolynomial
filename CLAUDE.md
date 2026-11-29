@@ -18,6 +18,7 @@ as a result.
 | Path | What it is |
 | --- | --- |
 | `formal/` | The Lean library `SPLP` (Lean v4.34.1, Mathlib `d13f23b7`, the same pair as upstream). `SPLP/Summary.lean` holds the statements to read. `FinalCheck.lean` pins the axioms of every headline theorem. |
+| `README.md`, `RESULTS.md`, `FILES.md` | The short overview; the full results by topic; the Lean files, one line each. |
 | `upstream-patches/` | Patches against upstream's Lean development, one report per patch, and the scripts that rebuild it (`build-full.sh` applies them in order). |
 | `upstream-build*/` | Local build trees of upstream's development. Not tracked, large, disposable. |
 | `src/` | Reference checkout of openai/math. Not tracked. Never edit it. |
@@ -139,8 +140,13 @@ and say so; do not try to install anything.
   theorem does.
 - Say what is and is not new. If a bound is already in the preprint or in upstream's
   development, say so.
-- When a result lands, fails, or a claim turns out to be wrong, update `README.md` and
-  `docs/index.html` in the same batch of commits. Corrections are dated and left visible.
+- When a result lands, fails, or a claim turns out to be wrong, update the documents in the
+  same batch of commits: the results table in `README.md` (short), the full statement in
+  `RESULTS.md` (by topic, with a stable `result-N` anchor), `FILES.md` for new Lean files,
+  `upstream-patches/README.md` for patches, and `docs/index.html`. Then run
+  `python3 scripts/check-readme-names.py`, which fails if a cited Lean name or link does
+  not exist or the counts in `README.md` have drifted. Corrections are dated and left
+  visible.
 - Record dead ends with the exact reason they fail.
 
 ## Git
