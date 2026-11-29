@@ -1618,3 +1618,72 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.pinZ_agree_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.pinZ_agree_half
+
+/-- info: 'SPLP.le_tsum_add_of_le_add_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.le_tsum_add_of_le_add_mul
+
+/-- info: 'SPLP.tsum_le_add_of_add_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tsum_le_add_of_add_mul_le
+
+/-- info: 'SPLP.DGame.summable_payoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.summable_payoff
+
+/-- info: 'SPLP.DGame.op_pin_payoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.op_pin_payoff
+
+/-- info: 'SPLP.DGame.eq_payoff_of_op_pin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.eq_payoff_of_op_pin
+
+/-- info: 'SPLP.DGame.exists_greedy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.exists_greedy
+
+/-- info: 'SPLP.DGame.le_playPayoff_of_greedyMax' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.le_playPayoff_of_greedyMax
+
+/-- info: 'SPLP.DGame.playPayoff_le_of_greedyMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.playPayoff_le_of_greedyMin
+
+/-- info: 'SPLP.DGame.IsValue.saddle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.IsValue.saddle
+
+/-- info: 'SPLP.DGame.IsValue.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.IsValue.unique
+
+/-- info: 'SPLP.DGame.isValue_of_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.isValue_of_fixedPoint
+
+/-- info: 'SPLP.DGame.isValue_iff_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.isValue_iff_fixedPoint
+
+/-- info: 'SPLP.DGame.existsUnique_isValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.existsUnique_isValue
+
+/-- info: 'SPLP.DGame.exists_optimal_positional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.exists_optimal_positional
+
+/-- info: 'SPLP.DGame.IsValue.history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.IsValue.history
+
+/-- info: 'SPLP.DGame.exists_optimal_history' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DGame.exists_optimal_history
+
+/-- info: 'SPLP.game_value_halving_isValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_halving_isValue
+
+/-- info: 'SPLP.exGame_isValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame_isValue
+
+/-- info: 'SPLP.exGame_payoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame_payoff
+
+/-- info: 'SPLP.exGame₂_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame₂_bound
+
+/-- info: 'SPLP.exGame₂_isValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame₂_isValue
+
+/-- info: 'SPLP.exGame₂_payoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame₂_payoff
+
+/-- info: 'SPLP.exGame₂_payoff_dev' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame₂_payoff_dev

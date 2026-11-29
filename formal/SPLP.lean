@@ -119,3 +119,6 @@ import SPLP.DimLogAdversary
 import SPLP.DimLogLower
 import SPLP.WeightScheme
 import SPLP.ProductFail
+import SPLP.GameValue
+import SPLP.GameValuePlays
+import SPLP.GameValueSearch

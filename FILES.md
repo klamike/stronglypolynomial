@@ -105,6 +105,9 @@ Statements: [RESULTS.md, result 16](RESULTS.md#result-16).
 | [ContractionCube.lean](formal/SPLP/ContractionCube.lean) | Self-maps of the cube: clipping, existence of the fixed point, nonexpansive maps and residuals |
 | [ContractionBounds.lean](formal/SPLP/ContractionBounds.lean) | Explicit numbers of evaluations with the strategies of results 1, 12 and 15; an instance |
 | [ContractionGame.lean](formal/SPLP/ContractionGame.lean) | The operator of a discounted deterministic game is a max-norm contraction |
+| [GameValue.lean](formal/SPLP/GameValue.lean) | Discounted sums; plays and payoffs of positional strategies |
+| [GameValuePlays.lean](formal/SPLP/GameValuePlays.lean) | The fixed point of the operator is the value of the game; greedy strategies are optimal, and near-optimal for approximate values |
+| [GameValueSearch.lean](formal/SPLP/GameValueSearch.lean) | History-dependent opponents; the search approximates the value; two instances |
 
 ## The simple walk (result 3)
 

@@ -1414,6 +1414,30 @@ query point.
   `β`-Lipschitz in the max norm. For discount `1 - 1/2^b` and rewards of absolute value at
   most `1/2^b`, its fixed point exists, is unique, lies in the cube, and is approximated to
   `1/2^k` with at most `2N(b + k + 8) + 1` label vectors.
+- **The fixed point is the value of the game** (added later on 29 November 2026;
+  [GameValue.lean](formal/SPLP/GameValue.lean),
+  [GameValuePlays.lean](formal/SPLP/GameValuePlays.lean),
+  [GameValueSearch.lean](formal/SPLP/GameValueSearch.lean)). A play is any infinite sequence
+  of available moves, and its payoff is the discounted sum of its rewards. Call `v` the
+  value if there are positional strategies `σ` for the maximizer and `τ` for the minimizer
+  such that every play that follows `σ` at the maximizer's vertices pays at least `v` at
+  its start, and every play that follows `τ` at the minimizer's vertices pays at most that
+  (`DGame.IsValue`; the opponent's moves are arbitrary, so history-dependent opponents are
+  covered, and `DGame.exists_optimal_history` states it for strategies that are functions of
+  the history). For `0 ≤ β < 1` on a finite graph, `v` is the value exactly when it is the
+  fixed point of the operator, and exactly one value exists (`DGame.isValue_iff_fixedPoint`,
+  `DGame.existsUnique_isValue`); positional strategies that are greedy for `v` are optimal
+  (`DGame.exists_optimal_positional`). A strategy that is greedy for a vector within `ε` of
+  the value secures the value up to `2βε/(1 - β)` against any opponent
+  (`DGame.le_playPayoff_of_greedyMax`, `DGame.playPayoff_le_of_greedyMin`). Combined with
+  the search (`game_value_halving_isValue`): for discount `1 - 1/2^b` and rewards of
+  absolute value at most `1/2^b`, at most `2N(b + k + 8) + 1` label vectors give a point
+  within `1/2^k` of the value, and strategies greedy for that point secure the value up to
+  `2^(b+1)/2^k`, which says something only for `k > b + 1`. Two instances with their values
+  computed: `exGame_isValue`, and `exGame₂_isValue` where the players interact (value
+  `(1/3, -1/3)` at discount `1/2`). The value theorem for these games is classical; new
+  here is its formalization and the link to the search. Strategies are deterministic;
+  nothing is proved about randomized strategies or expectations.
 - **A non-degenerate instance** (`exMap_lipschitz`, `exMap_fixed`, `exMap_approx`): the map
   `(x₀, x₁) ↦ ((x₁ + 1)/2, x₀/2)` with fixed point `(2/3, 1/3)`; a branch exists and every
   admissible branch of the two-coordinate strategy, of at most `4k + 31` queries, ends
@@ -1431,8 +1455,7 @@ vectors are counted, and the halving strategy's query points are not computed (r
 and 15). The preprint's rounding of the query point is proved as a lemma
 (`signLabel_of_rounded`: labels with `η = 3δ/2`) but is not composed into the final
 statements. Its Corollary 9 (exact fixed points of rational circuits) is not formalized.
-The game statement is about the operator: that its fixed point is the value of the game in
-terms of strategies is not proved. In the row for result 1, the search is correct under
+In the game statements the greedy strategies are shown to exist, not computed. In the row for result 1, the search is correct under
 the preprint's convention, and the hypothesis used here has room in every coordinate, so
 the restriction of the [scope section](#scope) does not bite.
 
