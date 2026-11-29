@@ -84,8 +84,9 @@ and say so; do not try to install anything.
 
 ## Working on upstream's development
 
-- Start from a fresh APFS clone (`cp -cR`) of the newest verified tree, or build one with
-  `upstream-patches/build-full.sh`. Work only inside your own clone.
+- The newest verified tree is `upstream-build-moment/` (all eight patches). Work on a copy
+  of it (`cp -cR`), one copy at a time, and delete the copy when the patch has landed; or
+  rebuild a tree with `upstream-patches/build-full.sh`.
 - Upstream's statement files must stay byte-identical to `src/lean/`:
   `Specification.lean`, `RAM/Basic.lean`, and the statements of
   `strongly_polynomial_optimization` and `strongly_polynomial_feasibility`. No theorem is
@@ -101,8 +102,18 @@ and say so; do not try to install anything.
 
 ## Delegating to subagents
 
-- Give each agent its own build directory **and its own scratch directory**. Two agents once
+- Give each agent its own workspace **and its own scratch directory**. Two agents once
   overwrote each other's helper script in a shared scratch folder.
+- **Never copy Mathlib.** A workspace for Lean work is made with
+  `scripts/new-workspace.sh DEST`: it copies the sources and the library's own build
+  directory (copy-on-write) and links `DEST/.lake/packages` to the one shared
+  `formal/.lake/packages`. Do not `cp -R` or `cp -cR` the `formal/` folder or any `.lake`
+  folder. In a workspace never run `lake update`, `lake exe cache get` or `lake clean`: they
+  act on the shared packages.
+- **Clean up.** Delete a workspace as soon as its results are merged or saved; the
+  orchestrating session checks for leftovers at the end of every batch. Full copies of an
+  upstream build tree are about 13 GB each: keep at most one besides the verified tree, and
+  delete it when its patch has landed.
 - A brief contains: the exact target (statements in a file, or the quantity to lower), the
   files the agent owns, these rules or a pointer to this file, what is already verified, the
   approaches that already failed, and what to hand back (a report file, a patch, a short
