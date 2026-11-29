@@ -1318,3 +1318,102 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.exPair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.exPair
+
+/-- info: 'SPLP.halving_weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_weighted
+
+/-- info: 'SPLP.halving_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_selection
+
+/-- info: 'SPLP.halving_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_balance
+
+/-- info: 'SPLP.halving_of_balance_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_balance_card
+
+/-- info: 'SPLP.sum_top_ge_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sum_top_ge_of_selection
+
+/-- info: 'SPLP.min_of_balanced_selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.min_of_balanced_selection
+
+/-- info: 'SPLP.card_consistent_of_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_consistent_of_unique
+
+/-- info: 'SPLP.exists_label_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_label_card_eq
+
+/-- info: 'SPLP.halving_of_near_weights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_near_weights
+
+/-- info: 'SPLP.halving_of_sample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_sample
+
+/-- info: 'SPLP.value_approx_keeps_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.value_approx_keeps_all
+
+/-- info: 'SPLP.halving_of_value_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_value_margin
+
+/-- info: 'SPLP.halving_of_value_grid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_of_value_grid
+
+/-- info: 'SPLP.exists_shrinks_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_shrinks_half
+
+/-- info: 'SPLP.shrinks_of_balance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.shrinks_of_balance
+
+/-- info: 'SPLP.halve_no_reach_of_shrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halve_no_reach_of_shrink
+
+/-- info: 'SPLP.strategy_of_shrinks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strategy_of_shrinks
+
+/-- info: 'SPLP.strategy_of_shrinks_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strategy_of_shrinks_intVal
+
+/-- info: 'SPLP.exists_shrinks_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_shrinks_intVal
+
+/-- info: 'SPLP.pinHyp_balanced_selection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinHyp_balanced_selection
+
+/-- info: 'SPLP.pinHyp_agreesWithMargin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinHyp_agreesWithMargin
+
+/-- info: 'SPLP.refutes_of_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.refutes_of_below
+
+/-- info: 'SPLP.Hyp.below_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.below_of_shift
+
+/-- info: 'SPLP.Hyp.shift_consistentAtPos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.shift_consistentAtPos_iff
+
+/-- info: 'SPLP.exists_small_gap_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_small_gap_below
+
+/-- info: 'SPLP.full_support_of_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.full_support_of_consistent
+
+/-- info: 'SPLP.fullPin_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.fullPin_infeasible
+
+/-- info: 'SPLP.fullPin_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.fullPin_consistent
+
+/-- info: 'SPLP.DimLower.cons_of_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLower.cons_of_far
+
+/-- info: 'SPLP.DimLower.step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLower.step
+
+/-- info: 'SPLP.DimLower.adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLower.adversary
+
+/-- info: 'SPLP.dim_lower_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_lower_intVal
+
+/-- info: 'SPLP.dim_lower_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_lower_intVal_misses

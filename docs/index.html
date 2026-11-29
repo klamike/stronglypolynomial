@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>109</b> Lean files, about 31,700 lines</li>
+    <li><b>113</b> Lean files, about 33,200 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Fourteen results, in the order they were found</h2>
+      <h2>Fifteen results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -732,6 +732,25 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesFeasibility.lean"><code>feasible_iff_plusSide</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesFeasibility.lean"><code>farkas_support_le</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SidesComplementary.lean"><code>lp_trichotomy</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">15</div>
+        <div class="body">
+          <h3>What computing the halving query would take</h3>
+          <p>Result 12 left one question: can the query that halves the surviving hypotheses be computed efficiently? This narrows it. The query need not be exact: if, at the query point, the weight of hypotheses whose most violated slot is on the + side of a coordinate nearly balances the weight on its − side, with total imbalance at most a fraction <var>β</var>, then every answer keeps at most (1+<var>β</var>)/2 of the weight. So the task is to estimate <var>N</var> signed fractions to within a constant. A point that merely comes close in objective value is not enough.</p>
+          <p>Two limits are also theorems. At least <var>N</var>+1 queries are needed once the range exceeds <var>N</var>, so the query count does grow with the number of coordinates. And hypotheses with few slots do not suffice: for three or more coordinates there are 2<var>N</var> queries after which every surviving infeasible hypothesis uses all 2<var>N</var> slots.</p>
+          <p>Not formalized: for arbitrary transcripts, counting the survivors exactly is #P-hard and deciding whether any survives is as hard as mean-payoff games, by reductions checked on small cases with the complexity facts recalled. Nothing is shown for the transcripts an algorithm produces itself. A sampling heuristic matched exact halving on small cases, with no proof.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HalvingRobust.lean"><code>halving_of_balance</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HalvingRobust.lean"><code>value_approx_keeps_all</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLower.lean"><code>dim_lower_intVal_misses</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Subfamily.lean"><code>full_support_of_consistent</code></a></li>
           </ul>
         </aside>
       </div>

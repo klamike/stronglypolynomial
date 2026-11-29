@@ -107,3 +107,7 @@ import SPLP.SidesSearchPredict
 import SPLP.SidesRecover
 import SPLP.SidesFeasibility
 import SPLP.SidesComplementary
+import SPLP.HalvingRobust
+import SPLP.HalvingRobustTree
+import SPLP.Subfamily
+import SPLP.DimLower
