@@ -71,6 +71,7 @@ or the script that rebuilds a patch.
 | 14 | From side decisions to exact certificates. With a truthful oracle for side decisions on restricted subspaces, `N - 1` calls recover a circuit witness. A system `Ax ≤ b` is feasible exactly when the homogenizing coordinate of its slack space is on the `+` side. For every real `A`, `b`, `c` one of the three outcomes of the preprint's main theorem exists. The oracle is assumed and nothing bounds its cost. | Lean theorem | `recover_circuit`, `feasible_iff_plusSide`, `lp_trichotomy` | [C](RESULTS.md#result-14) |
 | 15 | What computing the halving query of result 12 would take. The query need not be exact: if at the query point the net masses of the coordinates sum, in absolute value, to at most `β` times the total weight, every answer keeps at most `(1 + β)/2` of the weight. For integer demands in `[-R, R]` with `R ≥ N + 1`, every strategy of height at most `N` fails. | Lean theorem | `halving_of_balance`, `dim_lower_intVal_misses` | [A](RESULTS.md#result-15) |
 | 16 | Contractions in max norm (the preprint's Section 8, in the query model). If `f` contracts towards `v` with factor `1 - 1/2^b` in the max norm and `v` lies in `[-1, 1]^N`, any correct search, answered with the signs of `f(x) - x` (right only where they exceed `7/2^(b+k+4)`), returns a point within `1/2^k` of `v`; with the halving strategy of result 12 that takes at most `2N(b + k + 8) + 1` evaluations, and `2N(b + k + 5) + 1` with smaller constants. Evaluations are counted, not bit time; a bound of this order is known. | Lean theorem | `contraction_of_strategy`, `contraction_halving`, `theorem8_halving` | [G](RESULTS.md#result-16) |
+| 17 | About `N log₂ R` queries are necessary. For integer demands in `[-R, R]` with `N² (N k + 1) 2^k ≤ R`, every strategy of height at most `N k - 3` fails, under both label conventions; result 12 has `2N(k' + 3) + 1` for `R ≤ 2^k'`. So the query count of the abstract problem is of order `N log R` when `log R` is large compared with `log N` (this comparison is not a theorem). Nothing new for `R < 2N²`. | Lean theorem | `dim_log_lower_sharp_intVal_misses`, `dim_log_lower_general` | [A](RESULTS.md#result-17) |
 
 ## Corrections
 
@@ -128,7 +129,7 @@ on 29 November 2026 are listed in [RESULTS.md](RESULTS.md#reorganization).
   reduction from LP are not formalized here, and `r₀` depends on `log R`, which they
   determine. The figures for `log R` in results 6 and 7 are estimates, not formalized.
 - **No lower bound on the cost of the algorithm.** The comparison between arities compares
-  proved upper bounds. The lower bounds of results 3, 4, 12 and 15 are on numbers of label
+  proved upper bounds. The lower bounds of results 3, 4, 12, 15 and 17 are on numbers of label
   queries in the abstract model.
 - **Nothing about the cost of a label.** In results 9, 13 and 14 the tests, centres and
   oracles are predicates or assumptions, not procedures.
@@ -152,7 +153,8 @@ are in [RESULTS.md](RESULTS.md#ruled-out). None of the following is a result.
 
 1. A polynomial-time price search simpler than the market for three or more coordinates.
    The query complexity is `O(N log R)` (result 12); whether the halving query can be
-   computed efficiently is open (result 15 narrows it).
+   computed efficiently is open (result 15 narrows it). About `N log₂ R` queries are
+   also necessary for large ranges (result 17), so only the computation is left to gain.
 2. A market step whose cost does not grow with the number of completed probes. The total
    cost is roughly (probes)^(k+1) (an estimate), so this would matter more than any further
    tuning of constants.
@@ -196,9 +198,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=117 lines=34596 pinned=503 -->
-Size on 29 November 2026: 117 files in `formal/SPLP` and 34596 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 503
+<!-- counts: files=119 lines=35377 pinned=516 -->
+Size on 29 November 2026: 119 files in `formal/SPLP` and 35377 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 516
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

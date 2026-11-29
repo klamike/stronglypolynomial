@@ -77,6 +77,15 @@ Statements: [RESULTS.md, result 15](RESULTS.md#result-15).
 | [DimLower.lean](formal/SPLP/DimLower.lean) | The number of queries grows with the number of coordinates |
 | [Subfamily.lean](formal/SPLP/Subfamily.lean) | Which subfamilies of hypotheses suffice |
 
+## About `N log₂ R` queries are necessary (result 17)
+
+Statements: [RESULTS.md, result 17](RESULTS.md#result-17).
+
+| File | Contents |
+| --- | --- |
+| [DimLogAdversary.lean](formal/SPLP/DimLogAdversary.lean) | The adversary: pinned hypotheses in an affine subspace, ties between coordinates, restriction to a tie hyperplane |
+| [DimLogLower.lean](formal/SPLP/DimLogLower.lean) | Lower bounds in both `N` and `R` for integer demands, and an instance |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

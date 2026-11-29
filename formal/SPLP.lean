@@ -115,3 +115,5 @@ import SPLP.Contraction
 import SPLP.ContractionCube
 import SPLP.ContractionBounds
 import SPLP.ContractionGame
+import SPLP.DimLogAdversary
+import SPLP.DimLogLower

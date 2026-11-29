@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>117</b> Lean files, about 34,600 lines</li>
+    <li><b>119</b> Lean files, about 35,400 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Sixteen results, in the order they were found</h2>
+      <h2>Seventeen results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -770,6 +770,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionBounds.lean"><code>contraction_halving</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionBounds.lean"><code>theorem8_halving</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionGame.lean"><code>game_value_halving</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">17</div>
+        <div class="body">
+          <h3>About <var>N</var> log<sub>2</sub> <var>R</var> queries are necessary</h3>
+          <p>Result 12 showed that about 2<var>N</var> log<sub>2</sub> <var>R</var> queries always suffice. One answer carries <var>N</var> signs, so counting answers only shows that about log<sub>2</sub> <var>R</var> are needed. This closes most of the gap: if the range is at least <var>N</var><sup>2</sup>(<var>N</var><var>k</var> + 1)·2<sup><var>k</var></sup>, every strategy with at most <var>N</var><var>k</var> − 3 queries fails, under both label conventions.</p>
+          <p>The reason is that an answer says only one bit about a hypothesis unless two of its coordinates are exactly tied at the query. The adversary keeps a set of candidate points inside an affine subspace. If few of them are tied, one of two opposite answers keeps half. If many are tied, it restricts to the fullest tie hyperplane, which can happen at most <var>N</var> times.</p>
+          <p>So for large ranges the query count is of order <var>N</var> log <var>R</var>, with a factor of about 2 between the bounds (the comparison is not a theorem). Nothing new is shown when the range is below 2<var>N</var><sup>2</sup>, and the factor 2 is open.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLogLower.lean"><code>dim_log_lower_sharp_intVal_misses</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLogLower.lean"><code>dim_log_lower_general</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DimLogAdversary.lean"><code>DimLogLower.adversary</code></a></li>
           </ul>
         </aside>
       </div>

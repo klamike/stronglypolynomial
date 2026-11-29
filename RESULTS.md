@@ -65,6 +65,7 @@ history refer to them).
 | 14. From side decisions to exact certificates for a linear program | [C](#result-14) |
 | 15. What computing the halving query would take | [A](#result-15) |
 | 16. Contractions in max norm: any correct search finds the fixed point | [G](#result-16) |
+| 17. About `N log₂ R` queries are necessary | [A](#result-17) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -286,7 +287,8 @@ efficiently? This narrows it and proves two limits.
   (`dim_lower_intVal_misses`). For integer demands in `[-R, R]` with `N + 1 ≤ R`, every
   strategy of height at most `N` returns, on some branch, a point that misses a demand of a
   hypothesis consistent with all answers on that branch. So at least `N + 1` queries are
-  needed once the range exceeds `N`.
+  needed once the range exceeds `N`. [Result 17](#result-17) raises this to about `N log₂ R` for ranges large
+  compared with `N²`.
 - **Hypotheses with few slots do not suffice** (`full_support_of_consistent`). For three or
   more coordinates and any `L > 0` there are `2N` queries and answers such that every
   infeasible hypothesis that agrees with all of them carries all `2N` slots.
@@ -296,6 +298,69 @@ deciding whether any survives is as hard as mean-payoff games, by reductions che
 small cases with the complexity facts recalled. Nothing is shown for the transcripts an
 algorithm produces itself. A sampling heuristic matched exact halving on small cases, with
 no proof.
+
+<a id="result-17"></a>
+### Result 17. About `N log₂ R` queries are necessary (new)
+
+Status: Lean theorems for the statements; the comparison paragraph and the tables named at
+the end are not formalized. Added on 29 November 2026
+([formal/SPLP/DimLogAdversary.lean](formal/SPLP/DimLogAdversary.lean),
+[DimLogLower.lean](formal/SPLP/DimLogLower.lean)).
+
+[Result 12](#result-12) gave `2N(k + 3) + 1` queries for `R ≤ 2^k`, and
+[result 15](#result-15) a lower bound of `N + 1`. Since one answer carries `N` signs,
+counting answers only gives about `log₂ R`. The following closes most of the gap: the
+number of queries of the abstract problem is of order `N log₂ R` once the range is large
+compared with `N²`.
+
+`N` is the number of coordinates, demands are integers in `[-R, R]`, and "fails" means
+what it means in `dim_lower_intVal_misses`: some hypothesis agrees with every answer on a
+branch (weaker convention) and the result of that branch misses one of its demands.
+
+| Theorem | Range | Every strategy of height `h` fails when |
+| --- | --- | --- |
+| `dim_log_lower_sharp_intVal_misses` | `N² (N k + 1) 2^k ≤ R` | `h + 3 ≤ k N` |
+| `dim_log_lower_intVal_misses` | `N² (N + 1) 2^k ≤ R` | `h + 2k + 1 ≤ k N` |
+| `dim_log_lower_half_intVal_misses` | `2 N² 2^k ≤ R` | `2h + 1 ≤ k N` |
+| `dim_log_lower_pow_two_misses` | `R = 2^k`, `N² (N + 1) ≤ 2^j`, `j ≤ k` | `h + 2(k - j) + 1 ≤ (k - j) N` |
+| `dim_log_lower_general` | any `R`, any natural `q` | `2 (2(q+1))^h (2(q+1) N²)^N ≤ ((2R)^N + 1) q^h` |
+
+So with `N² (N k + 1) 2^k ≤ R` at least `N k - 2` queries are needed. The same holds under
+the preprint's convention (`dim_log_lower_general_nonneg`,
+`dim_log_lower_sharp_intVal_misses_nonneg`). An instance: three coordinates, `R = 1872`,
+every strategy of height at most 9 fails (`dim_log_lower_fin_three`).
+
+How it is proved (`DimLogLower.adversary`). The adversary uses only the `(2R)^N` pinned
+hypotheses `x_i ≥ l_i`, `x_i ≤ l_i - 1`, whose maximum surplus at a point is `1/2` plus the
+largest distance from the point to the centre; an answer constrains such a hypothesis only
+in its farthest coordinates. Only a tie between two coordinates lets one answer say more
+than one bit about a hypothesis. The adversary keeps a set of centres inside an affine
+subspace. At a query, either most centres have their farthest coordinates tied in the same
+way as the whole subspace, and then one of two complementary answers keeps half of them
+(`DimLogLower.caseA`); or a fixed fraction lies on one of at most `2N²` tie hyperplanes
+that do not contain the subspace, and the adversary restricts to the fullest one, which
+lowers the dimension (`DimLogLower.caseB`). That can happen at most `N` times, at a cost of
+`2(q+1)N²` each.
+
+Comparison with the upper bound (not a theorem). For `R` the least power of two above
+`N²(Nk + 1)2^k`, the number of queries is between `N k - 2` and
+`2N(k + log₂(N²(Nk + 1)) + 4) + 1`. So it is `Θ(N log R)` when `log R` is large compared
+with `log N`, with a factor of about 2 between the two bounds.
+
+What this does not settle. Nothing new for `N + 1 ≤ R < 2N²`, where the `2R`-query walk of
+[result 3](#result-3) can beat `N log₂ R`. The factor 2 is open: the pinned family alone
+cannot give more, since it has `(2R)^N` members. For two coordinates the earlier bound
+`2k - 1` (`two_dim_lower_intVal`) is better. Randomized strategies are not considered.
+Whether a bound of this kind is known for the fixed point problem of
+[result 16](#result-16) was not checked beyond a reading of the literature (not
+formalized); the bound here is for adversarial labels, which is easier for the adversary
+than labels that come from a contraction.
+
+Not formalized (scripts, in the study's notes): exact game values of the pinned family for
+two coordinates track `2 log₂ n` up to `n = 16` centres per axis; the adversary rule played
+by a script lowered the dimension on every restriction; at the central query of the full
+box the tied fraction is about `N/n`, which suggests that the `N²` in the range condition
+is an artifact of the proof.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -1459,7 +1524,8 @@ Nothing in this section is a result. Estimates are not formalized.
 
 1. **A polynomial-time search simpler than the market, for three or more coordinates.**
    By [result 12](#result-12) the query complexity of the abstract problem is `O(N log R)`
-   and the whole difficulty is computational. [Result 15](#result-15) says what computing
+   and the whole difficulty is computational. By [result 17](#result-17) about `N log₂ R` queries are also necessary once the range is
+   large compared with `N²`. [Result 15](#result-15) says what computing
    the halving query would take; whether it can be done efficiently is open. No simple polynomial-computation strategy was
    found for three or more coordinates; the set of hypotheses kept by one answer is not
    convex, which is what blocks a centre-of-mass method; multi-phase scaling with

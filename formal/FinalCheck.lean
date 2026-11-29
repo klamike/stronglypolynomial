@@ -1531,3 +1531,42 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.exGame_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.exGame_bound
+
+/-- info: 'SPLP.DimLogLower.cons_of_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.cons_of_max
+
+/-- info: 'SPLP.DimLogLower.exists_base_answer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.exists_base_answer
+
+/-- info: 'SPLP.DimLogLower.caseA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.caseA
+
+/-- info: 'SPLP.DimLogLower.caseB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.caseB
+
+/-- info: 'SPLP.DimLogLower.adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.adversary
+
+/-- info: 'SPLP.dim_log_lower_general_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_general_nonneg
+
+/-- info: 'SPLP.dim_log_lower_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_general
+
+/-- info: 'SPLP.dim_log_lower_sharp_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_sharp_intVal_misses
+
+/-- info: 'SPLP.dim_log_lower_sharp_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_sharp_intVal_misses_nonneg
+
+/-- info: 'SPLP.dim_log_lower_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_intVal_misses
+
+/-- info: 'SPLP.dim_log_lower_half_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_half_intVal_misses
+
+/-- info: 'SPLP.dim_log_lower_pow_two_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_pow_two_misses
+
+/-- info: 'SPLP.dim_log_lower_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_fin_three
