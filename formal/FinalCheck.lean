@@ -1804,3 +1804,33 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.walkShare_not_one_answer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.walkShare_not_one_answer
+
+/-- info: 'SPLP.Hyp.consistentAtPos_of_shift_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.consistentAtPos_of_shift_val
+
+/-- info: 'SPLP.strategy_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strategy_of_cover
+
+/-- info: 'SPLP.card_normCode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_normCode
+
+/-- info: 'SPLP.exists_normCode' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_normCode
+
+/-- info: 'SPLP.normalized_halving_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.normalized_halving_strategy
+
+/-- info: 'SPLP.normalized_halving_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.normalized_halving_strategy_intVal
+
+/-- info: 'SPLP.Hyp.not_consistentAtPos_of_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.not_consistentAtPos_of_min
+
+/-- info: 'SPLP.transport_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.transport_ge
+
+/-- info: 'SPLP.Hyp.top_transport_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.top_transport_le
+
+/-- info: 'SPLP.Hyp.transport_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.transport_min

@@ -75,6 +75,7 @@ or the script that rebuilds a patch.
 | 18 | What a tractable replacement for the weight on all surviving hypotheses must satisfy: if every answer multiplies the total weight by at most `ρ`, the weight attached to each agreeing infeasible hypothesis shrinks by at most `θ`, and initially it exceeds `(ρθ)^n` times the total, there is a strategy of height `n`. Weights that are a product over coordinates cannot: on the `(2R)²` pinned hypotheses of two coordinates, any product update after one diagonal answer has `ρθ ≥ (1 - 1/(2R))²`, against `1/2` for keeping the agreeing members (one state, one answer). No tractable family tested met the properties (not formalized). | Lean theorem | `WeightScheme.strategy`, `product_update_rho_theta` | [A](RESULTS.md#result-18) |
 | 19 | Small ranges. For integer demands in `[-R, R]` on `N` coordinates, every strategy of height `h` with `h ≤ N` and `h + 1 ≤ 2R` fails, under both label conventions. So with `2R ≤ N + 1` the number of queries is exactly `2R`: the half-step walk of result 3 is optimal. Open: `N + 1 < 2R < 4N²`. | Lean theorem | `walk_optimal_intVal`, `walk_lower_intVal_misses` | [A](RESULTS.md#result-19) |
 | 20 | Weight schemes whose step is a sub-search. The specification of result 18 holds with the two properties required only across a step of height at most `m`, giving height `m·n`. If a child search brings a hypothesis under `t' > 0`, the feedback is right on every slot with surplus at least `t'`, not only the top one. For experts on `k` slots drawn from a distribution `m`, with `γ` the mass above that level and `q = 1 - (1 - γ)^k`, the family's weight after one update is at least `1 - η + 2ηq`. This is the gain of one probe, not the exponent 46. | Lean theorem | `CompScheme.strategy`, `feedback_of_childBrings`, `attached_mass_heavy` | [A](RESULTS.md#result-20) |
+| 21 | A smaller upper bound for result 12: for `R ≤ 2^k` a strategy of height at most `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`, by counting only hypotheses normalized by a shift. The factor of about 2 against the `N k - 2` of result 17 stays open; evidence (not formalized) points to the upper bound as the loose side. | Lean theorem | `normalized_halving_strategy_intVal`, `strategy_of_cover` | [A](RESULTS.md#result-21) |
 
 ## Corrections
 
@@ -155,11 +156,13 @@ The full list, with what was tried, is in [RESULTS.md](RESULTS.md#open); ideas t
 are in [RESULTS.md](RESULTS.md#ruled-out). None of the following is a result.
 
 1. A polynomial-time price search simpler than the market for three or more coordinates.
-   The query complexity is `O(N log R)` (result 12); whether the halving query can be
-   computed efficiently is open (result 15 narrows it). About `N log₂ R` queries are
-   also necessary for large ranges (result 17), so only the computation is left to gain.
-   Result 18 states what a tractable weight family must deliver; products over coordinates
-   cannot.
+   The number of queries is settled up to a factor of about 2 for large ranges (results
+   12, 17 and 21) and exactly for `2R ≤ N + 1` (result 19); the ranges in between are
+   open. What is left to gain is the computation of a query: result 15 says what the
+   halving query needs, result 18 what a tractable weight family must deliver (products
+   over coordinates cannot), and result 20 what a child search must guarantee for experts
+   on few slots. A cheap child with that guarantee, other than the preprint's recursion,
+   is not known.
 2. A market step whose cost does not grow with the number of completed probes. The total
    cost is roughly (probes)^(k+1) (an estimate), so this would matter more than any further
    tuning of constants.
@@ -203,9 +206,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=127 lines=38399 pinned=594 -->
-Size on 29 November 2026: 127 files in `formal/SPLP` and 38399 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 594
+<!-- counts: files=129 lines=38823 pinned=604 -->
+Size on 29 November 2026: 129 files in `formal/SPLP` and 38823 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 604
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

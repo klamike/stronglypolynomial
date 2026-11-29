@@ -112,6 +112,15 @@ Statements: [RESULTS.md, result 20](RESULTS.md#result-20).
 | [Amortized.lean](formal/SPLP/Amortized.lean) | The specification with composite steps and blocks of answers; the walk in blocks of two as an instance |
 | [ChildFeedback.lean](formal/SPLP/ChildFeedback.lean) | What a child search must guarantee; the gain of experts on `k` slots with every constant |
 
+## A smaller upper bound for the query count (result 21)
+
+Statements: [RESULTS.md, result 21](RESULTS.md#result-21).
+
+| File | Contents |
+| --- | --- |
+| [NormalizedHalving.lean](formal/SPLP/NormalizedHalving.lean) | Halving over hypotheses normalized by a shift: height at most `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2` |
+| [Transport.lean](formal/SPLP/Transport.lean) | A query at a minimizer refutes; an answer moves minimizers to minimizers |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

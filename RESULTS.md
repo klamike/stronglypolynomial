@@ -69,6 +69,7 @@ history refer to them).
 | 18. What a tractable weight scheme must satisfy, and why product weights cannot | [A](#result-18) |
 | 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries | [A](#result-19) |
 | 20. Weight schemes whose step is a sub-search, and what the child search must guarantee | [A](#result-20) |
+| 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open | [A](#result-21) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -348,7 +349,8 @@ lowers the dimension (`DimLogLower.caseB`). That can happen at most `N` times, a
 Comparison with the upper bound (not a theorem). For `R` the least power of two above
 `N²(Nk + 1)2^k`, the number of queries is between `N k - 2` and
 `2N(k + log₂(N²(Nk + 1)) + 4) + 1`. So it is `Θ(N log R)` when `log R` is large compared
-with `log N`, with a factor of about 2 between the two bounds.
+with `log N`, with a factor of about 2 between the two bounds. [Result 21](#result-21) lowers the upper bound's leading
+term from `2N k` to `(2N - 1) k`; the factor stays about 2.
 
 What this does not settle. Nothing for `R < 2N²`; [result 19](#result-19) settles the case
 `2R ≤ N + 1` exactly (the `2R`-query walk of [result 3](#result-3) is optimal there), and
@@ -554,6 +556,52 @@ the study's notes).
 - The Markov-chain posterior on adjacent coordinates, left open in result 18, fails for
   three coordinates: at least 15 queries against 8 at `R = 3`, with the same 39 hypotheses
   in play at three successive queries.
+
+<a id="result-21"></a>
+### Result 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open (new)
+
+Status: Lean theorems for the two items; the last two paragraphs are not formalized. Added
+on 29 November 2026
+([formal/SPLP/NormalizedHalving.lean](formal/SPLP/NormalizedHalving.lean),
+[Transport.lean](formal/SPLP/Transport.lean)).
+
+An attempt to close the factor of about 2 between the `2N(k + 3) + 1` queries of
+[result 12](#result-12) and the `N k - 2` of [result 17](#result-17). It did not close it.
+
+- **One parameter less** (`normalized_halving_strategy_intVal`,
+  `normalized_halving_strategy`, `strategy_of_cover`). For integer demands in `[-R, R]`
+  with `R ≤ 2^k` there is a strategy of height at most
+  `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; without `k`, at most
+  `log₂(2N (3R + 1)^(2N - 1)) + 1`. The halving count needs only a finite family such that
+  every infeasible hypothesis agrees with no more answers than some member does; lowering
+  all demands of a hypothesis until one contradicting coordinate has gap 1 or 2 gives such
+  a family with `2N - 1` free demands (`exists_normCode`, `card_normCode`). For two
+  coordinates this is `3k + 9`, below the `4k + 7` of the explicit strategy of result 12
+  from `k = 3` on, but its query points are not explicit. The idea is that of
+  `exists_small_gap_below` in [result 15](#result-15); new is the count and the strategy.
+- **Two structural facts** (`Hyp.not_consistentAtPos_of_min`, `Hyp.transport_min`,
+  `Hyp.top_transport_le`). A query at a point where the maximum surplus of an infeasible
+  hypothesis is smallest refutes it whatever the answer. And if a hypothesis agrees with an
+  answer `z` at `p`, moving every coordinate of a point that lies farther than `r` from `p`
+  on the side against the label to distance `r` does not raise its maximum surplus, so
+  minimizers go to minimizers by a map that does not depend on the hypothesis. Neither
+  gives a query bound by itself.
+
+Where this leaves the count: between `N k - 2` (for `N²(Nk + 1)2^k ≤ R`) and
+`(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`. Shifts are the only exact pointwise domination between
+hypotheses that was found, so `(2N - 1) k` is the end of this route.
+
+Not formalized (exhaustive search and heuristic play, in the study's notes). The evidence
+points to the upper bound being the loose side. For one coordinate the exact value over all
+hypotheses is `⌈log₂ 4R⌉` for every `R` tried up to 32. For two coordinates heuristic play
+on both sides takes about `2 log₂ 4R` rounds up to `R = 32`, which is neither an upper nor
+a lower bound. On a test family built from two independent sub-problems the exact value
+does not grow with the number of members the way counting would allow, so "independent
+sub-problems cost the sum" is not a route to a larger lower bound. Potentials tried for an
+upper bound with leading term `N k` (weights decaying in the width of a hypothesis, classes
+under past queries, experts pinned on half-lines, the union of the surviving boxes, piercing
+numbers) each fail for a reason recorded in the notes; the common one is that a hypothesis
+with a wide side is cheap to refute but expensive to track.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -1750,14 +1798,20 @@ cheaper market step.
 Nothing in this section is a result. Estimates are not formalized.
 
 1. **A polynomial-time search simpler than the market, for three or more coordinates.**
-   By [result 12](#result-12) the query complexity of the abstract problem is `O(N log R)`
-   and the whole difficulty is computational. By [result 17](#result-17) about `N log₂ R` queries are also necessary once the range is
-   large compared with `N²`. [Result 18](#result-18) states what a tractable weight family must satisfy and rules out
-   products over coordinates. [Result 15](#result-15) says what computing
-   the halving query would take; whether it can be done efficiently is open. No simple polynomial-computation strategy was
-   found for three or more coordinates; the set of hypotheses kept by one answer is not
-   convex, which is what blocks a centre-of-mass method; multi-phase scaling with
-   logarithmic phase cost was not tested.
+   The number of queries is no longer the issue: `O(N log R)` suffice
+   ([result 12](#result-12), [result 21](#result-21)), about `N log₂ R` are necessary once
+   the range is large compared with `N²` ([result 17](#result-17)), and for
+   `2R ≤ N + 1` the exact number is `2R` ([result 19](#result-19)). Open on the count: the
+   factor of about 2 for large ranges, and the ranges with `N + 1 < 2R < 4N²`. The
+   difficulty is computational. [Result 15](#result-15) says what computing the halving
+   query would take; [result 18](#result-18) states what a tractable weight family must
+   satisfy and rules out products over coordinates; [result 20](#result-20) gives the
+   specification for schemes whose steps are sub-searches and isolates what a child search
+   must guarantee (feedback right on every slot above a level, in the tests: on the two
+   largest slots for pairs). Open: a cheap child search with that guarantee other than the
+   preprint's recursion, or any other family of weights that meets the specification. The
+   set of hypotheses kept by one answer is not convex, which is what blocks a
+   centre-of-mass method; multi-phase scaling with logarithmic phase cost was not tested.
 2. **A market step whose cost does not grow with the number of completed probes.** The
    total cost is roughly (probes)^(k+1): each point of the probe exponent costs five in the
    total for arity 4. Fewer cells, or cells that can be merged or forgotten, would matter
