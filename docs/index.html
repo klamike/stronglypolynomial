@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>93</b> Lean files, about 26,300 lines</li>
+    <li><b>99</b> Lean files, about 28,200 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -331,7 +331,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="tile">
         <p class="what">Label queries of the price search (preprint's Theorem 2), exponent of <var>N</var></p>
         <div class="delta"><span class="old">≈ 60</span><span class="arr">→</span><span class="new">46</span></div>
-        <p class="note">At most 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup> queries for experts of arity 4, and 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>35</sup> for arity 6, with <var>r</var><sub>0</sub> logarithmic in the pool of experts. The 60 is the preprint's own stated figure.</p>
+        <p class="note">At most 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup> queries for experts of arity 4, and 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>35</sup> for arity 6, with <var>r</var><sub>0</sub> logarithmic in the pool of experts. The 60 is the preprint's own stated figure. This counts the queries of an efficient algorithm; with unlimited computation far fewer suffice (result 12).</p>
         <div class="foot"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
       </div>
       <div class="tile">
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Eleven results, in the order they were found</h2>
+      <h2>Twelve results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. The <a href="https://github.com/klamike/stronglypolynomial#readme">README</a> has the full statements and every caveat.</p>
     </div>
 
@@ -674,6 +674,26 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HybridWalk.lean"><code>hybrid_correct</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HybridSides.lean"><code>hybridSides_sound</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Dovetail.lean"><code>Proc.time_dovetail_le</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">12</div>
+        <div class="body">
+          <h3>The search needs few queries; the difficulty is computing them</h3>
+          <p>A look for a simpler price search. In the query model alone, 2<var>N</var>(<var>k</var>+3)+1 queries suffice for range <var>R</var> ≤ 2<sup><var>k</var></sup>, for every number of coordinates: query the point that minimizes the total surplus of the infeasible hypotheses still consistent, and any answer eliminates at least half of them. That is <var>O</var>(<var>N</var> log <var>R</var>), far below the 2<var>r</var><sub>0</sub>(2<var>N</var>)<sup>46</sup> of result 1.</p>
+          <p><strong>This changes how result 1 should be read.</strong> Its bound is not the query complexity of the problem. It is the number of queries of an algorithm whose steps are meant to be computable in polynomial time. The halving query minimizes over exponentially many hypotheses, and nothing here says how to compute it. The whole difficulty of the search is computational.</p>
+          <p>For two coordinates there is an explicit simple strategy with no market: bisect on the sum and the difference of the two prices, then along the diagonal found. It needs at most 4<var>k</var>+7 queries, and at least 2<var>k</var>−1 are necessary. A common step that halves does not work, and that is a theorem too. For three or more coordinates no simple efficient strategy was found.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Halving.lean"><code>halving_strategy_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDim.lean"><code>two_dim_strategy_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimLower.lean"><code>two_dim_lower_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Refute.lean"><code>Strat.exists_of_refuter</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CoarseFail.lean"><code>coarse_lockstep_fails</code></a></li>
           </ul>
         </aside>
       </div>

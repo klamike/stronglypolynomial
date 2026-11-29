@@ -91,3 +91,9 @@ import SPLP.Dovetail
 import SPLP.HybridSides
 import SPLP.SidesCut
 import SPLP.SidesCentre
+import SPLP.Refute
+import SPLP.TwoDimLabels
+import SPLP.TwoDim
+import SPLP.TwoDimLower
+import SPLP.Halving
+import SPLP.CoarseFail

@@ -20,7 +20,8 @@ of every consistent hypothesis. Its cost is counted in *probes*: each probe make
 query and one market step (minimize a potential over an implicit pool of experts, then update
 their wealth). `formal/` formalizes that algorithm with all numerical constants as parameters,
 and proves nine kinds of statements about it, plus one result (10) that only borrows an
-idea from it and one (11) that wraps it in a hybrid scheme. The ones to read are in
+idea from it, one (11) that wraps it in a hybrid scheme, and one (12) about the search
+problem itself. The ones to read are in
 [formal/SPLP/Summary.lean](formal/SPLP/Summary.lean) and, for results 4 to 7, in
 [formal/SPLP/Margin.lean](formal/SPLP/Margin.lean),
 [formal/SPLP/LabelTest.lean](formal/SPLP/LabelTest.lean),
@@ -1031,6 +1032,49 @@ assumptions; predictions are integral; and no lower bound is proved. Numerical e
 on what the engine's predictions look like on real instances are not part of this
 repository's public results.
 
+### 12. The search without the market: few queries always, and a simple strategy for two coordinates (new)
+
+A look for a different, simpler price search, in the abstract query model with labels
+constrained only while a demand is unmet
+([formal/SPLP/Refute.lean](formal/SPLP/Refute.lean), [Halving.lean](formal/SPLP/Halving.lean),
+[TwoDim.lean](formal/SPLP/TwoDim.lean), [TwoDimLabels.lean](formal/SPLP/TwoDimLabels.lean),
+[TwoDimLower.lean](formal/SPLP/TwoDimLower.lean), [CoarseFail.lean](formal/SPLP/CoarseFail.lean)).
+
+- **The problem is to refute infeasible hypotheses** (`Strat.exists_of_refuter`). Call a
+  hypothesis feasible if some price vector meets all its demands. If a strategy ends, on
+  every branch, with no infeasible hypothesis consistent with the answers, then a strategy
+  of the same height returns prices meeting every demand of every consistent hypothesis.
+  The output is obtained by choice, not computed.
+- **In the query model alone, `2N(k + 3) + 1` queries suffice for range `R ≤ 2^k`**
+  (`halving`, `halving_strategy_intVal`). Query the point that minimizes the sum, over the
+  infeasible hypotheses still consistent, of their maximum surplus. Whatever the answer, at
+  most half of them stay consistent. So the query complexity of the abstract problem is
+  `O(N log R)`, far below the `2 r₀ (2N)^46` of result 1. **This changes how result 1
+  should be read:** its bound is not the query complexity of the problem. It is the number
+  of queries of an algorithm whose every step is meant to be computable in polynomial
+  time. The halving strategy's query point minimizes a sum over exponentially many
+  hypotheses, and nothing is claimed about computing it. The whole difficulty of the
+  price search is computational.
+- **Two coordinates: an explicit simple strategy with `Θ(log R)` queries**
+  (`two_dim_strategy_intVal`, `two_dim_lower_intVal`). For `N = 2` and `R ≤ 2^k`, a
+  strategy of height at most `4k + 7` meets all demands of every consistent hypothesis,
+  with no market: bisect on the sum and on the difference of the two prices with one
+  query per step (equal labels cut the sum, different labels cut the difference), then
+  bisect along the diagonal found. No strategy of height at most `2k - 2` works at
+  `R = 2^k`. So for two coordinates the answer is `Θ(log R)` by three integer bisections.
+- **A common step that halves fails** (`coarse_lockstep_fails`). For two coordinates and
+  demands of absolute value at most 2, the walk with steps `1, 1, 1/2, 1/2` misses a demand
+  of a feasible hypothesis under consistent labels. A step `e` needs all surpluses
+  congruent modulo `2e`.
+
+Not formalized (scripts on tiny cases, in the study's notes): the exact minimax number of
+queries is `⌈log₂ 4R⌉` for one coordinate and `2R` for two coordinates at `R ≤ 3`, where
+the optimal strategy is the half-step walk itself; coordinate-wise bisection fails; for
+three or more coordinates the set of hypotheses kept by one answer is not convex, which is
+what blocks a centre-of-mass method. No simple polynomial-computation strategy was found
+for three or more coordinates, and multi-phase scaling with logarithmic phase cost was not
+tested.
+
 ### Which arity
 
 Arity 4. In the table above it has the smallest exponent of `N` and a smaller power of `r₀`
@@ -1158,10 +1202,16 @@ formal/SPLP/HybridSides.lean  the hybrid for subspaces, with side certificates
 formal/SPLP/Dovetail.lean     alternating two procedures costs at most twice the faster
 formal/SPLP/SidesCut.lean     cut certificates for labels; one analytic centre gives ideal labels
 formal/SPLP/SidesCentre.lean  the centre exists at every price vector; the walk with centre labels
+formal/SPLP/Refute.lean       the search problem is to refute every infeasible hypothesis
+formal/SPLP/Halving.lean      a query that halves the consistent infeasible hypotheses; O(N log R) queries
+formal/SPLP/TwoDimLabels.lean what one label vector says about a hypothesis on two coordinates
+formal/SPLP/TwoDim.lean       two coordinates: three bisections, at most 4k + 7 queries
+formal/SPLP/TwoDimLower.lean  two coordinates: at least 2k - 1 queries
+formal/SPLP/CoarseFail.lean   a common step that halves fails
 formal/SPLP/Summary.lean      the statements to read
 ```
 
-About 26300 lines in 93 files. No `sorry`; every headline theorem depends only on `propext`,
+About 28200 lines in 99 files. No `sorry`; every headline theorem depends only on `propext`,
 `Classical.choice`, `Quot.sound`.
 
 Repository layout:

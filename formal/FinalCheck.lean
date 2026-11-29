@@ -908,3 +908,57 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.exists_centre_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.exists_centre_walk
+
+/-- info: 'SPLP.Hyp.join_consistentAtPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.join_consistentAtPos
+
+/-- info: 'SPLP.exists_meets_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_meets_of_feasible
+
+/-- info: 'SPLP.Strat.exists_of_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.exists_of_refuter
+
+/-- info: 'SPLP.TwoDim.refuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.refuter_no_reach
+
+/-- info: 'SPLP.TwoDim.refuter_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.refuter_height
+
+/-- info: 'SPLP.two_dim_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_strategy
+
+/-- info: 'SPLP.two_dim_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_strategy_intVal
+
+/-- info: 'SPLP.two_dim_strategy_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_strategy_intVal_nonneg
+
+/-- info: 'SPLP.TwoDimLower.adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDimLower.adversary
+
+/-- info: 'SPLP.two_dim_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower
+
+/-- info: 'SPLP.two_dim_lower_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_intVal
+
+/-- info: 'SPLP.Strat.exists_reaches_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.exists_reaches_of_feasible
+
+/-- info: 'SPLP.Strat.no_reaches_of_refuter_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.no_reaches_of_refuter_correct
+
+/-- info: 'SPLP.halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving
+
+/-- info: 'SPLP.exists_min_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_min_top
+
+/-- info: 'SPLP.halving_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_strategy
+
+/-- info: 'SPLP.halving_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halving_strategy_intVal
+
+/-- info: 'SPLP.coarse_lockstep_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.coarse_lockstep_fails
