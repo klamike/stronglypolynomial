@@ -100,3 +100,7 @@ import SPLP.CoarseFail
 import SPLP.SidesApproxCentre
 import SPLP.SidesCentreWalk
 import SPLP.SidesWarmStart
+import SPLP.SidesSearch
+import SPLP.SidesSearchKappa
+import SPLP.SidesSearchLabels
+import SPLP.SidesSearchPredict

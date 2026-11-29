@@ -1061,3 +1061,164 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.approxCentre_example_ideal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.approxCentre_example_ideal
+
+/-! ### Searches with ideal labels decide the sides of a subspace (SidesSearch*.lean) -/
+
+/-- info: 'SPLP.strategy_meets_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.strategy_meets_witness
+
+/-- info: 'SPLP.sides_of_ideal_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_strategy
+
+/-- info: 'SPLP.sides_of_ideal_strategy_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_strategy_pos
+
+/-- info: 'SPLP.sides_of_ideal_strategy_trace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_strategy_trace
+
+/-- info: 'SPLP.sign_eq_side_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_witnesses
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_strategy
+
+/-- info: 'SPLP.exists_ideal_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_ideal_branch
+
+/-- info: 'SPLP.sideSearch_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sideSearch_height
+
+/-- info: 'SPLP.sideSearch_allRational' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sideSearch_allRational
+
+/-- info: 'SPLP.hybridR₀_le_log' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridR₀_le_log
+
+/-- info: 'SPLP.sideSearch_height_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sideSearch_height_le
+
+/-- info: 'SPLP.sideSearch_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sideSearch_correct
+
+/-- info: 'SPLP.sides_of_ideal_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_search
+
+/-- info: 'SPLP.sides_of_ideal_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_halving
+
+/-- info: 'SPLP.sides_of_ideal_two_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_two_dim
+
+/-- info: 'SPLP.figure1_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_search
+
+/-- info: 'SPLP.figure1_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_halving
+
+/-- info: 'SPLP.figure1_two_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_two_dim
+
+/-- info: 'SPLP.witness_of_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.witness_of_imbalance
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_strategy_of_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_strategy_of_imbalance
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_search
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_search_logb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_search_logb
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_search_intKer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_search_intKer
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_search_intRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_search_intRows
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_halving
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_halving_logb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_halving_logb
+
+/-- info: 'SPLP.clog_ceil_logb_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.clog_ceil_logb_le
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_halving_loglog' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_halving_loglog
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_halving_minors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_halving_minors
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_two_dim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_two_dim
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_two_dim_logb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_two_dim_logb
+
+/-- info: 'SPLP.exists_sides_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_sides_strategy
+
+/-- info: 'SPLP.figure1_search_intKer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_search_intKer
+
+/-- info: 'SPLP.reaches_ideal_of_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.reaches_ideal_of_test
+
+/-- info: 'SPLP.reaches_ideal_of_tol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.reaches_ideal_of_tol
+
+/-- info: 'SPLP.reaches_ideal_of_centre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.reaches_ideal_of_centre
+
+/-- info: 'SPLP.exists_test_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_test_branch
+
+/-- info: 'SPLP.exists_tol_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_tol_branch
+
+/-- info: 'SPLP.exists_centre_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_centre_branch
+
+/-- info: 'SPLP.sign_eq_side_of_test_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_test_search
+
+/-- info: 'SPLP.sign_eq_side_of_tol_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_tol_search
+
+/-- info: 'SPLP.sign_eq_side_of_centre_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_centre_search
+
+/-- info: 'SPLP.sign_eq_side_of_labels_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_labels_halving
+
+/-- info: 'SPLP.figure1_test_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_test_search
+
+/-- info: 'SPLP.figure1_tol_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_tol_search
+
+/-- info: 'SPLP.figure1_centre_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_centre_search
+
+/-- info: 'SPLP.hybridSearch_height_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hybridSearch_height_le
+
+/-- info: 'SPLP.sides_of_ideal_search_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sides_of_ideal_search_near
+
+/-- info: 'SPLP.sign_eq_side_of_ideal_search_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sign_eq_side_of_ideal_search_near
+
+/-- info: 'SPLP.exists_sides_strategy_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_sides_strategy_near
+
+/-- info: 'SPLP.plusNear_span_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.plusNear_span_one
+
+/-- info: 'SPLP.sidesNear_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sidesNear_witness
+
+/-- info: 'SPLP.figure1_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.figure1_imbalance
