@@ -78,7 +78,7 @@ history refer to them).
 | 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries | [A](#result-27) |
 
 Further sections: [Not covered by the formal results](#not-covered),
-[Where the running time comes from](#running-time) (not formalized),
+[Where the running time comes from](#running-time),
 [Ruled out](#ruled-out), [Open](#open),
 [Notes on the reorganization of 29 November 2026](#reorganization).
 
@@ -224,7 +224,7 @@ pinned hypotheses. Two results:
 <a id="result-12"></a>
 ### Result 12. The search without the market: few queries always, and a simple strategy for two coordinates (new)
 
-Status: Lean theorems for the four items; the last paragraph is not formalized.
+Status: Lean theorems.
 
 A look for a different, simpler price search, in the abstract query model with labels
 constrained only while a demand is unmet
@@ -259,13 +259,12 @@ constrained only while a demand is unmet
   of a feasible hypothesis under consistent labels. A step `e` needs all surpluses
   congruent modulo `2e`.
 
-Not formalized (scripts on tiny cases, in the study's notes): the exact minimax number of
-queries is `⌈log₂ 4R⌉` for one coordinate and `2R` for two coordinates at `R ≤ 3`, where
-the optimal strategy is the half-step walk itself; coordinate-wise bisection fails; for
-three or more coordinates the set of hypotheses kept by one answer is not convex, which is
-what blocks a centre-of-mass method. No simple polynomial-computation strategy was found
-for three or more coordinates, and multi-phase scaling with logarithmic phase cost was not
-tested.
+Later results on the same question: for two coordinates the exact number of queries for
+small ranges and an explicit strategy with `2k + 3` queries are in
+[result 24](#result-24); for three coordinates an explicit strategy with a number of
+queries quadratic in `k` is [result 27](#result-27). Not proved: a strategy for three or
+more coordinates with polynomially many queries each computed in polynomial time, other
+than the preprint's recursion.
 
 <a id="result-15"></a>
 ### Result 15. What computing the halving query would take (new)
@@ -341,8 +340,7 @@ polynomially equivalent to mean-payoff games.
 <a id="result-17"></a>
 ### Result 17. About `N log₂ R` queries are necessary (new)
 
-Status: Lean theorems for the statements; the comparison paragraph and the tables named at
-the end are not formalized. Added on 29 November 2026
+Status: Lean theorems. Added on 29 November 2026
 ([formal/SPLP/DimLogAdversary.lean](formal/SPLP/DimLogAdversary.lean),
 [DimLogLower.lean](formal/SPLP/DimLogLower.lean)).
 
@@ -397,11 +395,10 @@ Whether a bound of this kind is known for the fixed point problem of
 formalized); the bound here is for adversarial labels, which is easier for the adversary
 than labels that come from a contraction.
 
-Not formalized (scripts, in the study's notes): exact game values of the pinned family for
-two coordinates track `2 log₂ n` up to `n = 16` centres per axis; the adversary rule played
-by a script lowered the dimension on every restriction; at the central query of the full
-box the tied fraction is about `N/n`, which suggests that the `N²` in the range condition
-is an artifact of the proof.
+Later results: the same bound for height `N k` and for instances fixed in advance
+([result 25](#result-25)); a range condition of order `N^(1+1/r)` in place of `N²`, at
+the price of a constant ([result 26](#result-26)); exact values for small cases
+([result 23](#result-23), [result 24](#result-24)).
 
 <a id="result-18"></a>
 ### Result 18. What a tractable weight scheme must satisfy, and why product weights cannot (new)
@@ -493,7 +490,7 @@ ties with abstaining; the experiments are no longer cited.
 <a id="result-19"></a>
 ### Result 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries (new)
 
-Status: Lean theorems; the last paragraph is not formalized. Added on 29 November 2026
+Status: Lean theorems. Added on 29 November 2026
 ([formal/SPLP/WalkOptimal.lean](formal/SPLP/WalkOptimal.lean)).
 
 [Result 17](#result-17) says nothing when the range is below `2N²`. For ranges that are
@@ -527,13 +524,6 @@ the smaller of `2R` and `2N(k + 3) + 1`.
 Later the same day [result 23](#result-23) gave the first lower bounds above `N + 1` in
 that range and extended the exact value `2R` to `2R ≤ N + 3` (for `N ≥ 2`); the range is
 still not settled.
-
-Not formalized (exact game values of the pinned family by exhaustive search, in the study's
-notes): the value equals the number `n` of centres per axis also outside the proved range,
-at `(N, n) = (3, 5), (3, 6), (3, 7), (4, 6)`; for two coordinates it equals
-`round(2 log₂ n)` for `n ≤ 14`. A better counting in the adversary of result 17 does not
-lower its range condition: for the sets the adversary is left with, the tied centres can be
-spread evenly over about `2N²` hyperplanes.
 
 <a id="result-20"></a>
 ### Result 20. Weight schemes whose step is a sub-search, and what the child search must guarantee (new)
@@ -1003,8 +993,7 @@ bound on the average. Whether any of this is in the preprint was not checked.
 <a id="result-26"></a>
 ### Result 26. An adversary that tolerates ties (new)
 
-Status: Lean theorems; the readings as orders of magnitude, the table and the last
-paragraph are not formalized. Added on 29 November 2026
+Status: Lean theorems. Added on 29 November 2026
 ([formal/SPLP/TieTwoRank.lean](formal/SPLP/TieTwoRank.lean),
 [TieTwoAnswer.lean](formal/SPLP/TieTwoAnswer.lean),
 [TieTwoAdversary.lean](formal/SPLP/TieTwoAdversary.lean),
@@ -1063,33 +1052,8 @@ the weak convention; the rows marked ✓ are also proved under the preprint's co
   `R = 2²¹`: height 839 fails; `2²⁰` coordinates, `R = 2³³`: height 1 310 719 fails.
 
 Not proved: a bound that pays one bit per query below `N²` (these pay `r` bits per
-query); a bound of order `N log(2R/N)`; exactness of the walk beyond `2R ≤ N + 3`; that
-these adversaries are optimal.
-
-Not formalized (the hypotheses of the theorems evaluated in exact arithmetic by a script;
-heights that fail). The new bounds are the best in the library only for large `N`:
-
-| `N` | `2R` | Result 23 (best) | Result 17 | Two classes | `r = 3` | `r = 4` | Upper bound |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 32 | `2N^2.5` | 73 | 23 | 52 | 42 | 38 | 952 |
-| 100 | `2N^2.5` | 218 | 115 | 236 | 190 | 167 | 3 789 |
-| 100 | `2N^3` | 300 | 327 | 385 | 294 | 245 | 4 386 |
-| 256 | `2N^2.5` | 542 | 389 | 758 | 614 | 534 | 11 252 |
-| 1024 | `2N^3` | 3 072 | 6 010 | 6 359 | 4 855 | 4 002 | 65 516 |
-| 65 536 | `2N^1.75` | 73 726 | none | 81 409 | 103 200 | 105 510 | 3 932 148 |
-
-For `N = 32` they are never the best; for `N = 100` to `1024` the two-class bound is the
-best between about `2N^2.25` and `2N³`; `r ≥ 3` wins only for very large `N`. Above about
-`4N³` result 17 is better.
-
-Not formalized, why the earlier sketch failed and what remains. The sketch in the notes of
-result 17 ("`t + 1` pairwise unlinked tied coordinates give `t` independent equations")
-is false as stated; it becomes true when constant coordinates are excluded and ties
-inside a class are treated separately, which is what the three cases do. For
-`R = N^(1+β)` this method gives about `(β²/4) N log₂ N`, while exhaustive search on small
-cases suggests about `N log₂ 2R`. Exactness of the walk for `2R ≤ N + 4, N + 5, N + 6`
-would follow from finite statements about cubes of side 7, 8, 9 in three coordinates;
-they were not attempted.
+query); a bound of order `N log(2R/N)`; that these adversaries are optimal. (Exactness of
+the walk was later extended to `2R ≤ N + 6` in [result 23](#result-23).)
 
 <a id="result-27"></a>
 ### Result 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries (new)
@@ -1961,14 +1925,11 @@ and Section 5.4; the range is `R = 4F`) as a function `cF D K` of the constant `
 precision parameter `K`, and proves `D⁴ K ≤ log₂ (cF D K) ≤ 64 D⁴ (K + ⌈log₂ D⌉ + 3)`
 (`le_cF`, `cF_le`). So `log R` is of order `D⁴ K`: at least `(d+1)^24 K` with the preprint's
 constant (`cF_paper_ge`) and at most `64 (Dnew d)⁴ (K + ⌈log₂ (Dnew d)⌉ + 3)` with the new one
-(`cF_new_le`). The price search runs on a row basis with `d = 2N` columns, and `K` is about
-`10⁴ N³` with the preprint's precision, so `log R` goes from order `N^27` to order
-`N^11 log⁴ N`, and the bound on restarts from `(2N+1)^6` to `48 N² ⌈log₂ (2N+1)⌉`. Both
-multiply the number of label queries of a side decision: about `N^16 / log⁴ N` fewer from
-`log R`, on top of the restart bound that upstream already has.
+(`cF_new_le`). With `d = 2N` columns and a precision `K ≤ 10⁴ N³` the transcribed bound
+satisfies `log₂ R ≤ 339738624 · 10016 · N^11 · ⌈log₂(2N+1)⌉⁴` (`range_new_le_cubic`,
+below), and the bound on restarts goes from `(2N+1)^6` to `48 N² ⌈log₂ (2N+1)⌉`.
 
-Not formalized, and the reason the last paragraph is an estimate and not a theorem about the
-algorithm:
+What these theorems do not prove about the algorithm:
 
 - That the rest of Section 5 goes through with the smaller constant. On my reading it does,
   because `D` is used there only as a bound on the size of dissociated sets (`|I| < D` in
@@ -2282,18 +2243,18 @@ the restriction of the [scope section](#scope) does not bite.
 - The arity comparison compares proved upper bounds. No lower bound on any cost is proved.
 
 <a id="running-time"></a>
-## Not formalized: where the running time comes from
+## Where the running time comes from: what is and is not proved
 
-Informal reading of the preprint, for orientation only. Nothing in this section is a
-theorem.
+No theorem here gives a running time for linear programming. The pieces that are proved:
 
-- Probes: `T ≈ N^e · log R`, and `log R` is polynomial in `N` through calibration and
-  compression (about `N^27` with the preprint's constants `D = (d+1)^6`, `H = 2^{100 N²}`;
-  the upstream Lean development already has `(7N²+8) log₂(N+1)` restarts in place of
-  `(d+1)^6`). With the smaller constant of result 6 carried into the parameters, `log R`
-  would be about `N^11 log⁴ N`.
-- Outside the price search: restarts of compression, `N` side decisions per recovered
-  witness, and the primal-dual reduction multiply by low-degree polynomials.
+- Probes of one price search: at most `2 r₀ (2N)^46` ([result 1](#result-1)), with `r₀`
+  logarithmic in the size of the pool, which depends on the range `R`.
+- The range: for the preprint's formulas as transcribed, `log₂ R` is bounded in terms of
+  `N` and the precision `K` by `range_new_le` ([result 6](#result-6)); in upstream's
+  development the feasibility procedure runs with range exponent `1 + 1439145·n⁹ + 3343`
+  (ninth patch).
+- Not proved: how these multiply. Restarts of compression, the side decisions per
+  recovered witness and the primal-dual reduction are outside the library.
 
 <a id="ruled-out"></a>
 ## Ruled out
