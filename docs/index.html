@@ -964,8 +964,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <article>
         <span class="state">In progress</span>
         <h3>The search itself: how many queries, and what a query costs</h3>
-        <p>In the abstract model the number of queries is now known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (result 19). Open: that factor, and ranges between about <var>N</var>/2 and 2<var>N</var><sup>2</sup>.</p>
-        <p>What is left to gain is the cost of computing a query. Results 18 and 20 state what a cheap family of weights must deliver. Simple families fail; experts on a few slots work if a child search makes the feedback right on more than the top slot. A cheap child of that kind, other than the preprint's recursion, is not known.</p>
+        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, result 23 gives the first lower bounds above <var>N</var> + 1, still short of what small cases suggest. For two coordinates the evidence says the lower bound is the tight one; a proof is missing.</p>
+        <p>What is left to gain is the cost of computing a query. Results 18 and 20 state what a cheap family of weights must deliver, and result 22 builds one complete instance with a child search. Simple families fail, and so do the simple children tried: line searches from the proposal are ruled out by theorem for three coordinates. What would work is a cheap child search that reaches a ladder of thresholds; other than the preprint's recursion, none is known.</p>
       </article>
       <article>
         <span class="state">In progress</span>
