@@ -120,6 +120,8 @@ Statements: [RESULTS.md, result 21](RESULTS.md#result-21).
 | --- | --- |
 | [NormalizedHalving.lean](formal/SPLP/NormalizedHalving.lean) | Halving over hypotheses normalized by a shift: height at most `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2` |
 | [Transport.lean](formal/SPLP/Transport.lean) | A query at a minimizer refutes; an answer moves minimizers to minimizers |
+| [WeightedHalving.lean](formal/SPLP/WeightedHalving.lean) | Halving with weights: a member of weight `w` is refuted within `n` queries when the total weight is below `2^n w` |
+| [TopLocal.lean](formal/SPLP/TopLocal.lean) | Agreement with an answer is a local property of the maximum surplus; an answer removes a closed orthant from the minimizers |
 
 ## A market with a child search; rank of a child's feedback (result 22)
 

@@ -134,3 +134,5 @@ import SPLP.BoxSurvive
 import SPLP.SlabLower
 import SPLP.PlanarSurvive
 import SPLP.PlanarLog
+import SPLP.WeightedHalving
+import SPLP.TopLocal

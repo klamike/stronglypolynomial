@@ -1987,3 +1987,39 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.two_dim_lower_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.two_dim_lower_pow_two
+
+/-- info: 'SPLP.weighted_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.weighted_halving
+
+/-- info: 'SPLP.exists_min_weighted_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_min_weighted_top
+
+/-- info: 'SPLP.halveW_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halveW_succ
+
+/-- info: 'SPLP.halveW_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halveW_height
+
+/-- info: 'SPLP.halveW_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.halveW_no_reach
+
+/-- info: 'SPLP.weighted_halving_tree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.weighted_halving_tree
+
+/-- info: 'SPLP.weighted_cover_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.weighted_cover_no_reach
+
+/-- info: 'SPLP.weighted_normalized_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.weighted_normalized_refuter
+
+/-- info: 'SPLP.Hyp.consistentAtPos_iff_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.consistentAtPos_iff_step
+
+/-- info: 'SPLP.Hyp.consistentAtPos_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.consistentAtPos_congr
+
+/-- info: 'SPLP.Hyp.top_le_of_behind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.top_le_of_behind
+
+/-- info: 'SPLP.Hyp.not_min_of_behind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.not_min_of_behind

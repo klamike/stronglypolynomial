@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>136</b> Lean files, about 41,600 lines</li>
+    <li><b>138</b> Lean files, about 41,900 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -851,7 +851,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>A smaller upper bound; the factor 2 stays open</h3>
           <p>Results 12 and 17 leave a factor of about 2 between the queries that suffice and the queries that are needed. An attempt to close it did not succeed, but it lowers the upper bound: for a range of at most 2<sup><var>k</var></sup> there is a strategy with at most (2<var>N</var> − 1)(<var>k</var> + 2) + ⌊log<sub>2</sub> <var>N</var>⌋ + 2 queries. Halving only has to count hypotheses up to a common shift of their demands, which removes one of the 2<var>N</var> parameters.</p>
-          <p>Not formalized: exact values for one coordinate and heuristic play for two suggest that the truth is near <var>N</var> log<sub>2</sub> <var>R</var>, so the upper bound is the loose side. A hypothesis with a wide side is cheap to refute but expensive to track, and every potential tried for a better bound fails on that.</p>
+          <p>Not formalized: the evidence says the upper bound is the loose side. For two coordinates, exhaustive search gives exactly 2, 4, 6, 7, 7, 8 queries for <var>R</var> = 1, …, 6, and a greedy strategy played against every consistent answer sequence needs 12 queries at <var>R</var> = 24, where 3 log<sub>2</sub> 4<var>R</var> is about 19.75. That is about 2 log<sub>2</sub> <var>R</var> + 3, close to the lower bound of result 23. A proof was attempted and not found: a hypothesis with a wide side is cheap to refute but expensive to track, and every potential tried fails on that.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>

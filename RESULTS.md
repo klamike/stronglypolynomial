@@ -608,6 +608,47 @@ under past queries, experts pinned on half-lines, the union of the surviving box
 numbers) each fail for a reason recorded in the notes; the common one is that a hypothesis
 with a wide side is cheap to refute but expensive to track.
 
+**Addition, later on 29 November 2026: two coordinates.** An attempt to prove an upper
+bound with leading constant below 3 for two coordinates (the bound above is `3k + 9`, the
+lower bound of [result 23](#result-23) is `2k + 1` for `R = 2^k`). No such bound was
+proved. What was proved are tools
+([formal/SPLP/WeightedHalving.lean](formal/SPLP/WeightedHalving.lean),
+[TopLocal.lean](formal/SPLP/TopLocal.lean)); none of them bounds a number of queries below
+the count above:
+
+- **Weighted halving** (`weighted_halving`, `weighted_halving_tree`,
+  `weighted_normalized_refuter`). At a point minimizing the weighted sum of the maximum
+  surpluses of a finite family of infeasible hypotheses, the members that agree with any
+  answer carry at most half of the weight; so a member of weight `w` in a family of total
+  weight `W` is refuted within `n` queries as soon as `W < 2^n w`. With static weights the
+  worst member costs at least the base-2 logarithm of the number of members, so this alone cannot improve
+  the bound above.
+- **Agreement is local** (`Hyp.consistentAtPos_iff_step`, `Hyp.consistentAtPos_congr`). At
+  a point of positive maximum surplus, a hypothesis agrees with an answer if and only if
+  every small enough step along the labels lowers its maximum surplus by the length of the
+  step; so two hypotheses whose maximum surpluses differ by a constant along those steps
+  agree with the same answers there.
+- **The orthant behind the query** (`Hyp.top_le_of_behind`, `Hyp.not_min_of_behind`). If
+  an infeasible hypothesis agrees with the answer `z` at `p`, no point all of whose
+  coordinates are on or behind `p`, seen along the labels, minimizes its maximum surplus.
+
+Not formalized (exhaustive search in the study's notes; queries on a grid of step 1/4).
+For two coordinates the exact number of queries is 2, 4, 6, 7, 7, 8 for `R = 1, …, 6`:
+the lower bound is the exact value of the pinned sub-game and the upper bound is a greedy
+strategy that weights hypotheses by `(length + 1)^(-4)`, played against every consistent
+answer sequence. That strategy needs 9, 10, 11, 12 queries at `R = 8, 12, 16, 24`, each
+time as many as the pinned hypotheses alone, against `3 log₂ 4R` = 15, 16.75, 18, 19.75;
+the greedy strategy that only counts hypotheses needs 11, 13, 14 at `R = 8, 12, 16`. So
+for two coordinates the evidence is `2 log₂ R + 3`, the lower bound is the tight side, and
+what is missing is a proof that refuting the pinned hypotheses, with ties broken towards
+the longer boxes, refutes everything. For three coordinates the same strategy needs
+2, 4, 8, 10 queries at `R = 1, …, 4`. Several routes to a proof failed, each for a recorded
+reason; among them: the paper sketch of the last paragraph read as "bisect the diamond,
+then search the strip" (the adversary answers only on the sum and leaves a full-length
+strip), every smaller covering family for `strategy_of_cover` (two distinct boxes are
+separated by some query), and a potential counting lattice points by the shortest
+surviving box through them (it is not halved; worst ratios up to 0.72).
+
 <a id="result-22"></a>
 ### Result 22. A market with a child search, end to end; what a rank-2 child costs (new)
 
