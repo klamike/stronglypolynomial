@@ -167,6 +167,23 @@ Statements: [RESULTS.md, result 25](RESULTS.md#result-25).
 | [AvgTiesCount.lean](formal/SPLP/AvgTiesCount.lean) | The count for all trees, by induction over flats |
 | [AvgLower.lean](formal/SPLP/AvgLower.lean) | The bound on the pinned family, mixtures, and the adaptive corollary with height `N k` |
 
+## An adversary that tolerates ties (result 26)
+
+Statements: [RESULTS.md, result 26](RESULTS.md#result-26).
+
+| File | Contents |
+| --- | --- |
+| [TieTwoRank.lean](formal/SPLP/TieTwoRank.lean) | Constant, related and linked coordinates relative to a finite set of centres; a wild triple loses two degrees of freedom |
+| [TieTwoAnswer.lean](formal/SPLP/TieTwoAnswer.lean) | Two tied classes: some answer keeps a quarter of the tame centres; the wild case |
+| [TieTwoAdversary.lean](formal/SPLP/TieTwoAdversary.lean) | The adversary for two tied classes, in the composable form of result 23 |
+| [TieTwoLower.lean](formal/SPLP/TieTwoLower.lean) | Lower bounds with range condition on `R²` against `N³ 4^k` |
+| [TieManyRank.lean](formal/SPLP/TieManyRank.lean) | Ties inside a class; `r + 1` unrelated coordinates lose `r` degrees of freedom |
+| [TieManyAnswer.lean](formal/SPLP/TieManyAnswer.lean) | `r` tied classes: the three cases at a query |
+| [TieManyAdversary.lean](formal/SPLP/TieManyAdversary.lean) | The adversary for `r` tied classes |
+| [TieManyLower.lean](formal/SPLP/TieManyLower.lean) | Lower bounds from ranges of order `N^(1+1/r)` on |
+| [DimLogRange.lean](formal/SPLP/DimLogRange.lean) | Result 17 with the range `N²(k + 1)2^k` |
+| [GridQueries.lean](formal/SPLP/GridQueries.lean) | Half-integer queries suffice for an adversary on integer centres |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

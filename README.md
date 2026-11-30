@@ -80,6 +80,7 @@ or the script that rebuilds a patch.
 | 23 | Lower bounds for ranges between the two settled regimes, where result 19 gave only `N + 1`. Every strategy fails whose height is at most: `N + 1` when `N + 3 ≤ 2R`; `j + q` when `j + 1 ≤ N` and `2^q + j ≤ 2R`; `j + a + b + 1` when `j + 2 ≤ N` and `2^a + 2^b + j + 1 ≤ 2R`; `N + h` when `h ≤ N`, `h + 1 ≤ t` and `(N + 2) t ≤ 2R + 1`; `m·N + h` when `h ≤ N`, `h + 1 ≤ t` and `(N + 2)^m t ≤ 2R`. The walk's `2R` is exact for `N ≥ 2` and `2R ≤ N + 3`. For two coordinates and `R = 2^k`, `k ≥ 1`, at least `2k + 1` queries are needed, with no condition on the size of the range. None of these reaches the order `N log₂ 2R` that exhaustive search on small cases suggests (not formalized). | Lean theorem | `mid_lower_slab_iter_intVal_misses`, `mid_lower_two_log_intVal_misses`, `mid_exact_intVal`, `two_dim_lower_pow_two` | [A](RESULTS.md#result-23) |
 | 24 | Two coordinates in `2k + 3` queries. For integer demands in `[-R, R]` with `R ≤ 2^k` there is an explicit strategy on two coordinates of height at most `2k + 3` (before: `3k + 9` by halving over a family, `4k + 7` explicit). It bisects the sum and the difference of the coordinates at the centre of the current rectangle, remembers for each of the four sides where the query that produced it was, and ends with one bisection along the remaining unit gap. With result 23, for `R = 2^k` and `k ≥ 1` the number of queries is between `2k + 1` and `2k + 3`. Nothing for three or more coordinates. | Lean theorem | `two_dim_fast_strategy_intVal`, `two_dim_window_pow_two`, `TwoDim.rot_step_strong` | [A](RESULTS.md#result-24) |
 | 25 | Randomization does not beat result 17. Instances fixed before the strategy is chosen: a hidden centre `v` among `(2R)^N` and `h` coin vectors `ω`, with a rule that answers query number `t` at a point truthfully in the farthest coordinates and by the coins elsewhere (one coin per class of equal distance). A tree of height at most `h` refutes at most `(2^h - 1)(1 + 2N²h)^N (2^N)^h` of the `(2R)^N (2^N)^h` instances; with `N²(Nk + 1)2^k ≤ R` and `h ≤ k·N` that is a fraction at most `(2^h - 1)/2^(k·N)`, and for every finite mixture of such trees some instance is refuted with at most that weight. The rule depends on the number of the query as well as on the point. As a corollary the adaptive bound of result 17 holds for height `N k` instead of `N k - 3`. | Lean theorem | `card_refutes_le`, `card_refutes_le_pow`, `mixture_lower`, `dim_log_lower_avg_misses` | [A](RESULTS.md#result-25) |
+| 26 | An adversary that tolerates ties, for ranges between `N` and `N²`. For any `r ≥ 1` and any `m` with `2N ≤ m` and `8 N^(r+1) ≤ m^r` (so `m` of order `N^(1+1/r)`): if `m · 2^k ≤ R`, every strategy of height `h` with `(r + 1) h + 1 ≤ k N` fails. With two tied classes: if `2 N³ 4^k ≤ R²`, every strategy with `3h + 1 ≤ k N` fails, and if `(k + 1) N³ 4^k ≤ R²`, every strategy with `2h + N + 2 ≤ k N` fails. So a lower bound of order `N log₂ R` holds from `R` of order `N^(1+1/r)` on, with the constant `1/(r + 1)`; results 17 and 25 need `R` above `N²`. Also result 17 restated with the range `N²(k + 1)2^k ≤ R` for height `h` with `h + 2N + 1 ≤ k N`. A bound with one bit per query below `N²` is not proved. | Lean theorem | `tie_many_lower_intVal_misses`, `tie_two_lower_sharp_intVal_misses`, `TieMany.adversary`, `dim_log_lower_range_intVal_misses` | [A](RESULTS.md#result-26) |
 
 ## Corrections
 
@@ -137,7 +138,7 @@ on 29 November 2026 are listed in [RESULTS.md](RESULTS.md#reorganization).
   reduction from LP are not formalized here, and `r₀` depends on `log R`, which they
   determine. The figures for `log R` in results 6 and 7 are estimates, not formalized.
 - **No lower bound on the cost of the algorithm.** The comparison between arities compares
-  proved upper bounds. The lower bounds of results 3, 4, 12, 15, 17, 19, 22, 23 and 25 are on numbers of label
+  proved upper bounds. The lower bounds of results 3, 4, 12, 15, 17, 19, 22, 23, 25 and 26 are on numbers of label
   queries in the abstract model.
 - **Nothing about the cost of a label.** In results 9, 13 and 14 the tests, centres and
   oracles are predicates or assumptions, not procedures.
@@ -210,9 +211,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=147 lines=44834 pinned=731 -->
-Size on 29 November 2026: 147 files in `formal/SPLP` and 44834 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 731
+<!-- counts: files=157 lines=47362 pinned=767 -->
+Size on 29 November 2026: 157 files in `formal/SPLP` and 47362 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 767
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

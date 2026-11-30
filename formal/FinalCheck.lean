@@ -2215,3 +2215,111 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.dim_log_lower_fin_three_avg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.dim_log_lower_fin_three_avg
+
+/-- info: 'SPLP.TieTwo.spans_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieTwo.spans_drop
+
+/-- info: 'SPLP.TieTwo.caseTame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieTwo.caseTame
+
+/-- info: 'SPLP.TieTwo.caseWild' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieTwo.caseWild
+
+/-- info: 'SPLP.TieTwo.adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieTwo.adversary
+
+/-- info: 'SPLP.TieTwo.survives_finset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieTwo.survives_finset
+
+/-- info: 'SPLP.TieTwo.boxSurvives_tieTwo' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieTwo.boxSurvives_tieTwo
+
+/-- info: 'SPLP.tie_two_lower_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_general
+
+/-- info: 'SPLP.tie_two_lower_general_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_general_nonneg
+
+/-- info: 'SPLP.tie_two_lower_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_intVal_misses
+
+/-- info: 'SPLP.tie_two_lower_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_intVal_misses_nonneg
+
+/-- info: 'SPLP.tie_two_lower_q_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_q_intVal_misses
+
+/-- info: 'SPLP.tie_two_lower_q_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_q_intVal_misses_nonneg
+
+/-- info: 'SPLP.tie_two_lower_fin_256' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_fin_256
+
+/-- info: 'SPLP.TieMany.cst_doubled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.cst_doubled
+
+/-- info: 'SPLP.TieMany.spans_drop_tuple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.spans_drop_tuple
+
+/-- info: 'SPLP.TieMany.caseTame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.caseTame
+
+/-- info: 'SPLP.TieMany.caseDbl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.caseDbl
+
+/-- info: 'SPLP.TieMany.caseWild' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.caseWild
+
+/-- info: 'SPLP.TieMany.adversary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.adversary
+
+/-- info: 'SPLP.TieMany.survives_finset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.survives_finset
+
+/-- info: 'SPLP.TieMany.boxSurvives_tieMany' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TieMany.boxSurvives_tieMany
+
+/-- info: 'SPLP.tie_many_lower_general' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_general
+
+/-- info: 'SPLP.tie_many_lower_general_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_general_nonneg
+
+/-- info: 'SPLP.tie_many_lower_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_intVal_misses
+
+/-- info: 'SPLP.tie_many_lower_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_intVal_misses_nonneg
+
+/-- info: 'SPLP.tie_many_lower_q_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_q_intVal_misses
+
+/-- info: 'SPLP.tie_many_lower_q_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_q_intVal_misses_nonneg
+
+/-- info: 'SPLP.tie_many_lower_fin_big' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_fin_big
+
+/-- info: 'SPLP.tie_two_lower_log_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_log_intVal_misses
+
+/-- info: 'SPLP.tie_many_lower_log_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_log_intVal_misses
+
+/-- info: 'SPLP.dim_log_lower_range_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_range_intVal_misses
+
+/-- info: 'SPLP.dim_log_lower_range_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_range_intVal_misses_nonneg
+
+/-- info: 'SPLP.tie_two_lower_sharp_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_two_lower_sharp_intVal_misses
+
+/-- info: 'SPLP.tie_many_lower_sharp_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tie_many_lower_sharp_intVal_misses
+
+/-- info: 'SPLP.MidLower.points_gridRound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.points_gridRound
+
+/-- info: 'SPLP.MidLower.survives_succ_grid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.survives_succ_grid

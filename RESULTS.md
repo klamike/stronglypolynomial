@@ -74,6 +74,7 @@ history refer to them).
 | 23. Lower bounds between the walk regime and the logarithmic regime; exactly `2R` up to `2R ≤ N + 3` | [A](#result-23) |
 | 24. Two coordinates in `2k + 3` queries, by an explicit strategy | [A](#result-24) |
 | 25. Instances fixed in advance: randomization does not beat the bound of result 17 | [A](#result-25) |
+| 26. An adversary that tolerates ties: order `N log₂ R` from ranges of order `N^(1+1/r)` on | [A](#result-26) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -941,6 +942,97 @@ and not 2); a union bound over ties on a sparse set of centres (it gives `log₂
 the factor `N`); the recursion over flats for plain coins (centres on a flat have
 different multiplicities; this is why the theorem for all trees uses one coin per class of
 equal distance).
+
+<a id="result-26"></a>
+### Result 26. An adversary that tolerates ties (new)
+
+Status: Lean theorems; the readings as orders of magnitude, the table and the last
+paragraph are not formalized. Added on 29 November 2026
+([formal/SPLP/TieTwoRank.lean](formal/SPLP/TieTwoRank.lean),
+[TieTwoAnswer.lean](formal/SPLP/TieTwoAnswer.lean),
+[TieTwoAdversary.lean](formal/SPLP/TieTwoAdversary.lean),
+[TieTwoLower.lean](formal/SPLP/TieTwoLower.lean),
+[TieManyRank.lean](formal/SPLP/TieManyRank.lean),
+[TieManyAnswer.lean](formal/SPLP/TieManyAnswer.lean),
+[TieManyAdversary.lean](formal/SPLP/TieManyAdversary.lean),
+[TieManyLower.lean](formal/SPLP/TieManyLower.lean),
+[DimLogRange.lean](formal/SPLP/DimLogRange.lean),
+[GridQueries.lean](formal/SPLP/GridQueries.lean)).
+
+The adversary of [result 17](#result-17) restricts the hidden centres to a tie hyperplane
+whenever a query has many tied centres, and needs the range above `N²` for that. The slab
+adversary of [result 23](#result-23) works below `N²` but loses a factor `log N`. The
+adversary here answers centres with few tied classes directly and restricts only when
+many classes are tied. All statements are for integer demands in `[-R, R]` on `N ≥ 1`
+coordinates and say that every strategy `S` of height `h` fails on some hypothesis, under
+the weak convention; the rows marked ✓ are also proved under the preprint's convention.
+
+| Theorem | Hypotheses on the range | Fails if | Both conventions |
+| --- | --- | --- | --- |
+| `tie_many_lower_intVal_misses` | `r ≥ 1`, `2N ≤ m`, `8 N^(r+1) ≤ m^r`, `m · 2^k ≤ R` | `(r + 1) h + 1 ≤ k N` | ✓ |
+| `tie_many_lower_log_intVal_misses` | `r ≥ 1`, `2N ≤ m`, `8 N^(r+1) ≤ m^r` | `(r + 1) h + 1 ≤ N ⌊log₂ ⌊R/m⌋⌋` | |
+| `tie_many_lower_sharp_intVal_misses` | `r ≥ 1`, `(k + 1) N ≤ m`, `4 (k + 1) N^(r+1) ≤ m^r`, `m · 2^k ≤ R` | `r h + 2N + 1 ≤ k N` | |
+| `tie_two_lower_intVal_misses` | `2 N³ 4^k ≤ R²` | `3h + 1 ≤ k N` | ✓ |
+| `tie_two_lower_log_intVal_misses` | none | `3h + 1 ≤ N ⌊log₄ ⌊R²/(2N³)⌋⌋` | |
+| `tie_two_lower_sharp_intVal_misses` | `(k + 1) N³ 4^k ≤ R²` | `2h + N + 2 ≤ k N` | |
+| `dim_log_lower_range_intVal_misses` | `N² (k + 1) 2^k ≤ R` | `h + 2N + 1 ≤ k N` | ✓ |
+
+- **What it gives.** With `r` tolerated classes the range only has to exceed a multiple of
+  `N^(1+1/r)`, and the bound is `k N/(r + 1)` (or about `k N/r` with the larger
+  threshold of the sharp version). So a lower bound of order `N log₂ R` holds for every
+  range `R ≥ N^(1+ε)`, with a constant that depends on `ε`. The general statements with
+  all parameters are `tie_two_lower_general` and `tie_many_lower_general`.
+- **The last row is result 17 with other parameters** (the case `q = k` of
+  `dim_log_lower_general`): the range `N²(k + 1)2^k` instead of `N²(Nk + 1)2^k`, for
+  about `(k - 2) N` queries instead of `N k - 2`. It is not a new argument.
+- **The adversaries** (`TieTwo.adversary`, `TieMany.adversary`,
+  `TieTwo.boxSurvives_tieTwo`, `TieMany.boxSurvives_tieMany`), in the composable form of
+  result 23. No affine subspace is carried: everything is relative to the current finite
+  set `T` of centres. A coordinate is constant on `T`; two coordinates are related if
+  their sum or difference is constant on `T`; the degrees of freedom are bounded by the
+  size of a set of coordinates to which every non-constant coordinate is related
+  (`TieTwo.Spans`). Three cases at a query. Centres with few tied classes: some answer is
+  right for a fraction `2^(-r)` of them (`TieTwo.caseTame`, `TieMany.caseTame`). Centres
+  with two farthest coordinates that are related but not tied on all of `T`: those of one
+  class agree on that class, which costs a factor `N` (`TieMany.cst_doubled`,
+  `TieMany.caseDbl`). Centres with `r + 1` farthest coordinates that are pairwise
+  unrelated: they fall into `(2N)^(r+1)` types, and the fullest type loses `r` degrees of
+  freedom (`TieMany.spans_drop_tuple`, `TieMany.caseWild`).
+- **Queries on the half-integer grid are enough for an adversary**
+  (`MidLower.points_gridRound`, `MidLower.survives_succ_grid`): to show that a set of
+  integer centres survives one more query it suffices to answer queries whose doubled
+  coordinates are integers. Auxiliary; no exact value is derived from it.
+- **Instances** (`tie_two_lower_fin_256`, `tie_many_lower_fin_big`): 256 coordinates,
+  `R = 2²¹`: height 839 fails; `2²⁰` coordinates, `R = 2³³`: height 1 310 719 fails.
+
+Not proved: a bound that pays one bit per query below `N²` (these pay `r` bits per
+query); a bound of order `N log(2R/N)`; exactness of the walk beyond `2R ≤ N + 3`; that
+these adversaries are optimal.
+
+Not formalized (the hypotheses of the theorems evaluated in exact arithmetic by a script;
+heights that fail). The new bounds are the best in the library only for large `N`:
+
+| `N` | `2R` | Result 23 (best) | Result 17 | Two classes | `r = 3` | `r = 4` | Upper bound |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 32 | `2N^2.5` | 73 | 23 | 52 | 42 | 38 | 952 |
+| 100 | `2N^2.5` | 218 | 115 | 236 | 190 | 167 | 3 789 |
+| 100 | `2N^3` | 300 | 327 | 385 | 294 | 245 | 4 386 |
+| 256 | `2N^2.5` | 542 | 389 | 758 | 614 | 534 | 11 252 |
+| 1024 | `2N^3` | 3 072 | 6 010 | 6 359 | 4 855 | 4 002 | 65 516 |
+| 65 536 | `2N^1.75` | 73 726 | none | 81 409 | 103 200 | 105 510 | 3 932 148 |
+
+For `N = 32` they are never the best; for `N = 100` to `1024` the two-class bound is the
+best between about `2N^2.25` and `2N³`; `r ≥ 3` wins only for very large `N`. Above about
+`4N³` result 17 is better.
+
+Not formalized, why the earlier sketch failed and what remains. The sketch in the notes of
+result 17 ("`t + 1` pairwise unlinked tied coordinates give `t` independent equations")
+is false as stated; it becomes true when constant coordinates are excluded and ties
+inside a class are treated separately, which is what the three cases do. For
+`R = N^(1+β)` this method gives about `(β²/4) N log₂ N`, while exhaustive search on small
+cases suggests about `N log₂ 2R`. Exactness of the walk for `2R ≤ N + 4, N + 5, N + 6`
+would follow from finite statements about cubes of side 7, 8, 9 in three coordinates;
+they were not attempted.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -2144,7 +2236,9 @@ Nothing in this section is a result. Estimates are not formalized.
    factor of about 2 for large ranges and three or more coordinates (for two coordinates
    [result 24](#result-24) leaves a window of two queries), and the ranges with
    `N + 3 < 2R < 4N²`, where
-   [result 23](#result-23) has lower bounds of order `N log R / log N` at best. The
+   [result 23](#result-23) has lower bounds of order `N log R / log N` and
+   [result 26](#result-26) has order `N log R` with a constant that degrades as the range
+   approaches `N` (for `R = N^(1+β)`, about `β²/4` times `N log₂ N`). The
    difficulty is computational. [Result 15](#result-15) says what computing the halving
    query would take; [result 18](#result-18) states what a tractable weight family must
    satisfy and rules out products over coordinates; [result 20](#result-20) gives the

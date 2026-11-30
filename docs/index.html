@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>147</b> Lean files, about 44,800 lines</li>
+    <li><b>157</b> Lean files, about 47,400 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -428,7 +428,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-five results, in the order they were found</h2>
+      <h2>Twenty-six results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -933,6 +933,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </aside>
       </div>
 
+      <div class="result">
+        <div class="num">26</div>
+        <div class="body">
+          <h3>An adversary that tolerates ties</h3>
+          <p>The lower bound of result 17 needs a range above <var>N</var><sup>2</sup>, because its adversary gives up a dimension whenever many hidden centres are tied at a query. This adversary answers centres with up to <var>r</var> tied classes directly and gives up dimensions only beyond that. For any <var>r</var> ≥ 1 and any <var>m</var> with 2<var>N</var> ≤ <var>m</var> and 8<var>N</var><sup><var>r</var>+1</sup> ≤ <var>m</var><sup><var>r</var></sup>: if <var>m</var> · 2<sup><var>k</var></sup> ≤ <var>R</var>, every strategy of height <var>h</var> with (<var>r</var> + 1)<var>h</var> + 1 ≤ <var>k</var><var>N</var> fails. So a bound of order <var>N</var> log<sub>2</sub> <var>R</var> holds from ranges of order <var>N</var><sup>1+1/<var>r</var></sup> on, with the constant 1/(<var>r</var> + 1).</p>
+          <p>Not formalized: evaluated exactly, these bounds are the best in the library only for about a hundred coordinates and more. Small cases still suggest that the truth is about <var>N</var> log<sub>2</sub> 2<var>R</var> throughout.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieManyLower.lean"><code>tie_many_lower_intVal_misses</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieTwoLower.lean"><code>tie_two_lower_sharp_intVal_misses</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieManyAdversary.lean"><code>TieMany.adversary</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1000,7 +1017,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <article>
         <span class="state">In progress</span>
         <h3>The search itself: how many queries, and what a query costs</h3>
-        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, result 23 gives the first lower bounds above <var>N</var> + 1, still short of what small cases suggest. For two coordinates the count is now known up to two queries (result 24); for three or more the factor of about 2 is open.</p>
+        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, results 23 and 26 give lower bounds, of order <var>N</var> log <var>R</var> once the range exceeds <var>N</var><sup>1+ε</sup>, still short of what small cases suggest. Randomization does not help (result 25). For two coordinates the count is now known up to two queries (result 24); for three or more the factor of about 2 is open.</p>
         <p>What is left to gain is the cost of computing a query. Results 18 and 20 state what a cheap family of weights must deliver, and result 22 builds one complete instance with a child search. Simple families fail, and so do the simple children tried: line searches from the proposal are ruled out by theorem for three coordinates. What would work is a cheap child search that reaches a ladder of thresholds; other than the preprint's recursion, none is known.</p>
       </article>
       <article>

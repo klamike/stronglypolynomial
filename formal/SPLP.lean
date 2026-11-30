@@ -145,3 +145,13 @@ import SPLP.AvgTieFree
 import SPLP.AvgTies
 import SPLP.AvgTiesCount
 import SPLP.AvgLower
+import SPLP.TieTwoRank
+import SPLP.TieTwoAnswer
+import SPLP.TieTwoAdversary
+import SPLP.TieTwoLower
+import SPLP.TieManyRank
+import SPLP.TieManyAnswer
+import SPLP.TieManyAdversary
+import SPLP.TieManyLower
+import SPLP.DimLogRange
+import SPLP.GridQueries
