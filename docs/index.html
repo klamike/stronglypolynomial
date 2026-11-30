@@ -690,7 +690,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p>For two coordinates there is an explicit simple strategy with no market: bisect on the sum and the difference of the two prices, then along the diagonal found. It needs at most 4<var>k</var>+7 queries, and at least 2<var>k</var>−1 are necessary. A common step that halves does not work, and that is a theorem too. For three or more coordinates no simple efficient strategy was found.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Halving.lean"><code>halving_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDim.lean"><code>two_dim_strategy_intVal</code></a></li>
@@ -938,14 +938,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>An adversary that tolerates ties</h3>
           <p>The lower bound of result 17 needs a range above <var>N</var><sup>2</sup>, because its adversary gives up a dimension whenever many hidden centres are tied at a query. This adversary answers centres with up to <var>r</var> tied classes directly and gives up dimensions only beyond that. For any <var>r</var> ≥ 1 and any <var>m</var> with 2<var>N</var> ≤ <var>m</var> and 8<var>N</var><sup><var>r</var>+1</sup> ≤ <var>m</var><sup><var>r</var></sup>: if <var>m</var> · 2<sup><var>k</var></sup> ≤ <var>R</var>, every strategy of height <var>h</var> with (<var>r</var> + 1)<var>h</var> + 1 ≤ <var>k</var><var>N</var> fails. So a bound of order <var>N</var> log<sub>2</sub> <var>R</var> holds from ranges of order <var>N</var><sup>1+1/<var>r</var></sup> on, with the constant 1/(<var>r</var> + 1).</p>
-          <p>Not formalized: evaluated exactly, these bounds are the best in the library only for about a hundred coordinates and more. Small cases still suggest that the truth is about <var>N</var> log<sub>2</sub> 2<var>R</var> throughout.</p>
+          <p>Two instances, also theorems: for 256 coordinates and <var>R</var> = 2<sup>21</sup> every strategy of height 839 fails, and for 2<sup>20</sup> coordinates and <var>R</var> = 2<sup>33</sup> every strategy of height 1,310,719 fails. A bound that pays one bit per query below <var>N</var><sup>2</sup> is not proved.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieManyLower.lean"><code>tie_many_lower_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieTwoLower.lean"><code>tie_two_lower_sharp_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieManyAdversary.lean"><code>TieMany.adversary</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieTwoLower.lean"><code>tie_two_lower_fin_256</code></a></li>
           </ul>
         </aside>
       </div>
