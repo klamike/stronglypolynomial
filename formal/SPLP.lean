@@ -159,3 +159,8 @@ import SPLP.FullHyp
 import SPLP.ThreeDimSteps
 import SPLP.ThreeDimNested
 import SPLP.ThreeDimLabels
+import SPLP.TranscriptPin
+import SPLP.TranscriptCount
+import SPLP.TranscriptCountWeighted
+import SPLP.TranscriptMaxAtom
+import SPLP.MaxAtomBound

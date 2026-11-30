@@ -270,7 +270,7 @@ tested.
 <a id="result-15"></a>
 ### Result 15. What computing the halving query would take (new)
 
-Status: Lean theorems for the four items; the last paragraph is not formalized. Added on
+Status: Lean theorems. Added on
 29 November 2026 and transcribed here from the Lean statements, their module docstrings and
 the project site ([formal/SPLP/HalvingRobust.lean](formal/SPLP/HalvingRobust.lean),
 [HalvingRobustTree.lean](formal/SPLP/HalvingRobustTree.lean),
@@ -303,11 +303,40 @@ efficiently? This narrows it and proves two limits.
   more coordinates and any `L > 0` there are `2N` queries and answers such that every
   infeasible hypothesis that agrees with all of them carries all `2N` slots.
 
-Not formalized: for arbitrary transcripts, counting the survivors exactly is #P-hard and
-deciding whether any survives is as hard as mean-payoff games, by reductions checked on
-small cases with the complexity facts recalled. Nothing is shown for the transcripts an
-algorithm produces itself. A sampling heuristic matched exact halving on small cases, with
-no proof.
+- **Counting the survivors of a transcript counts independent sets**
+  (`card_infeasible_survivors_eq_card_indepSets`, `survives_countTranscript_iff`,
+  `card_infeasible_survivors_weighted`; added later on 29 November 2026 in
+  [TranscriptPin.lean](formal/SPLP/TranscriptPin.lean),
+  [TranscriptCount.lean](formal/SPLP/TranscriptCount.lean),
+  [TranscriptCountWeighted.lean](formal/SPLP/TranscriptCountWeighted.lean)). A transcript
+  is a finite list of query points with label vectors; a hypothesis survives it if it
+  agrees with every answer (`Hyp.Survives`). For every finite graph `G` on a vertex set
+  `V` given by a list of its edges, and every `R ≥ 1`, there is an explicit transcript on
+  the coordinates `V` plus one anchor, with two queries plus one per edge and integer
+  prices in `[-(2R + 1), R + 1]`, such that the number of infeasible hypotheses with
+  integer demands in `[-R, R]` that survive it equals the number of independent sets of
+  `G`. Each hypothesis is counted once (`Hyp.Normal`: a fixed demand on the slots it does
+  not carry). Without the second query the count is the sum over independent sets `I` of
+  `(2R + 1)^(|V| - |I|)`.
+- **Deciding whether any infeasible hypothesis survives contains max-atom**
+  (`maxAtom_survivor_iff`, `maxAtom_survivor_iff_solvable`, `maxAtom_solvable_iff_bounded`;
+  [TranscriptMaxAtom.lean](formal/SPLP/TranscriptMaxAtom.lean),
+  [MaxAtomBound.lean](formal/SPLP/MaxAtomBound.lean)). A max-atom system is a list of
+  constraints `x_a ≤ max(x_b, x_c) + k` over the integers (`MaxAtom`, `MaxAtom.Holds`).
+  For every such system on a finite set `V` of variables with `|k| ≤ K`, and every
+  `R ≥ 1` with `|V| · K ≤ R`, there is an explicit transcript on two coordinates per
+  variable plus an anchor, with `1 + 2|V|` queries plus one per constraint, that some
+  infeasible hypothesis survives if and only if the system has an integer solution. A
+  system with `|k| ≤ K` has an integer solution if and only if it has one in `[-R, R]`
+  whenever `|V| · K ≤ R`.
+
+Scope of the last two items. The transcripts are given from outside, and their query
+points lie outside the box `[-R, R]` (prices up to `2R + 1` in absolute value, plus `|k|`
+on constraint queries). Nothing is proved for the transcripts a strategy produces itself,
+nor for transcripts inside the box. The theorems are the two identities; no statement
+about complexity classes is formalized. Cited from the literature, not proved here:
+counting the independent sets of a graph is #P-complete, and the max-atom problem is
+polynomially equivalent to mean-payoff games.
 
 <a id="result-17"></a>
 ### Result 17. About `N log₂ R` queries are necessary (new)

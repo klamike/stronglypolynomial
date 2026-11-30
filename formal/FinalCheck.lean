@@ -2365,3 +2365,66 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.ThreeDim.third_claim_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.ThreeDim.third_claim_fails
+
+/-- info: 'SPLP.Hyp.survives_iff_consistentAt_of_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.survives_iff_consistentAt_of_infeasible
+
+/-- info: 'SPLP.Hyp.normal_ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.normal_ext
+
+/-- info: 'SPLP.Hyp.normalize_normal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.normalize_normal
+
+/-- info: 'SPLP.Hyp.normalize_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.normalize_feasible_iff
+
+/-- info: 'SPLP.Hyp.normalize_consistentAtPos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.normalize_consistentAtPos_iff
+
+/-- info: 'SPLP.pinned_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinned_iff
+
+/-- info: 'SPLP.survives_countTranscript_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.survives_countTranscript_iff
+
+/-- info: 'SPLP.card_infeasible_survivors_eq_card_indepSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_infeasible_survivors_eq_card_indepSets
+
+/-- info: 'SPLP.card_infeasible_survivors_graphTranscript' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_infeasible_survivors_graphTranscript
+
+/-- info: 'SPLP.graphTranscript_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.graphTranscript_length
+
+/-- info: 'SPLP.survives_weightedTranscript_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.survives_weightedTranscript_iff
+
+/-- info: 'SPLP.card_partial_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_partial_eq_sum
+
+/-- info: 'SPLP.card_infeasible_survivors_weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_infeasible_survivors_weighted
+
+/-- info: 'SPLP.maxAtomSolvable_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maxAtomSolvable_example
+
+/-- info: 'SPLP.not_maxAtomSolvable_example' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.not_maxAtomSolvable_example
+
+/-- info: 'SPLP.consistent_atomI_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.consistent_atomI_iff
+
+/-- info: 'SPLP.maxAtomTranscript_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maxAtomTranscript_length
+
+/-- info: 'SPLP.maxAtom_survivor_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maxAtom_survivor_iff
+
+/-- info: 'SPLP.maxAtom_survivor_iff_univ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maxAtom_survivor_iff_univ
+
+/-- info: 'SPLP.maxAtom_solvable_iff_bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maxAtom_solvable_iff_bounded
+
+/-- info: 'SPLP.maxAtom_survivor_iff_solvable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maxAtom_survivor_iff_solvable

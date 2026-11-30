@@ -76,6 +76,11 @@ Statements: [RESULTS.md, result 15](RESULTS.md#result-15).
 | [HalvingRobustTree.lean](formal/SPLP/HalvingRobustTree.lean) | Robust halving as a strategy |
 | [DimLower.lean](formal/SPLP/DimLower.lean) | The number of queries grows with the number of coordinates |
 | [Subfamily.lean](formal/SPLP/Subfamily.lean) | Which subfamilies of hypotheses suffice |
+| [TranscriptPin.lean](formal/SPLP/TranscriptPin.lean) | Transcripts, survivors, one representative per hypothesis, the pinning query |
+| [TranscriptCount.lean](formal/SPLP/TranscriptCount.lean) | A transcript whose infeasible survivors are as many as the independent sets of a graph |
+| [TranscriptCountWeighted.lean](formal/SPLP/TranscriptCountWeighted.lean) | The weighted count, a sum over independent sets |
+| [TranscriptMaxAtom.lean](formal/SPLP/TranscriptMaxAtom.lean) | Max-atom systems; a transcript that has an infeasible survivor iff the system is solvable in `[-R, R]` |
+| [MaxAtomBound.lean](formal/SPLP/MaxAtomBound.lean) | A solvable max-atom system has a solution in a bounded range |
 
 ## About `N log₂ R` queries are necessary (result 17)
 
