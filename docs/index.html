@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>190</b> Lean files, about 55,900 lines</li>
+    <li><b>201</b> Lean files, about 59,500 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -806,14 +806,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>What a tractable weight scheme must satisfy, and why product weights cannot</h3>
           <p>With result 17 the number of queries is settled up to a factor. What is left is the cost of computing a query. Halving puts weight on every surviving hypothesis, which is exponentially many; the preprint's market is a family of weights that can be handled in polynomial time. This states exactly what such a family has to deliver: every answer shrinks the total weight by a factor <var>ρ</var>, the weight attached to each hypothesis that agrees with the answer shrinks by at most <var>θ</var>, and <var>ρθ</var> is below one. Then a short strategy exists.</p>
           <p>The simplest tractable family fails, and that is a theorem too. For two coordinates, weights that are a product over the coordinates cannot follow one diagonal answer: any such update has <var>ρθ</var> at least (1 − 1/(2<var>R</var>))<sup>2</sup>, where keeping exactly the agreeing hypotheses has 1/2. This is about one state and one answer, not about every product scheme.</p>
-          <p>Not formalized: in exhaustive tests at the smallest sizes, no tractable family met the properties. Experts on small groups of slots, charged directly by the labels, fail because only the top slot of a hypothesis is guaranteed a right label. That is the job of the recursion in the preprint.</p>
+          <p>Other tractable families fail as well, each by a theorem about one state and one answer. Experts on a small group of slots, charged by the labels at the query: an answer charges rightly as few as <var>C</var>(2<var>N</var>−1, <var>k</var>) + <var>C</var>(<var>N</var>−1, <var>k</var>+1) of the <var>C</var>(2<var>N</var>, <var>k</var>+1) groups of <var>k</var>+1 slots, which is at most half as long as the groups have at most <var>N</var> slots; only the top slot of a hypothesis is guaranteed a right label. For pairs on two coordinates there is a state that an answer leaves unchanged. The uniform weight on the product hull of the survivors has a fixed point. A product posterior re-fitted after the answer loses share at the very first answer. None of these states is shown to arise in a run.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/WeightScheme.lean"><code>WeightScheme.strategy</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/WeightScheme.lean"><code>total_le_of_balance</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ProductFail.lean"><code>product_update_rho_theta</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TupleCount.lean"><code>charged_card_ge</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PairStall.lean"><code>pair_market_stall</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/HullFixed.lean"><code>hull_fixed</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/AdfFail.lean"><code>adf_rho_theta</code></a></li>
           </ul>
         </aside>
       </div>
@@ -841,14 +845,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>Weight schemes whose step is a sub-search, and what the child must guarantee</h3>
           <p>Result 18 found that experts on a few slots cannot be charged by the labels at the query: only the top slot of a hypothesis has a right label. The preprint charges its experts with the result of a child search instead. Here the specification is proved in that form: a step may itself be a search, and the two properties are needed only across a step.</p>
           <p>What the child has to deliver is isolated. If it ends at a point where every surplus of a hypothesis is at most <var>t′</var>, then the direction from the proposal to that point is the right sign for <em>every</em> slot above <var>t′</var>. With that feedback, experts on <var>k</var> slots gain: if the slots above the level carry a share <var>γ</var> of the weight and <var>q</var> = 1 − (1 − <var>γ</var>)<sup><var>k</var></sup>, the family's weight after one update is at least 1 − <var>η</var> + 2<var>ηq</var>. It gains exactly when (1 − <var>γ</var>)<sup><var>k</var></sup> &lt; 1/2.</p>
-          <p>Not formalized: in exhaustive tests at small sizes, one level with pairs of slots behaves like exact halving when the feedback is right on the two largest slots, and stalls when it is right on the top slot only. No cheap child with that guarantee is known; supplying it is the job of the recursion. This explains the gain of one probe, not the exponent 46.</p>
+          <p>On one instance, for pairs of slots on two coordinates: with the labels at the query the weight of the pairs aligned with a hypothesis is unchanged, and with feedback right on its two largest slots it grows by at least the factor 1 + <var>η</var>/2. A cheap child search that delivers such feedback is not known; result 22 rules out some candidates. These statements concern the gain of one probe, not the exponent 46.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Amortized.lean"><code>CompScheme.strategy</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ChildFeedback.lean"><code>feedback_of_childBrings</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ChildFeedback.lean"><code>attached_mass_heavy</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TupleMass.lean"><code>pair_rank_two_gain</code></a></li>
           </ul>
         </aside>
       </div>
@@ -874,15 +879,17 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>A market with a child search, end to end; what a better child costs</h3>
           <p>Result 20 said what a scheme whose steps are sub-searches must satisfy. Here is one complete instance: 2<var>N</var>(2<var>R</var> + 1) single-slot experts at one threshold, a proposal that minimizes the market potential, a child search, and a feedback update. With the 2<var>R</var>-step walk as child it is a strategy of height at most (2<var>R</var> + 2) · 2<var>N</var>(2<var>b</var> + 1), where <var>b</var> = <var>a</var> + <var>j</var> + 3 + 2<var>N</var>(<var>j</var> + 3), <var>R</var> ≤ 2<sup><var>j</var></sup> and <var>N</var> ≤ 2<sup><var>a</var></sup>. That is worse than the walk alone, and a second theorem says why: the conditions on the child force it to refute every infeasible hypothesis by itself. The instance checks the chain; it does not make the search cheaper.</p>
-          <p>A child whose feedback is right on the two largest slots needs at least log<sub>2</sub>(2<var>R</var>) queries. For three coordinates, no child that only queries along the coordinate lines through the proposal has that guarantee, however many queries it makes. Not formalized: steps of geometric sizes and bisections along diagonal rays also fail under exhaustive search.</p>
+          <p>A child whose feedback is right on the two largest slots needs at least log<sub>2</sub>(2<var>R</var>) queries. Three kinds of cheap child are ruled out by theorems. For three coordinates, no child that only queries along the coordinate lines through the proposal has that guarantee, however many queries it makes; the same holds for the 13 lines through one proposal with directions in {−1, 0, 1}<sup>3</sup>. For two coordinates, a child that takes steps of geometric sizes in the label directions fails at every integer proposal except the four corners of the box.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/MarketChild.lean"><code>market_walk_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/MarketChild.lean"><code>child_refutes_of_brings_top</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/RankChild.lean"><code>feedbackRank_two_height</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/LineChild.lean"><code>lines_not_rank_two</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/GeoChild.lean"><code>geo_not_rank_two</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DiagChild.lean"><code>diagLines_not_rank_two</code></a></li>
           </ul>
         </aside>
       </div>

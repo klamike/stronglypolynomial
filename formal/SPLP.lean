@@ -188,3 +188,14 @@ import SPLP.SimplerExperts
 import SPLP.ThresholdWealth
 import SPLP.ArgmaxGain
 import SPLP.FlatExec
+import SPLP.GeoChild
+import SPLP.TupleCount
+import SPLP.TupleMass
+import SPLP.PairStall
+import SPLP.DiagRays
+import SPLP.DiagRaysP
+import SPLP.DiagRaysM
+import SPLP.DiagChild
+import SPLP.HullFixed
+import SPLP.AdfFail
+import SPLP.AdfFail1

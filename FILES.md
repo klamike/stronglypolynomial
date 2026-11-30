@@ -99,6 +99,11 @@ Statements: [RESULTS.md, result 18](RESULTS.md#result-18).
 | --- | --- |
 | [WeightScheme.lean](formal/SPLP/WeightScheme.lean) | The multiplicative-weights specification: three properties that give a strategy; the uniform weight as an instance |
 | [ProductFail.lean](formal/SPLP/ProductFail.lean) | Ruled out: a product weight cannot follow a diagonal answer |
+| [TupleCount.lean](formal/SPLP/TupleCount.lean) | How many sets of `k + 1` slots an answer charges rightly: `C(2N-1, k) + C(N-1, k+1)`, attained |
+| [TupleMass.lean](formal/SPLP/TupleMass.lean) | The weight of the aligned tuples after one update; pairs with feedback right on two slots gain |
+| [PairStall.lean](formal/SPLP/PairStall.lean) | A state of the pair market on two coordinates that an answer leaves unchanged |
+| [HullFixed.lean](formal/SPLP/HullFixed.lean) | A fixed point of the uniform weight on the product hull of the survivors |
+| [AdfFail.lean](formal/SPLP/AdfFail.lean), [AdfFail1.lean](formal/SPLP/AdfFail1.lean) | A re-fitted product posterior loses share at the first answer |
 
 ## Small ranges: the walk is optimal (result 19)
 
@@ -137,6 +142,9 @@ Statements: [RESULTS.md, result 22](RESULTS.md#result-22).
 | [MarketChild.lean](formal/SPLP/MarketChild.lean) | Single-slot experts, a child search and a feedback update as a complete scheme; the walk as child; the child's hypotheses force it to refute alone |
 | [RankChild.lean](formal/SPLP/RankChild.lean) | The rank-`r` feedback guarantee, its witnesses, and `2R ≤ 2^height` for rank 2 |
 | [LineChild.lean](formal/SPLP/LineChild.lean) | Three coordinates: queries on the coordinate lines through the proposal never give rank 2 |
+| [GeoChild.lean](formal/SPLP/GeoChild.lean) | Two coordinates: steps of geometric sizes in the label directions never give rank 2 |
+| [DiagRays.lean](formal/SPLP/DiagRays.lean), [DiagRaysP.lean](formal/SPLP/DiagRaysP.lean), [DiagRaysM.lean](formal/SPLP/DiagRaysM.lean) | Two hypotheses with a common answer at every point of 13 lines through a proposal (case analyses) |
+| [DiagChild.lean](formal/SPLP/DiagChild.lean) | Three coordinates: queries on those 13 lines never give rank 2 |
 
 ## Lower bounds between the walk regime and the logarithmic regime (result 23)
 

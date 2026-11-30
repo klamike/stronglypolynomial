@@ -406,7 +406,7 @@ is an artifact of the proof.
 <a id="result-18"></a>
 ### Result 18. What a tractable weight scheme must satisfy, and why product weights cannot (new)
 
-Status: Lean theorems for the two items; the paragraph on experiments is not formalized.
+Status: Lean theorems.
 Added on 29 November 2026
 ([formal/SPLP/WeightScheme.lean](formal/SPLP/WeightScheme.lean),
 [ProductFail.lean](formal/SPLP/ProductFail.lean)).
@@ -446,33 +446,49 @@ such a family has to deliver, and rules out the simplest one.
   it is not a lower bound for every product scheme, and that 0 is the halving query of
   this family is not formalized.
 
-Not formalized (scripts with exhaustive search over all answer sequences at the smallest
-sizes, in the study's notes). No tractable family tested met the three properties:
+Other tractable families, each at one explicit state and one answer (added later on
+29 November 2026; [TupleCount.lean](formal/SPLP/TupleCount.lean),
+[TupleMass.lean](formal/SPLP/TupleMass.lean), [PairStall.lean](formal/SPLP/PairStall.lean),
+[HullFixed.lean](formal/SPLP/HullFixed.lean), [AdfFail.lean](formal/SPLP/AdfFail.lean),
+[AdfFail1.lean](formal/SPLP/AdfFail1.lean)):
 
-- a product posterior re-fitted after every answer either lost a consistent hypothesis
-  (its share fell doubly exponentially) or needed about `2R` queries for two coordinates
-  (16 and 19 against 9 and 10 for exact halving at `R = 5, 6`); mixtures of `N` products
-  behaved the same;
-- experts on tuples of `k` slots with abstention, charged directly by the labels at the
-  query, stall for `k ≤ N` and grow faster than halving for larger `k` below `2N`. With
-  equal weights, an answer that a hypothesis agrees with charges rightly, in the worst
-  case, `C(2N-1, k-1) + C(N-1, k)` of its `C(2N, k)` tuples, which is more than half
-  exactly when `k ≥ N + 1`. Only the top slot of a hypothesis is guaranteed a right label;
-  the adversary owns the labels of the larger slots of the other coordinates. This is what
-  the preprint's recursion (child calls whose results serve as feedback) is for;
-- the uniform weight on the product hull of the survivors can repeat one query forever;
-- a Markov chain on adjacent coordinates is exact for two coordinates and was not shown
-  to fail for three (heuristic adversaries only; tables of size `(2R + 1)^4`). Later on 29
-  November 2026: it fails under exhaustive search ([result 20](#result-20)).
+- **Experts on `k` slots, charged by the labels at the query: the count**
+  (`ChargedRight`, `gain_trueExp_none_iff`, `charged_card_ge`, `tuple_count_exact`,
+  `tuple_count_half_iff`). A set of slots is charged rightly by an answer if each of its
+  slots of largest surplus carries its own sign; this is exactly gain 1 for the library's
+  expert on those slots with threshold 0. For every hypothesis with all `2N` slots and a
+  strict positive top slot, and every answer it agrees with, at least
+  `C(2N-1, k) + C(N-1, k+1)` of the `C(2N, k+1)` sets of `k + 1` slots are charged
+  rightly, and for every `N ≥ 1` and `k` an explicit hypothesis, query and answer attain
+  equality. That number is more than half of all sets exactly when `k + 1 ≥ N + 1`. So
+  only the top slot of a hypothesis is guaranteed a right label, and experts on at most
+  `N` slots cannot count on a majority.
+- **Pairs on two coordinates do not move** (`pair_market_stall`, `pair_market_rho_theta`,
+  `tuple_mass`, `tuple_mass_pairs_three`). Demands in `[-8, 8]`, weight 1 on the 64 pair
+  experts aligned with four explicit hypotheses: the origin minimizes the library's
+  potential, and under the answer `(+, +)` the total weight and the weight aligned with an
+  infeasible hypothesis that agrees with the answer are both unchanged, for every rate
+  `η`. So properties (i) and (ii) force `ρ ≥ 1` and `θ ≥ 1` there. For three coordinates
+  the weight of the pairs aligned with the extremal hypothesis is multiplied by
+  `1 - η/6`.
+- **The uniform weight on the product hull of the survivors has a fixed point**
+  (`hull_fixed`, `hull_fixed_state`). Four infeasible hypotheses on two coordinates with
+  demands in `[-6, 6]`: the origin minimizes the hull potential, all four agree with
+  `(+, +)` there, and the state is returned unchanged.
+- **A product posterior re-fitted after an answer loses share at the first answer**
+  (`adf_uniform_min`, `adf_share_before`, `adf_share_after`, `adf_rho_theta`,
+  `adf1_share_after`). Two coordinates, `R = 2`, uniform prior, the origin as query (a
+  minimizer), answer `(+, +)`. Fitting the marginals of the posterior, the share of an
+  infeasible hypothesis that agrees with the answer goes from `1/400` to `1/686`, so
+  `ρθ ≥ 343/200`. Conditioning the product on all hypotheses instead, such a share goes
+  from `1/400` to `5/2583`.
 
-Correction of 29 November 2026 (later the same day): the script behind the item on experts
-charged an expert differently from the library's market when its best slot ties with
-abstaining, and the total weight could then grow. Re-run with the library's rule, the
-numbers change and the verdict does not: pairs charged directly by the labels still stall
-from `R = 4` for two coordinates.
-
-Heuristic adversaries were too weak in these tests: schemes that needed 6 to 10 queries
-against them have exhaustive worst cases of 16 or more.
+Each of these is one state and one answer. Not proved: that these states are reached by a
+run; anything for mixtures of `N` products or for a Markov chain on adjacent coordinates;
+any lower bound on the number of queries of such a scheme. Correction of 29 November
+2026, kept from the earlier text of this section: a script behind the experiments that
+stood here charged an expert differently from the library's market when its best slot
+ties with abstaining; the experiments are no longer cited.
 
 <a id="result-19"></a>
 ### Result 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries (new)
@@ -522,7 +538,7 @@ spread evenly over about `2N²` hyperplanes.
 <a id="result-20"></a>
 ### Result 20. Weight schemes whose step is a sub-search, and what the child search must guarantee (new)
 
-Status: Lean theorems for the three items; the two closing paragraphs are not formalized.
+Status: Lean theorems.
 Added on 29 November 2026 ([formal/SPLP/Amortized.lean](formal/SPLP/Amortized.lean),
 [ChildFeedback.lean](formal/SPLP/ChildFeedback.lean)).
 
@@ -575,25 +591,17 @@ probes per node, or the growth of the potential per level; the exponent 46 comes
 those. Not done: a `CompScheme` instance whose step is a child search followed by a
 feedback update; property (i) for such a step.
 
-Not formalized (exhaustive search over the adversary's feedback at the smallest sizes, in
-the study's notes).
+What feedback right on the two largest slots buys for pairs, on one instance (added later
+on 29 November 2026; [TupleMass.lean](formal/SPLP/TupleMass.lean)). For the extremal
+hypothesis of [result 18](#result-18) on two coordinates and pairs of slots with uniform
+weights: with the labels at the query the weight of the aligned pairs is unchanged
+(`tuple_mass_pairs_two`), and with feedback right on its two largest slots it grows by at
+least the factor `1 + η/2` (`pair_rank_two_gain`). One hypothesis, one query, one update.
 
-- One level with pairs of slots behaves like exact halving at these sizes when the
-  feedback is right on the two largest slots of every hypothesis in play: 8, 9, 10, 11
-  top-level steps against 8, 10, 12, 13 queries of exact halving at `R = 4, 6, 8, 10` for
-  two coordinates, with no attached family losing weight. With labels at the query (right
-  on the top slot only) it stalls from `R = 4`. This matches the threshold
-  `(1 - γ)^k < 1/2`: for pairs it needs `γ > 0.293`, and with uniform `m` the top two
-  slots have mass 0.5 for two coordinates and 0.333 for three, the top slot alone 0.25
-  and 0.167. Whether the number of steps is logarithmic in `R` cannot be decided at
-  `R ≤ 10`.
-- No cheap child with that guarantee is known. A walk delivers a fixed margin below the
-  top surplus, which matches the two-largest-slots guarantee only while the second slot is
-  within the margin, and costs more queries in total than the plain walk at these sizes.
-  Supplying that guarantee cheaply is what the recursion has to do.
-- The Markov-chain posterior on adjacent coordinates, left open in result 18, fails for
-  three coordinates: at least 15 queries against 8 at `R = 3`, with the same 39 hypotheses
-  in play at three successive queries.
+Not proved: a cheap child search that delivers feedback right on the two largest slots
+([result 22](#result-22) rules out some candidates); that a scheme with pairs and such
+feedback needs a number of steps logarithmic in `R`; anything about the exponent 46 of
+result 1, since the statements here concern the gain of one probe.
 
 <a id="result-21"></a>
 ### Result 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open (new)
@@ -686,7 +694,7 @@ surviving box through them (it is not halved; worst ratios up to 0.72).
 <a id="result-22"></a>
 ### Result 22. A market with a child search, end to end; what a rank-2 child costs (new)
 
-Status: Lean theorems for the three items; the last two paragraphs are not formalized.
+Status: Lean theorems.
 Added on 29 November 2026
 ([formal/SPLP/MarketChild.lean](formal/SPLP/MarketChild.lean),
 [RankChild.lean](formal/SPLP/RankChild.lean),
@@ -743,24 +751,29 @@ and one natural class of children is ruled out.
   `{-1, 0, 1}` admit a common answer at every point of the three lines, and need opposite
   feedback on the first coordinate. One proposal and three coordinates only.
 
-Not formalized (exhaustive search in the study's notes, adversary answering every query of
-the child). The walk child started at the proposal reaches rank 2 after exactly `4R - 2`
-half steps at the sizes tried (`(N, R)` = (2,2), (2,3), (2,4), (3,1), (3,2)) and not before;
-from proposals with half-integer coordinates it can cycle. Steps of geometric sizes in the
-label directions fail at most proposals already for two coordinates (21 of 25 at `R = 2`,
-77 of 81 at `R = 4`): a slot close to the top that is labelled wrongly rises while the top
-falls, and the two swap. Bisections along rays in the label directions separate rank 2 for
-two coordinates (`R ≤ 6`, `1 + 2⌈log₂(4R + 1)⌉` queries), but for three coordinates and
-`R = 2` they fail at 117 of 125 proposals with coordinate rays, and at 17 of 18 sampled
-proposals with all diagonal rays added.
+- **Ruled out: steps of geometric sizes, two coordinates** (added later on 29 November
+  2026; [GeoChild.lean](formal/SPLP/GeoChild.lean): `geoChild`, `geoChild_height`,
+  `geo_not_rank_two`, `geoChild_not_rank_two`, `geo_proposals_card`). The child asks a
+  label, moves every coordinate by `2^k` half steps in its label direction for
+  `k = K, …, 0`, and asks one more label (`K + 2` queries). For two coordinates, `R ≥ 2`,
+  every `K` and every integer proposal of the box `[-R, R]²` other than its four corners,
+  no child that asks these queries has rank 2 at the proposal, whatever it returns. For
+  `R = 2` these are 21 of the 25 integer proposals. A hypothesis with surplus 2 on one
+  slot and 1 on both slots of the other coordinate must be refuted by a rank-2 child, and
+  this child does not refute it.
+- **Ruled out: searches along lines in diagonal directions, three coordinates**
+  ([DiagRays.lean](formal/SPLP/DiagRays.lean), [DiagRaysP.lean](formal/SPLP/DiagRaysP.lean),
+  [DiagRaysM.lean](formal/SPLP/DiagRaysM.lean), [DiagChild.lean](formal/SPLP/DiagChild.lean):
+  `OnDiagLines`, `diag_joint`, `diagLines_not_rank_two`, `labelChild_onDiagLines`). For
+  `R ≥ 2` and the proposal `(-1, -2, -2)`: no child search of any height, adaptive or
+  not, all of whose queries lie on the 13 lines through the proposal with directions in
+  `{-1, 0, 1}³`, has rank 2 there. This contains the coordinate lines of the previous
+  item on lines and bisections along rays in the label directions. One proposal only.
 
-Reading of the direction, not a theorem. A rank-`r` guarantee has to resolve the top `r`
-slots, and by the count in [result 18](#result-18) experts on `k` slots need about half of
-the tuples charged rightly, which asks for rank of order `N/k`. So the route "constant
-arity and a child of constant rank" looks closed for three or more coordinates, and the
-open step is as before: a cheap child that reaches a ladder of thresholds. Not done: a
-child that is a halving search over a polynomial family; the preprint's recursion cut at
-depth 2 with pairs; total query counts with a real child inside the top-level adversary.
+Not proved: a cheap child with the rank-2 guarantee, or that none exists; anything about
+the four corners in the statement on geometric steps; other proposals in the statement on
+diagonal lines; a child that is a halving search over a polynomial family; the preprint's
+recursion cut at depth 2 with pairs.
 
 <a id="result-23"></a>
 ### Result 23. Lower bounds between the walk regime and the logarithmic regime (new)

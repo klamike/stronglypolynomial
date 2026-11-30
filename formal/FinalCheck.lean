@@ -2722,3 +2722,183 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.Flat.arity_one_depth_one_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.Flat.arity_one_depth_one_example
+
+/-- info: 'SPLP.geoChild_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geoChild_height
+
+/-- info: 'SPLP.Strat.exists_reaches_of_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.exists_reaches_of_map_eq
+
+/-- info: 'SPLP.FeedbackRank.not_reaches_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.FeedbackRank.not_reaches_of_pair
+
+/-- info: 'SPLP.geoChild_reaches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geoChild_reaches
+
+/-- info: 'SPLP.geo_not_rank_two_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geo_not_rank_two_val
+
+/-- info: 'SPLP.geo_not_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geo_not_rank_two
+
+/-- info: 'SPLP.geoChild_not_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geoChild_not_rank_two
+
+/-- info: 'SPLP.geoChild_map_not_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geoChild_map_not_rank_two
+
+/-- info: 'SPLP.geo_proposals_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.geo_proposals_card
+
+/-- info: 'SPLP.gain_trueExp_none_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_trueExp_none_iff
+
+/-- info: 'SPLP.gain_trueExp_none_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_trueExp_none_eq_neg_one
+
+/-- info: 'SPLP.charged_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.charged_card_ge
+
+/-- info: 'SPLP.charged_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.charged_card_eq
+
+/-- info: 'SPLP.tupleHyp_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tupleHyp_infeasible
+
+/-- info: 'SPLP.tupleHyp_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tupleHyp_consistent
+
+/-- info: 'SPLP.tupleHyp_surplus_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tupleHyp_surplus_pos
+
+/-- info: 'SPLP.tupleHyp_surplus_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tupleHyp_surplus_injective
+
+/-- info: 'SPLP.tuple_count_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tuple_count_exact
+
+/-- info: 'SPLP.tuple_count_total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tuple_count_total
+
+/-- info: 'SPLP.tuple_count_half_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tuple_count_half_iff
+
+/-- info: 'SPLP.chargedRight_iff_of_sep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.chargedRight_iff_of_sep
+
+/-- info: 'SPLP.tupleHyp_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tupleHyp_gain
+
+/-- info: 'SPLP.tuple_mass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tuple_mass
+
+/-- info: 'SPLP.tuple_mass_pairs_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tuple_mass_pairs_two
+
+/-- info: 'SPLP.tuple_mass_pairs_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tuple_mass_pairs_three
+
+/-- info: 'SPLP.pair_rank_two_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pair_rank_two_gain
+
+/-- info: 'SPLP.gain_pair_none' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_pair_none
+
+/-- info: 'SPLP.sum_stallW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sum_stallW
+
+/-- info: 'SPLP.stallW_trueExp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stallW_trueExp
+
+/-- info: 'SPLP.stall_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stall_min
+
+/-- info: 'SPLP.stall_total' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stall_total
+
+/-- info: 'SPLP.stall_attached' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stall_attached
+
+/-- info: 'SPLP.stall_attached_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stall_attached_card
+
+/-- info: 'SPLP.stallHyp_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stallHyp_infeasible
+
+/-- info: 'SPLP.stallHyp_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.stallHyp_consistent
+
+/-- info: 'SPLP.pair_market_stall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pair_market_stall
+
+/-- info: 'SPLP.diag_joint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.diag_joint
+
+/-- info: 'SPLP.labelChild_onDiagLines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.labelChild_onDiagLines
+
+/-- info: 'SPLP.onDiagLines_of_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.onDiagLines_of_line
+
+/-- info: 'SPLP.diagLines_not_rank_two_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.diagLines_not_rank_two_val
+
+/-- info: 'SPLP.diagLines_not_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.diagLines_not_rank_two
+
+/-- info: 'SPLP.pair_market_rho_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pair_market_rho_theta
+
+/-- info: 'SPLP.pairHyp_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pairHyp_top
+
+/-- info: 'SPLP.pairHyp_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pairHyp_feasible_iff
+
+/-- info: 'SPLP.hullPot_fixA' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hullPot_fixA
+
+/-- info: 'SPLP.fixA_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.fixA_range
+
+/-- info: 'SPLP.hull_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hull_fixed
+
+/-- info: 'SPLP.hull_fixed_state' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.hull_fixed_state
+
+/-- info: 'SPLP.adf_uniform_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf_uniform_min
+
+/-- info: 'SPLP.adfH_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adfH_infeasible
+
+/-- info: 'SPLP.adfH_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adfH_consistent
+
+/-- info: 'SPLP.pairHyp_cons_iffZ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pairHyp_cons_iffZ
+
+/-- info: 'SPLP.pairHyp_infeasible_iffZ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pairHyp_infeasible_iffZ
+
+/-- info: 'SPLP.adf_share_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf_share_before
+
+/-- info: 'SPLP.adf_share_after' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf_share_after
+
+/-- info: 'SPLP.adf_rho_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf_rho_theta
+
+/-- info: 'SPLP.adf1H_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf1H_infeasible
+
+/-- info: 'SPLP.adf1H_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf1H_consistent
+
+/-- info: 'SPLP.adf1_share_before' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf1_share_before
+
+/-- info: 'SPLP.adf1_share_after' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.adf1_share_after
