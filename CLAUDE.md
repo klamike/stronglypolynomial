@@ -9,9 +9,12 @@ apply to every agent working here, including subagents.
 
 **An argument counts only if it is a Lean theorem.** A result is a statement that compiles
 with no `sorry`, depends only on `propext`, `Classical.choice` and `Quot.sound`, and says what
-the prose claims. Everything else (estimates, readings of the preprint, simulations, reports
-by agents) is labelled "not formalized" wherever it is written down, and is never presented
-as a result.
+the prose claims. Everything else (estimates, readings of the preprint, simulations, reports by agents)
+stays in `notes/` (git-ignored) and is never presented as a result. The public documents
+(`README.md`, `RESULTS.md`, `FILES.md`, `upstream-patches/`, the site) state only theorems,
+compiled patches and ideas ruled out by a theorem. Where a theorem takes a hypothesis, or a
+question is open, say "not proved". Do not write "not formalized" remarks next to results:
+formalize the remark first, or leave it in `notes/`.
 
 ## Layout
 
@@ -133,8 +136,9 @@ and say so; do not try to install anything.
 
 ## Writing about results (README, site, commit messages)
 
-- Every claim carries one of four labels: Lean theorem, compiled patch, not formalized,
-  ruled out. An inference drawn from a theorem is not a theorem.
+- Every claim carries one of three labels: Lean theorem, compiled patch, ruled out (by a
+  theorem). An inference drawn from a theorem is not a theorem, and is not written down as
+  if it were.
 - State bounds with every factor the theorem has (for example `2 r₀ (2N)^46`, not
   `(2N)^46`), and every hypothesis a reader would not assume. Say "at most" only when the
   theorem does.
@@ -147,7 +151,8 @@ and say so; do not try to install anything.
   `python3 scripts/check-readme-names.py`, which fails if a cited Lean name or link does
   not exist or the counts in `README.md` have drifted. Corrections are dated and left
   visible.
-- Record dead ends with the exact reason they fail.
+- Record a dead end in the public documents only when a theorem shows why it fails;
+  otherwise record it, with the exact reason, in `notes/`.
 
 ## Git
 

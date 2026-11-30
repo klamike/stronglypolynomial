@@ -16,8 +16,7 @@ means: with the patch applied, upstream's two top-level targets build, and
 - The top-level statements are existential in their polynomials and mention none of the
   quantities below. A change reaches a reader of those statements only where a theorem
   records it. Each section says which statements changed.
-- Sentences marked "not formalized", "by the agent's reading" or "from the agent's report"
-  have no Lean statement behind them.
+
 - Upstream's formal price search is its own variant of the preprint's recursion. The
   numbers below are about that variant; result 1 of [RESULTS.md](../RESULTS.md#result-1) is
   about the preprint's recursion.
@@ -163,11 +162,7 @@ The parameter changes alone give `x^1382`; the rest comes from one added lemma,
 `(2N)^10 ≤ (N+1)^13`, used in place of `2(N+1) ≤ x²` when the per-trial bound is written as
 a power of `x`. What remains is structural: the `557` is forced by upstream's charging
 constant `σ = 2^-272`, and that accounts for the gap to the `(2N)^46` proved in `formal/`
-([result 1](../RESULTS.md#result-1)) for the preprint's recursion. Upstream's formal search is its own, cruder
-variant of that recursion (by the agent's reading: depth `log₂ N + 1`, skeletons on 64
-coordinates, majority votes over the rounds), so carrying the sharper analysis into
-upstream's development is not a local change; its machine-model layer implements that
-variant. Sections 5 and 8 lower these constants further.
+([result 1](../RESULTS.md#result-1)) for the preprint's recursion. No theorem here relates upstream's formal search to that recursion, so carrying the sharper analysis into upstream's development is not a local change. Sections 5 and 8 lower these constants further.
 
 ### 3. `radius.patch`: the precision radius
 
@@ -240,11 +235,7 @@ standard axioms.
 | `recursive_query_bound` | `x^989` | `x^284` |
 
 The end results change only in their literals; the intermediate charging lemmas are
-restated with the new constants and are not comparable with the old versions. What remains
-(from the agent's report, not formalized): the exponent of the number of probes is still
-about `2 log₂ (1/σ)`, because upstream's moment bound for local experts forces the learning
-rate to be proportional to `σ`; removing that square needs a different lemma, not other
-numbers, and is the main distance to the `(2N)^46` of result 1.
+restated with the new constants and are not comparable with the old versions. What remained after this patch was a square in the number of probes; section 8 removes it.
 
 ### 6. `range.patch`: the range of the price search in the top-level procedure
 
@@ -335,25 +326,7 @@ exact bound `minorBits` is never above the old polynomial (`minorBits_le_polynom
 record is `strongly_polynomial_feasibility_log_price_range`; as for range.patch, it
 describes the literal program, and there is none for the optimization theorem.
 
-## Background: how upstream's development handles the constant (not formalized)
 
-This paragraph dates from 25 November 2026 and predates most of the patches above. It is
-kept as the record of the reading that led to them; where it says "would" or "looks like",
-the sections above say what was then done.
-
-How the upstream Lean development handles the constant `(d+1)^6` (from reading its sources; apart
-from the core just described, nothing in this paragraph is checked by a compiler). Its `paperWidth N =
-(N+1)^6` occurs 88 times in 31 files of `Compression/`. The mathematical core is generic in a
-`width` with hypotheses of the form `I.card ≤ width` (`epoch_realization`,
-`epoch_commit_extends_accepted`, `exists_offline_assignment_of_dissociated_bound`); no step
-was found that needs the width to be large. Its final bound is cruder than the text's:
-`log₂ F` is about `8 w⁷ (10 w + 12 B)` with `w` the width and `B = 100 (N+1)³`, so about
-`80 (N+1)^48` as it stands. With `w` of order `N² log N` that would be of order
-`N^17 log⁷ N`. Replacing the width in the mathematics looks like a local change (definitions
-and about 25 short arithmetic repairs). Lowering the stated bound all the way is not local
-there, because the bit budget is evaluated on the machine model as a polynomial in `N` and a
-logarithm is not one; a polynomial width of order `N³`, which `log_bound_lt_cutoff` already
-supports, keeps everything polynomial and would give order `N^24`.
 
 ## The port of result 8
 

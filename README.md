@@ -24,11 +24,10 @@ carries one of four labels.
 | --- | --- |
 | Lean theorem | A statement of the library in `formal/` that compiles with no `sorry` and depends only on the axioms `propext`, `Classical.choice`, `Quot.sound`. |
 | Compiled patch | A patch to upstream's Lean development after which upstream's top-level theorems build with the same three axioms. |
-| Not formalized | Estimates, readings of the preprint, simulations, reports by agents. Orientation only; not to be relied on. |
+
 | Ruled out | An idea that fails, recorded with the exact reason, and with the theorem where there is one. |
 
-An inference drawn from a theorem is not a theorem. Where a result below is followed by an
-interpretation, the interpretation is not formalized.
+An inference drawn from a theorem is not a theorem. This document states theorems, compiled patches and ideas ruled out by a theorem; where a theorem takes something as a hypothesis, or something is open, it says "not proved". Estimates, readings of the preprint and experiments are not part of it.
 
 ## Three objects
 
@@ -58,13 +57,13 @@ or the script that rebuilds a patch.
 | 2 | Cost of the market step. At every probe of every valid run, the experts fall into at most `(2N)^k (2ND+1) · faceBound(pairs k · Q, k)` cells with equal wealth, equal maximizing options and equal gain (`Q` the number of probes of the run, `D` the depth, `k` the arity). The search stays correct when markets are cleared only within a constant tolerance: `2^-25` for arity 4, with `2 r₀` probes at the root and at most `4 r₀ (2N)^46` label queries. These bound what a market step has to handle, not a running time. | Lean theorem | `probe_cost`, `price_search_k4_approx_const_total` | [B](RESULTS.md#result-2) |
 | 3 | The problem is easy in the range. With integer demands in `[-R, R]`, moving every price by `1/2` in the direction of its label meets every demand of every consistent hypothesis after `2R` queries. From any start with integer surpluses at most `B`, the point after exactly `2B` queries meets every demand, with labels constrained only while a demand is unmet. Read with correction 1. | Lean theorem | `lockstep_2R`, `walkFrom_meets` | [A](RESULTS.md#result-3) |
 | 4 | Range reduction by rounding with cheap phases is ruled out for deterministic schemes. If `2^q ≤ g`, every deterministic rule that makes `q` label queries returns, for some hypothesis on two coordinates with integer demands in `[g, 2g)` and some label rule consistent with it at every real point, a point that misses a demand rounded down to multiples of `g`. Read with correction 2. | Lean theorem; ruled out | `round_phase_lower_bound` | [A](RESULTS.md#result-4) |
-| 5 | The label test has a margin governed by its tolerance. If the test with tolerance `ε` and threshold `θ` passes at coordinate `i`, every nonnegative vector of the orthogonal complement has scaled entry at `i` at most `(N - 1) ε / θ` times its largest scaled entry; with `ε = 0` the test is never wrong. The reading as a margin for the labels of the price search is not formalized. | Lean theorem | `falsePositive_bound`, `exact_test_sound` | [C](RESULTS.md#result-5) |
+| 5 | The label test has a margin governed by its tolerance. If the test with tolerance `ε` and threshold `θ` passes at coordinate `i`, every nonnegative vector of the orthogonal complement has scaled entry at `i` at most `(N - 1) ε / θ` times its largest scaled entry; with `ε = 0` the test is never wrong. No theorem turns this into a margin for the labels of the price search. | Lean theorem | `falsePositive_bound`, `exact_test_sound` | [C](RESULTS.md#result-5) |
 | 6a | The compression constant. Every dissociated family of nonzero minors of a real matrix with at most `d` rows and `d` columns has fewer than `12 d² ⌈log₂ (d+1)⌉` members, which is less than the preprint's constant `(d+1)^6` for every `d ≥ 1`. For the preprint's formulas as transcribed, with `d = 2N` and precision `K ≤ a·N^j`: `log₂ R ≤ 339738624 (a + 16) N^(8+j) ⌈log₂(2N+1)⌉⁴` (`range_new_le`). That the rest of the preprint's Section 5 goes through with the smaller constant is not proved. | Lean theorem | `minors_dissociated_card_lt`, `Dnew_lt_paper` | [D](RESULTS.md#result-6) |
 | 6b | Nine patches to upstream's Lean development, after which its two top-level theorems build with the standard axioms: width `(N+1)^6` to `(7N²+8)·⌈log₂(N+1)⌉ + 1`; bit bound of the compressed values from degree 48 to `6w⁴ + …` at that width `w`; `recursive_query_bound` from `x^1510` to `x^188`, `x = N + size R + 1`; the range exponent of the program behind the feasibility theorem recorded by a theorem as `1 + 1439145·n⁹ + 3343` (degree 9; it was of degree at least 1260 in upstream; against the degree-12 exponent of the first eight patches it is smaller from `n = 5` on and larger at `n = 2, 3, 4`). Upstream's top-level statements are existential and mention none of these quantities. The last two patches change upstream's algorithm, not only its analysis. Read with correction 3. | Compiled patch | [build-full.sh](upstream-patches/build-full.sh) | [patches](upstream-patches/README.md) |
 | 7 | The precision constants. The preprint's Lemma 3.1 holds with explicit constants: for a convex set of vectors with entries in `[-ε, 2]`, at most one slot of each coordinate reaches the threshold `1/4` if `ε ≤ 1/(400 N)` and `Q ≤ 1/100`. Also proved: a coefficient bound `3^j`, and the label test at an explicit precision as one theorem: for exact echelon rows on whose span `Q` vanishes, known to within `1/(500·N·r·3^(r-1))`, the two facts the test needs hold, and `1.6 r + log₂ N + log₂ r + 8.4` bits suffice. For the preprint's Sections 4.3 and 4.4 as transcribed from the text and a block-diagonal basis: the system is a system of difference constraints, `K = E + ⌈log₂(E+2)⌉ + ⌈log₂ N⌉` suffices for its transfer where the preprint's requirement forces `K ≥ (N+1)(E+2)`, and the exact rows of calibration are such echelon rows. The compression theorem that supplies the hypotheses of these statements is not proved here. | Lean theorem | `opposing_slots_quarter`, `coeff_bound`, `label_test_composed`, `commonLift_transfer`, `exists_lift_label_test` | [C](RESULTS.md#result-7) |
 | 8 | The search as one adaptive strategy. In a verbatim copy of upstream's query model there is one tree, correct for every hidden instance, of height at most `N · 2 · (186473 + 70784 ln N + 50560 ln (R + 2)) · (2N)^46`. The same is proved against upstream's own definitions. The tree is shown to exist in the query model only: nothing is proved about computing its queries, and it is not connected to upstream's machine model. | Lean theorem | `exists_tree_explicit`, `SPLPUpstream.exists_tree_explicit` | [F](RESULTS.md#result-8) |
 | 9 | Subspaces. For a subspace `C` with circuit imbalance `κ(C)`, the half-step walk with ideal labels decides the side of every coordinate after `2 (⌈log₂ κ(C)⌉ + 1)` queries. Ideal labels for all coordinates come from the exact feasibility test, from the tolerant test when `(N - 1) ε < θ / 2` and `θ ≤ 1/2`, or from one analytic centre when `8 N² ε ≤ 1`. The tests and centres are predicates, not procedures, and the bound is a condition-number statement, not a strongly polynomial one. | Lean theorem | `sign_eq_side_of_ideal_walk_logb`, `centreLabel_ideal` | [C](RESULTS.md#result-9) |
-| 10 | Reweighting with predicted and tracked weights (borrows an idea from the algorithm; not part of it). For initial weights `w₀` of total `W₀`, the number `T` of light rounds that hit a basis `B` of `d` constraints satisfies `T · (log 2 − d · log(1 + ρ)) ≤ ∑_{h ∈ B} log(W₀ / (d · w₀(h)))`. A tracking version mixes a share `1/(d+1)` of uniform weight back in after each change of basis. The deterministic core only: the sampling lemma and linear programming itself are not formalized. Novelty is not established. | Lean theorem | `reweight_rounds`, `track_fixed_share` | [E](RESULTS.md#result-10) |
+| 10 | Reweighting with predicted and tracked weights (borrows an idea from the algorithm; not part of it). For initial weights `w₀` of total `W₀`, the number `T` of light rounds that hit a basis `B` of `d` constraints satisfies `T · (log 2 − d · log(1 + ρ)) ≤ ∑_{h ∈ B} log(W₀ / (d · w₀(h)))`. A tracking version mixes a share `1/(d+1)` of uniform weight back in after each change of basis. The deterministic core only: the sampling lemma and linear programming itself are not proved here. Novelty is not established. | Lean theorem | `reweight_rounds`, `track_fixed_share` | [E](RESULTS.md#result-10) |
 | 11 | A hybrid. From integral predicted prices with one-sided error `E`, the recentred search meets every demand within `Q(N, E) = 2 r₀(E) (2N)^46` label queries, with no global range. With unknown error and an assumed verifier, doubling stops after at most `(⌈log₂ E⌉ + 1) · Q(N, 2E)` queries. | Lean theorem | `hybridSearch_correct`, `hybridDoubling_correct` | [A](RESULTS.md#result-11) |
 | 12 | The search without the market. In the query model alone, `2N(k + 3) + 1` queries suffice for integer demands in `[-R, R]` with `R ≤ 2^k`. For two coordinates an explicit strategy has height at most `4k + 7`, and no strategy of height at most `2k - 2` works at `R = 2^k`. Nothing is claimed about computing the query point of the first strategy. See correction 4. | Lean theorem | `halving_strategy_intVal`, `two_dim_strategy_intVal`, `two_dim_lower_intVal` | [A](RESULTS.md#result-12) |
 | 13 | Any search that is correct in the abstract model, run with ideal labels of a subspace `C`, decides the sides. With `R = ⌈log₂ κ(C)⌉ + 1`: the recursive search within `2 (125801 + 91008 ln (2N) + 50560 ln (2R + 1)) (2N)^46` label vectors, the halving search within `2N (⌈log₂ R⌉ + 3) + 1`. These count label vectors, not time; the labels are assumed ideal and `R` must be known. | Lean theorem | `exists_sides_strategy` | [C](RESULTS.md#result-13) |
@@ -107,8 +106,7 @@ Corrections are dated and stay visible, here and at the corrected claim.
    its conflict exists only because the convention constrains labels at surplus exactly
    zero. The question was reopened and settled the same day, with the weaker convention and
    at positive surplus: the obstruction is real (`single_fail`, `no_common_label` in
-   `RoundingStrict`; `round_phase_lower_bound`). Not excluded by these theorems, and not
-   formalized: randomized rules, a multi-phase scheme whose phase cost grows like `log g`,
+   `RoundingStrict`; `round_phase_lower_bound`). Not excluded by these theorems: randomized rules, a multi-phase scheme whose phase cost grows like `log g`,
    and a scheme that never needs a label at a tie of the rounded hypothesis.
    [Details](RESULTS.md#result-4).
 3. **28 November 2026: the price range of upstream's algorithm** (result 6). An earlier
@@ -136,7 +134,7 @@ on 29 November 2026 are listed in [RESULTS.md](RESULTS.md#reorganization).
   market step has to handle (number of cells, size of the numbers), not the running time of
   an implementation.
 - **No end-to-end exponent for linear programming.** Calibration, compression and the
-  reduction from LP are not formalized here, and `r₀` depends on `log R`, which they
+  reduction from LP are not proved here, and `r₀` depends on `log R`, which they
   determine. The bounds on `log R` in result 6 are theorems about the preprint's formulas as transcribed, under an assumption on the precision `K`.
 - **No lower bound on the cost of the algorithm.** The comparison between arities compares
   proved upper bounds. The lower bounds of results 3, 4, 12, 15, 17, 19, 22, 23, 25 and 26 are on numbers of label
@@ -154,7 +152,7 @@ on 29 November 2026 are listed in [RESULTS.md](RESULTS.md#reorganization).
   in the preprint's own proof and in upstream's development; what is added is that the
   constant itself can be replaced.
 - **Numerical experiments and simulations** are not part of this repository's public
-  results. Where one is mentioned, it is labelled not formalized and is evidence only.
+  results.
 
 ## Open problems
 
@@ -169,9 +167,7 @@ are in [RESULTS.md](RESULTS.md#ruled-out). None of the following is a result.
    over coordinates cannot), and result 20 what a child search must guarantee for experts
    on few slots. A cheap child with that guarantee, other than the preprint's recursion,
    is not known.
-2. A market step whose cost does not grow with the number of completed probes. The total
-   cost is roughly (probes)^(k+1) (an estimate), so this would matter more than any further
-   tuning of constants.
+2. A market step whose cost does not grow with the number of completed probes. This would matter more than any further tuning of constants.
 3. A procedure that produces the approximate weights which result 2 allows, and the cell
    and bit-size bounds for approximately cleared markets.
 4. An explicit cost model for the market step: the number of evaluations needed to reach a
