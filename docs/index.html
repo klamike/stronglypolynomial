@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>226</b> Lean files, about 67,500 lines</li>
+    <li><b>246</b> Lean files, about 78,600 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -921,7 +921,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>Two coordinates in 2<var>k</var> + 3 queries</h3>
           <p>For two coordinates and a range of at most 2<sup><var>k</var></sup> there is an explicit strategy with at most 2<var>k</var> + 3 queries. The bounds before were 3<var>k</var> + 9, with query points that are not explicit, and 4<var>k</var> + 7. Together with result 23, for <var>R</var> = 2<sup><var>k</var></sup> the number of queries is between 2<var>k</var> + 1 and 2<var>k</var> + 3.</p>
           <p>The strategy bisects the sum and the difference of the two coordinates at the centre of a rectangle, remembers where each side came from, and finishes with a single bisection. It works because an answer gives two inequalities about a hypothesis, and the earlier strategy used only one of them. Each query takes a bounded number of arithmetic steps. Nothing here extends to three coordinates yet.</p>
-          <p>For small ranges the count is known exactly: 2, 4, 6, 7, 7, 8 queries for <var>R</var> = 1, …, 6, then 9 for <var>R</var> = 8 and 11 for <var>R</var> = 16. So 2<var>k</var> + 3 is exact for <var>k</var> = 2, 3, 4. Whether it is exact for every <var>k</var> ≥ 2 is not proved.</p>
+          <p>The count is now known exactly on most ranges. For every <var>k</var> ≥ 2 it is exactly 2<var>k</var> + 3 at <var>R</var> = 2<sup><var>k</var></sup>. Lower bounds proved for every range by one induction, together with three more strategies that work at every scale, give the exact number for every <var>R</var> up to 107 except ten values, and on a fixed fraction of every range beyond: 2, 4, 6, 7, 7, 8, 8, 9, 9 queries for <var>R</var> = 1, …, 9, then 10 for <var>R</var> = 10 to 13, 11 for 14 to 18, 12 for 20 to 26. In the gaps the theorems leave two consecutive values. One formula for every <var>R</var> is not proved.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -931,6 +931,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimStrong.lean"><code>TwoDim.rot_step_strong</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimSix.lean"><code>two_dim_exact_six</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimSixteen.lean"><code>two_dim_exact_sixteen</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimUniform.lean"><code>two_dim_exact_pow_two</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimUniform.lean"><code>two_dim_lower_odd</code></a></li>
           </ul>
         </aside>
       </div>

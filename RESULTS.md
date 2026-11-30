@@ -885,9 +885,47 @@ leading constant is now 2.
   (`TwoDimSplit.dsurv_split_fst`), and a lower bound is a binary tree of such splits with
   `2^q` nonempty cells, checked by evaluation in Lean.
 
-Not proved: anything for three or more coordinates, where the upper bound stays
-`(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; that `2k + 3` is exact for every `k ≥ 2`; the exact
-value for `R = 7` (at least 8 by `two_dim_lower_seven_queries`, at most 9).
+- **Exact values at every scale** (added 30 November 2026;
+  [TwoDimUniform.lean](formal/SPLP/TwoDimUniform.lean), [TwoDimScale.lean](formal/SPLP/TwoDimScale.lean),
+  [TwoDimScaledSix.lean](formal/SPLP/TwoDimScaledSix.lean),
+  [TwoDimScaledNine.lean](formal/SPLP/TwoDimScaledNine.lean),
+  [TwoDimScaledThirteen.lean](formal/SPLP/TwoDimScaledThirteen.lean),
+  [TwoDimSeven.lean](formal/SPLP/TwoDimSeven.lean) and their part files).
+  - Lower bounds for every range (`two_dim_lower_even`, `two_dim_lower_odd`,
+    `TwoDimSplit.dsurv_tri`, `TwoDimSplit.dsurv_lsh`): every strategy of height at most
+    `2i + 2` fails when `⌊(5·2^i + 5)/3⌋ ≤ 2R`, and every strategy of height at most
+    `2i + 3` fails when `⌊(7·2^i + 5)/3⌋ ≤ 2R`. So heights 5, 6, 7, 8, 9, 10, 11 fail
+    from `R = 3, 4, 6, 8, 10, 14, 20` on. The proof is one induction over a class of
+    regions of centres (rectangles, two rectangles side by side, right triangles; the
+    diamond is four triangles), not a tree per range.
+  - Powers of two (`two_dim_exact_pow_two`, `two_dim_exact_below_pow_two`): for every
+    `k ≥ 2` the number of queries at `R = 2^k` is exactly `2k + 3`, and the same holds for
+    every `R ≤ 2^k` with `⌊(5·2^k + 5)/3⌋ ≤ 2R`.
+  - Three further strategies that work at every scale
+    (`two_dim_six_scaled_strategy_intVal`, `two_dim_nine_scaled_strategy_intVal`,
+    `two_dim_thirteen_scaled_strategy_intVal`): height at most `2j + 8` for
+    `R ≤ 6·2^j`, `2j + 9` for `R ≤ 9·2^j`, `2j + 10` for `R ≤ 13·2^j`. With the lower
+    bounds (`two_dim_exact_six_scaled`, `two_dim_exact_nine_scaled`,
+    `two_dim_exact_thirteen_scaled`): exactly `2j + 8` when
+    `⌊(7·2^(j+2) + 5)/3⌋ ≤ 2R` and `R ≤ 6·2^j`; exactly `2j + 9` when
+    `⌊(5·2^(j+3) + 5)/3⌋ ≤ 2R` and `R ≤ 9·2^j`; exactly `2j + 10` when
+    `⌊(7·2^(j+3) + 5)/3⌋ ≤ 2R` and `R ≤ 13·2^j`.
+  - `R = 7`: exactly 8 queries (`two_dim_exact_seven`). Its strategy does not scale: for
+    `j ≥ 1` every strategy of height at most `2j + 8` fails at `R = 7·2^j`
+    (`two_dim_seven_not_scalable`).
+  - Together, for small ranges:
+
+    | `R` | 1 | 2 | 3 | 4–5 | 6–7 | 8–9 | 10–13 | 14–18 | 20–26 | 28–36 | 38–52 | 54–72 | 76–104 |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | queries, exactly | 2 | 4 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+
+    Each entry is an instance of the theorems above or of the earlier ones; all hold under
+    both conventions.
+
+Not proved: anything of this kind for three or more coordinates, where the upper bound
+stays `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the exact value for `R = 19, 27, 37, 53, 73, 74,
+75, 105, 106, 107` and in the corresponding narrow gaps of every later octave, where the
+theorems leave two consecutive values; one formula for the exact value at every `R`.
 
 Correction, 29 November 2026. The addition to [result 21](#result-21) recorded, among
 routes that had failed, the reading "bisect the diamond, then search the strip", with the

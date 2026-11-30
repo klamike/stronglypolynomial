@@ -175,6 +175,12 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [TwoDimSixteen.lean](formal/SPLP/TwoDimSixteen.lean) | Exactly 11 queries for `R = 16` |
 | [TwoDimSix.lean](formal/SPLP/TwoDimSix.lean) | An explicit strategy of height 8 for `R ≤ 6`; exactly 8 queries for `R = 6` |
 | [TwoDimFive.lean](formal/SPLP/TwoDimFive.lean) | An explicit strategy of height 7 for `R ≤ 5`; exactly 7 queries for `R = 5` |
+| [TwoDimUniform.lean](formal/SPLP/TwoDimUniform.lean) | Lower bounds for every range by one induction over regions; exactly `2k + 3` at `R = 2^k` for every `k ≥ 2` |
+| [TwoDimScale.lean](formal/SPLP/TwoDimScale.lean) | Lemmas for a refuting tree multiplied by `2^j` |
+| [TwoDimScaledSix.lean](formal/SPLP/TwoDimScaledSix.lean) | `2j + 8` queries for `R ≤ 6·2^j`, and exactness |
+| [TwoDimScaledNine.lean](formal/SPLP/TwoDimScaledNine.lean), with parts [A](formal/SPLP/TwoDimScaledNineA.lean), [B](formal/SPLP/TwoDimScaledNineB.lean), [C](formal/SPLP/TwoDimScaledNineC.lean) | `2j + 9` queries for `R ≤ 9·2^j`, and exactness |
+| [TwoDimScaledThirteen.lean](formal/SPLP/TwoDimScaledThirteen.lean), with parts [A](formal/SPLP/TwoDimScaledThirteenA.lean), [B](formal/SPLP/TwoDimScaledThirteenB.lean), [C](formal/SPLP/TwoDimScaledThirteenC.lean), [D](formal/SPLP/TwoDimScaledThirteenD.lean), [E](formal/SPLP/TwoDimScaledThirteenE.lean), [F](formal/SPLP/TwoDimScaledThirteenF.lean) | `2j + 10` queries for `R ≤ 13·2^j`, and exactness |
+| [TwoDimSeven.lean](formal/SPLP/TwoDimSeven.lean), with parts [A](formal/SPLP/TwoDimSevenA.lean), [B](formal/SPLP/TwoDimSevenB.lean), [C](formal/SPLP/TwoDimSevenC.lean), [D](formal/SPLP/TwoDimSevenD.lean), [E](formal/SPLP/TwoDimSevenE.lean) | Exactly 8 queries for `R = 7`; that strategy does not scale |
 
 ## Instances fixed in advance (result 25)
 

@@ -3241,3 +3241,90 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.three_dim_chain_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.three_dim_chain_strategy_intVal
+
+/-- info: 'SPLP.TwoDimSplit.dsurv_tri' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDimSplit.dsurv_tri
+
+/-- info: 'SPLP.two_dim_lower_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_even
+
+/-- info: 'SPLP.two_dim_lower_even_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_even_nonneg
+
+/-- info: 'SPLP.two_dim_lower_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_odd
+
+/-- info: 'SPLP.two_dim_lower_odd_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_odd_nonneg
+
+/-- info: 'SPLP.two_dim_exact_below_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_below_pow_two
+
+/-- info: 'SPLP.two_dim_exact_below_pow_two_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_below_pow_two_nonneg
+
+/-- info: 'SPLP.two_dim_exact_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_pow_two
+
+/-- info: 'SPLP.two_dim_exact_pow_two_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_pow_two_nonneg
+
+/-- info: 'SPLP.TwoDim.sixScaled_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.sixScaled_no_reach
+
+/-- info: 'SPLP.two_dim_six_scaled_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_six_scaled_strategy_intVal
+
+/-- info: 'SPLP.two_dim_six_scaled_strategy_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_six_scaled_strategy_intVal_nonneg
+
+/-- info: 'SPLP.two_dim_exact_six_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_six_scaled
+
+/-- info: 'SPLP.two_dim_exact_six_scaled_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_six_scaled_nonneg
+
+/-- info: 'SPLP.TwoDim.nineScaled_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.nineScaled_no_reach
+
+/-- info: 'SPLP.two_dim_nine_scaled_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_nine_scaled_strategy_intVal
+
+/-- info: 'SPLP.two_dim_nine_scaled_strategy_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_nine_scaled_strategy_intVal_nonneg
+
+/-- info: 'SPLP.two_dim_exact_nine_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_nine_scaled
+
+/-- info: 'SPLP.two_dim_exact_nine_scaled_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_nine_scaled_nonneg
+
+/-- info: 'SPLP.TwoDim.sevenRefuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.sevenRefuter_no_reach
+
+/-- info: 'SPLP.two_dim_seven_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_seven_strategy_intVal
+
+/-- info: 'SPLP.two_dim_exact_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_seven
+
+/-- info: 'SPLP.two_dim_exact_seven_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_seven_nonneg
+
+/-- info: 'SPLP.two_dim_seven_not_scalable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_seven_not_scalable
+
+/-- info: 'SPLP.TwoDim.thirteenScaled_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.thirteenScaled_no_reach
+
+/-- info: 'SPLP.two_dim_thirteen_scaled_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_thirteen_scaled_strategy_intVal
+
+/-- info: 'SPLP.two_dim_thirteen_scaled_strategy_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_thirteen_scaled_strategy_intVal_nonneg
+
+/-- info: 'SPLP.two_dim_exact_thirteen_scaled' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_thirteen_scaled
+
+/-- info: 'SPLP.two_dim_exact_thirteen_scaled_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_thirteen_scaled_nonneg
