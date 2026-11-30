@@ -1770,8 +1770,10 @@ lowers the exponent of the price search.
 
 Status: Lean theorems for the named statements (Lemma 3.1 with explicit constants, the
 criterion for difference constraints, the determinant fact, the coefficient bound, the
-label test with explicit precision). That the preprint's `K` and `log R` shrink accordingly
-is not formalized: it rests on readings of the preprint's Section 4 listed at the end.
+label test at an explicit precision as one theorem, the exact rows of calibration and the
+system of Section 4.3 as transcribed from the text). The theorems about Section 4 are
+about Lean definitions transcribed from the preprint; their hypotheses are listed at the
+end of this section.
 
 `log R` is of order `D⁴ K` (result 6), and `K ≈ (N+1) P` where `P ≈ 10⁴ N²` is the precision
 of calibration, fixed in the preprint by `H = 2^(100 N²)`, `ε = H^-10`, `2^-P = H^-100`.
@@ -1815,25 +1817,75 @@ at a negative slot (`block_minors_one_sided`): `h = h'` always.
   coefficients at most `H`, entries in `[0, 1]` and an entry at least `1/3` makes the test
   pass at that slot. These are the two facts the preprint's "Deciding all coordinates" uses.
 
-Putting the two together (this composition is arithmetic on the hypotheses of
-`label_test_sound`, with `r` of order `N`; it is not stated as one theorem): `2^-P` of
-order `1/(N r H)` with `H = 3^(r-1)` is enough for the label test, so `P` about
-`1.6 r + 2 log₂ N + 9`, linear in `N`, against `10⁴ N²`.
+**The composition, as one theorem** (added 29 November 2026;
+[formal/SPLP/LabelPrecision.lean](formal/SPLP/LabelPrecision.lean): `label_test_composed`,
+`label_test_decides`, `label_test_bits`, `labelBits_spec`, `labelEta_log_ceil`,
+`labelEta_log_ceil_of_le`, `labelEta_log_lower`, `label_test_needs_Q`,
+`label_precision_witness`). Let the exact rows be echelon rows (`EchelonRows`: pivot
+entries of absolute value 1, zeros at earlier pivots, entries of absolute value at most 2)
+on whose span the form `Q` vanishes, and let the test be run on rows within
+`η = 1/(500 · N · r · 3^(r-1))` of them entrywise (`labelEta`), with coefficient bound
+`H = 3^(r-1)` and tolerance `ε = 1/(400 N)`. Then opposing slots never both pass at
+threshold `1/4`, and every vector of the exact span with entries in `[0, 1]` and an entry
+at least `1/3` passes at that slot. `9 + ⌈log₂ N⌉ + ⌈log₂ r⌉ + ⌊(8(r-1) + 4)/5⌋` bits
+reach this `η` (`labelBits_spec`), and
+`⌈log₂(1/η)⌉ ≤ 1.6 r + log₂ N + log₂ r + 8.4`, at most `1.6 r + 2 log₂ N + 9.4` when
+`r ≤ 2N`; from below, `1.5 (r - 1) + log₂ N + log₂ r + 8 ≤ log₂(1/η)`. The preprint sets
+`P = 10⁴ N²`. The hypothesis that `Q` vanishes on the span cannot be dropped: with one
+echelon row `(1, 1)` known exactly, both slots pass (`label_test_needs_Q`). These are
+sufficiency statements for this test, not a claim that fewer bits cannot work.
 
-Not formalized (the first item is my reading of Section 4.3; the others are readings of
-Section 4 by an agent, checked by me only in outline):
+**The rows of calibration** (added 29 November 2026;
+[CalibrationRows.lean](formal/SPLP/CalibrationRows.lean),
+[CalibratedLabelTest.lean](formal/SPLP/CalibratedLabelTest.lean),
+[CalibrationWitness.lean](formal/SPLP/CalibrationWitness.lean): `calibRows_echelon`,
+`calibRows_echelon_of_commonLift`, `pivots_ne_zero`, `calibRows_Q`,
+`exists_lift_label_test`, `CalibWitness.applies`). The exact rows that the preprint's
+Section 4.4 defines (cofactor vectors scaled by `D(p)`, normalized at the pivot; here
+`calibRows`, transcribed from the text) are echelon rows on whose span `Q` vanishes,
+whenever the basis is block-diagonal with independent rows and orthogonal sides and the
+scaling comes from a solution of the system of Section 4.3. So the composition above
+applies to them (`exists_lift_label_test`).
 
-- That the system of Section 4.3 is exactly the set of two-slot comparisons described above,
-  for a block-diagonal basis. Given that, `2^K ≥ N · A` replaces `2^K ≥ (N+1) A^(N+1)` and
-  `K ≈ P + log₂ P + log₂ N`, a factor `N` less in `K` and in `log R`.
-- That calibration's rows have the form assumed in `coeff_bound`, and that nothing else in
-  Section 4 needs the larger `P`. The proof of Theorem 3 also uses `9e ≤ 2^-P` with
-  `e = 2^-(P+6)` and the bound `1/3` on visible entries, which do not depend on `H`.
-- The preprint's Sections 7 to 9 use other spaces `W`, where slots of both sides can occur
-  in one cofactor vector (two-variable constraints with signs); the theorems here do not
-  cover that case.
-- Together: `K` from about `10⁴ N³` to about `2N` to `4N`, and `log R` to order
-  `N⁹ log⁴ N`. Later sections of the preprint reuse these constants and were not checked.
+**Section 4.3 as difference constraints** (added 29 November 2026;
+[CommonLift.lean](formal/SPLP/CommonLift.lean), [DiffMulti.lean](formal/SPLP/DiffMulti.lean):
+`cofactorVec_one_sided`, `commonLift_iff_diff`, `liftF_norm`, `commonLift_transfer`,
+`diffFamily_feasible_of_type`, `lift_norm_le_pow`, `preprint_K_ge`). For the system of
+Section 4.3 as transcribed (`CommonLift`) and a block-diagonal basis: every cofactor
+vector is supported on one side; the system is equivalent to a family of difference
+constraints whose right-hand sides, multiplied by `2^E`, are integer forms of 1-norm at
+most `(E + 2) 2^E`; so a solution at the proxies `f` gives a solution at any `g` at which
+every integer form of 1-norm at most `N (E + 2) 2^E` that is nonnegative at `f` is
+nonnegative. `K = E + ⌈log₂(E + 2)⌉ + ⌈log₂ N⌉` satisfies `N (E + 2) 2^E ≤ 2^K`
+(`lift_norm_le_pow`), while the preprint's requirement `2^K ≥ (N+1) A^(N+1)` with
+`A = (E + 5) 2^E` forces `K ≥ (N + 1)(E + 2)` (`preprint_K_ge`).
+
+**Upstream's variant** ([UpstreamPivotRows.lean](formal/SPLP/UpstreamPivotRows.lean):
+`UpstreamPivot.rounded_echelon`, `UpstreamPivot.rounded_coeff_bound`). Upstream's Lean
+development does not follow the preprint's Sections 3.2 and 4: it has no paired-slot box
+test, no `H` and no common lift, and tests on pivot frames. For a transcription of its
+pivot-row specification (file and line of every transcribed definition are in the module
+docstring), the rounded rows have pivot entry 1, zeros at earlier pivots and entries of
+absolute value at most 1.
+
+What these theorems assume, and do not prove:
+
+- The definitions `cofactorVec`, `CommonLift`, `calibRows` are transcriptions of the
+  preprint's text (Section 4.1 eq. (4.1) and (4.2), the displayed system of Section 4.3,
+  Section 4.4). That they are what the preprint means is a reading.
+- The basis is block-diagonal. The preprint says "a row basis of W"; for the spaces `W` of
+  its Sections 7 to 9, slots of both sides can occur in one cofactor vector, and the
+  theorems here do not cover that case.
+- The sign agreement between `f` and `g` at norm `2^K`, and `g` within `2^-E` of the true
+  logarithms, are hypotheses. In the preprint they are the output of its Theorem 4 (online
+  compression), which is not proved here.
+- That the rows the calibration procedure actually returns are within `η` of the exact
+  rows is a hypothesis of `exists_lift_label_test`. The preprint's estimate for it
+  (`9e ≤ 2^-P`) is not proved here.
+- No statement connects these precisions to `log R`. If the precision parameter satisfies
+  `K ≤ a·N`, `range_new_le_linear` ([result 6](#result-6)) bounds the transcribed range by
+  `log₂ R ≤ 339738624 (a + 16) N⁹ ⌈log₂(2N + 1)⌉⁴`; that the preprint's argument goes
+  through with such a `K` is not proved.
 
 <a id="result-6"></a>
 ## D. The compression constant (result 6): `d² log d` instead of `(d+1)^6` (new, the preprint's Section 5)

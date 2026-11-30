@@ -165,3 +165,10 @@ import SPLP.TranscriptCountWeighted
 import SPLP.TranscriptMaxAtom
 import SPLP.MaxAtomBound
 import SPLP.RangeBoundN
+import SPLP.LabelPrecision
+import SPLP.DiffMulti
+import SPLP.CommonLift
+import SPLP.CalibrationRows
+import SPLP.CalibratedLabelTest
+import SPLP.CalibrationWitness
+import SPLP.UpstreamPivotRows

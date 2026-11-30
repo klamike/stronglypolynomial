@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>167</b> Lean files, about 49,800 lines</li>
+    <li><b>174</b> Lean files, about 51,700 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -408,8 +408,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <tr>
           <td class="rail indent-3"><span class="lvl">Label query per probe</span><span class="sub">feasibility test, Section 3</span></td>
           <td>Run at a precision of <var>P</var> ≈ 10<sup>4</sup><var>N</var>² bits.</td>
-          <td>The two facts the test needs hold when the rows are known to within <var>η</var> with <var>r</var>·<var>H</var>·<var>η</var> of order 1/<var>N</var>, and <var>H</var> = 3<sup><var>r</var>−1</sup> serves for echelon rows. Read together that is about 1.6<var>r</var> + 2 log<sub>2</sub><var>N</var> bits; the composition, and that calibration produces such rows, are not formalized.</td>
-          <td><span class="tag lean"><i>✓</i> Lean theorem</span><br><span class="tag est" style="margin-top:6px"><i>~</i> Not formalized</span></td>
+          <td>For exact echelon rows on whose span <var>Q</var> vanishes, known to within <var>η</var> = 1/(500·<var>N</var>·<var>r</var>·3<sup><var>r</var>−1</sup>), the two facts the test needs hold with <var>H</var> = 3<sup><var>r</var>−1</sup>. That is at most 1.6<var>r</var> + log<sub>2</sub><var>N</var> + log<sub>2</sub><var>r</var> + 8.4 bits, and at most 1.6<var>r</var> + 2 log<sub>2</sub><var>N</var> + 9.4 when <var>r</var> ≤ 2<var>N</var>. The exact rows of calibration, as transcribed from Section 4.4, are such rows for a block-diagonal basis. That the rows calibration returns are within <var>η</var> of them is a hypothesis.</td>
+          <td><span class="tag lean"><i>✓</i> Lean theorem</span></td>
         </tr>
         <tr>
           <td class="rail indent-3"><span class="lvl">Market step per probe</span><span class="sub">minimize a potential over an exponential pool of experts</span></td>
@@ -585,12 +585,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">7</div>
         <div class="body">
           <h3>The precision constants can be much smaller</h3>
-          <p>The preprint sets its precision through <var>H</var> = 2<sup>100<var>N</var>²</sup>. Its own proof of Theorem 3 derives a coefficient bound 3<sup><var>j</var>−1</sup> and then relaxes it. Formalized here: the bound 3<sup><var>j</var></sup> for rows of the form calibration produces, Lemma 3.1 with a tolerance of order 1/<var>N</var> in place of 2<sup>−1000<var>N</var>²</sup>, and the two facts the label test needs, under a closeness hypothesis that amounts to a precision linear in <var>N</var> once the pieces are put together (that last step is arithmetic, not a theorem).</p>
-          <p>A second factor of <var>N</var> would come from the observation that the inequalities of Section 4.3 are difference constraints. The criterion for difference constraints and the one-sidedness of cofactor vectors are proved. That Section 4.3 has exactly this form is still a reading of the text.</p>
+          <p>The preprint sets its precision through <var>H</var> = 2<sup>100<var>N</var>²</sup> and <var>P</var> = 10<sup>4</sup><var>N</var>². One theorem now gives the label test at an explicit precision. Suppose the exact rows are echelon rows (pivot entries of size one, zeros at earlier pivots, entries at most two) on whose span <var>Q</var> vanishes, and the test is run on rows within 1/(500·<var>N</var>·<var>r</var>·3<sup><var>r</var>−1</sup>) of them. Then opposing slots never both pass, and every vector of the span with entries in [0, 1] and an entry at least 1/3 passes at that slot. That precision takes at most 1.6<var>r</var> + log<sub>2</sub><var>N</var> + log<sub>2</sub><var>r</var> + 8.4 bits. The condition on <var>Q</var> cannot be dropped, by a counterexample theorem.</p>
+          <p>Two more theorems are about the preprint's Sections 4.3 and 4.4 as transcribed from its text, for a block-diagonal basis. The exact rows of calibration are echelon rows of that kind. And the inequalities of Section 4.3 form a system of difference constraints, for which <var>K</var> = <var>E</var> + ⌈log<sub>2</sub>(<var>E</var>+2)⌉ + ⌈log<sub>2</sub><var>N</var>⌉ is enough, where the preprint's requirement forces <var>K</var> ≥ (<var>N</var>+1)(<var>E</var>+2). These statements take as hypotheses what the preprint's compression theorem is meant to supply, and that the rows calibration returns are within the stated precision; neither is proved here.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/LabelPrecision.lean"><code>label_test_composed</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CommonLift.lean"><code>commonLift_transfer</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CalibratedLabelTest.lean"><code>exists_lift_label_test</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Precision.lean"><code>label_test_sound</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PairTest.lean"><code>opposing_slots_quarter</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/DiffConstraints.lean"><code>diff_feasible_iff</code></a></li>

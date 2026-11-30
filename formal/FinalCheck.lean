@@ -2440,3 +2440,132 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.range_new_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.range_new_le_linear
+
+-- The label test at an explicit precision; the system of Section 4.3 as difference
+-- constraints; the exact rows of calibration (result 7).
+
+/-- info: 'SPLP.echelon_coeff_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.echelon_coeff_le
+
+/-- info: 'SPLP.label_test_composed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.label_test_composed
+
+/-- info: 'SPLP.label_test_decides' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.label_test_decides
+
+/-- info: 'SPLP.labelBits_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.labelBits_spec
+
+/-- info: 'SPLP.label_test_bits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.label_test_bits
+
+/-- info: 'SPLP.labelEta_log_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.labelEta_log_ceil
+
+/-- info: 'SPLP.labelEta_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.labelEta_log_lower
+
+/-- info: 'SPLP.labelEta_log_ceil_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.labelEta_log_ceil_of_le
+
+/-- info: 'SPLP.Qf_comb_eq_zero_of_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Qf_comb_eq_zero_of_orth
+
+/-- info: 'SPLP.label_test_needs_Q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.label_test_needs_Q
+
+/-- info: 'SPLP.label_precision_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.label_precision_witness
+
+/-- info: 'SPLP.diffFamily_feasible_of_type' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.diffFamily_feasible_of_type
+
+/-- info: 'SPLP.cofactorVec_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cofactorVec_one_sided
+
+/-- info: 'SPLP.commonLift_iff_diff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.commonLift_iff_diff
+
+/-- info: 'SPLP.liftF_norm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.liftF_norm
+
+/-- info: 'SPLP.commonLift_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.commonLift_self
+
+/-- info: 'SPLP.commonLift_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.commonLift_transfer
+
+/-- info: 'SPLP.commonLift_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.commonLift_gap_le
+
+/-- info: 'SPLP.commonLift_gap_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.commonLift_gap_close
+
+/-- info: 'SPLP.exists_pivotRule' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_pivotRule
+
+/-- info: 'SPLP.lift_norm_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lift_norm_le_pow
+
+/-- info: 'SPLP.preprint_K_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.preprint_K_ge
+
+/-- info: 'SPLP.scaleOf_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.scaleOf_reciprocal
+
+/-- info: 'SPLP.calibRows_bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibRows_bound_iff
+
+/-- info: 'SPLP.calibRows_echelon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibRows_echelon
+
+/-- info: 'SPLP.near_max_of_commonLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.near_max_of_commonLift
+
+/-- info: 'SPLP.calibRows_echelon_of_commonLift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibRows_echelon_of_commonLift
+
+/-- info: 'SPLP.exists_lift_echelon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_lift_echelon
+
+/-- info: 'SPLP.exists_trueLog_along' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_trueLog_along
+
+/-- info: 'SPLP.cofactorVec_expand_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cofactorVec_expand_explicit
+
+/-- info: 'SPLP.cofactorVec_ne_zero_of_indep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cofactorVec_ne_zero_of_indep
+
+/-- info: 'SPLP.pivots_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pivots_ne_zero
+
+/-- info: 'SPLP.cofactorVec_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cofactorVec_orth
+
+/-- info: 'SPLP.calibRows_Q' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibRows_Q
+
+/-- info: 'SPLP.label_test_calibRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.label_test_calibRows
+
+/-- info: 'SPLP.exists_lift_label_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_lift_label_test
+
+/-- info: 'SPLP.CalibWitness.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.nondegenerate
+
+/-- info: 'SPLP.CalibWitness.applies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.applies
+
+/-- info: 'SPLP.CalibWitness.hypotheses_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.hypotheses_label
+
+/-- info: 'SPLP.UpstreamPivot.rounded_echelon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.UpstreamPivot.rounded_echelon
+
+/-- info: 'SPLP.UpstreamPivot.rounded_coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.UpstreamPivot.rounded_coeff_bound
+
+/-- info: 'SPLP.UpstreamPivot.spec_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.UpstreamPivot.spec_witness

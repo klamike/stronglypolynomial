@@ -332,6 +332,13 @@ Statements: [RESULTS.md, result 5](RESULTS.md#result-5).
 | [PairTest.lean](formal/SPLP/PairTest.lean) | Lemma 3.1 of the preprint with explicit constants |
 | [DiffConstraints.lean](formal/SPLP/DiffConstraints.lean) | Difference constraints: negative-cycle criterion, sign transfer |
 | [BlockMinors.lean](formal/SPLP/BlockMinors.lean) | Cofactor vectors of a block-diagonal basis are one-sided |
+| [LabelPrecision.lean](formal/SPLP/LabelPrecision.lean) | The label test at an explicit precision as one theorem, and its bit count |
+| [DiffMulti.lean](formal/SPLP/DiffMulti.lean) | Difference constraints with several constraints per pair: transfer of feasibility |
+| [CommonLift.lean](formal/SPLP/CommonLift.lean) | The system of the preprint's Section 4.3, transcribed, is a system of difference constraints |
+| [CalibrationRows.lean](formal/SPLP/CalibrationRows.lean) | The exact rows of calibration, transcribed from Section 4.4, are echelon rows |
+| [CalibratedLabelTest.lean](formal/SPLP/CalibratedLabelTest.lean) | `Q` vanishes on their span; the chain to the label test |
+| [CalibrationWitness.lean](formal/SPLP/CalibrationWitness.lean) | A witness for the hypotheses of that chain |
+| [UpstreamPivotRows.lean](formal/SPLP/UpstreamPivotRows.lean) | Upstream's pivot-row specification, transcribed: its rounded rows are echelon rows |
 | [Precision.lean](formal/SPLP/Precision.lean) | Coefficient bound `3^j`; the label test with explicit precision |
 
 ## The compression constant (result 6)
