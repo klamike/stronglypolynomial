@@ -76,6 +76,7 @@ or the script that rebuilds a patch.
 | 19 | Small ranges. For integer demands in `[-R, R]` on `N` coordinates, every strategy of height `h` with `h ≤ N` and `h + 1 ≤ 2R` fails, under both label conventions. So with `2R ≤ N + 1` the number of queries is exactly `2R`: the half-step walk of result 3 is optimal. Open: `N + 1 < 2R < 4N²`. | Lean theorem | `walk_optimal_intVal`, `walk_lower_intVal_misses` | [A](RESULTS.md#result-19) |
 | 20 | Weight schemes whose step is a sub-search. The specification of result 18 holds with the two properties required only across a step of height at most `m`, giving height `m·n`. If a child search brings a hypothesis under `t' > 0`, the feedback is right on every slot with surplus at least `t'`, not only the top one. For experts on `k` slots drawn from a distribution `m`, with `γ` the mass above that level and `q = 1 - (1 - γ)^k`, the family's weight after one update is at least `1 - η + 2ηq`. This is the gain of one probe, not the exponent 46. | Lean theorem | `CompScheme.strategy`, `feedback_of_childBrings`, `attached_mass_heavy` | [A](RESULTS.md#result-20) |
 | 21 | A smaller upper bound for result 12: for `R ≤ 2^k` a strategy of height at most `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`, by counting only hypotheses normalized by a shift. The factor of about 2 against the `N k - 2` of result 17 stays open; evidence (not formalized) points to the upper bound as the loose side. | Lean theorem | `normalized_halving_strategy_intVal`, `strategy_of_cover` | [A](RESULTS.md#result-21) |
+| 22 | A market with a child search, end to end, and what a child with feedback right on the two largest slots costs. Single-slot experts at one threshold `τ` (a pool of `2N(2R + 1)`), a proposal minimizing the market potential, a child search and a feedback update form a scheme in the sense of result 20 with `ρ = 1` and `θ = exp(-log(3/2)/(2N))`. With the `2R`-step walk from the origin as child this is a strategy of height at most `(2R + 2) · 2N(2b + 1)`, `b = a + j + 3 + 2N(j + 3)`, for `R ≤ 2^j` and `N ≤ 2^a`: worse than the walk alone. The two hypotheses on the child force it to refute every infeasible hypothesis by itself, so this checks the chain and does not make the search cheaper. A child with the rank-2 guarantee at the proposal `0` has `2R ≤ 2^height`, and for three coordinates no child that queries only on the coordinate lines through the proposal has that guarantee. | Lean theorem | `market_walk_strategy_intVal`, `child_refutes_of_brings_top`, `feedbackRank_two_height`, `lines_not_rank_two` | [A](RESULTS.md#result-22) |
 
 ## Corrections
 
@@ -206,9 +207,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=129 lines=38823 pinned=604 -->
-Size on 29 November 2026: 129 files in `formal/SPLP` and 38823 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 604
+<!-- counts: files=132 lines=39963 pinned=620 -->
+Size on 29 November 2026: 132 files in `formal/SPLP` and 39963 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 620
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

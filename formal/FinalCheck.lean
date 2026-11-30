@@ -1834,3 +1834,51 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.Hyp.transport_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.Hyp.transport_min
+
+/-- info: 'SPLP.mUpd_total_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mUpd_total_le
+
+/-- info: 'SPLP.logMean_grow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.logMean_grow
+
+/-- info: 'SPLP.marketChild' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.marketChild
+
+/-- info: 'SPLP.marketChild_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.marketChild_strategy
+
+/-- info: 'SPLP.intVal_top_gt_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.intVal_top_gt_half
+
+/-- info: 'SPLP.walkChild_origin_brings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.walkChild_origin_brings
+
+/-- info: 'SPLP.market_walk_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.market_walk_strategy_intVal
+
+/-- info: 'SPLP.feedbackRank_one_labelChild' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feedbackRank_one_labelChild
+
+/-- info: 'SPLP.feedbackRank_walk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feedbackRank_walk
+
+/-- info: 'SPLP.card_add_one_le_of_refutes_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_add_one_le_of_refutes_gap
+
+/-- info: 'SPLP.feedbackRank_two_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.feedbackRank_two_height
+
+/-- info: 'SPLP.line_joint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.line_joint
+
+/-- info: 'SPLP.lines_not_rank_two_val' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lines_not_rank_two_val
+
+/-- info: 'SPLP.lines_not_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.lines_not_rank_two
+
+/-- info: 'SPLP.labelChild_onLines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.labelChild_onLines
+
+/-- info: 'SPLP.child_refutes_of_brings_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.child_refutes_of_brings_top

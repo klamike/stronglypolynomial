@@ -127,3 +127,6 @@ import SPLP.Amortized
 import SPLP.ChildFeedback
 import SPLP.NormalizedHalving
 import SPLP.Transport
+import SPLP.MarketChild
+import SPLP.RankChild
+import SPLP.LineChild

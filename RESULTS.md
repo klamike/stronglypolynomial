@@ -70,6 +70,7 @@ history refer to them).
 | 19. Small ranges: with at least `2R - 1` coordinates, exactly `2R` queries | [A](#result-19) |
 | 20. Weight schemes whose step is a sub-search, and what the child search must guarantee | [A](#result-20) |
 | 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open | [A](#result-21) |
+| 22. A market with a child search, end to end; what a rank-2 child costs; line searches ruled out | [A](#result-22) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -602,6 +603,85 @@ upper bound with leading term `N k` (weights decaying in the width of a hypothes
 under past queries, experts pinned on half-lines, the union of the surviving boxes, piercing
 numbers) each fail for a reason recorded in the notes; the common one is that a hypothesis
 with a wide side is cheap to refute but expensive to track.
+
+<a id="result-22"></a>
+### Result 22. A market with a child search, end to end; what a rank-2 child costs (new)
+
+Status: Lean theorems for the three items; the last two paragraphs are not formalized.
+Added on 29 November 2026
+([formal/SPLP/MarketChild.lean](formal/SPLP/MarketChild.lean),
+[RankChild.lean](formal/SPLP/RankChild.lean),
+[LineChild.lean](formal/SPLP/LineChild.lean)).
+
+[Result 20](#result-20) left two things open: an instance of its specification whose step
+is a real child search, and a cheap child whose feedback is right on the two largest slots.
+The first is done, with a caveat that removes most of its value; the second was not found,
+and one natural class of children is ruled out.
+
+- **A complete scheme with a child** (`marketChild`, `marketChild_strategy`,
+  `market_walk_strategy_intVal`, `mUpd_total_le`, `logMean_grow`). Experts are the
+  single-slot experts of the library's market, all with the same threshold `τ > 0`; there
+  are `2N |V|` of them. A step proposes a minimizer `y` of the market potential, asks one
+  label there, runs a child search `C y`, and multiplies each weight by `1 + gain/2` under
+  the feedback computed from the child's result. Hypotheses on the child: for every `y`
+  and every infeasible `H`, `ChildBrings val H (C y) τ`; and an infeasible hypothesis that
+  agrees with a label at a point has a slot of surplus above `τ` there. Then the step is a
+  `CompScheme` with `ρ = 1` and `θ = exp(-log(3/2)/(2N))`, and if the child has height at
+  most `m` and `θ^n · (number of experts · number of hypotheses) < 1` there is a strategy
+  of height at most `(m + 1) n`. The total weight of the market does not grow whatever the
+  feedback; the quantity that grows is the geometric mean of the weights of the `|H.S|`
+  experts aligned with `H`, by the factor `exp(log(3/2)/|H.S|)` per step. The weights of
+  the `CompScheme` are therefore bookkeeping on hypotheses (`some H` carries that geometric
+  mean divided by the number of hypotheses); the step itself reads only the `2N |V|` expert
+  weights. For integer demands in `[-R, R]`, `τ = 1/2` and the walk of `2R` half steps
+  from the origin followed by one label as child: height at most
+  `(2R + 2) · 2N(2b + 1)` with `b = a + j + 3 + 2N(j + 3)`, when `R ≤ 2^j` and `N ≤ 2^a`.
+- **The caveat, as a theorem** (`child_refutes_of_brings_top`). The two hypotheses on the
+  child, taken together for one hypothesis `H`, imply that `H` agrees with no branch of the
+  child: the child alone refutes `H`. So every child that fits `marketChild_strategy`
+  already solves the problem, the bound above is worse than the `2R` of the walk
+  ([result 3](#result-3)), and the theorem is a machine-checked example of the chain
+  market, child, feedback, strategy, not a cheaper search. A scheme that gains from its
+  children needs thresholds above the level the child reaches, which is what the
+  preprint's ladder of thresholds provides.
+- **What rank 2 costs** (`FeedbackRank`, `feedbackRank_one_labelChild`,
+  `feedbackRank_walk`, `feedbackRank_two_height`, `card_add_one_le_of_refutes_gap`).
+  `FeedbackRank val r C y`: on every branch of the child `C` that an infeasible hypothesis
+  agrees with, the feedback at the proposal `y` is right on every slot of positive surplus
+  that has fewer than `r` slots strictly above it. One label at `y` has rank 1. The
+  `2R`-step walk from the origin has every rank at every proposal with integer coordinates
+  (`2R + 1` queries). For `R ≥ 1` every child with rank 2 at the proposal `0` satisfies
+  `2R ≤ 2^height`: a hypothesis `x_i ≥ a`, `x_i ≤ -b` with `a, b ≥ 1` has both slots
+  among its two largest at `0`, no feedback is right on both, so the child must refute it,
+  and there are `2R - 1` of them with distinct `a - b`. This is only a logarithmic bound,
+  and no larger bound on the number of queries is possible, since halving refutes
+  everything in `O(N log R)` queries ([result 21](#result-21)).
+- **Ruled out: line searches from the proposal, three coordinates**
+  (`lines_not_rank_two`, `lines_not_rank_two_val`, `line_joint`, `labelChild_onLines`).
+  For integer demands in `[-R, R]`, `R ≥ 1`, and the proposal `(0, -1, -1)`: no child
+  search of any height, adaptive or not, all of whose queries differ from the proposal in
+  at most one coordinate, has rank 2 there. Two infeasible hypotheses with demands in
+  `{-1, 0, 1}` admit a common answer at every point of the three lines, and need opposite
+  feedback on the first coordinate. One proposal and three coordinates only.
+
+Not formalized (exhaustive search in the study's notes, adversary answering every query of
+the child). The walk child started at the proposal reaches rank 2 after exactly `4R - 2`
+half steps at the sizes tried (`(N, R)` = (2,2), (2,3), (2,4), (3,1), (3,2)) and not before;
+from proposals with half-integer coordinates it can cycle. Steps of geometric sizes in the
+label directions fail at most proposals already for two coordinates (21 of 25 at `R = 2`,
+77 of 81 at `R = 4`): a slot close to the top that is labelled wrongly rises while the top
+falls, and the two swap. Bisections along rays in the label directions separate rank 2 for
+two coordinates (`R ≤ 6`, `1 + 2⌈log₂(4R + 1)⌉` queries), but for three coordinates and
+`R = 2` they fail at 117 of 125 proposals with coordinate rays, and at 17 of 18 sampled
+proposals with all diagonal rays added.
+
+Reading of the direction, not a theorem. A rank-`r` guarantee has to resolve the top `r`
+slots, and by the count in [result 18](#result-18) experts on `k` slots need about half of
+the tuples charged rightly, which asks for rank of order `N/k`. So the route "constant
+arity and a child of constant rank" looks closed for three or more coordinates, and the
+open step is as before: a cheap child that reaches a ladder of thresholds. Not done: a
+child that is a halving search over a polynomial family; the preprint's recursion cut at
+depth 2 with pairs; total query counts with a real child inside the top-level adversary.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -1808,8 +1888,11 @@ Nothing in this section is a result. Estimates are not formalized.
    satisfy and rules out products over coordinates; [result 20](#result-20) gives the
    specification for schemes whose steps are sub-searches and isolates what a child search
    must guarantee (feedback right on every slot above a level, in the tests: on the two
-   largest slots for pairs). Open: a cheap child search with that guarantee other than the
-   preprint's recursion, or any other family of weights that meets the specification. The
+   largest slots for pairs); [result 22](#result-22) builds one complete scheme with a
+   child, shows that its hypotheses force the child to solve the problem alone, and rules
+   out line searches from the proposal as a child for three coordinates. Open: a cheap
+   child search that reaches a ladder of thresholds other than the preprint's recursion,
+   or any other family of weights that meets the specification. The
    set of hypotheses kept by one answer is not convex, which is what blocks a
    centre-of-mass method; multi-phase scaling with logarithmic phase cost was not tested.
 2. **A market step whose cost does not grow with the number of completed probes.** The

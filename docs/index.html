@@ -274,7 +274,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>129</b> Lean files, about 38,800 lines</li>
+    <li><b>132</b> Lean files, about 40,000 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -426,7 +426,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-one results, in the order they were found</h2>
+      <h2>Twenty-two results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -858,6 +858,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NormalizedHalving.lean"><code>normalized_halving_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Transport.lean"><code>Hyp.transport_min</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">22</div>
+        <div class="body">
+          <h3>A market with a child search, end to end; what a better child costs</h3>
+          <p>Result 20 said what a scheme whose steps are sub-searches must satisfy. Here is one complete instance: 2<var>N</var>(2<var>R</var> + 1) single-slot experts at one threshold, a proposal that minimizes the market potential, a child search, and a feedback update. With the 2<var>R</var>-step walk as child it is a strategy of height at most (2<var>R</var> + 2) · 2<var>N</var>(2<var>b</var> + 1), where <var>b</var> = <var>a</var> + <var>j</var> + 3 + 2<var>N</var>(<var>j</var> + 3), <var>R</var> ≤ 2<sup><var>j</var></sup> and <var>N</var> ≤ 2<sup><var>a</var></sup>. That is worse than the walk alone, and a second theorem says why: the conditions on the child force it to refute every infeasible hypothesis by itself. The instance checks the chain; it does not make the search cheaper.</p>
+          <p>A child whose feedback is right on the two largest slots needs at least log<sub>2</sub>(2<var>R</var>) queries. For three coordinates, no child that only queries along the coordinate lines through the proposal has that guarantee, however many queries it makes. Not formalized: steps of geometric sizes and bisections along diagonal rays also fail under exhaustive search.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/MarketChild.lean"><code>market_walk_strategy_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/MarketChild.lean"><code>child_refutes_of_brings_top</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/RankChild.lean"><code>feedbackRank_two_height</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/LineChild.lean"><code>lines_not_rank_two</code></a></li>
           </ul>
         </aside>
       </div>

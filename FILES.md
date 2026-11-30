@@ -121,6 +121,16 @@ Statements: [RESULTS.md, result 21](RESULTS.md#result-21).
 | [NormalizedHalving.lean](formal/SPLP/NormalizedHalving.lean) | Halving over hypotheses normalized by a shift: height at most `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2` |
 | [Transport.lean](formal/SPLP/Transport.lean) | A query at a minimizer refutes; an answer moves minimizers to minimizers |
 
+## A market with a child search; rank of a child's feedback (result 22)
+
+Statements: [RESULTS.md, result 22](RESULTS.md#result-22).
+
+| File | Contents |
+| --- | --- |
+| [MarketChild.lean](formal/SPLP/MarketChild.lean) | Single-slot experts, a child search and a feedback update as a complete scheme; the walk as child; the child's hypotheses force it to refute alone |
+| [RankChild.lean](formal/SPLP/RankChild.lean) | The rank-`r` feedback guarantee, its witnesses, and `2R ≤ 2^height` for rank 2 |
+| [LineChild.lean](formal/SPLP/LineChild.lean) | Three coordinates: queries on the coordinate lines through the proposal never give rank 2 |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).
