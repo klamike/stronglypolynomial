@@ -164,3 +164,4 @@ import SPLP.TranscriptCount
 import SPLP.TranscriptCountWeighted
 import SPLP.TranscriptMaxAtom
 import SPLP.MaxAtomBound
+import SPLP.RangeBoundN

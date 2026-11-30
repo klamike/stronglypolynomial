@@ -2428,3 +2428,15 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.maxAtom_survivor_iff_solvable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.maxAtom_survivor_iff_solvable
+
+/-- info: 'SPLP.range_new_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_new_le
+
+/-- info: 'SPLP.range_new_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_new_ge
+
+/-- info: 'SPLP.range_new_le_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_new_le_cubic
+
+/-- info: 'SPLP.range_new_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_new_le_linear

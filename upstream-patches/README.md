@@ -24,7 +24,7 @@ means: with the patch applied, upstream's two top-level targets build, and
 
 ## Summary
 
-The eight patches, in the order in which [build-full.sh](build-full.sh) applies them.
+The nine patches, in the order in which [build-full.sh](build-full.sh) applies them.
 "Needs" is what the script requires to be applied before.
 
 | # | Patch | Needs | Size | What it changes | Report |
@@ -37,6 +37,7 @@ The eight patches, in the order in which [build-full.sh](build-full.sh) applies 
 | 6 | [range.patch](range.patch) | 4 | 9 files | The program behind `strongly_polynomial_feasibility` runs its price search with range `2^(1 + onlineMinorBitPolynomial.eval n)`; the new theorem `strongly_polynomial_feasibility_price_range` records it. | [RANGE-REPORT.md](RANGE-REPORT.md) |
 | 7 | [rows.patch](rows.patch) | 4 | 18 files | `onlineMinorBitFormula` from about `10 w⁵` to about `6 w⁴`: degree 15 to 12 in `N`. `GoodRequestRows` gains a field. | [ROWS-REPORT.md](ROWS-REPORT.md) |
 | 8 | [moment.patch](moment.patch) | 1 to 7 | 51 files | **Changes upstream's algorithm** (its scoring procedure), not only its analysis. Probes per node `2^150 + 1` to `2^77 + 1`, `recursive_query_bound` from `x^284` to `x^188`. | [MOMENT-REPORT.md](MOMENT-REPORT.md) |
+| 9 | [logwidth.patch](logwidth.patch) | 1 to 8 | 9 files | **Changes upstream's algorithm** (the width of its commitments): `paperWidth N` from `(7N²+8)·N + 1` to `(7N²+8)·Nat.size N + 1`. The range exponent of the program behind `strongly_polynomial_feasibility` goes from degree 12 to `1439145·n⁹ + 3343`; it is larger than before at `n = 2, 3, 4` and smaller from `n = 5` on. Recorded by `strongly_polynomial_feasibility_log_price_range`. | [LOGWIDTH-REPORT.md](LOGWIDTH-REPORT.md) |
 
 Two more patches concern only the mathematical core of the compression section and are
 applied by [build-core.sh](build-core.sh), not by `build-full.sh`:
@@ -52,7 +53,7 @@ One correction applies to the reading of these numbers:
 ```bash
 scripts/fetch-upstream.sh
 git -C src sparse-checkout add lean/OAI/Computability
-upstream-patches/build-full.sh          # all eight patches, both top-level targets
+upstream-patches/build-full.sh          # all nine patches, both top-level targets
 upstream-patches/build-core.sh          # the compression core only, unchanged and patched
 ```
 
@@ -310,6 +311,29 @@ top-level theorems keep their statements and build with standard axioms.
 | per-trial query bound | `(2(N+1))^154` | `(2(N+1))^81` |
 | rounds | `x^84` | `x^83` |
 | `recursive_query_bound` | `x^284` | `x^188` |
+
+### 9. `logwidth.patch`: the logarithmic width in the top-level procedure
+
+The width-generic theorems of the core ([section 0](#core)) are carried through to the
+procedure ([logwidth.patch](logwidth.patch), 9 files;
+[LOGWIDTH-REPORT.md](LOGWIDTH-REPORT.md)). The commitment of an epoch is computed at the
+width `(7N²+8)·Nat.size N + 1`, with `Nat.size N = ⌈log₂(N+1)⌉`, and the program that
+computes the width is changed accordingly. **This changes upstream's algorithm, not only
+its analysis.** The top-level theorems keep their statements and build with standard
+axioms.
+
+| Quantity | With eight patches | With the ninth |
+| --- | --- | --- |
+| width `paperWidth N` | `(7N²+8)·N + 1` | `(7N²+8)·Nat.size N + 1` |
+| exact bit bound of the common assignment | `onlineMinorBitFormula N`, degree 12 | `minorBits N = 6w⁴ + (33N+154)w³ + (198N+785)w² + (405N+1503)w + 249N + 895` at the new width `w` |
+| range exponent of the program behind `strongly_polynomial_feasibility` | `1 + onlineMinorBitPolynomial.eval n`, degree 12 | `1 + 1439145·n⁹ + 3343`, degree 9 |
+
+The new range exponent bounds `minorBits` for every `N` (`minorBits_le_logPolynomial`) and
+is below the old exponent from `N = 5` on (`logMinorBitPolynomial_le`). At `N = 2, 3, 4` it
+is larger than the old one (`logMinorBitPolynomial_gt`), and at `N = 0, 1` equal. The
+exact bound `minorBits` is never above the old polynomial (`minorBits_le_polynomial`). The
+record is `strongly_polynomial_feasibility_log_price_range`; as for range.patch, it
+describes the literal program, and there is none for the optimization theorem.
 
 ## Background: how upstream's development handles the constant (not formalized)
 

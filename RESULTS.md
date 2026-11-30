@@ -1841,7 +1841,8 @@ Section 4 by an agent, checked by me only in outline):
 Status: Lean theorems for the counting argument and for the size of the transcribed bound
 (`minors_dissociated_card_lt`, `Dnew_lt_paper`, `le_cF`, `cF_le`). Not formalized: that the
 rest of the preprint's Section 5 goes through with the smaller constant, and the resulting
-estimates for `log R`. Compiled patches: eight patches to upstream's development, described
+estimates for `log R` (the size of the transcribed bound in terms of `N` is a theorem:
+`range_new_le`, `range_new_ge`). Compiled patches: nine patches to upstream's development, described
 in [upstream-patches/README.md](upstream-patches/README.md) and summarized at the end of
 this section.
 
@@ -1898,29 +1899,52 @@ algorithm:
   Lemmas 5.2 to 5.4.
 - The value of `K` and the count of queries per side decision.
 
+### The transcribed bound in terms of `N` (Lean theorem, added 29 November 2026)
+
+[formal/SPLP/RangeBoundN.lean](formal/SPLP/RangeBoundN.lean) specializes `le_cF` and
+`cF_new_le` to `d = 2N` columns and a precision `K ≤ a·N^j`. With
+`L = ⌈log₂(2N + 1)⌉` and the constant `Dnew (2N) = 48 N² L` (`Dnew_two_mul`), for `N ≥ 1`:
+
+- `range_new_ge`: `2^((48 N² L)⁴ · K) ≤ cF (Dnew (2N)) K`.
+- `range_new_le`: if `j ≥ 1` and `K ≤ a·N^j`, then
+  `4 · cF (Dnew (2N)) K ≤ 2^(339738624 · (a + 16) · N^(8+j) · L⁴)`.
+- `range_new_le_cubic` (`K ≤ 10⁴ N³`): exponent `339738624 · 10016 · N^11 · L⁴`;
+  `range_new_le_linear` (`K ≤ a·N`): exponent `339738624 · (a + 16) · N⁹ · L⁴`.
+
+These are statements about the function `cF`, the transcription of the formulas of the
+preprint's Lemmas 5.2 and 5.3 and Section 5.4. They do not say that `cF` is the bound the
+preprint's algorithm needs, that Section 5 goes through with the smaller constant, or what
+`K` is.
+
 ### In upstream's development: compiled patches
 
 Full description, with one section per patch and the reports:
-[upstream-patches/README.md](upstream-patches/README.md). In short, with all eight patches
+[upstream-patches/README.md](upstream-patches/README.md). In short, with all nine patches
 applied in the order of [upstream-patches/build-full.sh](upstream-patches/build-full.sh),
 upstream's top-level theorems `strongly_polynomial_optimization` and
 `strongly_polynomial_feasibility` build and depend only on the standard axioms, and:
 
 | Quantity in upstream's development | Upstream | With the patches |
 | --- | --- | --- |
-| width `paperWidth N` | `(N+1)^6` | `(7N²+8)·N + 1` |
-| bit bound of the compressed values (`onlineMinorBitFormula`), degree in `N` | 48 | 12 (about `6 w⁴` in the width `w`) |
+| width `paperWidth N` | `(N+1)^6` | `(7N²+8)·Nat.size N + 1`, `Nat.size N = ⌈log₂(N+1)⌉` (`(7N²+8)·N + 1` after the first eight patches) |
+| bit bound of the compressed values, as a function of `N` | `onlineMinorBitFormula`, a polynomial of degree 48 | `minorBits N = 6w⁴ + (33N+154)w³ + (198N+785)w² + (405N+1503)w + 249N + 895` at the width `w` above (degree 12 after the first eight patches) |
 | radius `paperRadius N` | `100 (N+1)³` | `6N + 16` |
 | probes per node of its price search | `2^600 + 1` | `2^77 + 1` |
 | `recursive_query_bound`, `x = N + size R + 1` | `x^1510` | `x^188` |
-| range of the price search in the program behind `strongly_polynomial_feasibility` | `2^(1 + B.eval n)`, `B` of degree at least 1260 | `2^(1 + onlineMinorBitPolynomial.eval n)`, recorded by `strongly_polynomial_feasibility_price_range` |
+| range of the price search in the program behind `strongly_polynomial_feasibility` | `2^(1 + B.eval n)`, `B` of degree at least 1260 | `2^(1 + 1439145·n⁹ + 3343)`, recorded by `strongly_polynomial_feasibility_log_price_range` (after the first eight patches: exponent `1 + onlineMinorBitPolynomial.eval n` of degree 12, recorded by `strongly_polynomial_feasibility_price_range`) |
 
 What the table does not say:
 
 - Upstream's top-level statements are existential in their polynomials and mention none of
   these quantities. An improvement is visible only where a theorem records it.
-- The last patch (moment) changes upstream's algorithm (its scoring procedure, including
-  the program on its machine model), not only its analysis.
+- The eighth patch (moment) changes upstream's algorithm (its scoring procedure, including
+  the program on its machine model), not only its analysis. So does the ninth (logwidth):
+  the width at which commitments are computed, and the program that computes it.
+- The ninth patch's range exponent `1439145·n⁹ + 3343` is not below the degree-12 exponent
+  of the first eight patches for every `n`: it is smaller from `n = 5` on
+  (`logMinorBitPolynomial_le`), equal at `n = 0, 1`, and larger at `n = 2, 3, 4`
+  (`logMinorBitPolynomial_gt`). The exact bound `minorBits` it over-estimates is never
+  above the old polynomial (`minorBits_le_polynomial`).
 - The radius patch weakens the interface of upstream's compression theorem (it promises
   agreement only to the smaller radius). The w8 and rows patches each add a field to a
   hypothesis structure (`ValidEpochCommit`, `GoodRequestRows`), so theorems that assume it

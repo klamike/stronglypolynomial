@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>166</b> Lean files, about 49,700 lines</li>
+    <li><b>167</b> Lean files, about 49,800 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -396,8 +396,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <tr>
           <td class="rail indent-1"><span class="lvl">Range of the demands, log <var>R</var></span><span class="sub">set by compression and precision, Sections 4–5</span></td>
           <td>Order <var>D</var><sup>4</sup><var>K</var>, about <var>N</var><sup>27</sup> with its constants. Upstream's formula: about 80(<var>N</var>+1)<sup>48</sup>.</td>
-          <td>Upstream's formula lowered to degree 12, and now used as the range by the procedure behind its feasibility theorem. For the text: order <var>N</var><sup>11</sup> log<sup>4</sup><var>N</var> with the smaller <var>D</var>, and <var>N</var><sup>9</sup> log<sup>4</sup><var>N</var> if the precision results carry through.</td>
-          <td><span class="tag comp"><i>⚙</i> Compiled patch</span><br><span class="tag est" style="margin-top:6px"><i>~</i> Not formalized</span></td>
+          <td>In upstream's development: the procedure behind its feasibility theorem runs its price search with range exponent 1 + 1439145<var>n</var><sup>9</sup> + 3343, of degree 9, which bounds a formula of order <var>N</var><sup>8</sup> log<sup>4</sup><var>N</var>. Against the degree-12 exponent of the earlier patches it is smaller from <var>n</var> = 5 on and larger at <var>n</var> = 2, 3, 4. For the formulas of the text as transcribed: with the smaller <var>D</var> and a precision <var>K</var> ≤ <var>a</var><var>N</var><sup><var>j</var></sup>, log<sub>2</sub> <var>R</var> ≤ 339738624 (<var>a</var> + 16) <var>N</var><sup>8+<var>j</var></sup> ⌈log<sub>2</sub>(2<var>N</var>+1)⌉<sup>4</sup>. The theorem is about the transcribed formula; it does not say which <var>K</var> the algorithm needs.</td>
+          <td><span class="tag comp"><i>⚙</i> Compiled patch</span><br><span class="tag lean" style="margin-top:6px"><i>✓</i> Lean theorem</span></td>
         </tr>
         <tr>
           <td class="rail indent-2"><span class="lvl">Probes per price search</span><span class="sub">Theorem 2, recursive market</span></td>
@@ -545,14 +545,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>The compression constant, here and in upstream's development</h3>
           <p>The range <var>R</var> is not a property of the linear program. It is the size of the short substitutes that Section 5 computes for logarithms of minors, and it is governed by one constant <var>D</var>, a bound on dissociated sets of minors. The preprint fixes <var>D</var> = (<var>d</var>+1)<sup>6</sup>. Lemma 5.1 is formalized here with 12<var>d</var>²⌈log<sub>2</sub>(<var>d</var>+1)⌉, and for a transcription of the preprint's formulas for the bound <var>F</var> (<var>R</var> = 4<var>F</var>) it is shown that <var>D</var><sup>4</sup><var>K</var> ≤ log<sub>2</sub><var>F</var> ≤ 64<var>D</var><sup>4</sup>(<var>K</var> + ⌈log<sub>2</sub><var>D</var>⌉ + 3).</p>
-          <p>The same change is carried into upstream's Lean development by eight patches, applied in order. After all of them its two top-level theorems build with standard axioms.</p>
+          <p>The same change is carried into upstream's Lean development by nine patches, applied in order. After all of them its two top-level theorems build with standard axioms.</p>
           <table class="bars" aria-label="Quantities in upstream's development before and after the patches">
             <thead><tr><th>Quantity in upstream</th><th>Before</th><th>After</th></tr></thead>
             <tbody>
-              <tr><td>Compression width</td><td>(<var>N</var>+1)<sup>6</sup></td><td>(7<var>N</var>²+8)<var>N</var>+1</td></tr>
-              <tr><td>Bit formula, degree in <var>N</var></td><td>48</td><td>12</td></tr>
+              <tr><td>Compression width</td><td>(<var>N</var>+1)<sup>6</sup></td><td>(7<var>N</var>²+8)⌈log<sub>2</sub>(<var>N</var>+1)⌉+1</td></tr>
+              <tr><td>Bit formula, order in <var>N</var></td><td><var>N</var><sup>48</sup></td><td><var>N</var><sup>8</sup> log<sup>4</sup><var>N</var></td></tr>
               <tr><td>Bit formula in the width <var>w</var></td><td>≈ 80<var>w</var><sup>8</sup></td><td>≈ 6<var>w</var><sup>4</sup></td></tr>
-              <tr><td>Exponent of the price range, degree in <var>n</var></td><td>≥ 1260</td><td>12</td></tr>
+              <tr><td>Exponent of the price range, degree in <var>n</var></td><td>≥ 1260</td><td>9</td></tr>
               <tr><td>Skeleton size</td><td>64</td><td>12</td></tr>
               <tr><td>Probes per node</td><td>2<sup>600</sup>+1</td><td>2<sup>77</sup>+1</td></tr>
               <tr><td>Query bound</td><td><var>x</var><sup>1510</sup></td><td><var>x</var><sup>188</sup></td></tr>
@@ -561,7 +561,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           </table>
           <p><strong>Correction, 28 November.</strong> An earlier version of these notes said the smaller bit bound shrinks the range of upstream's price search. At the time it did not: the procedure behind upstream's top-level theorem took its range from one polynomial that bounds the clock, the reply bits and the height of the compression service at once, of degree at least 1260. The range patch fixes this for the feasibility theorem. The range only has to dominate the size of the compressed values, so it now gets its own polynomial, and a new theorem, <span class="mono">strongly_polynomial_feasibility_price_range</span>, records that the price search runs with range 2<sup>1+bits</sup>.</p>
           <p>Limits of that record: it describes the literal program, not every invocation along a run; there is none for the optimization theorem, which is derived from feasibility as a black box; and the overall running-time polynomial, which upstream leaves existential, is still dominated by clocks.</p>
-          <p>The last patch changes upstream's algorithm, not only its analysis: local experts are scored with their own threshold, which lets the learning rate be a constant and removes a square from the probe count.</p>
+          <p>The last two patches change upstream's algorithm, not only its analysis. The eighth scores local experts with their own threshold, which lets the learning rate be a constant and removes a square from the probe count. The ninth computes the commitments at a width with a logarithm in place of a factor <var>N</var>; its range exponent, 1439145<var>n</var><sup>9</sup> + 3343, is smaller than the previous degree-12 exponent from <var>n</var> = 5 on and larger at <var>n</var> = 2, 3, 4.</p>
           <p>Two of the patches add mathematics, not just arithmetic: a common-denominator version of the Cramer argument (a 388-line file) and a common denominator for the rows of the clipping system. Two hypothesis structures of the compression theorems gained a field each, which every producer in the development supplies.</p>
         </div>
         <aside>
@@ -1120,7 +1120,7 @@ lake exe cache get &amp;&amp; lake build</pre>
 git -C src sparse-checkout add lean/OAI/Computability
 <span class="c"># 54-module compression core, smaller width</span>
 upstream-patches/build-core.sh
-<span class="c"># all eight patches, up to the top-level theorems</span>
+<span class="c"># all nine patches, up to the top-level theorems</span>
 upstream-patches/build-full.sh
 <span class="c"># the short strategy against upstream's query model</span>
 upstream-patches/port/build-port.sh</pre>

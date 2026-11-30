@@ -49,4 +49,10 @@ if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "$
 # 2^150+1 -> 2^77+1, query bound x^284 -> x^188). This changes upstream's scoring procedure,
 # not only its analysis. Needs all the patches above.
 if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "${SIGMA:-1}" = 1 ] && [ "${RANGE:-1}" = 1 ] && [ "${ROWS:-1}" = 1 ] && [ "${MOMENT:-1}" = 1 ]; then patch -p1 < "$HERE/moment.patch"; fi
+# Optional ninth patch: compute the commitments at the logarithmic width
+# (7N^2+8)*size(N)+1 and run the price search of the feasibility procedure with a range
+# exponent of degree 9 (1439145 n^9 + 3343) instead of degree 12. This changes upstream's
+# algorithm (the width of its commitments). The new exponent is larger than the old one at
+# n = 2, 3, 4 and smaller from n = 5 on. Needs all the patches above.
+if [ "${CLOCK:-1}" = 1 ] && [ "${RADIUS:-1}" = 1 ] && [ "${W8:-1}" = 1 ] && [ "${SIGMA:-1}" = 1 ] && [ "${RANGE:-1}" = 1 ] && [ "${ROWS:-1}" = 1 ] && [ "${MOMENT:-1}" = 1 ] && [ "${LOGWIDTH:-1}" = 1 ]; then patch -p1 < "$HERE/logwidth.patch"; fi
 lake build OAI.Optimization.LinearProgramming.Optimization OAI.Optimization.LinearProgramming.Feasibility

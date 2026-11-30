@@ -347,6 +347,7 @@ Statements: [RESULTS.md, result 6](RESULTS.md#result-6).
 | [Minors.lean](formal/SPLP/Minors.lean) | Minors as integer polynomials in the matrix entries |
 | [CountArith.lean](formal/SPLP/CountArith.lean) | The counting inequality of Lemma 5.1 holds for a much smaller constant (module docstring) |
 | [RangeBound.lean](formal/SPLP/RangeBound.lean) | Size of the preprint's demand bound as a function of its constant |
+| [RangeBoundN.lean](formal/SPLP/RangeBoundN.lean) | The transcribed bound with `d = 2N` and `K ≤ a·N^j`: `log₂ R ≤ 339738624 (a + 16) N^(8+j) ⌈log₂(2N+1)⌉⁴` |
 
 ## Reweighting (result 10)
 

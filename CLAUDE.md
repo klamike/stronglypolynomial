@@ -85,7 +85,7 @@ and say so; do not try to install anything.
 
 ## Working on upstream's development
 
-- The newest verified tree is `upstream-build-moment/` (all eight patches). Work on a copy
+- The newest verified tree is `upstream-build-logwidth/` (all nine patches). Work on a copy
   of it (`cp -cR`), one copy at a time, and delete the copy when the patch has landed; or
   rebuild a tree with `upstream-patches/build-full.sh`.
 - Upstream's statement files must stay byte-identical to `src/lean/`:

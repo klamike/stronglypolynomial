@@ -61,6 +61,9 @@ UPSTREAM_DECLS = {
     "strongly_polynomial_optimization",
     "strongly_polynomial_feasibility",
     "strongly_polynomial_feasibility_price_range",   # added by range.patch
+    "strongly_polynomial_feasibility_log_price_range",   # added by logwidth.patch
+    "logMinorBitPolynomial_le", "logMinorBitPolynomial_gt",   # added by logwidth.patch
+    "minorBits", "minorBits_le_logPolynomial", "minorBits_le_polynomial",   # logwidth.patch
     "recursive_query_bound",
     "trial_nodes_le",
     "onlineMinorBitFormula",
