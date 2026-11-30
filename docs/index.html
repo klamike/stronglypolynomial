@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>220</b> Lean files, about 65,700 lines</li>
+    <li><b>226</b> Lean files, about 67,500 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -427,7 +427,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-seven results, in the order they were found</h2>
+      <h2>Twenty-eight results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -986,6 +986,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ThreeDimNested.lean"><code>three_dim_nested_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/FullHyp.lean"><code>Full.step_strong</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ThreeDimLabels.lean"><code>ThreeDim.third_claim_fails</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">28</div>
+        <div class="body">
+          <h3>An explicit strategy for every number of coordinates</h3>
+          <p>The construction of result 27 works for any number of coordinates: each extra coordinate adds one nested bisection. For <var>N</var> ≥ 2 coordinates and a range of at most 2<sup><var>k</var></sup> this gives an explicit strategy with at most (2<var>k</var> + 7)(<var>k</var> + 4)(<var>k</var> + 5)⋯(<var>k</var> + <var>N</var> + 1) queries, each computed in a bounded number of steps per coordinate. For three coordinates that is (2<var>k</var> + 7)(<var>k</var> + 4), fewer than in result 27 once <var>k</var> ≥ 1.</p>
+          <p>The count is polynomial in <var>k</var> for each fixed <var>N</var>, but it grows like <var>k</var><sup><var>N</var>−1</sup>, so this is not the cheap strategy the project is looking for. One shortcut is ruled out by a theorem: the result of an inner bisection cannot be reused at the next outer query. A second theorem states what a faster lift would need, a search on two new coordinates at once whose end point is certified.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NestedSingle.lean"><code>nested_chain_strategy_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NestedLift.lean"><code>Nested.lift_reaches</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NestedWarmStart.lean"><code>Nested.warm_start_fails</code></a></li>
           </ul>
         </aside>
       </div>

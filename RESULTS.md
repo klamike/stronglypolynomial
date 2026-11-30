@@ -77,6 +77,7 @@ history refer to them).
 | 25. Instances fixed in advance: randomization does not beat the bound of result 17 | [A](#result-25) |
 | 26. An adversary that tolerates ties: order `N log₂ R` from ranges of order `N^(1+1/r)` on | [A](#result-26) |
 | 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries | [A](#result-27) |
+| 28. An explicit strategy for every number of coordinates: `(2k + 7)(k + 4)⋯(k + N + 1)` queries | [A](#result-28) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time),
@@ -1105,6 +1106,67 @@ coordinates. The same lift from `n` to `n + 1` coordinates would multiply the co
 about `2(k + n + 2)` each time, which is polynomial in `k` for a fixed number of
 coordinates and exponential in that number; it is the recursion over coordinates known
 for fixed points of contractions in max norm, in this label model.
+
+<a id="result-28"></a>
+### Result 28. An explicit strategy for every number of coordinates (new)
+
+Status: Lean theorems. Added on 30 November 2026
+([formal/SPLP/NestedLift.lean](formal/SPLP/NestedLift.lean),
+[NestedChain.lean](formal/SPLP/NestedChain.lean),
+[NestedStrategy.lean](formal/SPLP/NestedStrategy.lean),
+[NestedSingle.lean](formal/SPLP/NestedSingle.lean),
+[NestedWarmStart.lean](formal/SPLP/NestedWarmStart.lean),
+[NestedBlock.lean](formal/SPLP/NestedBlock.lean)).
+
+[Result 27](#result-27) nested one bisection into the two-coordinate strategy to reach
+three coordinates. Here the same lift is proved for any finite set of coordinates, and one
+chain of lifts suffices.
+
+- **The lift** (`Nested.liftAt`, `Nested.lift_reaches`, `Nested.lift_height`,
+  `Nested.endpoint`). Let `T` be a tree whose queries move only the coordinates of a set
+  `A`, on the grid of step `1/2^g`, and let `j ∉ A`. `liftAt j g k T` puts in front of
+  every query of `T` a bisection of coordinate `j` (`k + g + 2` queries on the grid of
+  step `1/2^(g+1)`) and one outer query. Every branch of the lifted tree that agrees with
+  a hypothesis on `A ∪ {j}` (integer demands with those on `j` at most `R ≤ 2^k`) gives a
+  branch of `T` that agrees with it on `A`. The lifted tree has height at most
+  `(height of T)(k + g + 3)`.
+- **A strategy for every `N`** (`nested_chain_strategy_intVal`, `nested_chain_strategy`,
+  `Nested.singleChain_no_reach`, `Nested.singleChain_height`). For `N = n + 2`
+  coordinates and integer demands in `[-R, R]` with `R ≤ 2^k` there is a strategy of
+  height at most `(2k + 7) · ∏_{i < n} (k + i + 4)`, that is
+  `(2k + 7)(k + 4)(k + 5)⋯(k + N + 1)`. Its queries are given by an explicit recursion.
+  For three coordinates: `(2k + 7)(k + 4)` (`three_dim_chain_strategy_intVal`), against
+  `2(2k + 3)(k + 4)` in result 27. The count is polynomial in `k` for each fixed `N` and
+  grows like `k^(N-1)`; it is not polynomial in `N`.
+- **Why one chain suffices** (`TwoDim.cornerFast`, `TwoDim.cornerFast_height`,
+  `TwoDim.cornerFast_no_reach`, `TwoDim.fast_pos_no_reach`, `TwoDim.init_or_corner`). The
+  two-coordinate tree that first queries the four corners `(±2^k, ±2^k)` and then runs the
+  strategy of [result 24](#result-24) has `2k + 7` queries and is strong in this sense: for
+  every hypothesis on two coordinates with integer demands at most `R ≤ 2^k`, feasible or
+  not, no branch agrees with it while keeping a slot of positive surplus at every query.
+  The recorded statements of result 24 contain only differences of demands, so they
+  transfer to feasible hypotheses by a shift, provided no corner is feasible.
+- **Two other chains** (`nested_strategy_intVal`, `nested_single_strategy_intVal`):
+  `⌈N/2⌉` chains over pairs of coordinates give `⌈N/2⌉ (2k + 3)(k + 4)⋯(k + N + 1)`, and
+  one chain from a one-query tree gives `(k + 3)(k + 4)⋯(k + N + 2)` for any finite
+  nonempty set of coordinates.
+- **Ruled out: reusing the inner bracket** (`Nested.warm_start_fails`). Three coordinates,
+  the first two with both demands 0 and the third with `x₂ ≥ 1`, `x₂ ≤ 0`; outer points
+  `(n, 0)` and `(m, 0)` with `1 ≤ m < n`. The bisection at the first point can end at a
+  certified bracket; at the second point every certified bracket lies at least `4(n - m)`
+  grid steps lower, and the labels at the old end point are wrong for the hypothesis
+  restricted to the first two coordinates. So the bracket cannot be carried from one outer
+  query to the next without a new search.
+- **What a faster lift needs** (`Nested.CertSearch`, `Nested.liftBy_reaches`,
+  `Nested.liftBy_height`, `Nested.bisSearch_cert`). The lift is proved for any inner
+  search on a set `B` of new coordinates whose end point is certified, with the bisection
+  of one coordinate as the instance. A certified search on two coordinates at once with
+  `O(k)` queries would lower the degree in `k` from `N - 1` to `⌈N/2⌉`.
+
+Not proved: a strategy with a number of queries polynomial in `N` and cheap queries (the
+open problem of this document); any explicit strategy for three coordinates with fewer
+than quadratically many queries in `k`; a certified search on a pair of coordinates; that
+the corner queries can be dropped.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)

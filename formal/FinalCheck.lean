@@ -3130,3 +3130,114 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.calibRow_eq_sign_rpow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.calibRow_eq_sign_rpow
+
+/-- info: 'SPLP.Nested.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.endpoint
+
+/-- info: 'SPLP.Nested.inner_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.inner_step
+
+/-- info: 'SPLP.Nested.outer_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.outer_step
+
+/-- info: 'SPLP.Nested.lift_reaches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.lift_reaches
+
+/-- info: 'SPLP.Nested.lift_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.lift_height
+
+/-- info: 'SPLP.Nested.lift_grid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.lift_grid
+
+/-- info: 'SPLP.Nested.liftList_reaches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.liftList_reaches
+
+/-- info: 'SPLP.Nested.liftList_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.liftList_height
+
+/-- info: 'SPLP.Nested.strongTree_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.strongTree_no_reach
+
+/-- info: 'SPLP.Nested.strongTree_refutes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.strongTree_refutes
+
+/-- info: 'SPLP.Nested.strongTree_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.strongTree_height
+
+/-- info: 'SPLP.Nested.chain_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.chain_no_reach
+
+/-- info: 'SPLP.Nested.chain_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.chain_height
+
+/-- info: 'SPLP.Nested.refuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.refuter_no_reach
+
+/-- info: 'SPLP.Nested.refuter_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.refuter_height
+
+/-- info: 'SPLP.Nested.strongTree_feasible_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.strongTree_feasible_point
+
+/-- info: 'SPLP.nested_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.nested_strategy
+
+/-- info: 'SPLP.nested_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.nested_strategy_intVal
+
+/-- info: 'SPLP.nested_single_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.nested_single_strategy
+
+/-- info: 'SPLP.nested_single_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.nested_single_strategy_intVal
+
+/-- info: 'SPLP.Nested.warm_start_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.warm_start_fails
+
+/-- info: 'SPLP.Nested.liftBy_reaches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.liftBy_reaches
+
+/-- info: 'SPLP.Nested.liftBy_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.liftBy_height
+
+/-- info: 'SPLP.Nested.liftBy_grid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.liftBy_grid
+
+/-- info: 'SPLP.Nested.bisSearch_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.bisSearch_cert
+
+/-- info: 'SPLP.Nested.bisSearch_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.bisSearch_height
+
+/-- info: 'SPLP.TwoDim.cons_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.cons_shift
+
+/-- info: 'SPLP.TwoDim.fast_pos_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fast_pos_no_reach
+
+/-- info: 'SPLP.TwoDim.init_or_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.init_or_corner
+
+/-- info: 'SPLP.TwoDim.cornerFast_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.cornerFast_no_reach
+
+/-- info: 'SPLP.TwoDim.cornerFast_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.cornerFast_height
+
+/-- info: 'SPLP.Nested.singleChain_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.singleChain_no_reach
+
+/-- info: 'SPLP.Nested.singleChain_refutes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.singleChain_refutes
+
+/-- info: 'SPLP.Nested.singleChain_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Nested.singleChain_height
+
+/-- info: 'SPLP.nested_chain_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.nested_chain_strategy
+
+/-- info: 'SPLP.nested_chain_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.nested_chain_strategy_intVal
+
+/-- info: 'SPLP.three_dim_chain_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.three_dim_chain_strategy_intVal

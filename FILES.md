@@ -224,6 +224,19 @@ Statements: [RESULTS.md, result 27](RESULTS.md#result-27).
 | [ThreeDimNested.lean](formal/SPLP/ThreeDimNested.lean) | The nested strategy for three coordinates, its height `2(2k + 3)(k + 4)` and its correctness |
 | [ThreeDimLabels.lean](formal/SPLP/ThreeDimLabels.lean) | Two of the three pair claims hold; the third can fail |
 
+## An explicit strategy for every number of coordinates (result 28)
+
+Statements: [RESULTS.md, result 28](RESULTS.md#result-28).
+
+| File | Contents |
+| --- | --- |
+| [NestedLift.lean](formal/SPLP/NestedLift.lean) | The lift by one coordinate for any finite set of coordinates |
+| [NestedChain.lean](formal/SPLP/NestedChain.lean) | Chains of lifts through a list of coordinates |
+| [NestedStrategy.lean](formal/SPLP/NestedStrategy.lean) | Strategies from chains over pairs and from a one-query tree |
+| [NestedSingle.lean](formal/SPLP/NestedSingle.lean) | A strong two-coordinate tree with `2k + 7` queries; one chain: `(2k + 7)(k + 4)⋯(k + N + 1)` |
+| [NestedWarmStart.lean](formal/SPLP/NestedWarmStart.lean) | Reusing the inner bracket at the next outer query is unsound |
+| [NestedBlock.lean](formal/SPLP/NestedBlock.lean) | The lift for any certified inner search, with the bisection as instance |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

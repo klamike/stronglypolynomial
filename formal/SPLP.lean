@@ -218,3 +218,9 @@ import SPLP.CompressionPromiseWitness
 import SPLP.BlockBasis
 import SPLP.CalibrationPrecisionN
 import SPLP.BlockBasisWitness
+import SPLP.NestedLift
+import SPLP.NestedChain
+import SPLP.NestedStrategy
+import SPLP.NestedWarmStart
+import SPLP.NestedBlock
+import SPLP.NestedSingle
