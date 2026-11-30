@@ -2023,3 +2023,45 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.Hyp.not_min_of_behind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.Hyp.not_min_of_behind
+
+/-- info: 'SPLP.TwoDim.rot_step_strong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.rot_step_strong
+
+/-- info: 'SPLP.TwoDim.gapS_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.gapS_first
+
+/-- info: 'SPLP.TwoDim.gapS_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.gapS_second
+
+/-- info: 'SPLP.TwoDim.gapD_first' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.gapD_first
+
+/-- info: 'SPLP.TwoDim.gapD_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.gapD_second
+
+/-- info: 'SPLP.TwoDim.fast_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fast_no_reach
+
+/-- info: 'SPLP.TwoDim.fast_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fast_height
+
+/-- info: 'SPLP.TwoDim.fast_init' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fast_init
+
+/-- info: 'SPLP.TwoDim.fastRefuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fastRefuter_no_reach
+
+/-- info: 'SPLP.TwoDim.fastRefuter_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fastRefuter_height
+
+/-- info: 'SPLP.two_dim_fast_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_fast_strategy
+
+/-- info: 'SPLP.two_dim_fast_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_fast_strategy_intVal
+
+/-- info: 'SPLP.two_dim_fast_strategy_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_fast_strategy_intVal_nonneg
+
+/-- info: 'SPLP.two_dim_window_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_window_pow_two

@@ -72,6 +72,7 @@ history refer to them).
 | 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open | [A](#result-21) |
 | 22. A market with a child search, end to end; what a rank-2 child costs; line searches ruled out | [A](#result-22) |
 | 23. Lower bounds between the walk regime and the logarithmic regime; exactly `2R` up to `2R ≤ N + 3` | [A](#result-23) |
+| 24. Two coordinates in `2k + 3` queries, by an explicit strategy | [A](#result-24) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -611,7 +612,8 @@ with a wide side is cheap to refute but expensive to track.
 **Addition, later on 29 November 2026: two coordinates.** An attempt to prove an upper
 bound with leading constant below 3 for two coordinates (the bound above is `3k + 9`, the
 lower bound of [result 23](#result-23) is `2k + 1` for `R = 2^k`). No such bound was
-proved. What was proved are tools
+proved in this attempt; a second attempt the same day proved `2k + 3`
+([result 24](#result-24)). What was proved are tools
 ([formal/SPLP/WeightedHalving.lean](formal/SPLP/WeightedHalving.lean),
 [TopLocal.lean](formal/SPLP/TopLocal.lean)); none of them bounds a number of queries below
 the count above:
@@ -645,7 +647,7 @@ the longer boxes, refutes everything. For three coordinates the same strategy ne
 2, 4, 8, 10 queries at `R = 1, …, 4`. Several routes to a proof failed, each for a recorded
 reason; among them: the paper sketch of the last paragraph read as "bisect the diamond,
 then search the strip" (the adversary answers only on the sum and leaves a full-length
-strip), every smaller covering family for `strategy_of_cover` (two distinct boxes are
+strip; see the correction in [result 24](#result-24)), every smaller covering family for `strategy_of_cover` (two distinct boxes are
 separated by some query), and a potential counting lattice points by the shortest
 surviving box through them (it is not halved; worst ratios up to 0.72).
 
@@ -768,8 +770,9 @@ under the preprint's convention (`…_nonneg`).
   difference, and both can be halved. For two coordinates and `R = 2^k`, `k ≥ 1`: every
   strategy of height at most `2k` fails, so at least `2k + 1` queries are needed, with no
   condition on the size of the range (result 17 gives `2k - 2` only when
-  `4(2k + 1)2^k ≤ R`). The upper bound for two coordinates is `3k + 9`
-  ([result 21](#result-21)).
+  `4(2k + 1)2^k ≤ R`). The upper bound for two coordinates was `3k + 9`
+  ([result 21](#result-21)) when this was proved and is now `2k + 3`
+  ([result 24](#result-24)).
 - **Slabs** (`mid_lower_slab_intVal_misses`, `mid_lower_slab_iter_intVal_misses`). An
   answer keeps, in the farthest coordinate, its `t` farthest points, and costs every other
   interval at most `t` points. With `t = N + 1`: height `2N` fails once
@@ -799,6 +802,68 @@ finished; rules based on the bounding box do not.
 Not formalized, for N = 100 (the hypotheses of the theorems evaluated by a script): at
 `2R = 10 000` the best new bound is 198 queries against 101 before and an upper bound of
 2 993; at `2R = 2 000 000` it is 301, below the 328 of result 17.
+
+<a id="result-24"></a>
+### Result 24. Two coordinates in `2k + 3` queries, by an explicit strategy (new)
+
+Status: Lean theorems; the last paragraph is not formalized. Added on 29 November 2026
+([formal/SPLP/TwoDimStrong.lean](formal/SPLP/TwoDimStrong.lean),
+[TwoDimGap.lean](formal/SPLP/TwoDimGap.lean),
+[TwoDimFast.lean](formal/SPLP/TwoDimFast.lean)).
+
+For two coordinates the upper bound was `3k + 9` ([result 21](#result-21), halving over a
+family, query points not explicit) or `4k + 7` (the explicit strategy of
+[result 12](#result-12)), against a lower bound of `2k + 1` ([result 23](#result-23)). The
+leading constant is now 2.
+
+- **The bound** (`two_dim_fast_strategy_intVal`, `two_dim_fast_strategy`,
+  `two_dim_fast_strategy_intVal_nonneg`). For integer demands in `[-R, R]` on two
+  coordinates with `R ≤ 2^k` there is a strategy of height at most `2k + 3` whose result
+  meets every demand of every hypothesis that agrees with all answers on its branch. Also
+  for any integer-valued demands of absolute value at most `R`, and under the preprint's
+  label convention.
+- **The window** (`two_dim_window_pow_two`). For `R = 2^k` with `k ≥ 1`: some strategy of
+  height at most `2k + 3` solves the problem and no strategy of height at most `2k` does.
+- **The strategy is explicit** (`TwoDim.fast`, `TwoDim.fastRefuter`,
+  `TwoDim.fastRefuter_height`, `TwoDim.fastRefuter_no_reach`). The state is a rectangle
+  for the sum `x₀ + x₁` and the difference `x₀ - x₁`, with sides `2^(k+2)` at the start,
+  and four integers. Phase 1 queries the centre of the rectangle: equal labels halve the
+  interval of the sum, different labels the interval of the difference, and the side that
+  moved remembers the other coordinate of the query. When one interval has become a unit
+  gap, phase 2 is a single bisection along the gap, of length one less than the number of
+  halvings left for the other interval; which coordinate's label it reads is decided by
+  comparing the two remembered integers of the gap's sides. Every query is computed from
+  the state with a bounded number of additions, comparisons and halvings.
+- **Why one bisection is enough** (`TwoDim.rot_step_strong`, `TwoDim.gapS_first`,
+  `TwoDim.gapS_second`, `TwoDim.gapD_first`, `TwoDim.gapD_second`, `TwoDim.fast_init`).
+  An answer gives two inequalities on a hypothesis, not one: for the answer `(+, +)` at a
+  point with sum `σ` and difference `δ`, and `d` the demand values on the four slots,
+  either `σ < d(0,+) - d(1,-)` and `σ + δ < d(0,+) - d(0,-)`, or `σ < d(1,+) - d(0,-)`
+  and `σ - δ < d(1,+) - d(1,-)`. The second inequality of each pair says on which side of the query
+  the contradicting coordinate lies; the strategy of result 12 did not use it. At a unit
+  gap, the two answers recorded at its ends leave one of the two coordinates and an open
+  interval for its position that is half as long as counting allows. The invariant of the
+  proof (the four recorded answers, an order condition on adjacent sides, and "the last
+  query was at the centre") holds at the start for every infeasible hypothesis
+  (`TwoDim.fast_init`).
+
+Not proved: anything for three or more coordinates, where the upper bound stays
+`(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; a lower bound above `2k + 1`; a finer bound when `R` is
+not a power of two.
+
+Correction, 29 November 2026. The addition to [result 21](#result-21) above records, among
+the routes that failed, the reading "bisect the diamond, then search the strip", with the
+reason that an adversary answering only on the sum leaves a strip with all crossing
+segments. That reason is wrong for bisection at the centre: this result is that strategy
+with the second inequality kept, and the theorems above are the proof. The entry is left
+as written.
+
+Not formalized (exhaustive checks in the study's notes, every consistent answer sequence
+followed): the strategy refutes all infeasible hypotheses for `R` up to 16, and for
+`R ≥ 2` some hypothesis agrees with `2k + 2` answers, so `2k + 3` is the exact height of
+this strategy. The exact values of the game for `R = 1, …, 6` are 2, 4, 6, 7, 7, 8
+(result 21) against `2k + 3` = 3, 5, 7, 7, 9, 9. After phase 1 the surviving hypotheses
+can be many (3080 at `R = 8`) but always concern one coordinate.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -1999,7 +2064,9 @@ Nothing in this section is a result. Estimates are not formalized.
    ([result 12](#result-12), [result 21](#result-21)), about `N log₂ R` are necessary once
    the range is large compared with `N²` ([result 17](#result-17)), and for
    `2R ≤ N + 1` the exact number is `2R` ([result 19](#result-19)). Open on the count: the
-   factor of about 2 for large ranges, and the ranges with `N + 3 < 2R < 4N²`, where
+   factor of about 2 for large ranges and three or more coordinates (for two coordinates
+   [result 24](#result-24) leaves a window of two queries), and the ranges with
+   `N + 3 < 2R < 4N²`, where
    [result 23](#result-23) has lower bounds of order `N log R / log N` at best. The
    difficulty is computational. [Result 15](#result-15) says what computing the halving
    query would take; [result 18](#result-18) states what a tractable weight family must

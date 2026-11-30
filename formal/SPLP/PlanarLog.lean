@@ -168,7 +168,8 @@ theorem mid_lower_two_log_fin_three (S : Strat (Fin 3) (Fin 3 → ℝ)) (hS : S.
 /-- **Two coordinates, range a power of two.** Integer demands in `[-2^k, 2^k]` with `k ≥ 1`:
 no decision tree of height at most `2k` solves the price problem, so at least `2k + 1`
 queries are needed (`mid_lower_two_log_intVal_misses` with `j = 0`, `a = k`, `b = k - 1`).
-The upper bound of `normalized_halving_strategy_intVal` for two coordinates is `3k + 9`. -/
+The upper bound of `normalized_halving_strategy_intVal` for two coordinates is `3k + 9`;
+`two_dim_fast_strategy_intVal` (in `SPLP/TwoDimFast.lean`) lowers it to `2k + 3`. -/
 theorem two_dim_lower_pow_two (k : ℕ) (hk : 1 ≤ k) (S : Strat (Fin 2) (Fin 2 → ℝ))
     (hS : S.height ≤ 2 * k) :
     ∃ (H : Hyp (Fin 2) (Fin (2 * 2 ^ k + 1))) (x : Fin 2 → ℝ),

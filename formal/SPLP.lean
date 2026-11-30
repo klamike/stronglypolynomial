@@ -136,3 +136,6 @@ import SPLP.PlanarSurvive
 import SPLP.PlanarLog
 import SPLP.WeightedHalving
 import SPLP.TopLocal
+import SPLP.TwoDimStrong
+import SPLP.TwoDimGap
+import SPLP.TwoDimFast

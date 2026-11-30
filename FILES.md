@@ -144,6 +144,16 @@ Statements: [RESULTS.md, result 23](RESULTS.md#result-23).
 | [PlanarSurvive.lean](formal/SPLP/PlanarSurvive.lean) | Two free coordinates as a planar game; exactly `2R` queries for `2R ≤ N + 3` |
 | [PlanarLog.lean](formal/SPLP/PlanarLog.lean) | Two free coordinates, both halved; two coordinates and `R = 2^k` need `2k + 1` queries |
 
+## Two coordinates in `2k + 3` queries (result 24)
+
+Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
+
+| File | Contents |
+| --- | --- |
+| [TwoDimStrong.lean](formal/SPLP/TwoDimStrong.lean) | What one answer says about a hypothesis on two coordinates: two inequalities per case |
+| [TwoDimGap.lean](formal/SPLP/TwoDimGap.lean) | The recorded-answer predicates and what they leave at a unit gap |
+| [TwoDimFast.lean](formal/SPLP/TwoDimFast.lean) | The explicit strategy, its height `2k + 3`, its correctness, and the window `2k + 1 … 2k + 3` |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>138</b> Lean files, about 41,900 lines</li>
+    <li><b>141</b> Lean files, about 42,700 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -428,7 +428,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-three results, in the order they were found</h2>
+      <h2>Twenty-four results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -853,7 +853,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>A smaller upper bound; the factor 2 stays open</h3>
           <p>Results 12 and 17 leave a factor of about 2 between the queries that suffice and the queries that are needed. An attempt to close it did not succeed, but it lowers the upper bound: for a range of at most 2<sup><var>k</var></sup> there is a strategy with at most (2<var>N</var> − 1)(<var>k</var> + 2) + ⌊log<sub>2</sub> <var>N</var>⌋ + 2 queries. Halving only has to count hypotheses up to a common shift of their demands, which removes one of the 2<var>N</var> parameters.</p>
-          <p>Not formalized: the evidence says the upper bound is the loose side. For two coordinates, exhaustive search gives exactly 2, 4, 6, 7, 7, 8 queries for <var>R</var> = 1, …, 6, and a greedy strategy played against every consistent answer sequence needs 12 queries at <var>R</var> = 24, where 3 log<sub>2</sub> 4<var>R</var> is about 19.75. That is about 2 log<sub>2</sub> <var>R</var> + 3, close to the lower bound of result 23. A proof was attempted and not found: a hypothesis with a wide side is cheap to refute but expensive to track, and every potential tried fails on that.</p>
+          <p>Not formalized: the evidence says the upper bound is the loose side. For two coordinates, exhaustive search gives exactly 2, 4, 6, 7, 7, 8 queries for <var>R</var> = 1, …, 6, and a greedy strategy played against every consistent answer sequence needs 12 queries at <var>R</var> = 24, where 3 log<sub>2</sub> 4<var>R</var> is about 19.75. That is about 2 log<sub>2</sub> <var>R</var> + 3, close to the lower bound of result 23. A first attempt at a proof found none; result 24 then proved 2<var>k</var> + 3 for two coordinates. For three or more coordinates the factor is open.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
@@ -886,7 +886,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">23</div>
         <div class="body">
           <h3>Lower bounds between the two settled regimes</h3>
-          <p>Result 19 is exact when the range is small compared with the number of coordinates, and result 17 needs a range far above <var>N</var><sup>2</sup>. In between, the only lower bound was <var>N</var> + 1. Now: the walk&rsquo;s 2<var>R</var> queries are exact for 2<var>R</var> ≤ <var>N</var> + 3 (<var>N</var> ≥ 2); every strategy of height <var>N</var> + 1 fails once 2<var>R</var> ≥ <var>N</var> + 3; and every strategy of height <var>m</var><var>N</var> + <var>h</var> fails when <var>h</var> ≤ <var>N</var>, <var>h</var> + 1 ≤ <var>t</var> and (<var>N</var> + 2)<sup><var>m</var></sup> <var>t</var> ≤ 2<var>R</var>. For two coordinates and <var>R</var> = 2<sup><var>k</var></sup>, at least 2<var>k</var> + 1 queries are needed, with no condition on the range; the upper bound there is 3<var>k</var> + 9.</p>
+          <p>Result 19 is exact when the range is small compared with the number of coordinates, and result 17 needs a range far above <var>N</var><sup>2</sup>. In between, the only lower bound was <var>N</var> + 1. Now: the walk&rsquo;s 2<var>R</var> queries are exact for 2<var>R</var> ≤ <var>N</var> + 3 (<var>N</var> ≥ 2); every strategy of height <var>N</var> + 1 fails once 2<var>R</var> ≥ <var>N</var> + 3; and every strategy of height <var>m</var><var>N</var> + <var>h</var> fails when <var>h</var> ≤ <var>N</var>, <var>h</var> + 1 ≤ <var>t</var> and (<var>N</var> + 2)<sup><var>m</var></sup> <var>t</var> ≤ 2<var>R</var>. For two coordinates and <var>R</var> = 2<sup><var>k</var></sup>, at least 2<var>k</var> + 1 queries are needed, with no condition on the range; the upper bound there was 3<var>k</var> + 9 and is now 2<var>k</var> + 3 (result 24).</p>
           <p>Not formalized: exact values of a sub-game on small cases follow min(<var>n</var>, about <var>N</var> log<sub>2</sub> <var>n</var>) for <var>n</var> centres per axis, which none of these theorems reaches.</p>
         </div>
         <aside>
@@ -895,6 +895,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PlanarSurvive.lean"><code>mid_exact_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SlabLower.lean"><code>mid_lower_slab_iter_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PlanarLog.lean"><code>two_dim_lower_pow_two</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">24</div>
+        <div class="body">
+          <h3>Two coordinates in 2<var>k</var> + 3 queries</h3>
+          <p>For two coordinates and a range of at most 2<sup><var>k</var></sup> there is an explicit strategy with at most 2<var>k</var> + 3 queries. The bounds before were 3<var>k</var> + 9, with query points that are not explicit, and 4<var>k</var> + 7. Together with result 23, for <var>R</var> = 2<sup><var>k</var></sup> the number of queries is between 2<var>k</var> + 1 and 2<var>k</var> + 3.</p>
+          <p>The strategy bisects the sum and the difference of the two coordinates at the centre of a rectangle, remembers where each side came from, and finishes with a single bisection. It works because an answer gives two inequalities about a hypothesis, and the earlier strategy used only one of them. Each query takes a bounded number of arithmetic steps. Nothing here extends to three coordinates yet.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFast.lean"><code>two_dim_fast_strategy_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFast.lean"><code>two_dim_window_pow_two</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimStrong.lean"><code>TwoDim.rot_step_strong</code></a></li>
           </ul>
         </aside>
       </div>
@@ -966,7 +983,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <article>
         <span class="state">In progress</span>
         <h3>The search itself: how many queries, and what a query costs</h3>
-        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, result 23 gives the first lower bounds above <var>N</var> + 1, still short of what small cases suggest. For two coordinates the evidence says the lower bound is the tight one; a proof is missing.</p>
+        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, result 23 gives the first lower bounds above <var>N</var> + 1, still short of what small cases suggest. For two coordinates the count is now known up to two queries (result 24); for three or more the factor of about 2 is open.</p>
         <p>What is left to gain is the cost of computing a query. Results 18 and 20 state what a cheap family of weights must deliver, and result 22 builds one complete instance with a child search. Simple families fail, and so do the simple children tried: line searches from the proposal are ruled out by theorem for three coordinates. What would work is a cheap child search that reaches a ladder of thresholds; other than the preprint's recursion, none is known.</p>
       </article>
       <article>
