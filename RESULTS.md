@@ -1825,24 +1825,78 @@ pivot-row specification (file and line of every transcribed definition are in th
 docstring), the rounded rows have pivot entry 1, zeros at earlier pivots and entries of
 absolute value at most 1.
 
+**The computed rows, and the chain from the promise of Theorem 4** (added 30 November
+2026; [CalibrationAnswer.lean](formal/SPLP/CalibrationAnswer.lean),
+[CalibrationAnswerTest.lean](formal/SPLP/CalibrationAnswerTest.lean),
+[CompressionPromise.lean](formal/SPLP/CompressionPromise.lean),
+[BlockBasis.lean](formal/SPLP/BlockBasis.lean),
+[CalibrationPrecisionN.lean](formal/SPLP/CalibrationPrecisionN.lean); witnesses in
+[CalibrationAnswerWitness.lean](formal/SPLP/CalibrationAnswerWitness.lean),
+[CompressionPromiseWitness.lean](formal/SPLP/CompressionPromiseWitness.lean),
+[BlockBasisWitness.lean](formal/SPLP/BlockBasisWitness.lean)). These are theorems about
+transcriptions of the preprint's Section 4.4 and of the statement of its Theorem 4.
+
+- **The rows the procedure computes are close to the exact rows** (`CalibAnswer`,
+  `calibAnswer_close`, `calib_entry_gap`, `calibAnswer_truncated`). `CalibAnswer`
+  transcribes how Section 4.4 computes a row of the answer: zeros are kept, and at each
+  supported slot the entry is within a rounding error `e'` of `sgn(d_{j-1} c_s) · 2^(ρ_s(f,p) - ρ_t(f,p))`.
+  If the prices solve the system of Section 4.3 at `g`, the pivots maximize `ρ(f, p)`,
+  `g` is within `2^-E` of the true logarithms on the minors used, and `E ≥ 2`, then every
+  such answer is within `3 · 2^-E + e'` of the exact rows `calibRows`, entrywise. The
+  preprint's constants at the same two places are `8e` (its (4.4)) and `9e` (proof of its
+  Theorem 3), with `e = 2^-E = e'`; here they are `3e` and `4e`.
+- **From sign agreement to the label test** (`calib_answer_label_test`, `calibE`,
+  `calibK`, `calibE_eq`, `calibK_spec`). With
+  `E = calibE N r = 11 + ⌈log₂ N⌉ + ⌈log₂ r⌉ + ⌊(8(r-1)+4)/5⌋` and
+  `K = calibK N r = E + ⌈log₂(E+2)⌉ + ⌈log₂ N⌉`, for a block-diagonal basis with
+  independent rows and orthogonal sides: if every integer form of 1-norm at most `2^K`
+  that is nonnegative at `f` is nonnegative at `g`, and `g` is within `2^-E` of the true
+  logarithms, then there are prices such that for every answer computed with rounding
+  error `2^-E` the two facts of the label test hold (`H = 3^(r-1)`, `ε = 1/(400N)`,
+  threshold `1/4`). The preprint takes `E = P + 6`.
+- **The promise of Theorem 4 as one hypothesis** (`CompressionPromise`,
+  `promise_label_test`, `isMinorLog_cofactor`). `CompressionPromise B0 K F f` transcribes
+  what the preprint's Theorem 4 promises of the common assignment `f`: rational values
+  with a common denominator and numerators at most `F` on the indices of nonzero minors,
+  and agreement in sign with some `g` within `2^-K` of the logarithms of the absolute
+  minors, on every integer form of 1-norm at most `2^K`. For a block-diagonal basis with
+  independent rows and orthogonal sides, the promise with `K ≥ calibK N r` implies the
+  conclusion of `calib_answer_label_test` for the answers computed from `f`. The bound
+  `F` and the rationality are not used.
+- **A block-diagonal basis exists** (`exists_blockBasis`, `finrank_add_finrank_dotPerp`,
+  `promise_label_test_of_subspace`, `exists_pivotRule_seq`). For every subspace `C` of
+  `ℝ^N` there is a basis of `C × C⊥` on the paired slots with exactly `N` rows that is
+  block-diagonal with independent rows and orthogonal sides; `promise_label_test_of_subspace`
+  states the chain for such a basis with no hypothesis on the basis. A pivot rule and a
+  pivot sequence with the assumed properties exist for every basis and query.
+- **The precision in terms of `N`** (`calibK_le`, `calibK_le_linear`, `range_calib_le`,
+  `range_calib_ge`). For `r ≤ 2N`: `calibK N r ≤ 17 + 4⌈log₂ N⌉ + ⌊16N/5⌋ ≤ 20 N`, and for
+  the transcribed bound `cF` of [result 6](#result-6),
+  `4 · cF (Dnew (2N)) (calibK N r) ≤ 2^(12230590464 · N⁹ · ⌈log₂(2N+1)⌉⁴)`.
+- Witnesses: `CalibWitness.answer_hypotheses`, `CalibWitness.promise` (two coordinates,
+  one row), `BlockWitness.promise`, `BlockWitness.applies` (two coordinates, the basis
+  `(1,1|0,0)`, `(0,0|1,-1)` of `C × C⊥`; all its nonzero minors are `±1` and `f = 0`).
+
 What these theorems assume, and do not prove:
 
-- The definitions `cofactorVec`, `CommonLift`, `calibRows` are transcriptions of the
-  preprint's text (Section 4.1 eq. (4.1) and (4.2), the displayed system of Section 4.3,
-  Section 4.4). That they are what the preprint means is a reading.
-- The basis is block-diagonal. The preprint says "a row basis of W"; for the spaces `W` of
-  its Sections 7 to 9, slots of both sides can occur in one cofactor vector, and the
-  theorems here do not cover that case.
-- The sign agreement between `f` and `g` at norm `2^K`, and `g` within `2^-E` of the true
-  logarithms, are hypotheses. In the preprint they are the output of its Theorem 4 (online
-  compression), which is not proved here.
-- That the rows the calibration procedure actually returns are within `η` of the exact
-  rows is a hypothesis of `exists_lift_label_test`. The preprint's estimate for it
-  (`9e ≤ 2^-P`) is not proved here.
-- No statement connects these precisions to `log R`. If the precision parameter satisfies
-  `K ≤ a·N`, `range_new_le_linear` ([result 6](#result-6)) bounds the transcribed range by
-  `log₂ R ≤ 339738624 (a + 16) N⁹ ⌈log₂(2N + 1)⌉⁴`; that the preprint's argument goes
-  through with such a `K` is not proved.
+- The definitions `cofactorVec`, `CommonLift`, `calibRows`, `CalibAnswer`, `IsMinorLog`,
+  `SameLinType`, `CompressionPromise`, `pairedSpace` are transcriptions of the preprint's
+  text (Section 3.2; Section 4.1 eq. (4.1) and (4.2); the first paragraph of Section 4.2
+  and the statement of Theorem 4; the displayed system of Section 4.3; Section 4.4); the
+  passage for each is cited in its docstring. That they are what the preprint means is a
+  reading. In `CompressionPromise` the forms are restricted to the indices of nonzero
+  minors and the empty minor is left out.
+- The promise of the preprint's Theorem 4 is a hypothesis of `promise_label_test`.
+  Theorem 4 (online compression) is not proved here, and the promise is shown to hold only
+  in the two small witnesses.
+- The basis is block-diagonal. For the spaces `W` of the preprint's Sections 7 to 9, slots
+  of both sides can occur in one cofactor vector, and the theorems here do not cover that
+  case.
+- Not proved: that the procedure's arithmetic produces entries within `e'` in polynomial
+  bit time; that the exact rows span all of the scaled space; the visibility statement of
+  the preprint's Theorem 3; and that the preprint's Section 5 goes through with
+  `K = calibK N r` and the smaller constant of result 6. `range_calib_le` is a statement
+  about the function `cF`, not about the algorithm.
 
 <a id="result-6"></a>
 ## D. The compression constant (result 6): `d² log d` instead of `(d+1)^6` (new, the preprint's Section 5)

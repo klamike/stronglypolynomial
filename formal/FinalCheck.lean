@@ -3040,3 +3040,93 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.two_dim_exact_sixteen_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.two_dim_exact_sixteen_nonneg
+
+/-- info: 'SPLP.calib_entry_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calib_entry_gap
+
+/-- info: 'SPLP.pivotMinor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pivotMinor_ne_zero
+
+/-- info: 'SPLP.calibAnswer_truncated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibAnswer_truncated
+
+/-- info: 'SPLP.calibAnswer_close' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibAnswer_close
+
+/-- info: 'SPLP.exists_pivotRule_seq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_pivotRule_seq
+
+/-- info: 'SPLP.four_mul_calibE_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.four_mul_calibE_le
+
+/-- info: 'SPLP.calib_answer_label_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calib_answer_label_test
+
+/-- info: 'SPLP.CalibWitness.answer_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.answer_hypotheses
+
+/-- info: 'SPLP.CalibWitness.answer_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.answer_exists
+
+/-- info: 'SPLP.CalibWitness.answer_label_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.answer_label_test
+
+/-- info: 'SPLP.isMinorLog_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isMinorLog_unique
+
+/-- info: 'SPLP.isMinorLog_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.isMinorLog_cofactor
+
+/-- info: 'SPLP.promise_label_test' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.promise_label_test
+
+/-- info: 'SPLP.CalibWitness.isMinor_entry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.isMinor_entry
+
+/-- info: 'SPLP.CalibWitness.promise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.promise
+
+/-- info: 'SPLP.CalibWitness.promise_applies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CalibWitness.promise_applies
+
+/-- info: 'SPLP.blockRows_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.blockRows_span
+
+/-- info: 'SPLP.finrank_add_finrank_dotPerp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.finrank_add_finrank_dotPerp
+
+/-- info: 'SPLP.exists_blockBasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_blockBasis
+
+/-- info: 'SPLP.promise_label_test_of_subspace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.promise_label_test_of_subspace
+
+/-- info: 'SPLP.calibK_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibK_le
+
+/-- info: 'SPLP.calibK_le_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibK_le_linear
+
+/-- info: 'SPLP.range_calib_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_calib_le
+
+/-- info: 'SPLP.range_calib_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_calib_ge
+
+/-- info: 'SPLP.BlockWitness.minorLog_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.BlockWitness.minorLog_eq_zero
+
+/-- info: 'SPLP.BlockWitness.block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.BlockWitness.block
+
+/-- info: 'SPLP.BlockWitness.rows_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.BlockWitness.rows_mem
+
+/-- info: 'SPLP.BlockWitness.promise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.BlockWitness.promise
+
+/-- info: 'SPLP.BlockWitness.applies' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.BlockWitness.applies
+
+/-- info: 'SPLP.calibRow_eq_sign_rpow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.calibRow_eq_sign_rpow

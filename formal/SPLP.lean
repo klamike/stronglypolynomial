@@ -210,3 +210,11 @@ import SPLP.CubeSeven
 import SPLP.CubeEight
 import SPLP.CubeNine
 import SPLP.MidExactWide
+import SPLP.CalibrationAnswer
+import SPLP.CalibrationAnswerTest
+import SPLP.CalibrationAnswerWitness
+import SPLP.CompressionPromise
+import SPLP.CompressionPromiseWitness
+import SPLP.BlockBasis
+import SPLP.CalibrationPrecisionN
+import SPLP.BlockBasisWitness

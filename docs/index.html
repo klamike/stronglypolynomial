@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>212</b> Lean files, about 64,100 lines</li>
+    <li><b>220</b> Lean files, about 65,700 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -407,7 +407,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <tr>
           <td class="rail indent-3"><span class="lvl">Label query per probe</span><span class="sub">feasibility test, Section 3</span></td>
           <td>Run at a precision of <var>P</var> ≈ 10<sup>4</sup><var>N</var>² bits.</td>
-          <td>For exact echelon rows on whose span <var>Q</var> vanishes, known to within <var>η</var> = 1/(500·<var>N</var>·<var>r</var>·3<sup><var>r</var>−1</sup>), the two facts the test needs hold with <var>H</var> = 3<sup><var>r</var>−1</sup>. That is at most 1.6<var>r</var> + log<sub>2</sub><var>N</var> + log<sub>2</sub><var>r</var> + 8.4 bits, and at most 1.6<var>r</var> + 2 log<sub>2</sub><var>N</var> + 9.4 when <var>r</var> ≤ 2<var>N</var>. The exact rows of calibration, as transcribed from Section 4.4, are such rows for a block-diagonal basis. That the rows calibration returns are within <var>η</var> of them is a hypothesis.</td>
+          <td>For exact echelon rows on whose span <var>Q</var> vanishes, known to within <var>η</var> = 1/(500·<var>N</var>·<var>r</var>·3<sup><var>r</var>−1</sup>), the two facts the test needs hold with <var>H</var> = 3<sup><var>r</var>−1</sup>. That is at most 1.6<var>r</var> + log<sub>2</sub><var>N</var> + log<sub>2</sub><var>r</var> + 8.4 bits, and at most 1.6<var>r</var> + 2 log<sub>2</sub><var>N</var> + 9.4 when <var>r</var> ≤ 2<var>N</var>. The exact rows of calibration, as transcribed from Section 4.4, are such rows for a block-diagonal basis, and the rows the procedure computes are within <var>η</var> of them when its logarithms and rounding are accurate to 11 + ⌈log<sub>2</sub><var>N</var>⌉ + ⌈log<sub>2</sub><var>r</var>⌉ + ⌊(8(<var>r</var>−1)+4)/5⌋ bits.</td>
           <td><span class="tag lean"><i>✓</i> Lean theorem</span></td>
         </tr>
         <tr>
@@ -585,13 +585,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>The precision constants can be much smaller</h3>
           <p>The preprint sets its precision through <var>H</var> = 2<sup>100<var>N</var>²</sup> and <var>P</var> = 10<sup>4</sup><var>N</var>². One theorem now gives the label test at an explicit precision. Suppose the exact rows are echelon rows (pivot entries of size one, zeros at earlier pivots, entries at most two) on whose span <var>Q</var> vanishes, and the test is run on rows within 1/(500·<var>N</var>·<var>r</var>·3<sup><var>r</var>−1</sup>) of them. Then opposing slots never both pass, and every vector of the span with entries in [0, 1] and an entry at least 1/3 passes at that slot. That precision takes at most 1.6<var>r</var> + log<sub>2</sub><var>N</var> + log<sub>2</sub><var>r</var> + 8.4 bits. The condition on <var>Q</var> cannot be dropped, by a counterexample theorem.</p>
-          <p>Two more theorems are about the preprint's Sections 4.3 and 4.4 as transcribed from its text, for a block-diagonal basis. The exact rows of calibration are echelon rows of that kind. And the inequalities of Section 4.3 form a system of difference constraints, for which <var>K</var> = <var>E</var> + ⌈log<sub>2</sub>(<var>E</var>+2)⌉ + ⌈log<sub>2</sub><var>N</var>⌉ is enough, where the preprint's requirement forces <var>K</var> ≥ (<var>N</var>+1)(<var>E</var>+2). These statements take as hypotheses what the preprint's compression theorem is meant to supply, and that the rows calibration returns are within the stated precision; neither is proved here.</p>
+          <p>Two more theorems are about the preprint's Sections 4.3 and 4.4 as transcribed from its text, for a block-diagonal basis. The exact rows of calibration are echelon rows of that kind. And the inequalities of Section 4.3 form a system of difference constraints, for which <var>K</var> = <var>E</var> + ⌈log<sub>2</sub>(<var>E</var>+2)⌉ + ⌈log<sub>2</sub><var>N</var>⌉ is enough, where the preprint's requirement forces <var>K</var> ≥ (<var>N</var>+1)(<var>E</var>+2). The rows the procedure actually computes are within the required precision of those exact rows, and a block-diagonal basis exists for every subspace.</p>
+          <p>Put together, the chain is one theorem with a single analytic hypothesis: the promise of the preprint's compression theorem (its Theorem 4), written as a Lean predicate. If that promise holds at precision <var>K</var> ≥ <code>calibK</code>, which is at most 20<var>N</var>, the label test is correct. The preprint's Theorem 4 itself is not proved here, and the promise is a transcription of its statement.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/LabelPrecision.lean"><code>label_test_composed</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CommonLift.lean"><code>commonLift_transfer</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/BlockBasis.lean"><code>promise_label_test_of_subspace</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CalibrationAnswer.lean"><code>calibAnswer_close</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CalibratedLabelTest.lean"><code>exists_lift_label_test</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Precision.lean"><code>label_test_sound</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PairTest.lean"><code>opposing_slots_quarter</code></a></li>
@@ -1081,7 +1084,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <li>
         <div>
           <h3>Close the gaps in the precision argument</h3>
-          <p>The precision theorems of result 7 still take three things as hypotheses: the output of the preprint's compression theorem (its Theorem 4), that the rows calibration returns are within the stated precision of the exact rows, and that the basis is block-diagonal. And nothing proves that the preprint's Section 5 goes through with the smaller constant <var>D</var> of result 6. Until these are proved, the bounds on log <var>R</var> for the text are theorems about its formulas as transcribed, under an assumption on <var>K</var>.</p>
+          <p>The precision chain of result 7 now rests on one hypothesis: the promise of the preprint's compression theorem (its Theorem 4), which is not proved here. It also covers only block-diagonal bases, not the spaces of the preprint's Sections 7 to 9. And nothing proves that the preprint's Section 5 goes through with the smaller constant <var>D</var> of result 6 and the smaller precision. Until then, the bound log<sub>2</sub> <var>R</var> ≤ 12230590464 · <var>N</var><sup>9</sup> · ⌈log<sub>2</sub>(2<var>N</var>+1)⌉<sup>4</sup> is a theorem about the preprint's formulas as transcribed, not about the algorithm.</p>
         </div>
       </li>
       <li>

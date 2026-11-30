@@ -363,6 +363,14 @@ Statements: [RESULTS.md, result 5](RESULTS.md#result-5).
 | [CalibratedLabelTest.lean](formal/SPLP/CalibratedLabelTest.lean) | `Q` vanishes on their span; the chain to the label test |
 | [CalibrationWitness.lean](formal/SPLP/CalibrationWitness.lean) | A witness for the hypotheses of that chain |
 | [UpstreamPivotRows.lean](formal/SPLP/UpstreamPivotRows.lean) | Upstream's pivot-row specification, transcribed: its rounded rows are echelon rows |
+| [CalibrationAnswer.lean](formal/SPLP/CalibrationAnswer.lean) | How Section 4.4 computes a row, transcribed; the computed rows are within `3·2^-E` plus the rounding error of the exact rows |
+| [CalibrationAnswerTest.lean](formal/SPLP/CalibrationAnswerTest.lean) | The precisions `calibE`, `calibK`; from sign agreement to the label test |
+| [CalibrationAnswerWitness.lean](formal/SPLP/CalibrationAnswerWitness.lean) | A witness for its hypotheses |
+| [CompressionPromise.lean](formal/SPLP/CompressionPromise.lean) | The promise of the preprint's Theorem 4 as a predicate; the label test from the promise |
+| [CompressionPromiseWitness.lean](formal/SPLP/CompressionPromiseWitness.lean) | A witness for the promise |
+| [BlockBasis.lean](formal/SPLP/BlockBasis.lean) | A block-diagonal basis of `C × C⊥` exists for every subspace; the chain with no hypothesis on the basis |
+| [BlockBasisWitness.lean](formal/SPLP/BlockBasisWitness.lean) | A witness with two coordinates and two rows |
+| [CalibrationPrecisionN.lean](formal/SPLP/CalibrationPrecisionN.lean) | `calibK N r ≤ 20 N`; the transcribed range bound at that precision |
 | [Precision.lean](formal/SPLP/Precision.lean) | Coefficient bound `3^j`; the label test with explicit precision |
 
 ## The compression constant (result 6)
