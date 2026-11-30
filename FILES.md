@@ -156,6 +156,10 @@ Statements: [RESULTS.md, result 23](RESULTS.md#result-23).
 | [SlabLower.lean](formal/SPLP/SlabLower.lean) | The slab adversary: height `N + h`, and `m·N + h` when `(N + 2)^m t ≤ 2R` |
 | [PlanarSurvive.lean](formal/SPLP/PlanarSurvive.lean) | Two free coordinates as a planar game; exactly `2R` queries for `2R ≤ N + 3` |
 | [PlanarLog.lean](formal/SPLP/PlanarLog.lean) | Two free coordinates, both halved; two coordinates and `R = 2^k` need `2k + 1` queries |
+| [PivotGame.lean](formal/SPLP/PivotGame.lean) | The adversary's game on any number of free coordinates; answers from a point that is not a query; the far-corner step |
+| [CubeCert.lean](formal/SPLP/CubeCert.lean) | A certificate test for three coordinates and its soundness |
+| [CubeSeven.lean](formal/SPLP/CubeSeven.lean), [CubeEight.lean](formal/SPLP/CubeEight.lean), [CubeNine.lean](formal/SPLP/CubeNine.lean) | Certificates: the cubes of side 7, 8, 9 survive 6, 7, 8 queries |
+| [MidExactWide.lean](formal/SPLP/MidExactWide.lean) | Exactly `2R` queries for `N ≥ 3` and `2R ≤ N + 6` |
 
 ## Two coordinates in `2k + 3` queries (result 24)
 
@@ -166,6 +170,11 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [TwoDimStrong.lean](formal/SPLP/TwoDimStrong.lean) | What one answer says about a hypothesis on two coordinates: two inequalities per case |
 | [TwoDimGap.lean](formal/SPLP/TwoDimGap.lean) | The recorded-answer predicates and what they leave at a unit gap |
 | [TwoDimFast.lean](formal/SPLP/TwoDimFast.lean) | The explicit strategy, its height `2k + 3`, its correctness, and the window `2k + 1 … 2k + 3` |
+| [TwoDimSplit.lean](formal/SPLP/TwoDimSplit.lean) | Lower bounds for two coordinates by splitting a diamond of centres; a checked tree of splits |
+| [TwoDimExact.lean](formal/SPLP/TwoDimExact.lean) | Exactly 6, 7 and 9 queries for `R = 3, 4, 8`; lower bounds for all larger ranges |
+| [TwoDimSixteen.lean](formal/SPLP/TwoDimSixteen.lean) | Exactly 11 queries for `R = 16` |
+| [TwoDimSix.lean](formal/SPLP/TwoDimSix.lean) | An explicit strategy of height 8 for `R ≤ 6`; exactly 8 queries for `R = 6` |
+| [TwoDimFive.lean](formal/SPLP/TwoDimFive.lean) | An explicit strategy of height 7 for `R ≤ 5`; exactly 7 queries for `R = 5` |
 
 ## Instances fixed in advance (result 25)
 

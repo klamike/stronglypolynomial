@@ -2902,3 +2902,141 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.adf1_share_after' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.adf1_share_after
+
+/-- info: 'SPLP.TwoDimSplit.GTree.ok_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDimSplit.GTree.ok_sound
+
+/-- info: 'SPLP.TwoDimSplit.misses_of_dsurv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDimSplit.misses_of_dsurv
+
+/-- info: 'SPLP.TwoDimSplit.misses_of_dsurv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDimSplit.misses_of_dsurv_nonneg
+
+/-- info: 'SPLP.two_dim_lower_five_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_five_queries
+
+/-- info: 'SPLP.two_dim_lower_six_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_six_queries
+
+/-- info: 'SPLP.two_dim_lower_seven_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_seven_queries
+
+/-- info: 'SPLP.two_dim_lower_seven_queries_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_seven_queries_nonneg
+
+/-- info: 'SPLP.two_dim_exact_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_three
+
+/-- info: 'SPLP.two_dim_exact_three_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_three_nonneg
+
+/-- info: 'SPLP.two_dim_exact_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_four
+
+/-- info: 'SPLP.two_dim_exact_four_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_four_nonneg
+
+/-- info: 'SPLP.TwoDim.sixRefuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.sixRefuter_no_reach
+
+/-- info: 'SPLP.two_dim_strategy_of_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_strategy_of_refuter
+
+/-- info: 'SPLP.two_dim_six_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_six_strategy
+
+/-- info: 'SPLP.two_dim_six_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_six_strategy_intVal
+
+/-- info: 'SPLP.two_dim_six_strategy_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_six_strategy_intVal_nonneg
+
+/-- info: 'SPLP.two_dim_exact_six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_six
+
+/-- info: 'SPLP.two_dim_exact_six_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_six_nonneg
+
+/-- info: 'SPLP.TwoDim.fiveRefuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.fiveRefuter_no_reach
+
+/-- info: 'SPLP.two_dim_five_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_five_strategy
+
+/-- info: 'SPLP.two_dim_five_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_five_strategy_intVal
+
+/-- info: 'SPLP.two_dim_exact_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_five
+
+/-- info: 'SPLP.two_dim_exact_five_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_five_nonneg
+
+/-- info: 'SPLP.MidLower.Piv.of_virtual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.Piv.of_virtual
+
+/-- info: 'SPLP.MidLower.ksurv_far_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.ksurv_far_corner
+
+/-- info: 'SPLP.MidLower.survives_of_ksurv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.survives_of_ksurv
+
+/-- info: 'SPLP.MidLower.boxSurvives_of_ksurv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.boxSurvives_of_ksurv
+
+/-- info: 'SPLP.CubeCert.cover_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CubeCert.cover_spec
+
+/-- info: 'SPLP.CubeCert.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CubeCert.check_sound
+
+/-- info: 'SPLP.CubeCert.ksurv_cube_of_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CubeCert.ksurv_cube_of_corner
+
+/-- info: 'SPLP.CubeCert.ksurv_cert7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CubeCert.ksurv_cert7
+
+/-- info: 'SPLP.CubeCert.ksurv_cert8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CubeCert.ksurv_cert8
+
+/-- info: 'SPLP.CubeCert.ksurv_cert9' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.CubeCert.ksurv_cert9
+
+/-- info: 'SPLP.MidLower.boxSurvives_wide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.boxSurvives_wide
+
+/-- info: 'SPLP.mid_lower_wide_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_wide_intVal_misses
+
+/-- info: 'SPLP.mid_lower_wide_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_wide_intVal_misses_nonneg
+
+/-- info: 'SPLP.mid_exact_wide_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_exact_wide_intVal
+
+/-- info: 'SPLP.mid_exact_wide_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_exact_wide_intVal_nonneg
+
+/-- info: 'SPLP.pinned_exact_wide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinned_exact_wide
+
+/-- info: 'SPLP.mid_lower_wide_fin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_wide_fin
+
+/-- info: 'SPLP.two_dim_lower_eight_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_eight_queries
+
+/-- info: 'SPLP.two_dim_exact_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_eight
+
+/-- info: 'SPLP.two_dim_exact_eight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_eight_nonneg
+
+/-- info: 'SPLP.two_dim_lower_ten_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_ten_queries
+
+/-- info: 'SPLP.two_dim_exact_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_sixteen
+
+/-- info: 'SPLP.two_dim_exact_sixteen_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_sixteen_nonneg

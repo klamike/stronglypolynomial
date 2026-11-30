@@ -269,14 +269,14 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <p class="eyebrow">Working notes · status as of <b>29 November 2026</b></p>
   <h1>How low can the polynomial <em>go?</em></h1>
   <p class="lede">On 24 November 2026 an OpenAI preprint announced a <strong>strongly polynomial algorithm for linear programming</strong>, with a Lean development behind it. Its running time is a polynomial of very high degree. This project works on lowering that degree.</p>
-  <p class="lede">One rule: <strong>an argument counts only if it is formalized in Lean.</strong> Everything else on this page is labelled as not formalized.</p>
+  <p class="lede">One rule: <strong>an argument counts only if it is formalized in Lean.</strong> Every result on this page is a Lean theorem or a compiled patch; where a theorem takes something as a hypothesis, the page says so.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/klamike/stronglypolynomial">Repository</a>
     <a class="btn" href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Summary.lean">Statements to read</a>
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>201</b> Lean files, about 59,500 lines</li>
+    <li><b>212</b> Lean files, about 64,100 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -317,7 +317,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <ul class="legend" style="margin-top:14px; max-width: 78ch">
       <li><span><span class="tag lean"><i>✓</i> Lean theorem</span></span><span>Proved in this repository's library. No <span class="mono">sorry</span>, standard axioms only.</span></li>
       <li><span><span class="tag comp"><i>⚙</i> Compiled patch</span></span><span>A patch to upstream's Lean development, after which its top-level theorems <span class="mono">strongly_polynomial_optimization</span> and <span class="mono">strongly_polynomial_feasibility</span> still build with standard axioms.</span></li>
-      <li><span><span class="tag est"><i>~</i> Not formalized</span></span><span>An estimate, a simulation or a reading of the text. Not checked by a compiler and not to be relied on.</span></li>
       <li><span><span class="tag no"><i>✕</i> Ruled out</span></span><span>An idea that fails, with a counterexample theorem where one exists.</span></li>
     </ul>
   </div>
@@ -420,7 +419,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </tbody>
     </table>
     </div>
-    <p class="fineprint">There is no end-to-end exponent for LP here. The rows are proved or estimated separately, in different models, and are not multiplied together by any theorem. In particular the cell bound counts what a market step has to handle, not the running time of an implementation.</p>
+    <p class="fineprint">There is no end-to-end exponent for LP here. The rows are proved separately, in different models, and are not multiplied together by any theorem. In particular the cell bound counts what a market step has to handle, not the running time of an implementation.</p>
   </div>
 </section>
 
@@ -863,10 +862,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>A smaller upper bound; the factor 2 stays open</h3>
           <p>Results 12 and 17 leave a factor of about 2 between the queries that suffice and the queries that are needed. An attempt to close it did not succeed, but it lowers the upper bound: for a range of at most 2<sup><var>k</var></sup> there is a strategy with at most (2<var>N</var> − 1)(<var>k</var> + 2) + ⌊log<sub>2</sub> <var>N</var>⌋ + 2 queries. Halving only has to count hypotheses up to a common shift of their demands, which removes one of the 2<var>N</var> parameters.</p>
-          <p>Not formalized: the evidence says the upper bound is the loose side. For two coordinates, exhaustive search gives exactly 2, 4, 6, 7, 7, 8 queries for <var>R</var> = 1, …, 6, and a greedy strategy played against every consistent answer sequence needs 12 queries at <var>R</var> = 24, where 3 log<sub>2</sub> 4<var>R</var> is about 19.75. That is about 2 log<sub>2</sub> <var>R</var> + 3, close to the lower bound of result 23. A first attempt at a proof found none; result 24 then proved 2<var>k</var> + 3 for two coordinates. For three or more coordinates the factor is open.</p>
+          <p>For two coordinates the gap is now two queries, and the count is known exactly for small ranges (result 24). For three or more coordinates the factor of about 2 is open.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NormalizedHalving.lean"><code>normalized_halving_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/Transport.lean"><code>Hyp.transport_min</code></a></li>
@@ -899,14 +898,16 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>Lower bounds between the two settled regimes</h3>
           <p>Result 19 is exact when the range is small compared with the number of coordinates, and result 17 needs a range far above <var>N</var><sup>2</sup>. In between, the only lower bound was <var>N</var> + 1. Now: the walk&rsquo;s 2<var>R</var> queries are exact for 2<var>R</var> ≤ <var>N</var> + 3 (<var>N</var> ≥ 2); every strategy of height <var>N</var> + 1 fails once 2<var>R</var> ≥ <var>N</var> + 3; and every strategy of height <var>m</var><var>N</var> + <var>h</var> fails when <var>h</var> ≤ <var>N</var>, <var>h</var> + 1 ≤ <var>t</var> and (<var>N</var> + 2)<sup><var>m</var></sup> <var>t</var> ≤ 2<var>R</var>. For two coordinates and <var>R</var> = 2<sup><var>k</var></sup>, at least 2<var>k</var> + 1 queries are needed, with no condition on the range; the upper bound there was 3<var>k</var> + 9 and is now 2<var>k</var> + 3 (result 24).</p>
-          <p>Not formalized: exact values of a sub-game on small cases follow min(<var>n</var>, about <var>N</var> log<sub>2</sub> <var>n</var>) for <var>n</var> centres per axis, which none of these theorems reaches.</p>
+          <p>The exact value 2<var>R</var> also holds for three or more coordinates whenever 2<var>R</var> ≤ <var>N</var> + 6. For three coordinates this comes down to three finite statements about cubes of side 7, 8 and 9, each proved by a certificate that the Lean kernel checks.</p>
         </div>
         <aside>
-          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
           <ul>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PlanarSurvive.lean"><code>mid_exact_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SlabLower.lean"><code>mid_lower_slab_iter_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PlanarLog.lean"><code>two_dim_lower_pow_two</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/MidExactWide.lean"><code>mid_exact_wide_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/CubeNine.lean"><code>CubeCert.ksurv_cert9</code></a></li>
           </ul>
         </aside>
       </div>
@@ -917,6 +918,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>Two coordinates in 2<var>k</var> + 3 queries</h3>
           <p>For two coordinates and a range of at most 2<sup><var>k</var></sup> there is an explicit strategy with at most 2<var>k</var> + 3 queries. The bounds before were 3<var>k</var> + 9, with query points that are not explicit, and 4<var>k</var> + 7. Together with result 23, for <var>R</var> = 2<sup><var>k</var></sup> the number of queries is between 2<var>k</var> + 1 and 2<var>k</var> + 3.</p>
           <p>The strategy bisects the sum and the difference of the two coordinates at the centre of a rectangle, remembers where each side came from, and finishes with a single bisection. It works because an answer gives two inequalities about a hypothesis, and the earlier strategy used only one of them. Each query takes a bounded number of arithmetic steps. Nothing here extends to three coordinates yet.</p>
+          <p>For small ranges the count is known exactly: 2, 4, 6, 7, 7, 8 queries for <var>R</var> = 1, …, 6, then 9 for <var>R</var> = 8 and 11 for <var>R</var> = 16. So 2<var>k</var> + 3 is exact for <var>k</var> = 2, 3, 4. Whether it is exact for every <var>k</var> ≥ 2 is not proved.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -924,6 +926,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFast.lean"><code>two_dim_fast_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFast.lean"><code>two_dim_window_pow_two</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimStrong.lean"><code>TwoDim.rot_step_strong</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimSix.lean"><code>two_dim_exact_six</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimSixteen.lean"><code>two_dim_exact_sixteen</code></a></li>
           </ul>
         </aside>
       </div>
@@ -1116,7 +1120,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <li>There is no end-to-end exponent for linear programming.</li>
           <li>The figure "about 60" for the preprint is its own stated bound. Only the arithmetic behind it is checked here.</li>
           <li>Comparisons between arities compare proved upper bounds. No lower bound on any cost is proved.</li>
-          <li>The Lean proofs were written by Claude, an AI model, working under direction. Their correctness rests on the Lean kernel, not on the author; the estimates have no such backing.</li>
+          <li>The Lean proofs were written by Claude, an AI model, working under direction. Their correctness rests on the Lean kernel, not on the author.</li>
         </ul>
       </div>
       <div>

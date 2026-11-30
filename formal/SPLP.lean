@@ -199,3 +199,14 @@ import SPLP.DiagChild
 import SPLP.HullFixed
 import SPLP.AdfFail
 import SPLP.AdfFail1
+import SPLP.TwoDimSplit
+import SPLP.TwoDimExact
+import SPLP.TwoDimSixteen
+import SPLP.TwoDimSix
+import SPLP.TwoDimFive
+import SPLP.PivotGame
+import SPLP.CubeCert
+import SPLP.CubeSeven
+import SPLP.CubeEight
+import SPLP.CubeNine
+import SPLP.MidExactWide

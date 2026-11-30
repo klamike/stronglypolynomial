@@ -606,7 +606,7 @@ result 1, since the statements here concern the gain of one probe.
 <a id="result-21"></a>
 ### Result 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open (new)
 
-Status: Lean theorems for the two items; the last two paragraphs are not formalized. Added
+Status: Lean theorems. Added
 on 29 November 2026
 ([formal/SPLP/NormalizedHalving.lean](formal/SPLP/NormalizedHalving.lean),
 [Transport.lean](formal/SPLP/Transport.lean)).
@@ -637,17 +637,9 @@ Where this leaves the count: between `N k - 2` (for `N²(Nk + 1)2^k ≤ R`) and
 `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`. Shifts are the only exact pointwise domination between
 hypotheses that was found, so `(2N - 1) k` is the end of this route.
 
-Not formalized (exhaustive search and heuristic play, in the study's notes). The evidence
-points to the upper bound being the loose side. For one coordinate the exact value over all
-hypotheses is `⌈log₂ 4R⌉` for every `R` tried up to 32. For two coordinates heuristic play
-on both sides takes about `2 log₂ 4R` rounds up to `R = 32`, which is neither an upper nor
-a lower bound. On a test family built from two independent sub-problems the exact value
-does not grow with the number of members the way counting would allow, so "independent
-sub-problems cost the sum" is not a route to a larger lower bound. Potentials tried for an
-upper bound with leading term `N k` (weights decaying in the width of a hypothesis, classes
-under past queries, experts pinned on half-lines, the union of the surviving boxes, piercing
-numbers) each fail for a reason recorded in the notes; the common one is that a hypothesis
-with a wide side is cheap to refute but expensive to track.
+Not proved: an upper bound with leading term `N k` for three or more coordinates, or a
+lower bound above `N k`. For two coordinates the count is settled up to two queries, and
+exactly for small ranges ([result 24](#result-24)).
 
 **Addition, later on 29 November 2026: two coordinates.** An attempt to prove an upper
 bound with leading constant below 3 for two coordinates (the bound above is `3k + 9`, the
@@ -674,22 +666,12 @@ the count above:
   an infeasible hypothesis agrees with the answer `z` at `p`, no point all of whose
   coordinates are on or behind `p`, seen along the labels, minimizes its maximum surplus.
 
-Not formalized (exhaustive search in the study's notes; queries on a grid of step 1/4).
-For two coordinates the exact number of queries is 2, 4, 6, 7, 7, 8 for `R = 1, …, 6`:
-the lower bound is the exact value of the pinned sub-game and the upper bound is a greedy
-strategy that weights hypotheses by `(length + 1)^(-4)`, played against every consistent
-answer sequence. That strategy needs 9, 10, 11, 12 queries at `R = 8, 12, 16, 24`, each
-time as many as the pinned hypotheses alone, against `3 log₂ 4R` = 15, 16.75, 18, 19.75;
-the greedy strategy that only counts hypotheses needs 11, 13, 14 at `R = 8, 12, 16`. So
-for two coordinates the evidence is `2 log₂ R + 3`, the lower bound is the tight side, and
-what is missing is a proof that refuting the pinned hypotheses, with ties broken towards
-the longer boxes, refutes everything. For three coordinates the same strategy needs
-2, 4, 8, 10 queries at `R = 1, …, 4`. Several routes to a proof failed, each for a recorded
-reason; among them: the paper sketch of the last paragraph read as "bisect the diamond,
-then search the strip" (the adversary answers only on the sum and leaves a full-length
-strip; see the correction in [result 24](#result-24)), every smaller covering family for `strategy_of_cover` (two distinct boxes are
-separated by some query), and a potential counting lattice points by the shortest
-surviving box through them (it is not halved; worst ratios up to 0.72).
+The exact numbers of queries for two coordinates and small ranges, which stood here as
+the outcome of an exhaustive search, are now theorems in [result 24](#result-24). An
+earlier version of this addition also listed routes to a proof that had failed, among
+them "bisect the diamond, then search the strip" with a reason that was wrong; see the
+correction in result 24. The list was removed on 29 November 2026 with the other remarks
+that had no theorem behind them.
 
 <a id="result-22"></a>
 ### Result 22. A market with a child search, end to end; what a rank-2 child costs (new)
@@ -778,8 +760,7 @@ recursion cut at depth 2 with pairs.
 <a id="result-23"></a>
 ### Result 23. Lower bounds between the walk regime and the logarithmic regime (new)
 
-Status: Lean theorems; the reading as "queries needed" in the table's third column and the
-last three paragraphs are not formalized. Added on 29 November 2026
+Status: Lean theorems. Added on 29 November 2026
 ([formal/SPLP/BoxSurvive.lean](formal/SPLP/BoxSurvive.lean),
 [SlabLower.lean](formal/SPLP/SlabLower.lean),
 [PlanarSurvive.lean](formal/SPLP/PlanarSurvive.lean),
@@ -830,28 +811,33 @@ the coordinates of greatest error), through a composable invariant: a box of cen
 "survives `q` queries" (`MidLower.Survives`, `MidLower.BoxSurvives`, with the steps
 `BoxSurvives.freeze`, `MidLower.slab_step`, `MidLower.psurv_square`, `MidLower.psurv_cb`).
 
-Not proved: any bound of order `N log(2R/N)`, or `c N` with `c > 1` for `2R` of order `N`;
-exactness of the walk for `2R ≤ 2N`; the adversary that tolerates ties; any strategy that
-exploits ties. For one coordinate the exactness statement does not apply (`N ≥ 2`).
+- **Exactness up to `2R ≤ N + 6`** (added later on 29 November 2026;
+  [PivotGame.lean](formal/SPLP/PivotGame.lean), [CubeCert.lean](formal/SPLP/CubeCert.lean),
+  [CubeSeven.lean](formal/SPLP/CubeSeven.lean), [CubeEight.lean](formal/SPLP/CubeEight.lean),
+  [CubeNine.lean](formal/SPLP/CubeNine.lean), [MidExactWide.lean](formal/SPLP/MidExactWide.lean):
+  `mid_exact_wide_intVal`, `mid_exact_wide_intVal_nonneg`, `MidLower.boxSurvives_wide`,
+  `pinned_exact_wide`, `CubeCert.ksurv_cert7`, `CubeCert.ksurv_cert8`,
+  `CubeCert.ksurv_cert9`, `CubeCert.check_sound`, `MidLower.ksurv_far_corner`,
+  `MidLower.Piv.of_virtual`). For `N ≥ 3` and `2R ≤ N + 6` the number of queries is
+  exactly `2R`, under both conventions. More generally a box of centres with at least
+  three coordinates of at least `w + 1` points each survives `w` queries whenever
+  `w + 1 ≤ u + 6`, `u` the number of such coordinates. For three coordinates this rests on
+  three finite statements, that the cubes of side 7, 8 and 9 survive 6, 7 and 8 queries.
+  Each is proved by a certificate (a tree of 361, 1485 and 7491 nodes for one corner of
+  the cube) that a Boolean test, proved sound once, accepts; the test is evaluated by the
+  kernel (`decide +kernel`, no axiom beyond the three standard ones). The adversary
+  answers a query from the signs and the order of its distances to a fixed point that is
+  not a query.
 
-Not formalized (exact minimax of the pinned sub-game with `n` centres per axis, exhaustive
-search in the study's notes; a lower bound for the full problem, since the pinned family is
-a sub-family). Two coordinates: `n = 4, 5, 6, 7, 9` give `4, 5, 5, 6, 6`. Three
-coordinates: `n = 4, …, 11` give `4, 5, 6, 7, 8, 9, 9, 10`. Four coordinates:
-`n = 5, 6, 7` give `5, 6, 7`. So for three coordinates the value equals `n` up to `n = 9`
-and then follows `⌊3 log₂ n⌋`; both fits proposed in result 19's notes fail (at `(3, 10)`
-and `(3, 9)`). Finer query grids give the same values where tried. The adversary rule
-"keep the answer that leaves the most centres" attains the exact value in every cell that
-finished; rules based on the bounding box do not.
-
-Not formalized, for N = 100 (the hypotheses of the theorems evaluated by a script): at
-`2R = 10 000` the best new bound is 198 queries against 101 before and an upper bound of
-2 993; at `2R = 2 000 000` it is 301, below the 328 of result 17.
+Not proved: any bound of order `N log(2R/N)` with one bit per query (see
+[result 26](#result-26) for what the adversary that tolerates ties gives); exactness of
+the walk for `2R ≤ 2N`; any strategy that exploits ties. For one coordinate the exactness
+statements do not apply.
 
 <a id="result-24"></a>
 ### Result 24. Two coordinates in `2k + 3` queries, by an explicit strategy (new)
 
-Status: Lean theorems; the last paragraph is not formalized. Added on 29 November 2026
+Status: Lean theorems. Added on 29 November 2026
 ([formal/SPLP/TwoDimStrong.lean](formal/SPLP/TwoDimStrong.lean),
 [TwoDimGap.lean](formal/SPLP/TwoDimGap.lean),
 [TwoDimFast.lean](formal/SPLP/TwoDimFast.lean)).
@@ -892,23 +878,38 @@ leading constant is now 2.
   query was at the centre") holds at the start for every infeasible hypothesis
   (`TwoDim.fast_init`).
 
-Not proved: anything for three or more coordinates, where the upper bound stays
-`(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; a lower bound above `2k + 1`; a finer bound when `R` is
-not a power of two.
+- **Exact values for small ranges** (added later on 29 November 2026;
+  [TwoDimSplit.lean](formal/SPLP/TwoDimSplit.lean), [TwoDimExact.lean](formal/SPLP/TwoDimExact.lean),
+  [TwoDimSixteen.lean](formal/SPLP/TwoDimSixteen.lean), [TwoDimSix.lean](formal/SPLP/TwoDimSix.lean),
+  [TwoDimFive.lean](formal/SPLP/TwoDimFive.lean): `two_dim_exact_three`,
+  `two_dim_exact_four`, `two_dim_exact_five`, `two_dim_exact_six`, `two_dim_exact_eight`,
+  `two_dim_exact_sixteen`, `two_dim_five_strategy`, `two_dim_six_strategy`,
+  `two_dim_lower_five_queries`, `two_dim_lower_six_queries`,
+  `two_dim_lower_seven_queries`, `two_dim_lower_eight_queries`). For two coordinates and
+  integer demands in `[-R, R]` the number of queries is exactly 6, 7, 7, 8 for
+  `R = 3, 4, 5, 6`, exactly 9 for `R = 8` and exactly 11 for `R = 16`, under both
+  conventions; with the values 2 and 4 for `R = 1, 2` of [result 23](#result-23) this
+  gives 2, 4, 6, 7, 7, 8 for `R = 1, …, 6`. So `2k + 3` is the exact count for `R = 2^k`
+  with `k = 2, 3, 4`. The upper bounds for `R = 5` and `R = 6` are two further explicit
+  strategies (heights 7 and 8). The lower bounds hold for every larger range as well:
+  heights 5, 6, 7, 8 fail for all `R ≥ 3, 4, 6, 8`. They use, besides the pinned
+  hypotheses, those with `x_i ≥ l_i + 1`, `x_i ≤ l_i - 1`; in the coordinates sum and
+  difference these centres fill a diamond, two sets separated by a line of the sum or of
+  the difference that each survive `q` queries survive `q + 1` together
+  (`TwoDimSplit.dsurv_split_fst`), and a lower bound is a binary tree of such splits with
+  `2^q` nonempty cells, checked by evaluation in Lean.
 
-Correction, 29 November 2026. The addition to [result 21](#result-21) above records, among
-the routes that failed, the reading "bisect the diamond, then search the strip", with the
+Not proved: anything for three or more coordinates, where the upper bound stays
+`(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; that `2k + 3` is exact for every `k ≥ 2`; the exact
+value for `R = 7` (at least 8 by `two_dim_lower_seven_queries`, at most 9).
+
+Correction, 29 November 2026. The addition to [result 21](#result-21) recorded, among
+routes that had failed, the reading "bisect the diamond, then search the strip", with the
 reason that an adversary answering only on the sum leaves a strip with all crossing
 segments. That reason is wrong for bisection at the centre: this result is that strategy
-with the second inequality kept, and the theorems above are the proof. The entry is left
-as written.
-
-Not formalized (exhaustive checks in the study's notes, every consistent answer sequence
-followed): the strategy refutes all infeasible hypotheses for `R` up to 16, and for
-`R ≥ 2` some hypothesis agrees with `2k + 2` answers, so `2k + 3` is the exact height of
-this strategy. The exact values of the game for `R = 1, …, 6` are 2, 4, 6, 7, 7, 8
-(result 21) against `2k + 3` = 3, 5, 7, 7, 9, 9. After phase 1 the surviving hypotheses
-can be many (3080 at `R = 8`) but always concern one coordinate.
+with the second inequality kept, and the theorems above are the proof. The list of failed
+routes was later removed from result 21 together with the other remarks that had no
+theorem behind them; this correction stays.
 
 <a id="result-25"></a>
 ### Result 25. Instances fixed in advance: randomization does not beat result 17 (new)
