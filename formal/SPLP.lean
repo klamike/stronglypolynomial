@@ -179,3 +179,12 @@ import SPLP.AvgQueriesCoins
 import SPLP.HalfGrid
 import SPLP.HalfGridCount
 import SPLP.AvgSmall
+import SPLP.SurplusHidden
+import SPLP.SingleSlot
+import SPLP.ValueApproxGain
+import SPLP.FlatMarket
+import SPLP.SampleDrift
+import SPLP.SimplerExperts
+import SPLP.ThresholdWealth
+import SPLP.ArgmaxGain
+import SPLP.FlatExec

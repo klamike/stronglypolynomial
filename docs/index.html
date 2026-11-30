@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>181</b> Lean files, about 53,900 lines</li>
+    <li><b>190</b> Lean files, about 55,900 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -995,38 +995,38 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </article>
       <article>
         <h3>Children that return one number</h3>
-        <p>If a child node returned the same multiple <var>G</var> of every expert's input, the charge a failed child must pay could not be met unless <var>G</var> were enormous (above 10<sup>6</sup> for arity 4). The proof does survive a thresholded return. Not formalized: the experts above the threshold can hold most of the wealth, so the cell count does not drop.</p>
-        <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
+        <p>If a child node returned the same multiple <var>G</var> of every expert's input, the charge a failed child must pay could not be met unless <var>G</var> were enormous (above 10<sup>6</sup> for arity 4). The proof does survive a thresholded return, and then the experts whose return must be kept individually have input wealth at most a constant times the child's output. They can still hold almost all of that output: there are weight vectors with equal input and output totals in which all experts but one are of this kind and hold any fraction below 1 of the output (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ThresholdWealth.lean"><code>boosted_hold_most</code></a>). These vectors are explicit and are not shown to arise from a run.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
       <article>
         <h3>Dynamic programming over pairwise comparisons</h3>
-        <p>The factor applied to an expert depends on which of its options is best. A nonvanishing function of the index of the maximum of three values that is a product of functions of the three pairwise comparisons is constant. The same holds for factors that depend on the two values compared. The inference that the wealth is not a pairwise product model is ours, not a theorem.</p>
-        <span class="tag lean"><i>✓</i> Lean theorem</span> <span class="tag est"><i>~</i> Not formalized</span>
+        <p>The factor applied to an expert depends on which of its options is best. A nonvanishing function of the index of the maximum of three values that is a product of functions of the three pairwise comparisons is constant. Applied to the market: for an expert on three slots, the update factor of one probe is not a product of positive functions of pairs of its three option values (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ArgmaxGain.lean"><code>gain_factor_not_pairwise</code></a>). The theorem is about one probe; nothing is proved about the wealth after several.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
       <article>
         <h3>Sparse samples of experts</h3>
-        <p>The error of a weighted sample on ranges grows by a constant factor per update. Only closeness in total variation is stable under multiplicative updates, and such approximations are not sparse.</p>
-        <span class="tag est"><i>~</i> Not formalized</span>
+        <p>Replacing the wealth by a small weighted sample does not survive the updates. A sample that has exactly the right mass on each of four sets is off by <var>η</var>/2 of the total on one of them after a single update (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SampleDrift.lean"><code>range_exact_not_stable</code></a>, a four-point example). Closeness in total distance is kept up to the factor (1+<var>η</var>)/(1−<var>η</var>) per update (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SampleDrift.lean"><code>gain_update_rel_l1</code></a>), but weights within total distance <var>ζ</var> of uniform wealth are supported on at least (1−<var>ζ</var>) of all experts (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SampleDrift.lean"><code>card_support_of_l1</code></a>), so they are not sparse. <strong>Correction, 29 November.</strong> This entry said that total distance is stable under the updates; it can grow by the factor 1+<var>η</var> per update (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SampleDrift.lean"><code>rel_l1_grows</code></a>).</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
       <article>
         <h3>Simpler experts</h3>
-        <p>Experts that bet on every slot above a threshold, or <var>k</var> single-slot experts in place of one, break the analysis: feedback is guaranteed only above the child's threshold, and the average log gain turns negative.</p>
-        <span class="tag est"><i>~</i> Not formalized</span>
+        <p>In a market of single-slot experts on two coordinates, each expert with a true demand has wealth ((1−<var>η</var>)(1+<var>η</var>))<sup><var>m</var></sup> after 2<var>m</var> steps although every label is consistent, while the expert on two slots with both true demands would gain at every step (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SimplerExperts.lean"><code>Flat.true_single_wealth</code></a>, <a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SimplerExperts.lean"><code>Flat.true_pair_gain</code></a>). An expert that bets on every slot above its threshold loses 1 at a probe where the algorithm's expert gains 1 (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SimplerExperts.lean"><code>basket_loses</code></a>; one probe, three coordinates).</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
       <article>
         <h3>Independent per-slot pools</h3>
-        <p>A product-form market over single guesses would need no recursion and <var>O</var>(<var>N</var> log <var>R</var>) queries. In simulation, labels that push non-maximal coordinates away keep it from converging even for <var>N</var> = 2.</p>
-        <span class="tag est"><i>~</i> Not formalized</span>
+        <p>A market over single guesses, with the labels at the proposal fed back directly, needs no recursion. It cycles: for two coordinates, demands in {−1, 0, 1}, the hypothesis <var>x</var><sub>0</sub> ≥ 0, <var>x</var><sub>1</sub> ≥ 1 and a label rule consistent with it at every point, every run with rate between 1/3 and 1 proposes (0, 0), (−1, 1), (0, 0), … for ever, and none of these points meets the demands (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/FlatMarket.lean"><code>product_market_cycles</code></a>). The algorithm itself with arity 1 and depth 1 returns prices that miss a demand, for an odd number of probes (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/FlatExec.lean"><code>Flat.arity_one_depth_one_fails</code></a>). One hypothesis and one label rule; smaller rates are not covered.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
       <article>
         <h3>Approximate minimizers</h3>
-        <p>A point that nearly minimizes the potential in value need not satisfy the gain condition. The condition is about slopes, not values.</p>
-        <span class="tag est"><i>~</i> Not formalized</span>
+        <p>A point that minimizes the market potential up to <var>δ</var> in value need not satisfy the gain condition. For two single guesses with wealth 1 each, the point <var>δ</var> has aggregate gain 1 out of total wealth 2, for every <var>δ</var> &gt; 0, while the exact minimizer satisfies the condition (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ValueApproxGain.lean"><code>value_approx_not_gainMarket</code></a>). The matching statement for the halving query is in result 15.</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
       <article>
         <h3>Learning the maximum surplus</h3>
-        <p>The value of the maximum surplus cannot be obtained from the label oracle, and log <var>R</var> queries are needed already for <var>N</var> = 2. The range can only be shrunk at its source, in the compression constants.</p>
-        <span class="tag est"><i>~</i> Not formalized</span>
+        <p>Labels do not reveal the value of the maximum surplus. On one coordinate, the hypothesis with both demands 0 and the one with both demands <var>R</var> agree with exactly the same label vectors at every point, so every strategy has the same branches for both, while their maximum surpluses differ by <var>R</var> everywhere (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SurplusHidden.lean"><code>max_surplus_hidden</code></a>). No strategy of any height outputs the maximum surplus of every feasible one-slot hypothesis (<a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SurplusHidden.lean"><code>no_strategy_outputs_top</code></a>).</p>
+        <span class="tag lean"><i>✓</i> Lean theorem</span>
       </article>
     </div>
   </div>

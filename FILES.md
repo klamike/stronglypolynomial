@@ -384,3 +384,19 @@ Statements: [RESULTS.md, result 8](RESULTS.md#result-8).
 | --- | --- |
 | [Strategy.lean](formal/SPLP/Strategy.lean) | The search as one adaptive strategy; every branch is a valid run |
 | [UpstreamModel.lean](formal/SPLP/UpstreamModel.lean) | A short correct tree in a copy of upstream's query model |
+
+## Ideas that fail, as theorems (the "Ruled out" list)
+
+Statements: [RESULTS.md, Ruled out](RESULTS.md#ruled-out).
+
+| File | Contents |
+| --- | --- |
+| [SingleSlot.lean](formal/SPLP/SingleSlot.lean) | The market of single-slot experts: its potential and gains |
+| [FlatMarket.lean](formal/SPLP/FlatMarket.lean) | A market over single guesses with direct label feedback cycles |
+| [FlatExec.lean](formal/SPLP/FlatExec.lean) | The same through the library's algorithm with arity 1 and depth 1 |
+| [SimplerExperts.lean](formal/SPLP/SimplerExperts.lean) | Single-slot experts with true demands lose wealth; a bet on every slot above a threshold loses |
+| [SampleDrift.lean](formal/SPLP/SampleDrift.lean) | Samples that agree on sets drift after one update; total distance; such weights are not sparse |
+| [ValueApproxGain.lean](formal/SPLP/ValueApproxGain.lean) | A near-minimizer of the potential in value can violate the gain condition |
+| [SurplusHidden.lean](formal/SPLP/SurplusHidden.lean) | Labels do not reveal the value of the maximum surplus |
+| [ThresholdWealth.lean](formal/SPLP/ThresholdWealth.lean) | Experts above the return threshold can hold almost all of a child's output |
+| [ArgmaxGain.lean](formal/SPLP/ArgmaxGain.lean) | The update factor of an arity-3 expert is not a product of pairwise functions |

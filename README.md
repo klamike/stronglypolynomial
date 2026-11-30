@@ -212,9 +212,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=181 lines=53940 pinned=869 -->
-Size on 29 November 2026: 181 files in `formal/SPLP` and 53940 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 869
+<!-- counts: files=190 lines=55937 pinned=899 -->
+Size on 29 November 2026: 190 files in `formal/SPLP` and 55937 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 899
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

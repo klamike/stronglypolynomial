@@ -2632,3 +2632,93 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.avg_below_worst_fin_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.avg_below_worst_fin_two
+
+/-- info: 'SPLP.bothHyp_consistentAt_congr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.bothHyp_consistentAt_congr
+
+/-- info: 'SPLP.max_surplus_hidden' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.max_surplus_hidden
+
+/-- info: 'SPLP.max_surplus_hidden_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.max_surplus_hidden_pos
+
+/-- info: 'SPLP.no_strategy_outputs_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.no_strategy_outputs_top
+
+/-- info: 'SPLP.Phi_arity_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Phi_arity_one_zero
+
+/-- info: 'SPLP.gain_arity_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_arity_one
+
+/-- info: 'SPLP.value_approx_violates_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.value_approx_violates_gain
+
+/-- info: 'SPLP.value_approx_not_gainMarket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.value_approx_not_gainMarket
+
+/-- info: 'SPLP.exact_min_gainMarket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exact_min_gainMarket
+
+/-- info: 'SPLP.Flat.run_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.run_inv
+
+/-- info: 'SPLP.Flat.cyc_flatRun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.cyc_flatRun
+
+/-- info: 'SPLP.product_market_cycles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.product_market_cycles
+
+/-- info: 'SPLP.rel_l1_update_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.rel_l1_update_le
+
+/-- info: 'SPLP.gain_update_rel_l1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_update_rel_l1
+
+/-- info: 'SPLP.rel_l1_grows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.rel_l1_grows
+
+/-- info: 'SPLP.range_exact_not_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.range_exact_not_stable
+
+/-- info: 'SPLP.l1_ge_off_support' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.l1_ge_off_support
+
+/-- info: 'SPLP.card_support_of_l1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_support_of_l1
+
+/-- info: 'SPLP.Flat.true_single_wealth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.true_single_wealth
+
+/-- info: 'SPLP.Flat.true_single_log' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.true_single_log
+
+/-- info: 'SPLP.Flat.true_pair_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.true_pair_gain
+
+/-- info: 'SPLP.Flat.true_pair_gain_run' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.true_pair_gain_run
+
+/-- info: 'SPLP.basket_loses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.basket_loses
+
+/-- info: 'SPLP.boosted_hold_most' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.boosted_hold_most
+
+/-- info: 'SPLP.gain_of_unique_best' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_of_unique_best
+
+/-- info: 'SPLP.gain_factor_not_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gain_factor_not_pairwise
+
+/-- info: 'SPLP.Flat.depth_one_cycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.depth_one_cycle
+
+/-- info: 'SPLP.Flat.arity_one_depth_one_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.arity_one_depth_one_fails
+
+/-- info: 'SPLP.Flat.arity_one_depth_one_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.arity_one_depth_one_run_exists
+
+/-- info: 'SPLP.Flat.arity_one_depth_one_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Flat.arity_one_depth_one_example

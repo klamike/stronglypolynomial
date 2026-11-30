@@ -2337,17 +2337,66 @@ recorded so that they are not tried again without a new idea.
 - **Returns from a child that forget which experts won** ([result 2](#result-2)). If a
   child returned the same multiple `G` of every expert's input, the charge that a failed
   child must pay could not be met unless `Pm · κ · G ≥ C (ε + λ)`, which for arity 4 means
-  `G > 10⁶` (`scalar_return_cannot_pay`). Not formalized: truncating a child's return to a
-  fixed depth fails for the same reason.
+  `G > 10⁶` (`scalar_return_cannot_pay`). With thresholded returns the experts whose
+  individual return must be kept hold at most `κ` times the child's output in input wealth
+  (`boosted_mass_le`), but they can hold almost all of the output: for every `n ≥ 1`,
+  `0 < κ ≤ 1` and `0 < θ < 1` there are positive input and output weights on `n + 1`
+  experts with equal totals where every expert but one has `1 < κ · (output/input)` and
+  those `n` hold the fraction `θ` of the output (`boosted_hold_most`, added 29 November
+  2026). The vectors are explicit and not shown to arise from a run; nothing is proved
+  about the number of cells.
 - **Factoring the maximum into pairwise comparisons** ([result 2](#result-2)). A
   nonvanishing function of the index of the maximum of three values that is a product of
   functions of the three pairwise comparisons is constant (`argmax_factor_const`; for
-  factors that depend on the two values compared, `argmax_pairwise_general`). The theorem
-  is about three values. Not formalized: the conclusion that the wealth measure of the
-  algorithm is not a pairwise product model, so that dynamic programming along the
-  comparisons is not available; and that computing the slot masses from per-slot
-  aggregates fails because, after the updates, the wealth is a product of sums over which
-  option is best, with no product structure across options.
+  factors that depend on the two values compared, `argmax_pairwise_general`). For an expert
+  of arity 3 on three coordinates the library's update factor `1 + η·gain` is not a product
+  of positive functions of pairs of its three option utilities, for `η ≠ 0`, `|η| < 1`
+  (`gain_factor_not_pairwise`, added 29 November 2026; one probe, one feedback vector).
+  Nothing is proved about the wealth after several probes.
+- **Independent per-slot pools** (a market over single guesses with the labels at the
+  proposal fed back directly; added 29 November 2026, `FlatMarket.lean`, `FlatExec.lean`,
+  `SingleSlot.lean`). For two coordinates, demands in `{-1, 0, 1}`, the feasible hypothesis
+  `x₀ ≥ 0, x₁ ≥ 1` and a label rule consistent with it at every point: for every rate
+  `1/3 < η < 1` a run exists, and in every run the proposals are `(0,0), (-1,1), (0,0), …`
+  for ever, none meeting the demands (`product_market_cycles`). The library's algorithm
+  with arity 1, depth 1, effective rate `(1 - c)η` in `(1/3, 1)`, no rounding and an odd
+  number of probes returns prices that miss a demand in every valid run with these labels
+  (`Flat.arity_one_depth_one_fails`, `Flat.arity_one_depth_one_example`). One hypothesis
+  and one label rule; rates at most `1/3` are not covered.
+- **Simpler experts** (added 29 November 2026, `SimplerExperts.lean`). In every run of the
+  market of the previous item each single guess with a true demand has wealth
+  `((1 - η)(1 + η))^m` after `2m` steps (`Flat.true_single_wealth`,
+  `Flat.true_single_log`), while at the same proposals and labels the arity-2 expert with
+  both true demands has gain 1 at every step (`Flat.true_pair_gain`). A bet on every slot
+  above the threshold pays `-1` at a probe where the library's arity-3 expert gains 1
+  (`basket_loses`: three coordinates, one probe; `basketPay` is defined for this
+  statement, and no market with such experts is formalized).
+- **A sparse weighted sample of experts as the approximate weights** (added 29 November
+  2026, `SampleDrift.lean`). A half-size sample with exactly the same total and the same
+  mass on four sets is off by `2η` (`η/2` of the total) on one of those sets after one
+  update with gains `±1` (`range_exact_not_stable`, an abstract four-point example).
+  Relative total distance degrades by at most `(1 + η)/(1 - η)` per library update
+  (`gain_update_rel_l1`) and can grow by the factor `1 + η` (`rel_l1_grows`). Weights
+  within total distance `ζ |E|` of uniform wealth are supported on at least `(1 - ζ)|E|`
+  experts (`card_support_of_l1`). Correction, 29 November 2026: this item used to say that
+  closeness in total variation is stable under the updates and gave the factor
+  `1 + η(k+1)` for ranges; the first is false as stated (`rel_l1_grows`) and the second is
+  not proved.
+- **An approximate minimizer of the potential in value** (added 29 November 2026,
+  `ValueApproxGain.lean`). For the library's market with two single guesses `x ≥ 0` and
+  `x ≤ 0` of wealth 1 each, the point `y = δ` is within `δ` of the minimum of `Phi` for
+  every `δ > 0`, yet the aggregate gain there is 1 out of total wealth 2, so `gainMarket ζ`
+  fails for every `ζ < 1/2` (`value_approx_violates_gain`, `value_approx_not_gainMarket`);
+  the exact minimizer satisfies it (`exact_min_gainMarket`). The matching statement for the
+  halving query is `value_approx_keeps_all` ([result 15](#result-15)).
+- **Learning the maximum surplus from labels** (added 29 November 2026,
+  `SurplusHidden.lean`). On one coordinate the hypotheses with both demands 0 and both
+  demands `R` agree with exactly the same label vectors at every point, so every strategy
+  has the same branches for both, while their maximum surpluses differ by `R` everywhere;
+  one is feasible and, for `R ≥ 1`, the other is not (`max_surplus_hidden`; weak
+  convention: `max_surplus_hidden_pos`). For two feasible one-slot hypotheses with
+  different demands, no strategy of any height outputs the maximum surplus at a given
+  point for both (`no_strategy_outputs_top`).
 - **Doubling the constant tolerances for arities 3, 5 and 6** within the argument of
   result 2 (`K3_tolerance_sharp`, `K5_tolerance_sharp`, `K6_tolerance_sharp`).
 - **Tracking in reweighting without the mixing step** ([result 10](#result-10)). The
@@ -2364,26 +2413,12 @@ cheaper market step.
   `k < 2N` slots with abstention charged directly by the labels, uniform weight on the
   product hull. Each loses a consistent hypothesis, stalls, or needs a number of queries
   growing like `R`. Exhaustive search at the smallest sizes only.
-- *Independent per-slot pools* (a product-form market over single guesses, which would need
-  no recursion and only `O(N log R)` queries). Refuted by simulation: labels that always
-  push the non-maximal coordinates away from the box keep it from converging even for
-  `N = 2`.
 - *Reusing one child for many probes, or a chain of reference points instead of a tree.*
   Feedback against a fixed reference point carries no new information: label information
   enters the recursion only through ties between a proposal and its child's prices.
 - *Experts thresholded on the current proposal* (pivot at the same level). Makes the market
   step a fixed-point problem instead of a convex minimization, with no gain in the hit
   probability for a random pivot.
-- *A sparse weighted sample of experts as the approximate weights.* Its error on ranges
-  grows by a factor `1 + η(k+1)` per update; only closeness in total variation is stable
-  under the multiplicative updates.
-- *An approximate minimizer of the potential in value.* It does not give the gain condition
-  (for `Φ(y) = W|y|` the point `y = ε/W` has value `ε` and slope `-W`), so with a
-  first-order oracle exact minimization remains; the number of evaluations is polynomial
-  and is not the bottleneck.
-- *Letting an expert bet on every slot above its threshold, or replacing it by `k`
-  single-slot experts.* Breaks the analysis: feedback is guaranteed only above the child's
-  threshold, and for `k = 1` the average log gain is negative.
 - *Multiplying per-slot factors.* Would make the wealth a product measure but adds about
   `1.5 · 10^-3` per probe to wealth growth, against about `3 · 10^-9` tolerated.
 - *Coordinate-wise bisection* for the price search fails (scripts on tiny cases, in the
