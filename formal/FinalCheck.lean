@@ -2323,3 +2323,45 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.MidLower.survives_succ_grid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.MidLower.survives_succ_grid
+
+/-- info: 'SPLP.Full.step_strong' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.step_strong
+
+/-- info: 'SPLP.Full.strategy_of_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.strategy_of_refuter
+
+/-- info: 'SPLP.ThreeDim.fastRefuter_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.fastRefuter_half
+
+/-- info: 'SPLP.ThreeDim.inner_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.inner_step
+
+/-- info: 'SPLP.ThreeDim.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.endpoint
+
+/-- info: 'SPLP.ThreeDim.outer_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.outer_step
+
+/-- info: 'SPLP.ThreeDim.lift_reaches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.lift_reaches
+
+/-- info: 'SPLP.ThreeDim.lift_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.lift_height
+
+/-- info: 'SPLP.ThreeDim.refuter_no_reach' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.refuter_no_reach
+
+/-- info: 'SPLP.ThreeDim.refuter_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.refuter_height
+
+/-- info: 'SPLP.three_dim_nested_strategy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.three_dim_nested_strategy
+
+/-- info: 'SPLP.three_dim_nested_strategy_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.three_dim_nested_strategy_intVal
+
+/-- info: 'SPLP.ThreeDim.two_of_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.two_of_three
+
+/-- info: 'SPLP.ThreeDim.third_claim_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ThreeDim.third_claim_fails

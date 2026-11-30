@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>157</b> Lean files, about 47,400 lines</li>
+    <li><b>161</b> Lean files, about 48,300 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -428,7 +428,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-six results, in the order they were found</h2>
+      <h2>Twenty-seven results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -947,6 +947,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieTwoLower.lean"><code>tie_two_lower_sharp_intVal_misses</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieManyAdversary.lean"><code>TieMany.adversary</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TieTwoLower.lean"><code>tie_two_lower_fin_256</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">27</div>
+        <div class="body">
+          <h3>Three coordinates: an explicit strategy, quadratic in <var>k</var></h3>
+          <p>For three coordinates and a range of at most 2<sup><var>k</var></sup> there is an explicit strategy with at most 2(2<var>k</var> + 3)(<var>k</var> + 4) queries. Before each query of the two-coordinate strategy of result 24 it bisects the third coordinate; at the end of that bisection the labels of the other two coordinates can be trusted. Each query takes a bounded number of arithmetic steps on a state of boundedly many integers. Result 21 needs fewer queries, 5<var>k</var> + 13, but each of its queries is a minimum over all surviving hypotheses.</p>
+          <p>The aim was a number of queries linear in <var>k</var>, as for two coordinates, and that is not proved. One theorem says why the two-coordinate method does not carry over as it is: an answer at a point gives inequalities for two of the three pairs of coordinates, and for the third pair it can give none.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ThreeDimNested.lean"><code>three_dim_nested_strategy_intVal</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/FullHyp.lean"><code>Full.step_strong</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ThreeDimLabels.lean"><code>ThreeDim.third_claim_fails</code></a></li>
           </ul>
         </aside>
       </div>

@@ -155,3 +155,7 @@ import SPLP.TieManyAdversary
 import SPLP.TieManyLower
 import SPLP.DimLogRange
 import SPLP.GridQueries
+import SPLP.FullHyp
+import SPLP.ThreeDimSteps
+import SPLP.ThreeDimNested
+import SPLP.ThreeDimLabels

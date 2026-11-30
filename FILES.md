@@ -184,6 +184,17 @@ Statements: [RESULTS.md, result 26](RESULTS.md#result-26).
 | [DimLogRange.lean](formal/SPLP/DimLogRange.lean) | Result 17 with the range `N²(k + 1)2^k` |
 | [GridQueries.lean](formal/SPLP/GridQueries.lean) | Half-integer queries suffice for an adversary on integer centres |
 
+## Three coordinates by an explicit strategy (result 27)
+
+Statements: [RESULTS.md, result 27](RESULTS.md#result-27).
+
+| File | Contents |
+| --- | --- |
+| [FullHyp.lean](formal/SPLP/FullHyp.lean) | Hypotheses with all slots and integer demands on any finite set of coordinates; what one answer says; from a refuter to a strategy |
+| [ThreeDimSteps.lean](formal/SPLP/ThreeDimSteps.lean) | The inner bisection on the third coordinate and the outer step |
+| [ThreeDimNested.lean](formal/SPLP/ThreeDimNested.lean) | The nested strategy for three coordinates, its height `2(2k + 3)(k + 4)` and its correctness |
+| [ThreeDimLabels.lean](formal/SPLP/ThreeDimLabels.lean) | Two of the three pair claims hold; the third can fail |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

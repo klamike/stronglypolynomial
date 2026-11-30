@@ -75,6 +75,7 @@ history refer to them).
 | 24. Two coordinates in `2k + 3` queries, by an explicit strategy | [A](#result-24) |
 | 25. Instances fixed in advance: randomization does not beat the bound of result 17 | [A](#result-25) |
 | 26. An adversary that tolerates ties: order `N log₂ R` from ranges of order `N^(1+1/r)` on | [A](#result-26) |
+| 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries | [A](#result-27) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -1033,6 +1034,62 @@ inside a class are treated separately, which is what the three cases do. For
 cases suggests about `N log₂ 2R`. Exactness of the walk for `2R ≤ N + 4, N + 5, N + 6`
 would follow from finite statements about cubes of side 7, 8, 9 in three coordinates;
 they were not attempted.
+
+<a id="result-27"></a>
+### Result 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries (new)
+
+Status: Lean theorems. Added on 29 November 2026
+([formal/SPLP/FullHyp.lean](formal/SPLP/FullHyp.lean),
+[ThreeDimSteps.lean](formal/SPLP/ThreeDimSteps.lean),
+[ThreeDimNested.lean](formal/SPLP/ThreeDimNested.lean),
+[ThreeDimLabels.lean](formal/SPLP/ThreeDimLabels.lean)).
+
+[Result 24](#result-24) solved two coordinates with an explicit strategy of `2k + 3`
+queries. The aim here was the same for three coordinates with a number of queries linear
+in `k`. That was not reached. What is proved:
+
+- **An explicit strategy, quadratic in `k`** (`three_dim_nested_strategy_intVal`,
+  `three_dim_nested_strategy`, `ThreeDim.refuter`, `ThreeDim.refuter_height`,
+  `ThreeDim.refuter_no_reach`). For integer demands in `[-R, R]` on three coordinates with
+  `R ≤ 2^k` there is a strategy of height at most `2(2k + 3)(k + 4)` whose result meets
+  every demand of every hypothesis that agrees with all answers on its branch. Its queries
+  are given by an explicit recursion: before each query `x` of the two-coordinate tree
+  `TwoDim.fastRefuter k`, a bisection of `k + 3` queries on the third coordinate along the
+  line through `x`, reading only that coordinate's label; then one query at `x` with the
+  third coordinate at the end of the bisection, whose labels on the two outer coordinates
+  are passed to the two-coordinate tree. This is run twice, on the pairs of coordinates
+  `(0, 1)` and `(1, 2)`, so that one of the two runs contains a contradicting coordinate.
+  The state is the state of `TwoDim.fast`, the two integers of the inner bisection and a
+  stage. [Result 21](#result-21) has the smaller count `5k + 13` for three coordinates,
+  with queries that are minimizers over the whole family of hypotheses.
+- **Why the lift is sound** (`ThreeDim.lift`, `ThreeDim.lift_reaches`,
+  `ThreeDim.lift_height`, `ThreeDim.fastRefuter_half`). At the end of the inner bisection
+  both slots of the third coordinate have surplus at most the largest surplus of the other
+  four slots (or at most 0), so the labels of the two outer coordinates agree with the
+  hypothesis restricted to those coordinates. The statement holds for every two-coordinate
+  tree whose queries have half-integer coordinates.
+- **What one answer says, for any number of coordinates** (`Full.step_strong`). If an
+  infeasible hypothesis with all slots present and integer demands `d` agrees with the
+  answer `z` at `p`, there is a coordinate `i` such that for every coordinate `j`:
+  `sgn(z_i) p_i + sgn(z_j) p_j < d(i, z_i) - d(j, ¬z_j)`. For two coordinates this is
+  `TwoDim.rot_step_strong`.
+- **Why the two-coordinate bisection does not carry over as it is**
+  (`ThreeDim.two_of_three`, `ThreeDim.third_claim_fails`). For three coordinates the pair
+  claims hold, in one orientation or the other, for at least two of the three pairs of
+  coordinates. The third can fail in both orientations: the hypothesis
+  `x₀ ≥ 11, x₀ ≤ 9, x₁ ≥ -8, x₁ ≤ -10, x₂ ≥ -8, x₂ ≤ -10` agrees with `(+, +, +)` at the
+  origin, and neither claim for the pair `(1, 2)` holds. A strategy that cuts every sum
+  and difference the answer names is therefore unsound.
+- **A tool** (`Full.strategy_of_refuter`): for any finite set of coordinates, a tree that
+  refutes every infeasible hypothesis with all slots present and integer demands at most
+  `R` gives a strategy for all hypotheses of the library, of the same height.
+
+Not proved: an explicit strategy for three coordinates with `c·k + c'` queries; that one
+of the two runs suffices (which would halve the bound); anything for four or more
+coordinates. The same lift from `n` to `n + 1` coordinates would multiply the count by
+about `2(k + n + 2)` each time, which is polynomial in `k` for a fixed number of
+coordinates and exponential in that number; it is the recursion over coordinates known
+for fixed points of contractions in max norm, in this label model.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
