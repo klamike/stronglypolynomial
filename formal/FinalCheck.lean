@@ -2065,3 +2065,153 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.two_dim_window_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.two_dim_window_pow_two
+
+/-- info: 'SPLP.Strat.run_trace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.run_trace
+
+/-- info: 'SPLP.Strat.run_length_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.run_length_le
+
+/-- info: 'SPLP.Strat.run_answer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.run_answer
+
+/-- info: 'SPLP.Strat.run_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.run_shift
+
+/-- info: 'SPLP.Strat.reaches_of_not_refutes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.reaches_of_not_refutes
+
+/-- info: 'SPLP.Strat.misses_of_not_refutes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.misses_of_not_refutes
+
+/-- info: 'SPLP.Strat.refutes_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.refutes_single
+
+/-- info: 'SPLP.DimLogLower.pinHyp_no_label' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.pinHyp_no_label
+
+/-- info: 'SPLP.DimLogLower.pinHyp_consistent_of_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.pinHyp_consistent_of_points
+
+/-- info: 'SPLP.hitBound_closed' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SPLP.hitBound_closed
+
+/-- info: 'SPLP.hitBound_two' depends on axioms: [propext] -/
+#guard_msgs in #print axioms SPLP.hitBound_two
+
+/-- info: 'SPLP.Strat.card_hits_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.card_hits_le
+
+/-- info: 'SPLP.Strat.hits_of_run_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.hits_of_run_mem
+
+/-- info: 'SPLP.DimLogLower.coinAns_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.coinAns_points
+
+/-- info: 'SPLP.DimLogLower.ncard_coinAns_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.ncard_coinAns_le
+
+/-- info: 'SPLP.Strat.tieAtMost_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.tieAtMost_card
+
+/-- info: 'SPLP.Strat.TieAtMost.mult' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.TieAtMost.mult
+
+/-- info: 'SPLP.card_instances' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_instances
+
+/-- info: 'SPLP.coinRule_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.coinRule_consistent
+
+/-- info: 'SPLP.card_refutes_le_ties' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_le_ties
+
+/-- info: 'SPLP.card_refutes_le_tieFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_le_tieFree
+
+/-- info: 'SPLP.card_refutes_le_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_le_all
+
+/-- info: 'SPLP.card_fails_ge_tieFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_fails_ge_tieFree
+
+/-- info: 'SPLP.mixture_lower_tieFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mixture_lower_tieFree
+
+/-- info: 'SPLP.tieAtMost_probe_then_hit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tieAtMost_probe_then_hit
+
+/-- info: 'SPLP.card_refutes_single' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_single
+
+/-- info: 'SPLP.cornerTree_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cornerTree_height
+
+/-- info: 'SPLP.cornerTree_refutes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.cornerTree_refutes
+
+/-- info: 'SPLP.DimLogLower.tieAns_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.tieAns_points
+
+/-- info: 'SPLP.DimLogLower.tieAns_eq_freeAns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.tieAns_eq_freeAns
+
+/-- info: 'SPLP.DimLogLower.freeAns_generic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.freeAns_generic
+
+/-- info: 'SPLP.DimLogLower.finrank_inf_tie_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.finrank_inf_tie_lt
+
+/-- info: 'SPLP.DimLogLower.sum_update_false_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.sum_update_false_le
+
+/-- info: 'SPLP.DimLogLower.tieBound_step_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.tieBound_step_succ
+
+/-- info: 'SPLP.DimLogLower.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.step_bound
+
+/-- info: 'SPLP.DimLogLower.sum_hitCount_tieAns_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.sum_hitCount_tieAns_le
+
+/-- info: 'SPLP.DimLogLower.tieAns_same' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.tieAns_same
+
+/-- info: 'SPLP.DimLogLower.tieGeneric_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.DimLogLower.tieGeneric_example
+
+/-- info: 'SPLP.tieRule_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.tieRule_consistent
+
+/-- info: 'SPLP.card_refutes_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_le
+
+/-- info: 'SPLP.card_refutes_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_le_pow
+
+/-- info: 'SPLP.card_fails_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_fails_ge
+
+/-- info: 'SPLP.exists_unrefuted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_unrefuted
+
+/-- info: 'SPLP.exists_not_refuted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_not_refuted
+
+/-- info: 'SPLP.dim_log_lower_avg_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_avg_misses_nonneg
+
+/-- info: 'SPLP.dim_log_lower_avg_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_avg_misses
+
+/-- info: 'SPLP.exists_light_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_light_instance
+
+/-- info: 'SPLP.mixture_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mixture_lower
+
+/-- info: 'SPLP.card_refutes_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_fin_three
+
+/-- info: 'SPLP.dim_log_lower_fin_three_avg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_log_lower_fin_three_avg

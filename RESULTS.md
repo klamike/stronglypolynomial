@@ -73,6 +73,7 @@ history refer to them).
 | 22. A market with a child search, end to end; what a rank-2 child costs; line searches ruled out | [A](#result-22) |
 | 23. Lower bounds between the walk regime and the logarithmic regime; exactly `2R` up to `2R ≤ N + 3` | [A](#result-23) |
 | 24. Two coordinates in `2k + 3` queries, by an explicit strategy | [A](#result-24) |
+| 25. Instances fixed in advance: randomization does not beat the bound of result 17 | [A](#result-25) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -359,7 +360,7 @@ What this does not settle. Nothing for `R < 2N²`; [result 19](#result-19) settl
 `2R ≤ N + 1` exactly (the `2R`-query walk of [result 3](#result-3) is optimal there), and
 the range in between is open. The factor 2 is open: the pinned family alone
 cannot give more, since it has `(2R)^N` members. For two coordinates the earlier bound
-`2k - 1` (`two_dim_lower_intVal`) is better. Randomized strategies are not considered.
+`2k - 1` (`two_dim_lower_intVal`) is better. Randomized strategies are not considered here; [result 25](#result-25) covers instances fixed in advance and raises `N k - 3` to `N k`.
 Whether a bound of this kind is known for the fixed point problem of
 [result 16](#result-16) was not checked beyond a reading of the literature (not
 formalized); the bound here is for adversarial labels, which is easier for the adversary
@@ -864,6 +865,82 @@ followed): the strategy refutes all infeasible hypotheses for `R` up to 16, and 
 this strategy. The exact values of the game for `R = 1, …, 6` are 2, 4, 6, 7, 7, 8
 (result 21) against `2k + 3` = 3, 5, 7, 7, 9, 9. After phase 1 the surviving hypotheses
 can be many (3080 at `R = 8`) but always concern one coordinate.
+
+<a id="result-25"></a>
+### Result 25. Instances fixed in advance: randomization does not beat result 17 (new)
+
+Status: Lean theorems; the reading as probabilities and the last two paragraphs are not
+formalized. Added on 29 November 2026
+([formal/SPLP/FixedRule.lean](formal/SPLP/FixedRule.lean),
+[AvgCount.lean](formal/SPLP/AvgCount.lean),
+[AvgTieFree.lean](formal/SPLP/AvgTieFree.lean),
+[AvgTies.lean](formal/SPLP/AvgTies.lean),
+[AvgTiesCount.lean](formal/SPLP/AvgTiesCount.lean),
+[AvgLower.lean](formal/SPLP/AvgLower.lean)).
+
+Every lower bound before this one lets the hypothesis depend on the whole strategy. Here
+the instance is fixed first, and the statement is a count over a finite family of
+instances, which covers randomized strategies by averaging.
+
+- **Runs under a fixed rule** (`Strat.run`, `Strat.Refutes`, `Strat.reaches_run`,
+  `Strat.reaches_of_not_refutes`, `Strat.misses_of_not_refutes`). A rule
+  `r : ℕ → (ι → ℝ) → (ι → Bool)` answers query number `t` at the point `x` by `r t x`.
+  The run of a tree under `r` is a branch of it; it refutes `H` if one of its answers
+  disagrees with `H`; if it does not, its result is reached on a branch that agrees with
+  `H`.
+- **The instances** (`tieRule`, `tieAns`, `tieRule_consistent`,
+  `DimLogLower.pinHyp_no_label`). An instance is a pair `(v, ω)`: a centre `v` among the
+  `(2R)^N` of the pinned family of result 17 and `h` coin vectors. Query number `t < h` at
+  `x` is answered truthfully in the coordinates farthest from the centre; in every other
+  coordinate the true direction is flipped by a coin of `ω t`, one coin per class of
+  coordinates at equal distance. The answer agrees with the pinned hypothesis at every
+  point other than the centre, also in the preprint's convention; at the centre no label
+  does.
+- **The count** (`card_refutes_le`, `card_fails_ge`,
+  `DimLogLower.sum_hitCount_tieAns_le`). For every tree `S` of height at most `h`, the
+  number of instances that the run of `S` refutes is at most
+  `(2^h - 1)(1 + 2N²h)^N (2^N)^h`, out of `(2R)^N (2^N)^h`. On all others the run is a
+  branch agreeing with the instance's hypothesis and its result misses a demand.
+- **At the threshold of result 17** (`card_refutes_le_pow`). If `N²(Nk + 1)2^k ≤ R` and
+  `h ≤ k·N`, the number `r` of refuted instances satisfies
+  `r · 2^(k·N) ≤ (2^h - 1) · (2R)^N (2^N)^h`: a fraction of at most `(2^h - 1)/2^(k·N)`.
+- **Mixtures** (`mixture_lower`, `exists_light_instance`). Under the same hypotheses, for
+  every finite family of trees of height at most `h` with nonnegative weights there is one
+  instance such that the trees refuting it have total weight at most `(2^h - 1)/2^(k·N)`
+  times the total weight.
+- **The adaptive bound, slightly better** (`dim_log_lower_avg_misses`,
+  `dim_log_lower_avg_misses_nonneg`, `exists_unrefuted`). With `N²(Nk + 1)2^k ≤ R`, every
+  strategy of height at most `N k` fails, under both conventions;
+  [result 17](#result-17) had `N k - 3`. More generally a strategy of height at most `h`
+  fails whenever `(2^h - 1)(1 + 2N²h)^N < (2R)^N`.
+- **Plain coins, and why ties need care** (`card_refutes_le_tieFree`,
+  `card_refutes_le_ties`, `cornerTree_refutes`, `card_refutes_single`). With independent
+  coins on all coordinates that are not farthest (`coinRule`), a tree on whose branches a
+  later query never has two farthest coordinates from an earlier one (`Strat.TieAtMost 1`)
+  refutes at most `(2^h - 1)(2^N)^h` instances, with no loss; at `h = 1` this is attained.
+  The condition cannot be dropped: for `R = 1` a tree of height 2 refutes every instance,
+  for every `N`.
+
+What the statement is and is not. The rule depends on the number of the query as well as
+on the point, so asking a point twice gives new coins. A rule that depends on the point
+alone was not formalized. No statement about the expected number of queries is formalized.
+Nothing here concerns small ranges, where the walk of [result 3](#result-3) beats
+`N log₂ R` deterministically. Whether any of this is in the preprint was not checked.
+
+Not formalized (exact expectimax in the study's notes: centre uniform among `n` per axis,
+least expected number of queries over deterministic trees). Two coordinates, plain coins,
+`n = 4, …, 8`: 3.03, 3.34, 3.79, 4.05, 4.37, against an adaptive minimax of 4, 5, 5, 6 for
+`n = 4, …, 7`. Three coordinates, `n = 4`: at least 3.62 against 4. So at the sizes that
+finish, the average is 1 to 1.6 queries below the worst case and no gain by a factor is
+visible. Plain coins is the hardest of the rules tried; rules that copy the farthest label,
+answer `+` everywhere or tell the truth everywhere cost less.
+
+Not formalized, routes that failed: a potential for plain coins on all trees (a centre with
+`j` tied farthest coordinates gains likelihood `2^(j-1)`, so the factor per query is `3^N`
+and not 2); a union bound over ties on a sparse set of centres (it gives `log₂ n` without
+the factor `N`); the recursion over flats for plain coins (centres on a flat have
+different multiplicities; this is why the theorem for all trees uses one coin per class of
+equal distance).
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)

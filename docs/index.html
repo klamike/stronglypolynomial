@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>141</b> Lean files, about 42,700 lines</li>
+    <li><b>147</b> Lean files, about 44,800 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -428,7 +428,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-four results, in the order they were found</h2>
+      <h2>Twenty-five results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -912,6 +912,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFast.lean"><code>two_dim_fast_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFast.lean"><code>two_dim_window_pow_two</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimStrong.lean"><code>TwoDim.rot_step_strong</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">25</div>
+        <div class="body">
+          <h3>Randomization does not beat the lower bound</h3>
+          <p>All earlier lower bounds let the hidden hypothesis depend on the whole strategy. Here the instance is fixed first: a hidden centre and a table of coin flips that decides every label the rules leave free. A strategy of height at most <var>h</var> refutes at most (2<sup><var>h</var></sup> − 1)(1 + 2<var>N</var><sup>2</sup><var>h</var>)<sup><var>N</var></sup>(2<sup><var>N</var></sup>)<sup><var>h</var></sup> of the (2<var>R</var>)<sup><var>N</var></sup>(2<sup><var>N</var></sup>)<sup><var>h</var></sup> instances. When <var>N</var><sup>2</sup>(<var>N</var><var>k</var> + 1)2<sup><var>k</var></sup> ≤ <var>R</var> and <var>h</var> ≤ <var>k</var><var>N</var>, that is a fraction of at most (2<sup><var>h</var></sup> − 1)/2<sup><var>k</var><var>N</var></sup>, and the same holds for every finite mixture of strategies. So about <var>N</var> log<sub>2</sub> <var>R</var> queries are needed with randomization too.</p>
+          <p>The coin table is indexed by the number of the query, not only by the point; a table indexed by the point alone is not formalized. Not formalized: on small cases the best average is 1 to 1.6 queries below the worst case.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag est"><i>~</i> Not formalized</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/AvgLower.lean"><code>card_refutes_le_pow</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/AvgLower.lean"><code>mixture_lower</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/AvgLower.lean"><code>dim_log_lower_avg_misses</code></a></li>
           </ul>
         </aside>
       </div>

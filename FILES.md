@@ -154,6 +154,19 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [TwoDimGap.lean](formal/SPLP/TwoDimGap.lean) | The recorded-answer predicates and what they leave at a unit gap |
 | [TwoDimFast.lean](formal/SPLP/TwoDimFast.lean) | The explicit strategy, its height `2k + 3`, its correctness, and the window `2k + 1 … 2k + 3` |
 
+## Instances fixed in advance (result 25)
+
+Statements: [RESULTS.md, result 25](RESULTS.md#result-25).
+
+| File | Contents |
+| --- | --- |
+| [FixedRule.lean](formal/SPLP/FixedRule.lean) | The run of a strategy under a rule fixed in advance; refuting, reaching, missing |
+| [AvgCount.lean](formal/SPLP/AvgCount.lean) | Counting hits of hidden points over coin sequences; rules given by coins |
+| [AvgTieFree.lean](formal/SPLP/AvgTieFree.lean) | Independent coins: trees without ties refute at most `(2^h - 1)(2^N)^h` instances; ties cannot be ignored |
+| [AvgTies.lean](formal/SPLP/AvgTies.lean) | The answer with one coin per class of equal distance; generic centres |
+| [AvgTiesCount.lean](formal/SPLP/AvgTiesCount.lean) | The count for all trees, by induction over flats |
+| [AvgLower.lean](formal/SPLP/AvgLower.lean) | The bound on the pinned family, mixtures, and the adaptive corollary with height `N k` |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

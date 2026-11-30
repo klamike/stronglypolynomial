@@ -139,3 +139,9 @@ import SPLP.TopLocal
 import SPLP.TwoDimStrong
 import SPLP.TwoDimGap
 import SPLP.TwoDimFast
+import SPLP.FixedRule
+import SPLP.AvgCount
+import SPLP.AvgTieFree
+import SPLP.AvgTies
+import SPLP.AvgTiesCount
+import SPLP.AvgLower
