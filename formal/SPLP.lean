@@ -172,3 +172,10 @@ import SPLP.CalibrationRows
 import SPLP.CalibratedLabelTest
 import SPLP.CalibrationWitness
 import SPLP.UpstreamPivotRows
+import SPLP.PointTable
+import SPLP.PointRule
+import SPLP.AvgQueries
+import SPLP.AvgQueriesCoins
+import SPLP.HalfGrid
+import SPLP.HalfGridCount
+import SPLP.AvgSmall

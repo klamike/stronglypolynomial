@@ -900,8 +900,7 @@ can be many (3080 at `R = 8`) but always concern one coordinate.
 <a id="result-25"></a>
 ### Result 25. Instances fixed in advance: randomization does not beat result 17 (new)
 
-Status: Lean theorems; the reading as probabilities and the last two paragraphs are not
-formalized. Added on 29 November 2026
+Status: Lean theorems. Added on 29 November 2026
 ([formal/SPLP/FixedRule.lean](formal/SPLP/FixedRule.lean),
 [AvgCount.lean](formal/SPLP/AvgCount.lean),
 [AvgTieFree.lean](formal/SPLP/AvgTieFree.lean),
@@ -952,26 +951,40 @@ instances, which covers randomized strategies by averaging.
   The condition cannot be dropped: for `R = 1` a tree of height 2 refutes every instance,
   for every `N`.
 
-What the statement is and is not. The rule depends on the number of the query as well as
-on the point, so asking a point twice gives new coins. A rule that depends on the point
-alone was not formalized. No statement about the expected number of queries is formalized.
-Nothing here concerns small ranges, where the walk of [result 3](#result-3) beats
-`N log₂ R` deterministically. Whether any of this is in the preprint was not checked.
+- **Rules that depend on the point alone** (added later on 29 November 2026;
+  [PointTable.lean](formal/SPLP/PointTable.lean), [PointRule.lean](formal/SPLP/PointRule.lean):
+  `pointRule`, `pointRule_consistent`, `card_refutes_point_le`, `card_refutes_point_le_pow`,
+  `mixture_lower_point`, `card_refutes_point_mul`, `Strat.exists_queries_subset`). An
+  instance is a centre `v` and a table `τ` of coin vectors indexed by a finite set `Q` of
+  points; its rule answers a query at `x ∈ Q` by `tieAns` with the coins `τ x`, whatever
+  the number of the query. For every tree of height at most `h` all of whose queries lie
+  in `Q`, at most `(2^h - 1)(1 + 2N²h)^N (2^N)^|Q|` of the `(2R)^N (2^N)^|Q|` instances are
+  refuted: the same fraction as above. At the threshold of result 17 the fraction is at
+  most `(2^h - 1)/2^(k·N)`, and the mixture statement holds for trees whose queries lie in
+  one common `Q`. Every tree has such a `Q`. For a tree that never repeats a query on a
+  branch the two counts agree exactly, up to the sizes of the families.
+- **The average number of queries** ([AvgQueries.lean](formal/SPLP/AvgQueries.lean),
+  [AvgQueriesCoins.lean](formal/SPLP/AvgQueriesCoins.lean): `Strat.queriesUntil`,
+  `avg_queries_point_ge`, `mixture_avg_queries_point`, `sum_queriesUntil_point_ge_pow`,
+  `avg_queries_tie_ge`, `mixture_avg_queries_tie`, `card_refutes_le_height`).
+  `queriesUntil … h` is the number of queries up to and including the first answer that
+  disagrees with the hypothesis, capped at `h`; a run that never refutes counts `h`. If
+  `N²(Nk + 1)2^k ≤ R`, then for every tree (no condition on its height) the average of
+  this number with cap `k·N`, over the family of point tables on any `Q` containing its
+  queries, is at least `k·N - 1`; the same for the family indexed by query numbers, and
+  for mixtures of trees.
+- **The average can be below the adaptive worst case** ([AvgSmall.lean](formal/SPLP/AvgSmall.lean),
+  [HalfGrid.lean](formal/SPLP/HalfGrid.lean), [HalfGridCount.lean](formal/SPLP/HalfGridCount.lean):
+  `AvgSmall.avg_small`, `avg_below_worst_fin_two`). For two coordinates and `R = 2` an
+  explicit tree of height at most 5 refutes every instance of the point family and makes
+  exactly `97/32` queries on average, while the adaptive worst case there is exactly 4
+  ([result 23](#result-23)). That `97/32` is the least possible average is not proved.
 
-Not formalized (exact expectimax in the study's notes: centre uniform among `n` per axis,
-least expected number of queries over deterministic trees). Two coordinates, plain coins,
-`n = 4, …, 8`: 3.03, 3.34, 3.79, 4.05, 4.37, against an adaptive minimax of 4, 5, 5, 6 for
-`n = 4, …, 7`. Three coordinates, `n = 4`: at least 3.62 against 4. So at the sizes that
-finish, the average is 1 to 1.6 queries below the worst case and no gain by a factor is
-visible. Plain coins is the hardest of the rules tried; rules that copy the farthest label,
-answer `+` everywhere or tell the truth everywhere cost less.
-
-Not formalized, routes that failed: a potential for plain coins on all trees (a centre with
-`j` tied farthest coordinates gains likelihood `2^(j-1)`, so the factor per query is `3^N`
-and not 2); a union bound over ties on a sparse set of centres (it gives `log₂ n` without
-the factor `N`); the recursion over flats for plain coins (centres on a flat have
-different multiplicities; this is why the theorem for all trees uses one coin per class of
-equal distance).
+Scope. The statements about averages are for the capped number of queries. The bounds for
+point tables are claimed only for trees whose queries lie in the finite set `Q` on which
+the table is defined. Nothing here concerns small ranges, where the walk of
+[result 3](#result-3) beats `N log₂ R` deterministically, and there is no matching upper
+bound on the average. Whether any of this is in the preprint was not checked.
 
 <a id="result-26"></a>
 ### Result 26. An adversary that tolerates ties (new)

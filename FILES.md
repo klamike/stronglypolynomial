@@ -171,6 +171,13 @@ Statements: [RESULTS.md, result 25](RESULTS.md#result-25).
 | [AvgTies.lean](formal/SPLP/AvgTies.lean) | The answer with one coin per class of equal distance; generic centres |
 | [AvgTiesCount.lean](formal/SPLP/AvgTiesCount.lean) | The count for all trees, by induction over flats |
 | [AvgLower.lean](formal/SPLP/AvgLower.lean) | The bound on the pinned family, mixtures, and the adaptive corollary with height `N k` |
+| [PointTable.lean](formal/SPLP/PointTable.lean) | Coin tables indexed by points; trees without repeated queries; the two counts agree |
+| [PointRule.lean](formal/SPLP/PointRule.lean) | The bound for rules that depend on the query point alone, also for mixtures |
+| [AvgQueries.lean](formal/SPLP/AvgQueries.lean) | The number of queries until refutation; its average is at least `k·N - 1` at the threshold |
+| [AvgQueriesCoins.lean](formal/SPLP/AvgQueriesCoins.lean) | The same for coins indexed by query numbers |
+| [HalfGrid.lean](formal/SPLP/HalfGrid.lean) | Trees with half-integer queries on two coordinates, encoded for evaluation |
+| [HalfGridCount.lean](formal/SPLP/HalfGridCount.lean) | Counting refuted instances of such a tree by a recursive function |
+| [AvgSmall.lean](formal/SPLP/AvgSmall.lean) | Two coordinates, `R = 2`: an explicit tree with average `97/32` against a worst case of 4 |
 
 ## An adversary that tolerates ties (result 26)
 

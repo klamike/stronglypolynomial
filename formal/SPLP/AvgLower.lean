@@ -46,8 +46,9 @@ query point; it does not depend on the tree.
   `dim_log_lower_fin_three_avg`: there, no tree of height at most `12` solves the problem.
 * `tieGeneric_example`: a witness for the predicate `DimLogLower.TieGeneric`.
 
-Not proved here: anything for a rule that is a function of the query point alone (the coins
-are indexed by the number of the query), and any matching upper bound.
+Not proved here: any matching upper bound. Rules that are functions of the query point alone
+are treated in `SPLP/PointRule.lean`, and the average number of queries in
+`SPLP/AvgQueries.lean` and `SPLP/AvgQueriesCoins.lean`.
 -/
 
 namespace SPLP

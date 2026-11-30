@@ -2569,3 +2569,66 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.UpstreamPivot.spec_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.UpstreamPivot.spec_witness
+
+/-- info: 'SPLP.Strat.tableCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.tableCount_mul
+
+/-- info: 'SPLP.Strat.tableCount_le_of_queries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.tableCount_le_of_queries
+
+/-- info: 'SPLP.pointRule_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pointRule_consistent
+
+/-- info: 'SPLP.card_refutes_point_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_point_le
+
+/-- info: 'SPLP.card_refutes_point_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_point_mul
+
+/-- info: 'SPLP.card_refutes_point_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_point_le_pow
+
+/-- info: 'SPLP.card_fails_point_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_fails_point_ge
+
+/-- info: 'SPLP.mixture_lower_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mixture_lower_point
+
+/-- info: 'SPLP.Strat.queriesUntil_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.queriesUntil_eq_card
+
+/-- info: 'SPLP.Strat.sum_queriesUntil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Strat.sum_queriesUntil
+
+/-- info: 'SPLP.sum_queriesUntil_point_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sum_queriesUntil_point_ge
+
+/-- info: 'SPLP.sum_queriesUntil_point_ge_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sum_queriesUntil_point_ge_pow
+
+/-- info: 'SPLP.avg_queries_point_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.avg_queries_point_ge
+
+/-- info: 'SPLP.mixture_avg_queries_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mixture_avg_queries_point
+
+/-- info: 'SPLP.card_refutes_le_height' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.card_refutes_le_height
+
+/-- info: 'SPLP.sum_queriesUntil_tie_ge_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.sum_queriesUntil_tie_ge_pow
+
+/-- info: 'SPLP.avg_queries_tie_ge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.avg_queries_tie_ge
+
+/-- info: 'SPLP.mixture_avg_queries_tie' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mixture_avg_queries_tie
+
+/-- info: 'SPLP.AvgSmall.sum_queriesUntil_toStrat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.AvgSmall.sum_queriesUntil_toStrat
+
+/-- info: 'SPLP.AvgSmall.avg_small' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.AvgSmall.avg_small
+
+/-- info: 'SPLP.avg_below_worst_fin_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.avg_below_worst_fin_two
