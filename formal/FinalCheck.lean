@@ -1882,3 +1882,108 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.child_refutes_of_brings_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.child_refutes_of_brings_top
+
+/-- info: 'SPLP.mid_lower_log_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_log_intVal_misses
+
+/-- info: 'SPLP.mid_lower_log_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_log_intVal_misses_nonneg
+
+/-- info: 'SPLP.mid_lower_log_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_log_fin_three
+
+/-- info: 'SPLP.MidLower.survives_succ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.survives_succ
+
+/-- info: 'SPLP.MidLower.survives_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.survives_line
+
+/-- info: 'SPLP.MidLower.BoxSurvives.freeze' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.BoxSurvives.freeze
+
+/-- info: 'SPLP.MidLower.boxSurvives_log' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.boxSurvives_log
+
+/-- info: 'SPLP.MidLower.infeasible_of_survives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.infeasible_of_survives
+
+/-- info: 'SPLP.MidLower.misses_of_survives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.misses_of_survives
+
+/-- info: 'SPLP.MidLower.slab_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.slab_step
+
+/-- info: 'SPLP.MidLower.boxSurvives_slab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.boxSurvives_slab
+
+/-- info: 'SPLP.MidLower.boxSurvives_slab_iter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.boxSurvives_slab_iter
+
+/-- info: 'SPLP.mid_lower_slab_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_slab_intVal_misses
+
+/-- info: 'SPLP.mid_lower_slab_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_slab_intVal_misses_nonneg
+
+/-- info: 'SPLP.mid_lower_slab_iter_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_slab_iter_intVal_misses
+
+/-- info: 'SPLP.mid_lower_slab_log_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_slab_log_intVal_misses
+
+/-- info: 'SPLP.mid_lower_slab_fin_ten' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_slab_fin_ten
+
+/-- info: 'SPLP.MidLower.points_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.points_sum
+
+/-- info: 'SPLP.MidLower.survives_of_psurv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.survives_of_psurv
+
+/-- info: 'SPLP.MidLower.boxSurvives_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.boxSurvives_two
+
+/-- info: 'SPLP.MidLower.psurv_square' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.psurv_square
+
+/-- info: 'SPLP.MidLower.psurv_sq_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.psurv_sq_three
+
+/-- info: 'SPLP.MidLower.psurv_sq_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.psurv_sq_four
+
+/-- info: 'SPLP.mid_lower_corner_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_corner_intVal_misses
+
+/-- info: 'SPLP.mid_lower_corner_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_corner_intVal_misses_nonneg
+
+/-- info: 'SPLP.mid_exact_intVal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_exact_intVal
+
+/-- info: 'SPLP.mid_exact_intVal_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_exact_intVal_nonneg
+
+/-- info: 'SPLP.mid_lower_corner_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_corner_fin_three
+
+/-- info: 'SPLP.MidLower.psurv_cb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.psurv_cb
+
+/-- info: 'SPLP.MidLower.psurv_sq_cb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.MidLower.psurv_sq_cb
+
+/-- info: 'SPLP.mid_lower_two_log_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_two_log_intVal_misses
+
+/-- info: 'SPLP.mid_lower_two_log_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_two_log_intVal_misses_nonneg
+
+/-- info: 'SPLP.mid_lower_two_log_fin_three' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_two_log_fin_three
+
+/-- info: 'SPLP.mid_lower_succ_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_succ_intVal_misses
+
+/-- info: 'SPLP.two_dim_lower_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_lower_pow_two

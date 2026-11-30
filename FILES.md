@@ -131,6 +131,17 @@ Statements: [RESULTS.md, result 22](RESULTS.md#result-22).
 | [RankChild.lean](formal/SPLP/RankChild.lean) | The rank-`r` feedback guarantee, its witnesses, and `2R ≤ 2^height` for rank 2 |
 | [LineChild.lean](formal/SPLP/LineChild.lean) | Three coordinates: queries on the coordinate lines through the proposal never give rank 2 |
 
+## Lower bounds between the walk regime and the logarithmic regime (result 23)
+
+Statements: [RESULTS.md, result 23](RESULTS.md#result-23).
+
+| File | Contents |
+| --- | --- |
+| [BoxSurvive.lean](formal/SPLP/BoxSurvive.lean) | A composable invariant for adversaries on the pinned family; fix coordinates, then bisect: height `j + q` fails |
+| [SlabLower.lean](formal/SPLP/SlabLower.lean) | The slab adversary: height `N + h`, and `m·N + h` when `(N + 2)^m t ≤ 2R` |
+| [PlanarSurvive.lean](formal/SPLP/PlanarSurvive.lean) | Two free coordinates as a planar game; exactly `2R` queries for `2R ≤ N + 3` |
+| [PlanarLog.lean](formal/SPLP/PlanarLog.lean) | Two free coordinates, both halved; two coordinates and `R = 2^k` need `2k + 1` queries |
+
 ## Contractions in max norm (result 16)
 
 Statements: [RESULTS.md, result 16](RESULTS.md#result-16).

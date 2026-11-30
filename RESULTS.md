@@ -71,6 +71,7 @@ history refer to them).
 | 20. Weight schemes whose step is a sub-search, and what the child search must guarantee | [A](#result-20) |
 | 21. A smaller upper bound, `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the factor 2 stays open | [A](#result-21) |
 | 22. A market with a child search, end to end; what a rank-2 child costs; line searches ruled out | [A](#result-22) |
+| 23. Lower bounds between the walk regime and the logarithmic regime; exactly `2R` up to `2R ≤ N + 3` | [A](#result-23) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time) (not formalized),
@@ -474,6 +475,9 @@ costs one coordinate and at most one point of every other interval.
 
 Still open: `N + 1 < 2R < 4N²`, where the lower bound is `N + 1` and the upper bound is
 the smaller of `2R` and `2N(k + 3) + 1`.
+Later the same day [result 23](#result-23) gave the first lower bounds above `N + 1` in
+that range and extended the exact value `2R` to `2R ≤ N + 3` (for `N ≥ 2`); the range is
+still not settled.
 
 Not formalized (exact game values of the pinned family by exhaustive search, in the study's
 notes): the value equals the number `n` of centres per axis also outside the proved range,
@@ -682,6 +686,78 @@ arity and a child of constant rank" looks closed for three or more coordinates, 
 open step is as before: a cheap child that reaches a ladder of thresholds. Not done: a
 child that is a halving search over a polynomial family; the preprint's recursion cut at
 depth 2 with pairs; total query counts with a real child inside the top-level adversary.
+
+<a id="result-23"></a>
+### Result 23. Lower bounds between the walk regime and the logarithmic regime (new)
+
+Status: Lean theorems; the reading as "queries needed" in the table's third column and the
+last three paragraphs are not formalized. Added on 29 November 2026
+([formal/SPLP/BoxSurvive.lean](formal/SPLP/BoxSurvive.lean),
+[SlabLower.lean](formal/SPLP/SlabLower.lean),
+[PlanarSurvive.lean](formal/SPLP/PlanarSurvive.lean),
+[PlanarLog.lean](formal/SPLP/PlanarLog.lean)).
+
+[Result 19](#result-19) is exact for `2R ≤ N + 1` and [result 17](#result-17) needs
+`R ≥ N²(Nk + 1)2^k`. In between the only lower bound was `N + 1`. These are the first
+bounds above it. All are for integer demands in `[-R, R]` on `N ≥ 1` coordinates and have
+the form "every strategy `S` whose height satisfies the bound in the second column fails
+on some hypothesis", under the weak label convention; the versions marked ✓ are also proved
+under the preprint's convention (`…_nonneg`).
+
+| Theorem | Hypotheses | Fails if height is at most | Both conventions |
+| --- | --- | --- | --- |
+| `mid_lower_succ_intVal_misses` | `N + 3 ≤ 2R` | `N + 1` | |
+| `mid_lower_log_intVal_misses` | `j + 1 ≤ N`, `2^q + j ≤ 2R` | `j + q` | ✓ |
+| `mid_lower_two_log_intVal_misses` | `j + 2 ≤ N`, `2^a + 2^b + j + 1 ≤ 2R` | `j + a + b + 1` | ✓ |
+| `mid_lower_slab_intVal_misses` | `h ≤ N`, `h + 1 ≤ t`, `(N + 2) t ≤ 2R + 1` | `N + h` | ✓ |
+| `mid_lower_slab_iter_intVal_misses` | `h ≤ N`, `h + 1 ≤ t`, `(N + 2)^m t ≤ 2R` | `m N + h` | |
+| `mid_lower_slab_log_intVal_misses` | `j + 1 ≤ N`, `(N + 2)(2^q + j) ≤ 2R + 1` | `N + j + q` | |
+| `mid_lower_corner_intVal_misses` | `N ≥ 2`, `2R ≤ N + 3` | `2R - 1` | ✓ |
+
+- **Exactness a little further** (`mid_exact_intVal`, `mid_exact_intVal_nonneg`). For
+  `N ≥ 2` and `2R ≤ N + 3` the number of queries is exactly `2R`: the walk of
+  [result 3](#result-3) is optimal. Result 19 had `2R ≤ N + 1`.
+- **More than `N + 1` everywhere in the open range** (`mid_lower_succ_intVal_misses`): as
+  soon as `2R ≥ N + 3`, height `N + 1` is not enough.
+- **Fix coordinates, then bisect** (`mid_lower_log_intVal_misses`). With `j = N - 1`:
+  height `N - 1 + q` fails when `2^q + N - 1 ≤ 2R`, an additive `log₂(2R - N + 1)` on top
+  of `N`. For one coordinate (`j = 0`) this is the bisection bound.
+- **Two free coordinates** (`mid_lower_two_log_intVal_misses`, `two_dim_lower_pow_two`).
+  With two coordinates left free the four answers act as thresholds on their sum and
+  difference, and both can be halved. For two coordinates and `R = 2^k`, `k ≥ 1`: every
+  strategy of height at most `2k` fails, so at least `2k + 1` queries are needed, with no
+  condition on the size of the range (result 17 gives `2k - 2` only when
+  `4(2k + 1)2^k ≤ R`). The upper bound for two coordinates is `3k + 9`
+  ([result 21](#result-21)).
+- **Slabs** (`mid_lower_slab_intVal_misses`, `mid_lower_slab_iter_intVal_misses`). An
+  answer keeps, in the farthest coordinate, its `t` farthest points, and costs every other
+  interval at most `t` points. With `t = N + 1`: height `2N` fails once
+  `(N + 1)(N + 2) ≤ 2R + 1`. Iterated: height `m·N + h` fails once `(N + 2)^m t ≤ 2R`, which
+  is of order `N log R / log N`. This is weaker than result 17 by the factor `log N` but
+  has no `N²` condition.
+
+The adversaries play on the pinned family of result 17 (hidden centre, labels right only in
+the coordinates of greatest error), through a composable invariant: a box of centres
+"survives `q` queries" (`MidLower.Survives`, `MidLower.BoxSurvives`, with the steps
+`BoxSurvives.freeze`, `MidLower.slab_step`, `MidLower.psurv_square`, `MidLower.psurv_cb`).
+
+Not proved: any bound of order `N log(2R/N)`, or `c N` with `c > 1` for `2R` of order `N`;
+exactness of the walk for `2R ≤ 2N`; the adversary that tolerates ties; any strategy that
+exploits ties. For one coordinate the exactness statement does not apply (`N ≥ 2`).
+
+Not formalized (exact minimax of the pinned sub-game with `n` centres per axis, exhaustive
+search in the study's notes; a lower bound for the full problem, since the pinned family is
+a sub-family). Two coordinates: `n = 4, 5, 6, 7, 9` give `4, 5, 5, 6, 6`. Three
+coordinates: `n = 4, …, 11` give `4, 5, 6, 7, 8, 9, 9, 10`. Four coordinates:
+`n = 5, 6, 7` give `5, 6, 7`. So for three coordinates the value equals `n` up to `n = 9`
+and then follows `⌊3 log₂ n⌋`; both fits proposed in result 19's notes fail (at `(3, 10)`
+and `(3, 9)`). Finer query grids give the same values where tried. The adversary rule
+"keep the answer that leaves the most centres" attains the exact value in every cell that
+finished; rules based on the bounding box do not.
+
+Not formalized, for N = 100 (the hypotheses of the theorems evaluated by a script): at
+`2R = 10 000` the best new bound is 198 queries against 101 before and an upper bound of
+2 993; at `2R = 2 000 000` it is 301, below the 328 of result 17.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
@@ -1882,7 +1958,8 @@ Nothing in this section is a result. Estimates are not formalized.
    ([result 12](#result-12), [result 21](#result-21)), about `N log₂ R` are necessary once
    the range is large compared with `N²` ([result 17](#result-17)), and for
    `2R ≤ N + 1` the exact number is `2R` ([result 19](#result-19)). Open on the count: the
-   factor of about 2 for large ranges, and the ranges with `N + 1 < 2R < 4N²`. The
+   factor of about 2 for large ranges, and the ranges with `N + 3 < 2R < 4N²`, where
+   [result 23](#result-23) has lower bounds of order `N log R / log N` at best. The
    difficulty is computational. [Result 15](#result-15) says what computing the halving
    query would take; [result 18](#result-18) states what a tractable weight family must
    satisfy and rules out products over coordinates; [result 20](#result-20) gives the

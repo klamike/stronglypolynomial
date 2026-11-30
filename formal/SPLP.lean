@@ -130,3 +130,7 @@ import SPLP.Transport
 import SPLP.MarketChild
 import SPLP.RankChild
 import SPLP.LineChild
+import SPLP.BoxSurvive
+import SPLP.SlabLower
+import SPLP.PlanarSurvive
+import SPLP.PlanarLog
