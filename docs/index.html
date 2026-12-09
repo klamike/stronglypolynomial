@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>254</b> Lean files, about 81,400 lines</li>
+    <li><b>258</b> Lean files, about 82,900 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -427,7 +427,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-nine results, in the order they were found</h2>
+      <h2>Thirty results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -865,7 +865,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="body">
           <h3>A smaller upper bound; the factor 2 stays open</h3>
           <p>Results 12 and 17 leave a factor of about 2 between the queries that suffice and the queries that are needed. An attempt to close it did not succeed, but it lowers the upper bound: for a range of at most 2<sup><var>k</var></sup> there is a strategy with at most (2<var>N</var> − 1)(<var>k</var> + 2) + ⌊log<sub>2</sub> <var>N</var>⌋ + 2 queries. Halving only has to count hypotheses up to a common shift of their demands, which removes one of the 2<var>N</var> parameters.</p>
-          <p>For two coordinates the gap is now two queries, and the count is known exactly for small ranges (result 24). For three or more coordinates the factor of about 2 is open.</p>
+          <p>For two coordinates the count is now known exactly for every range (result 30). For three or more coordinates the factor of about 2 is open.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -921,7 +921,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <h3>Two coordinates in 2<var>k</var> + 3 queries</h3>
           <p>For two coordinates and a range of at most 2<sup><var>k</var></sup> there is an explicit strategy with at most 2<var>k</var> + 3 queries. The bounds before were 3<var>k</var> + 9, with query points that are not explicit, and 4<var>k</var> + 7. Together with result 23, for <var>R</var> = 2<sup><var>k</var></sup> the number of queries is between 2<var>k</var> + 1 and 2<var>k</var> + 3.</p>
           <p>The strategy bisects the sum and the difference of the two coordinates at the centre of a rectangle, remembers where each side came from, and finishes with a single bisection. It works because an answer gives two inequalities about a hypothesis, and the earlier strategy used only one of them. Each query takes a bounded number of arithmetic steps. Nothing here extends to three coordinates yet.</p>
-          <p>The count is now known exactly on most ranges. For every <var>k</var> ≥ 2 it is exactly 2<var>k</var> + 3 at <var>R</var> = 2<sup><var>k</var></sup>. Lower bounds proved for every range by one induction, together with three more strategies that work at every scale, give the exact number for every <var>R</var> up to 107 except ten values, and on a fixed fraction of every range beyond: 2, 4, 6, 7, 7, 8, 8, 9, 9 queries for <var>R</var> = 1, …, 9, then 10 for <var>R</var> = 10 to 13, 11 for 14 to 18, 12 for 20 to 26. In the gaps the theorems leave two consecutive values. One formula for every <var>R</var> is not proved.</p>
+          <p>The count is now known exactly on most ranges. For every <var>k</var> ≥ 2 it is exactly 2<var>k</var> + 3 at <var>R</var> = 2<sup><var>k</var></sup>. Lower bounds proved for every range by one induction, together with three more strategies that work at every scale, give the exact number for every <var>R</var> up to 107 except ten values, and on a fixed fraction of every range beyond: 2, 4, 6, 7, 7, 8, 8, 9, 9 queries for <var>R</var> = 1, …, 9, then 10 for <var>R</var> = 10 to 13, 11 for 14 to 18, 12 for 20 to 26. The gaps and one formula for every <var>R</var> are settled in result 30.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
@@ -1027,6 +1027,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </aside>
       </div>
 
+      <div class="result">
+        <div class="num">30</div>
+        <div class="body">
+          <h3>Two coordinates, solved exactly</h3>
+          <p>For two coordinates the number of queries is now known for every range. Let <var>i</var> be the number of binary digits of ⌊(3<var>R</var> − 2)/5⌋. Then exactly 2<var>i</var> + 3 queries are needed if 2<var>R</var> &lt; ⌊(7·2<sup><var>i</var></sup> + 5)/3⌋, and exactly 2<var>i</var> + 4 otherwise, for every <var>R</var> ≥ 2: some strategy of that height is correct and every lower one fails. For <var>R</var> = 2, …, 20 this gives 4, 6, 7, 7, 8, 8, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 12.</p>
+          <p>Result 24 had the lower bounds and most of the upper bounds. The missing upper bounds come from a recursive strategy that mirrors the induction of the lower bound, region by region. Nothing of this kind is known for three or more coordinates.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFormula.lean"><code>two_dim_exact</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimFormula.lean"><code>twoDimQueries</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TwoDimTriangle.lean"><code>TwoDim.ref_odd</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1094,7 +1111,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <article>
         <span class="state">In progress</span>
         <h3>The search itself: how many queries, and what a query costs</h3>
-        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, results 23 and 26 give lower bounds, of order <var>N</var> log <var>R</var> once the range exceeds <var>N</var><sup>1+ε</sup>, still short of what small cases suggest. Randomization does not help (result 25). For two coordinates the count is now known up to two queries (result 24); for three or more the factor of about 2 is open.</p>
+        <p>In the abstract model the number of queries is known up to a factor of about 2 for large ranges (results 12, 17 and 21) and exactly for small ones (results 19 and 23). For ranges in between, results 23 and 26 give lower bounds, of order <var>N</var> log <var>R</var> once the range exceeds <var>N</var><sup>1+ε</sup>, still short of what small cases suggest. Randomization does not help (result 25). For two coordinates the count is known exactly for every range (result 30); for three or more the factor of about 2 is open.</p>
         <p>What is left to gain is the cost of computing a query. Results 18 and 20 state what a cheap family of weights must deliver, and result 22 builds one complete instance with a child search. Simple families fail, and so do the simple children tried: line searches from the proposal are ruled out by theorem for three coordinates. What would work is a cheap child search that reaches a ladder of thresholds; other than the preprint's recursion, none is known.</p>
       </article>
       <article>

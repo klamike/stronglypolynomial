@@ -181,6 +181,10 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [TwoDimScaledNine.lean](formal/SPLP/TwoDimScaledNine.lean), with parts [A](formal/SPLP/TwoDimScaledNineA.lean), [B](formal/SPLP/TwoDimScaledNineB.lean), [C](formal/SPLP/TwoDimScaledNineC.lean) | `2j + 9` queries for `R ≤ 9·2^j`, and exactness |
 | [TwoDimScaledThirteen.lean](formal/SPLP/TwoDimScaledThirteen.lean), with parts [A](formal/SPLP/TwoDimScaledThirteenA.lean), [B](formal/SPLP/TwoDimScaledThirteenB.lean), [C](formal/SPLP/TwoDimScaledThirteenC.lean), [D](formal/SPLP/TwoDimScaledThirteenD.lean), [E](formal/SPLP/TwoDimScaledThirteenE.lean), [F](formal/SPLP/TwoDimScaledThirteenF.lean) | `2j + 10` queries for `R ≤ 13·2^j`, and exactness |
 | [TwoDimSeven.lean](formal/SPLP/TwoDimSeven.lean), with parts [A](formal/SPLP/TwoDimSevenA.lean), [B](formal/SPLP/TwoDimSevenB.lean), [C](formal/SPLP/TwoDimSevenC.lean), [D](formal/SPLP/TwoDimSevenD.lean), [E](formal/SPLP/TwoDimSevenE.lean) | Exactly 8 queries for `R = 7`; that strategy does not scale |
+| [TwoDimRef.lean](formal/SPLP/TwoDimRef.lean) | Classes of hypotheses refuted in `b` queries; frames of recorded answers and their symmetries (result 30) |
+| [TwoDimCorner.lean](formal/SPLP/TwoDimCorner.lean) | The leaves and the steps of the recursive strategy: boxes, strips, corners |
+| [TwoDimTriangle.lean](formal/SPLP/TwoDimTriangle.lean) | The recursion for all levels: `2i + 3` and `2i + 4` queries suffice below the thresholds |
+| [TwoDimFormula.lean](formal/SPLP/TwoDimFormula.lean) | The exact number of queries for every `R ≥ 2` as one formula |
 
 ## Instances fixed in advance (result 25)
 

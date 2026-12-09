@@ -79,6 +79,7 @@ history refer to them).
 | 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries | [A](#result-27) |
 | 28. An explicit strategy for every number of coordinates: `(2k + 7)(k + 4)⋯(k + N + 1)` queries | [A](#result-28) |
 | 29. Contractions: explicit query counts, which sign answers a contraction can give, and lower bounds for sign queries | [G](#result-29) |
+| 30. Two coordinates: the exact number of queries for every range | [A](#result-30) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time),
@@ -925,10 +926,10 @@ leading constant is now 2.
     Each entry is an instance of the theorems above or of the earlier ones; all hold under
     both conventions.
 
-Not proved: anything of this kind for three or more coordinates, where the upper bound
-stays `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`; the exact value for `R = 19, 27, 37, 53, 73, 74,
-75, 105, 106, 107` and in the corresponding narrow gaps of every later octave, where the
-theorems leave two consecutive values; one formula for the exact value at every `R`.
+Not proved here: anything of this kind for three or more coordinates, where the upper
+bound stays `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2`. The ten values left open by these theorems
+below `R = 107`, the gaps of the later octaves, and one formula for every `R` are settled
+in [result 30](#result-30).
 
 Correction, 29 November 2026. The addition to [result 21](#result-21) recorded, among
 routes that had failed, the reading "bisect the diamond, then search the strip", with the
@@ -1208,6 +1209,51 @@ Not proved: a strategy with a number of queries polynomial in `N` and cheap quer
 open problem of this document); any explicit strategy for three coordinates with fewer
 than quadratically many queries in `k`; a certified search on a pair of coordinates; that
 the corner queries can be dropped.
+
+<a id="result-30"></a>
+### Result 30. Two coordinates: the exact number of queries for every range (new)
+
+Status: Lean theorems. Added on 9 December 2026
+([formal/SPLP/TwoDimRef.lean](formal/SPLP/TwoDimRef.lean),
+[TwoDimCorner.lean](formal/SPLP/TwoDimCorner.lean),
+[TwoDimTriangle.lean](formal/SPLP/TwoDimTriangle.lean),
+[TwoDimFormula.lean](formal/SPLP/TwoDimFormula.lean)).
+
+[Result 24](#result-24) had the exact number of queries for two coordinates on most
+ranges and left ten values open below `R = 107`, and a narrow gap in every later octave.
+The gaps are closed: the lower bounds of result 24 are attained everywhere.
+
+- **The formula** (`twoDimQueries`, `two_dim_exact`, `two_dim_exact_nonneg`,
+  `two_dim_window`). Let `i` be the number of binary digits of `⌊(3R - 2)/5⌋`, and let
+  `twoDimQueries R` be `2i + 3` if `2R < ⌊(7·2^i + 5)/3⌋` and `2i + 4` otherwise. For
+  every `R ≥ 2` and integer demands in `[-R, R]` on two coordinates: some strategy of
+  height at most `twoDimQueries R` is correct, and every strategy of smaller height
+  fails. Under both conventions. This `i` is the one with
+  `⌊(5·2^i + 5)/3⌋ ≤ 2R < ⌊(5·2^(i+1) + 5)/3⌋`.
+- **In the windows** (`two_dim_exact_odd`, `two_dim_exact_even`, `two_dim_upper_odd`,
+  `two_dim_upper_even`): exactly `2i + 3` queries when
+  `⌊(5·2^i + 5)/3⌋ ≤ 2R < ⌊(7·2^i + 5)/3⌋`, and exactly `2i + 4` when
+  `⌊(7·2^i + 5)/3⌋ ≤ 2R < ⌊(5·2^(i+1) + 5)/3⌋`. The new part is the upper bounds:
+  `2i + 3` queries suffice whenever `2R < ⌊(7·2^i + 5)/3⌋`, and `2i + 4` whenever
+  `2R < ⌊(5·2^(i+1) + 5)/3⌋`.
+- **Values** (`twoDimQueries_values`, `two_dim_exact_nineteen`,
+  `two_dim_exact_twenty_seven`): for `R = 2, …, 20` the number of queries is
+  4, 6, 7, 7, 8, 8, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 12, and the ten values
+  left open in result 24 are 11, 12, 13, 14 for `R = 19, 27, 37, 53`, then 15 for
+  `R = 73, 74, 75` and 16 for `R = 105, 106, 107`. For `R = 1` the number is 2
+  ([result 23](#result-23)).
+- **How the upper bound is proved** (`TwoDim.Ref`, `TwoDim.Frame`, `TwoDim.Frame.base`,
+  `TwoDim.lev_all`, `TwoDim.ref_odd`, `TwoDim.ref_even`, `TwoDim.fast_no_reach_succ`). The
+  strategy is recursive and mirrors the induction of the lower bound: its regions are
+  rectangles, strips next to a diagonal and corners, and every leaf is a call of the
+  strategy of result 24. A class of hypotheses is "refuted in `b` queries" (`Ref`), and a
+  `Frame` packages the four kinds of recorded answers with the rules the recursion needs,
+  so that the eight orientations follow from two symmetries without transforming any
+  tree. The invariants are inequalities on the recorded answers. The statements say that
+  a decision tree exists; it is assembled inside the proofs and is not a named
+  definition.
+
+Not proved: anything of this kind for three or more coordinates.
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)

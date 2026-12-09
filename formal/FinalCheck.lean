@@ -3481,3 +3481,60 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.two_dim_contraction_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.two_dim_contraction_window
+
+/-- info: 'SPLP.TwoDim.Frame.base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.Frame.base
+
+/-- info: 'SPLP.TwoDim.lev_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.lev_all
+
+/-- info: 'SPLP.TwoDim.ref_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.ref_odd
+
+/-- info: 'SPLP.TwoDim.ref_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.ref_even
+
+/-- info: 'SPLP.two_dim_upper_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_upper_odd
+
+/-- info: 'SPLP.two_dim_upper_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_upper_even
+
+/-- info: 'SPLP.two_dim_upper_odd_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_upper_odd_nonneg
+
+/-- info: 'SPLP.two_dim_upper_even_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_upper_even_nonneg
+
+/-- info: 'SPLP.two_dim_exact_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_odd
+
+/-- info: 'SPLP.two_dim_exact_odd_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_odd_nonneg
+
+/-- info: 'SPLP.two_dim_exact_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_even
+
+/-- info: 'SPLP.two_dim_exact_even_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_even_nonneg
+
+/-- info: 'SPLP.two_dim_exact_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_nineteen
+
+/-- info: 'SPLP.two_dim_exact_twenty_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_twenty_seven
+
+/-- info: 'SPLP.two_dim_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_window
+
+/-- info: 'SPLP.two_dim_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact
+
+/-- info: 'SPLP.two_dim_exact_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_exact_nonneg
+
+/-- info: 'SPLP.twoDimQueries_values' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.twoDimQueries_values
+
+/-- info: 'SPLP.TwoDim.state_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDim.state_witness

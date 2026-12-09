@@ -252,3 +252,7 @@ import SPLP.ContractionTransfer
 import SPLP.ContractionLower
 import SPLP.ContractionLowerDim
 import SPLP.ContractionWindow
+import SPLP.TwoDimRef
+import SPLP.TwoDimCorner
+import SPLP.TwoDimTriangle
+import SPLP.TwoDimFormula
