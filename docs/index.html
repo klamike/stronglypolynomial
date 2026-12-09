@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>246</b> Lean files, about 78,600 lines</li>
+    <li><b>254</b> Lean files, about 81,400 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -427,7 +427,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="sec-head">
       <p class="kicker">Results</p>
-      <h2>Twenty-eight results, in the order they were found</h2>
+      <h2>Twenty-nine results, in the order they were found</h2>
       <p>Each links to the Lean file that states it. <a href="https://github.com/klamike/stronglypolynomial/blob/main/RESULTS.md">RESULTS.md</a> has the full statements and every caveat, arranged by topic.</p>
     </div>
 
@@ -1005,6 +1005,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NestedSingle.lean"><code>nested_chain_strategy_intVal</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NestedLift.lean"><code>Nested.lift_reaches</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/NestedWarmStart.lean"><code>Nested.warm_start_fails</code></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="result">
+        <div class="num">29</div>
+        <div class="body">
+          <h3>Contractions: fewer sign queries, and how many are needed</h3>
+          <p>Result 16 turns any correct search into an algorithm for the fixed point of a contraction in the maximum norm that only sees the signs of <var>f</var>(<var>p</var>) − <var>p</var>. With the explicit two-coordinate strategy this takes at most 2(<var>b</var> + <var>k</var>) + 7 sign vectors to get within 2<sup>−<var>k</var></sup> of the fixed point, where the contraction factor is 1 − 2<sup>−<var>b</var></sup>; before it was 4(<var>b</var> + <var>k</var>) + 27. The same count gives the value of a discounted game with two positions, and the explicit strategy of result 28 gives counts for any number of coordinates.</p>
+          <p>New on the other side: a theorem says exactly which finite lists of sign answers can come from a contraction with a given fixed point, and from it come lower bounds for algorithms that see only signs. On two coordinates every algorithm with at most 2<var>k</var> + 1 queries fails on some contraction with fixed point in [−2<sup><var>k</var></sup>, 2<sup><var>k</var></sup>]²; on <var>N</var> coordinates about <var>N</var><var>k</var> queries are needed when the range is large. In these two the contraction factor depends on the algorithm. With the factor fixed in advance, the two-coordinate bound is proved for factors close enough to 1, and nothing is proved yet for more coordinates.</p>
+        </div>
+        <aside>
+          <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
+          <ul>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionExplicit.lean"><code>contraction_two_dim_fast_tight</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionRealize.lean"><code>signData_iff_exists_lipschitz</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionWindow.lean"><code>two_dim_contraction_window</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/ContractionLowerDim.lean"><code>dim_contraction_fails</code></a></li>
           </ul>
         </aside>
       </div>

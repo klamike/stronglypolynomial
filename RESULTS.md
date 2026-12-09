@@ -78,6 +78,7 @@ history refer to them).
 | 26. An adversary that tolerates ties: order `N log₂ R` from ranges of order `N^(1+1/r)` on | [A](#result-26) |
 | 27. Three coordinates: an explicit strategy with `2(2k + 3)(k + 4)` queries | [A](#result-27) |
 | 28. An explicit strategy for every number of coordinates: `(2k + 7)(k + 4)⋯(k + N + 1)` queries | [A](#result-28) |
+| 29. Contractions: explicit query counts, which sign answers a contraction can give, and lower bounds for sign queries | [G](#result-29) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time),
@@ -390,7 +391,9 @@ cannot give more, since it has `(2R)^N` members. For two coordinates the earlier
 `2k - 1` (`two_dim_lower_intVal`) is better. Randomized strategies are not considered here; [result 25](#result-25) covers instances fixed in advance and raises `N k - 3` to `N k`.
 Whether a bound of this kind is known for the fixed point problem of
 [result 16](#result-16) was not checked; the bound here is for adversarial labels, which is easier for the adversary
-than labels that come from a contraction.
+than labels that come from a contraction. Added 9 December 2026:
+[result 29](#result-29) transfers this bound to contractions (`dim_contraction_fails`),
+with a contraction factor that depends on the algorithm.
 
 Later results: the same bound for height `N k` and for instances fixed in advance
 ([result 25](#result-25)); a range condition of order `N^(1+1/r)` in place of `N²`, at
@@ -2327,6 +2330,106 @@ statements. Its Corollary 9 (exact fixed points of rational circuits) is not pro
 In the game statements the greedy strategies are shown to exist, not computed. In the row for result 1, the search is correct under
 the preprint's convention, and the hypothesis used here has room in every coordinate, so
 the restriction of the [scope section](#scope) does not bite.
+
+<a id="result-29"></a>
+### Result 29. Contractions: explicit counts, realizable sign answers, lower bounds (new)
+
+Status: Lean theorems. Added on 9 December 2026
+([formal/SPLP/ContractionExplicit.lean](formal/SPLP/ContractionExplicit.lean),
+[GameValueExplicit.lean](formal/SPLP/GameValueExplicit.lean),
+[ContractionRealize.lean](formal/SPLP/ContractionRealize.lean),
+[ContractionRules.lean](formal/SPLP/ContractionRules.lean),
+[ContractionTransfer.lean](formal/SPLP/ContractionTransfer.lean),
+[ContractionLower.lean](formal/SPLP/ContractionLower.lean),
+[ContractionLowerDim.lean](formal/SPLP/ContractionLowerDim.lean),
+[ContractionWindow.lean](formal/SPLP/ContractionWindow.lean)). None of the counts or lower
+bounds below is in the preprint.
+
+**The newer strategies through the reduction of result 16.** "Preprint's constants" means
+the hypotheses of `contraction_two_dim` and `contraction_halving` unchanged
+(`δ = 1/2^(b+k+4)`, labels right above `7δ`); "smaller constants" means those of
+`contraction_halving_tight` (`δ = 1/2^(b+k+1)`, labels right above `1/2^(b+k+2)`). Each
+entry is the number of label vectors that suffice.
+
+| Statement | Preprint's constants | Smaller constants |
+| --- | --- | --- |
+| contraction, 2 coordinates, explicit (result 24) | `2(b+k) + 13` (`contraction_two_dim_fast`) | `2(b+k) + 7` (`contraction_two_dim_fast_tight`) |
+| contraction, `n + 2` coordinates, explicit (result 28) | `(2(b+k) + 17) ∏_{i<n} (b+k+i+9)` (`contraction_nested_chain`) | `(2(b+k) + 11) ∏_{i<n} (b+k+i+6)` (`contraction_nested_chain_tight`) |
+| contraction, `N` coordinates, queries not explicit (result 21) | `(2N-1)(b+k+7) + ⌊log₂ N⌋ + 2` (`contraction_normalized_halving`) | `(2N-1)(b+k+4) + ⌊log₂ N⌋ + 2` (`contraction_normalized_halving_tight`) |
+| residual below `1/2^k`, 2 coordinates | `4k + 19` (`residual_two_dim_fast`) | `4k + 13` (`residual_two_dim_fast_tight`) |
+| residual, `n + 2` coordinates | | `(4k + 17) ∏_{i<n} (2k+i+9)` (`residual_nested_chain_tight`) |
+| residual, `N` coordinates | `(2N-1)(2k+10) + ⌊log₂ N⌋ + 2` (`residual_normalized_halving`) | `(2N-1)(2k+7) + ⌊log₂ N⌋ + 2` (`residual_normalized_halving_tight`) |
+| game value, 2 positions | `2(b+k) + 13` (`game_value_two_isValue`) | `2(b+k) + 7` (`game_value_two_isValue_tight`) |
+| game value, `n + 2` positions | | `(2(b+k) + 11) ∏_{i<n} (b+k+i+6)` (`game_value_nested_isValue_tight`) |
+| game value, `N` positions | `(2N-1)(b+k+7) + ⌊log₂ N⌋ + 2` (`game_value_normalized_isValue`) | `(2N-1)(b+k+4) + ⌊log₂ N⌋ + 2` (`game_value_normalized_isValue_tight`) |
+
+Before: `4(b+k) + 27` for two coordinates and `2N(b+k+8) + 1`, `2N(b+k+5) + 1` in general.
+For three coordinates the explicit counts are `(2(b+k)+17)(b+k+9)` and
+`(2(b+k)+11)(b+k+6)` (`contraction_three_dim_chain`, `contraction_three_dim_chain_tight`).
+The general forms, for any strategy correct under the weak convention, are
+`contraction_of_correct`, `residual_of_correct`, `game_value_isValue_of_solver`. Instance:
+for the game `exGame₂` at most `2k + 9` label vectors give a point within `1/2^k` of its
+value `(1/3, -1/3)`, and greedy strategies for that point secure the value up to `4/2^k`
+(`exGame₂_search`). Not proved: the list of query points of a run (the strategies sit
+behind an existence statement).
+
+**Which sign answers come from a contraction** (`SignData`, `RightFor`, `Apart`,
+`signData_iff_exists_lipschitz`, `points_iff_rightFor_zero`, `le_of_apart`,
+`towards_lipschitz`, `truthful_bisection`, `not_lipschitz_of_fixes_nonfarthest`).
+
+- A finite list of queries, each with a sign vector, is the list of strict signs of
+  `f(p) - p` for some map `f` that is `(1 - γ)`-Lipschitz in the max norm on `ℝ^N` with
+  fixed point `m` exactly when: no query labelled `+` in a coordinate lies, in that
+  coordinate, at least `(1 - γ)` times their distance above a query labelled `-` or above
+  `m`, and `m` does not lie that far above a query labelled `-` (for `γ ≤ 1`).
+- The label rule of the pinned hypotheses of results 17 and 24 is the one-query condition
+  for `γ = 0`.
+- A `(1 - γ)`-Lipschitz map with fixed point `m` cannot move up a coordinate in which the
+  query lies at least `(1 - γ) · dist` above `m`. For `γ > 0` this constrains more
+  coordinates than the farthest ones, which is why the adversaries of the price search do
+  not transfer with a factor fixed in advance.
+- The map `x ↦ x + λ(c - x)` is `(1 - λ)`-Lipschitz and its signs are right in every
+  coordinate; for it `n` queries give `|x_i - c_i| ≤ 2^k/2^n` in any number of
+  coordinates. So this family carries no lower bound beyond a logarithm.
+- Ruled out: a map that leaves unchanged every coordinate that is not farthest from `c`
+  is not `(1 - γ)`-Lipschitz for any `γ > 0` on two or more coordinates.
+
+**From an adversary of the price search to a contraction** (`transfer`,
+`contraction_of_rightFor`, `contraction_of_points`). For every decision tree `S` there is
+a tree `S'`, not higher, such that every branch of `S'` whose answers are admissible for a
+centre `m` and the factor `1 - γ` gives a branch of `S` with the same result that is
+answered by the strict signs of a `(1 - γ)`-Lipschitz map with fixed point `m`. For the
+pinned rule itself the map is `(1 - γ)`-Lipschitz for some `γ > 0` that depends on the
+branch.
+
+**Sign queries that every algorithm needs.** A decision tree here asks for the signs of
+`f(p) - p` and returns a point.
+
+- Two coordinates, `k ≥ 2` (`two_dim_contraction_fails`): for every tree of height at
+  most `2k + 1` there are `γ` with `0 < γ ≤ 1` and a `(1 - γ)`-Lipschitz map of `ℝ²` with
+  fixed point `v`, `|v_i| ≤ 2^k`, on which the tree returns a point at distance at least
+  `1/4` from `v`. The factor depends on the tree.
+- `N` coordinates (`dim_contraction_fails`): if `N²(Nk + 1)2^k ≤ R`, the same for every
+  tree of height `h` with `h + 4 ≤ k N`, with `|v_i| ≤ R` and distance at least `1/2`. The
+  factor depends on the tree. This answers the question left open in
+  [result 17](#result-17) whether its bound survives for labels that come from a
+  contraction: it does, up to one query and with a factor that is not fixed in advance.
+- Two coordinates with the factor fixed in advance (`two_dim_contraction_fails_uniform`,
+  `TwoDimSplit.gsurv_rect`): for every `γ ≥ 0` with `8γ · 2^j < 1` and every tree of
+  height at most `2j + 1` there is a `(1 - γ)`-Lipschitz map of `ℝ²` with fixed point `v`,
+  `|v_i| ≤ 2^j`, on which the tree returns a point at distance at least `1/4` from `v`.
+- A two-sided statement for one class (`two_dim_contraction_window`): for `b ≥ j + 4` and
+  the maps of `ℝ²` that are `(1 - 1/2^b)`-Lipschitz with a fixed point `v`, `|v_i| ≤ 2^j`,
+  some tree of height at most `2(b + j) + 11` returns a point at distance less than `1/4`
+  from `v` on every such map, and every tree of height at most `2j + 1` returns a point at
+  distance at least `1/4` from `v` on some such map.
+
+Not proved: whether the term `2b` in the upper bound is needed; a lower bound with a
+fixed factor on more than two coordinates; any lower bound for algorithms that see the
+values of the map and not only signs; the maps of the lower bounds are maps of `ℝ^N`, not
+self-maps of a given cube (`maps_cube_of_lipschitz` shows they map `[-L, L]^N` to itself
+when `2 · max|v_i| ≤ γL`, which is not composed into the statements). Whether bounds of
+this kind are known in the literature on fixed points of contractions was not established.
 
 <a id="not-covered"></a>
 ## Not covered by the formal results

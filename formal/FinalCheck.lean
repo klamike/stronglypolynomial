@@ -3328,3 +3328,156 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.two_dim_exact_thirteen_scaled_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.two_dim_exact_thirteen_scaled_nonneg
+
+/-- info: 'SPLP.contraction_of_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_of_correct
+
+/-- info: 'SPLP.contraction_of_correct_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_of_correct_tight
+
+/-- info: 'SPLP.contraction_two_dim_fast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_two_dim_fast
+
+/-- info: 'SPLP.contraction_two_dim_fast_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_two_dim_fast_tight
+
+/-- info: 'SPLP.contraction_nested_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_nested_chain
+
+/-- info: 'SPLP.contraction_nested_chain_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_nested_chain_tight
+
+/-- info: 'SPLP.contraction_three_dim_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_three_dim_chain
+
+/-- info: 'SPLP.contraction_three_dim_chain_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_three_dim_chain_tight
+
+/-- info: 'SPLP.contraction_normalized_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_normalized_halving
+
+/-- info: 'SPLP.contraction_normalized_halving_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_normalized_halving_tight
+
+/-- info: 'SPLP.residual_of_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_of_correct
+
+/-- info: 'SPLP.residual_of_correct_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_of_correct_tight
+
+/-- info: 'SPLP.residual_two_dim_fast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_two_dim_fast
+
+/-- info: 'SPLP.residual_two_dim_fast_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_two_dim_fast_tight
+
+/-- info: 'SPLP.residual_nested_chain_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_nested_chain_tight
+
+/-- info: 'SPLP.residual_normalized_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_normalized_halving
+
+/-- info: 'SPLP.residual_normalized_halving_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.residual_normalized_halving_tight
+
+/-- info: 'SPLP.exMap_approx_fast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exMap_approx_fast
+
+/-- info: 'SPLP.game_value_isValue_of_solver' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_isValue_of_solver
+
+/-- info: 'SPLP.game_value_two_isValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_two_isValue
+
+/-- info: 'SPLP.game_value_two_isValue_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_two_isValue_tight
+
+/-- info: 'SPLP.game_value_nested_isValue_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_nested_isValue_tight
+
+/-- info: 'SPLP.game_value_normalized_isValue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_normalized_isValue
+
+/-- info: 'SPLP.game_value_normalized_isValue_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.game_value_normalized_isValue_tight
+
+/-- info: 'SPLP.exGame₂_search' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exGame₂_search
+
+/-- info: 'SPLP.signData_iff_exists_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.signData_iff_exists_lipschitz
+
+/-- info: 'SPLP.envMap_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.envMap_spec
+
+/-- info: 'SPLP.points_iff_rightFor_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.points_iff_rightFor_zero
+
+/-- info: 'SPLP.points_of_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.points_of_lipschitz
+
+/-- info: 'SPLP.le_of_apart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.le_of_apart
+
+/-- info: 'SPLP.ge_of_apart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.ge_of_apart
+
+/-- info: 'SPLP.signData_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.signData_two
+
+/-- info: 'SPLP.towards_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.towards_lipschitz
+
+/-- info: 'SPLP.truthful_bisection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.truthful_bisection
+
+/-- info: 'SPLP.not_lipschitz_of_fixes_nonfarthest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.not_lipschitz_of_fixes_nonfarthest
+
+/-- info: 'SPLP.signData_cons_fixAns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.signData_cons_fixAns
+
+/-- info: 'SPLP.transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.transfer
+
+/-- info: 'SPLP.contraction_of_rightFor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_of_rightFor
+
+/-- info: 'SPLP.exists_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_margin
+
+/-- info: 'SPLP.contraction_of_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_of_points
+
+/-- info: 'SPLP.contraction_fails_of_survives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_fails_of_survives
+
+/-- info: 'SPLP.contraction_fails_of_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.contraction_fails_of_points
+
+/-- info: 'SPLP.TwoDimSplit.gsurv_rect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.TwoDimSplit.gsurv_rect
+
+/-- info: 'SPLP.two_dim_contraction_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_contraction_fails
+
+/-- info: 'SPLP.two_dim_contraction_fails_uniform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_contraction_fails_uniform
+
+/-- info: 'SPLP.two_dim_contraction_fails_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_contraction_fails_pow
+
+/-- info: 'SPLP.points_of_consistentAtPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.points_of_consistentAtPos
+
+/-- info: 'SPLP.dim_contraction_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.dim_contraction_fails
+
+/-- info: 'SPLP.maps_cube_of_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.maps_cube_of_lipschitz
+
+/-- info: 'SPLP.two_dim_contraction_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_contraction_upper
+
+/-- info: 'SPLP.two_dim_contraction_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_contraction_window

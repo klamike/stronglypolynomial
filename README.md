@@ -82,6 +82,7 @@ or the script that rebuilds a patch.
 | 26 | An adversary that tolerates ties, for ranges between `N` and `N²`. For any `r ≥ 1` and any `m` with `2N ≤ m` and `8 N^(r+1) ≤ m^r` (so `m` of order `N^(1+1/r)`): if `m · 2^k ≤ R`, every strategy of height `h` with `(r + 1) h + 1 ≤ k N` fails. With two tied classes: if `2 N³ 4^k ≤ R²`, every strategy with `3h + 1 ≤ k N` fails, and if `(k + 1) N³ 4^k ≤ R²`, every strategy with `2h + N + 2 ≤ k N` fails. So a lower bound of order `N log₂ R` holds from `R` of order `N^(1+1/r)` on, with the constant `1/(r + 1)`; results 17 and 25 need `R` above `N²`. Also result 17 restated with the range `N²(k + 1)2^k ≤ R` for height `h` with `h + 2N + 1 ≤ k N`. A bound with one bit per query below `N²` is not proved. | Lean theorem | `tie_many_lower_intVal_misses`, `tie_two_lower_sharp_intVal_misses`, `TieMany.adversary`, `dim_log_lower_range_intVal_misses` | [A](RESULTS.md#result-26) |
 | 27 | Three coordinates by an explicit strategy with a number of queries quadratic in `k`. For integer demands in `[-R, R]` on three coordinates with `R ≤ 2^k` there is a strategy of height at most `2(2k + 3)(k + 4)`, given by an explicit recursion on a state of boundedly many integers: every query of the two-coordinate strategy of result 24 is preceded by a bisection of the third coordinate, and the whole is run on two pairs of coordinates. The count `5k + 13` of result 21 is smaller but its queries are not explicit. An answer on `N` coordinates names a coordinate `i` and gives one inequality for every other coordinate; for three coordinates, the claims hold for two of the three pairs, and the third can fail. An explicit strategy with a number of queries linear in `k` is not proved. | Lean theorem | `three_dim_nested_strategy_intVal`, `ThreeDim.refuter`, `Full.step_strong`, `ThreeDim.two_of_three`, `ThreeDim.third_claim_fails` | [A](RESULTS.md#result-27) |
 | 28 | An explicit strategy for every number of coordinates. For `N ≥ 2` coordinates and `R ≤ 2^k` there is a strategy of height at most `(2k + 7)(k + 4)(k + 5)⋯(k + N + 1)`, given by an explicit recursion: one bisection per extra coordinate nested into a two-coordinate strategy of `2k + 7` queries. For three coordinates this is `(2k + 7)(k + 4)`, below the `2(2k + 3)(k + 4)` of result 27 for `k ≥ 1`. The count is polynomial in `k` for each fixed `N` and not polynomial in `N`; result 21 has `(2N - 1)(k + 2) + ⌊log₂ N⌋ + 2` with queries that are not explicit. Reusing the inner bracket at the next outer query is unsound, by an explicit instance. | Lean theorem | `nested_chain_strategy_intVal`, `three_dim_chain_strategy_intVal`, `Nested.lift_reaches`, `Nested.warm_start_fails` | [A](RESULTS.md#result-28) |
+| 29 | Contractions in max norm, after result 16. Through its reduction, the explicit two-coordinate strategy finds the fixed point within `1/2^k` from at most `2(b + k) + 7` sign vectors (before `4(b + k) + 27`); the explicit strategy on `n + 2` coordinates needs `(2(b+k) + 11) ∏_{i<n}(b+k+i+6)`; the same counts hold for the value of a discounted game. A finite list of sign answers comes from a `(1 - γ)`-Lipschitz map with a given fixed point exactly when an explicit pairwise condition holds. Lower bounds for algorithms that see only signs of `f(p) - p`: on two coordinates every tree of height `2k + 1` fails on some contraction with fixed point in `[-2^k, 2^k]²`, and on `N` coordinates every tree of height `h` with `h + 4 ≤ k·N` fails when `N²(Nk+1)2^k ≤ R`; in both the contraction factor depends on the tree. With the factor fixed in advance (`8γ·2^j < 1`), on two coordinates every tree of height `2j + 1` fails. | Lean theorem | `contraction_two_dim_fast_tight`, `signData_iff_exists_lipschitz`, `two_dim_contraction_window`, `dim_contraction_fails` | [G](RESULTS.md#result-29) |
 
 ## Corrections
 
@@ -138,7 +139,7 @@ on 29 November 2026 are listed in [RESULTS.md](RESULTS.md#reorganization).
   reduction from LP are not proved here, and `r₀` depends on `log R`, which they
   determine. The bounds on `log R` in result 6 are theorems about the preprint's formulas as transcribed, under an assumption on the precision `K`.
 - **No lower bound on the cost of the algorithm.** The comparison between arities compares
-  proved upper bounds. The lower bounds of results 3, 4, 12, 15, 17, 19, 22, 23, 25 and 26 are on numbers of label
+  proved upper bounds. The lower bounds of results 3, 4, 12, 15, 17, 19, 22, 23, 25, 26 and 29 are on numbers of label
   queries in the abstract model.
 - **Nothing about the cost of a label.** In results 9, 13 and 14 the tests, centres and
   oracles are predicates or assumptions, not procedures.
@@ -209,9 +210,9 @@ that each declaration name cited in the Markdown documents is declared in `forma
 that each link resolves, and that [FILES.md](FILES.md) lists every file. It reads the
 sources as text: it does not check that a statement says what the prose claims.
 
-<!-- counts: files=246 lines=78631 pinned=1101 -->
-Size on 29 November 2026: 246 files in `formal/SPLP` and 78631 lines including
-`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 1101
+<!-- counts: files=254 lines=81433 pinned=1152 -->
+Size on 9 December 2026: 254 files in `formal/SPLP` and 81433 lines including
+`formal/SPLP.lean` and `formal/FinalCheck.lean`; `FinalCheck.lean` pins the axioms of 1152
 theorems. No `sorry`.
 
 Upstream's development, with the patches of result 6 (a download of about 8 GB and a build

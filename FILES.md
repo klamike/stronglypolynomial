@@ -256,6 +256,14 @@ Statements: [RESULTS.md, result 16](RESULTS.md#result-16).
 | [GameValue.lean](formal/SPLP/GameValue.lean) | Discounted sums; plays and payoffs of positional strategies |
 | [GameValuePlays.lean](formal/SPLP/GameValuePlays.lean) | The fixed point of the operator is the value of the game; greedy strategies are optimal, and near-optimal for approximate values |
 | [GameValueSearch.lean](formal/SPLP/GameValueSearch.lean) | History-dependent opponents; the search approximates the value; two instances |
+| [ContractionExplicit.lean](formal/SPLP/ContractionExplicit.lean) | The strategies of results 21, 24 and 28 through the reduction: contraction and residual counts (result 29) |
+| [GameValueExplicit.lean](formal/SPLP/GameValueExplicit.lean) | The same for the value of a discounted game; a worked instance |
+| [ContractionRealize.lean](formal/SPLP/ContractionRealize.lean) | Which finite lists of sign answers come from a `(1 - γ)`-Lipschitz map with a given fixed point |
+| [ContractionRules.lean](formal/SPLP/ContractionRules.lean) | Two candidate label rules: one truthful and easy, one not a contraction |
+| [ContractionTransfer.lean](formal/SPLP/ContractionTransfer.lean) | From an adversary of the price search to a contraction |
+| [ContractionLower.lean](formal/SPLP/ContractionLower.lean) | Two coordinates: sign-query lower bounds, with the factor depending on the tree and with a fixed factor |
+| [ContractionLowerDim.lean](formal/SPLP/ContractionLowerDim.lean) | `N` coordinates: the lower bound of result 17 for contractions |
+| [ContractionWindow.lean](formal/SPLP/ContractionWindow.lean) | Upper and lower bound for one class of two-coordinate contractions |
 
 ## The simple walk (result 3)
 
