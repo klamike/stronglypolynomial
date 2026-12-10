@@ -194,6 +194,9 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [AliveRegion.lean](formal/SPLP/AliveRegion.lean) | Surviving points near one half-integral point: one more query refutes the hypothesis |
 | [SteepCrossingWide.lean](formal/SPLP/SteepCrossingWide.lean) | Two coordinates of positive length: steep crossings occur |
 | [AliveSubBox.lean](formal/SPLP/AliveSubBox.lean) | Queries that are still possible leave a surviving point in every box, on every finite set of coordinates |
+| [AliveMedian.lean](formal/SPLP/AliveMedian.lean) | A query that is still possible and halves any finite set of surviving points |
+| [AliveHalvingTree.lean](formal/SPLP/AliveHalvingTree.lean) | Halving over points by queries that are still possible: `N(k + 1) + 2` and `N(k + 3) + 1` |
+| [AliveNoConfine.lean](formal/SPLP/AliveNoConfine.lean) | No tree confines the surviving points on every branch; a hypothesis that outlives the lattice points of its box |
 
 ## Instances fixed in advance (result 25)
 

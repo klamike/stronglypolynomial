@@ -23,7 +23,8 @@ point `w` in every coordinate contains `w`, and a query at `w` refutes the hypot
 
 These statements do not bound a number of queries: they reduce the refutation of the
 hypotheses they cover to shrinking the set of points that are still possible, by queries
-taken from that set.
+taken from that set. `SPLP/AliveNoConfine.lean` shows that no tree shrinks that set on all of
+its branches (`no_branch_small_region`).
 -/
 
 set_option linter.unusedSectionVars false

@@ -3682,3 +3682,51 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.Full.two_wide_covered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.Full.two_wide_covered
+
+/-- info: 'SPLP.exists_point_of_slotW' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_point_of_slotW
+
+/-- info: 'SPLP.exists_alive_dominating' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_alive_dominating
+
+/-- info: 'SPLP.exists_alive_halving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_alive_halving
+
+/-- info: 'SPLP.exists_pickHalves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_pickHalves
+
+/-- info: 'SPLP.alive_halving_tree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.alive_halving_tree
+
+/-- info: 'SPLP.alive_points_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.alive_points_refuter
+
+/-- info: 'SPLP.alive_grid_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.alive_grid_refuter
+
+/-- info: 'SPLP.linePt_agrees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.linePt_agrees
+
+/-- info: 'SPLP.exists_line_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_line_branch
+
+/-- info: 'SPLP.exists_far_points_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_far_points_branch
+
+/-- info: 'SPLP.no_tree_confines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.no_tree_confines
+
+/-- info: 'SPLP.no_branch_small_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.no_branch_small_region
+
+/-- info: 'SPLP.three_dim_no_tree_confines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.three_dim_no_tree_confines
+
+/-- info: 'SPLP.Full.segment_outlives_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.segment_outlives_points
+
+/-- info: 'SPLP.Full.exists_cons_of_half_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.exists_cons_of_half_lt
+
+/-- info: 'SPLP.Full.segment_survives_lattice_query' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.segment_survives_lattice_query

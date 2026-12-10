@@ -265,3 +265,6 @@ import SPLP.TargetHalving
 import SPLP.AliveRegion
 import SPLP.SteepCrossingWide
 import SPLP.AliveSubBox
+import SPLP.AliveMedian
+import SPLP.AliveHalvingTree
+import SPLP.AliveNoConfine

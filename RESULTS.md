@@ -1260,9 +1260,13 @@ Not proved: anything of this kind for three or more coordinates
 <a id="result-31"></a>
 ### Result 31. Three or more coordinates: how far points can stand for boxes (new)
 
-Status: Lean theorems, and three arguments ruled out by theorems. Added on 9 December 2026;
+Status: Lean theorems, and four arguments ruled out by theorems. Added on 9 December 2026;
 the statement on surviving points was extended to every hypothesis later the same day
-([AliveSubBox.lean](formal/SPLP/AliveSubBox.lean))
+([AliveSubBox.lean](formal/SPLP/AliveSubBox.lean)), and the halving of points and the limit
+of the closing step were added after that
+([AliveMedian.lean](formal/SPLP/AliveMedian.lean),
+[AliveHalvingTree.lean](formal/SPLP/AliveHalvingTree.lean),
+[AliveNoConfine.lean](formal/SPLP/AliveNoConfine.lean))
 ([formal/SPLP/MidWideMin.lean](formal/SPLP/MidWideMin.lean),
 [PinnedHalving.lean](formal/SPLP/PinnedHalving.lean),
 [FlagHyp.lean](formal/SPLP/FlagHyp.lean),
@@ -1357,6 +1361,51 @@ point `y`. Labels are judged with the weak convention unless stated.
   infeasible full hypothesis on every finite set of coordinates. These statements bound
   no number of queries: they reduce refuting every infeasible full hypothesis to
   shrinking the set of points that are still possible by queries taken from that set.
+  Correction, later on 9 December 2026: no tree can shrink that set on all of its
+  branches, see "Ruled out: confining the points on every branch" below. The closing
+  step applies on a branch where the set is small, and no tree makes every branch such.
+- **Queries that are still possible can halve the points** (added later on 9 December
+  2026: `exists_alive_halving`, `exists_alive_dominating`, `SlotW`,
+  `exists_point_of_slotW`, `alive_halving_tree`, `PickHalves`, `exists_pickHalves`,
+  `alive_points_refuter`, `alive_grid_refuter`). Take a list of answers in which every
+  query agrees, as a point, with the earlier answers, and a nonempty finite set `A` of
+  points that agree with all answers. Then some point `q` that agrees with all answers
+  has the property that, whatever label vector is returned at `q`, at most half of the
+  points of `A` agree with it. It comes from moving a minimizer of the summed max-norm
+  distances into the surviving set: for any point `p` there is a point that agrees with
+  all answers and is, in every coordinate, no farther from each `y ∈ A` than the max-norm
+  distance from `y` to `p`. Hence, for every finite set `P` of fewer than `2^n` points, a
+  tree of height at most `n` in which every query agrees with the earlier answers of its
+  branch and no point of `P` agrees with all answers of a branch. For `R ≤ 2^k` on `N`
+  coordinates: height at most `N(k + 1) + 2` for the points all of whose coordinates are
+  integers of absolute value below `R` together with those all of whose coordinates are
+  integers plus `1/2` of absolute value below `R`, and height at most `N(k + 3) + 1` for
+  all half-integral points of `[-R, R]^N`. These trees are stated for the hypotheses
+  `pinAt y` only; the query is chosen by `Classical.choice` and nothing is claimed about
+  its coordinates.
+- **Ruled out: confining the points on every branch** (added later on 9 December 2026:
+  `no_tree_confines`, `three_dim_no_tree_confines`, `no_branch_small_region`,
+  `exists_far_points_branch`, `exists_line_branch`, `linePt_agrees`). Two or more
+  coordinates, `R ≥ 1`. Every tree, of any height and with any queries, has a branch and
+  two points of `[-R, R]^N` that agree with all answers of the branch and differ by at
+  least `2R - 1` in one coordinate. So on that branch the points that agree with all
+  answers do not lie within less than `1/2` of one point, and the assumption of the
+  closing step fails there for every `w`. The answers are chosen so that every point of
+  a line `x_{i₀} + x_{i₁} = s`, other coordinates `0`, agrees with them; all but
+  finitely many `s` can be used.
+- **A hypothesis that outlives the lattice points of its box** (added later on 9
+  December 2026: `Full.segment_outlives_points`, `Full.exists_cons_of_half_lt`,
+  `Full.segment_survives_lattice_query`). Three coordinates, the hypothesis
+  `x₀ ≥ 1, x₀ ≤ 0, x₁ ≥ 1, x₁ ≤ -1, x₂ ≥ 1, x₂ ≤ -1` (box `[0, 1] × {0} × {0}`), the
+  answer `(+, -, -)` at `(1/2, 1/2, 1/2)` and the answer `(-, +, +)` at
+  `(1/2, -1/2, -1/2)`: the second query agrees with the first answer, the hypothesis
+  agrees with both answers, and no point of its box whose first coordinate is an integer
+  agrees with both, while the point `(1/2, 0, 0)` of the box does. After these two
+  answers the hypothesis agrees with some answer at every point that agrees with both
+  answers and whose coordinates are all integers or all integers plus `1/2`. So the
+  tree of `alive_points_refuter`, which refutes exactly the points of those two kinds,
+  is not shown to refute this hypothesis, and the instance does not show that a box
+  outlives all half-integral points of its box.
 - **Ruled out: the same proof with two coordinates of positive length**
   (`Full.two_wide_instance`, `Full.two_wide_not_noSteep`). Three coordinates, the
   hypothesis `x₀ ≥ -3, x₀ ≤ -1, x₁ ≥ 2, x₁ ≤ 3, x₂ ≥ 1, x₂ ≤ -1` (box
@@ -1370,8 +1419,11 @@ point `y`. Labels are judged with the weak convention unless stated.
   slot and at `p` every raised slot stays strictly below some slot of `d`, then `d'`
   agrees with every answer at `p` that `d` agrees with.
 
-Not proved: a query rule that shrinks the set of points that are still possible on
-three coordinates, which with the closing step would bound the number of queries; any strategy for three coordinates with fewer queries than results
+Not proved: whether some tree of height `c·k + c'` with `c < 5` on three coordinates
+refutes every infeasible full hypothesis with demands at most `R ≤ 2^k`; whether, for
+queries on a fixed lattice that agree with the earlier answers, a box that agrees with
+all answers contains a point of a fixed finite grid that agrees with all of them (which
+would turn `alive_grid_refuter` into such a tree); any strategy for three coordinates with fewer queries than results
 [21](#result-21) and [28](#result-28) give; any lower bound for three coordinates beyond
 the first item and results [17](#result-17), [23](#result-23) and [26](#result-26); the
 number of queries for three coordinates at `R = 5` (9 or 10 by the first item).
