@@ -185,6 +185,14 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [TwoDimCorner.lean](formal/SPLP/TwoDimCorner.lean) | The leaves and the steps of the recursive strategy: boxes, strips, corners |
 | [TwoDimTriangle.lean](formal/SPLP/TwoDimTriangle.lean) | The recursion for all levels: `2i + 3` and `2i + 4` queries suffice below the thresholds |
 | [TwoDimFormula.lean](formal/SPLP/TwoDimFormula.lean) | The exact number of queries for every `R ≥ 2` as one formula |
+| [MidWideMin.lean](formal/SPLP/MidWideMin.lean) | `N ≥ 3`: at least `min(2R, N + 6)` queries for every range; three coordinates, `R ≥ 5`: at least 9 |
+| [PinnedHalving.lean](formal/SPLP/PinnedHalving.lean) | The pinned hypotheses alone are refuted in `N(k + 1) + 2` queries |
+| [FlagHyp.lean](formal/SPLP/FlagHyp.lean) | The flag of a full hypothesis, the rule for sub-boxes, and why the flag is not a cover |
+| [NearestPoint.lean](formal/SPLP/NearestPoint.lean) | When the nearest point of a hypothesis's box agrees with the answers the hypothesis agrees with |
+| [TargetHalving.lean](formal/SPLP/TargetHalving.lean) | Branches whose labels have a common target: `N(k + 3) + 1` queries |
+| [SteepCrossing.lean](formal/SPLP/SteepCrossing.lean) | Queries that are still possible leave a surviving point in a hypothesis with at most one coordinate of positive length |
+| [AliveRegion.lean](formal/SPLP/AliveRegion.lean) | Surviving points near one half-integral point: one more query refutes the hypothesis |
+| [SteepCrossingWide.lean](formal/SPLP/SteepCrossingWide.lean) | Two coordinates of positive length: steep crossings occur |
 
 ## Instances fixed in advance (result 25)
 

@@ -256,3 +256,11 @@ import SPLP.TwoDimRef
 import SPLP.TwoDimCorner
 import SPLP.TwoDimTriangle
 import SPLP.TwoDimFormula
+import SPLP.FlagHyp
+import SPLP.MidWideMin
+import SPLP.PinnedHalving
+import SPLP.NearestPoint
+import SPLP.SteepCrossing
+import SPLP.TargetHalving
+import SPLP.AliveRegion
+import SPLP.SteepCrossingWide

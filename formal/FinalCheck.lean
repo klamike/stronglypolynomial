@@ -3538,3 +3538,120 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.TwoDim.state_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.TwoDim.state_witness
+
+/-- info: 'SPLP.Full.cons_flat_of_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.cons_flat_of_top
+
+/-- info: 'SPLP.Full.cons_flat' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.cons_flat
+
+/-- info: 'SPLP.Full.flat_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.flat_infeasible
+
+/-- info: 'SPLP.Full.flag_not_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.flag_not_cover
+
+/-- info: 'SPLP.Full.cons_raise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.cons_raise
+
+/-- info: 'SPLP.FlagEx.cons_raise_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.FlagEx.cons_raise_instance
+
+/-- info: 'SPLP.Full.cons_add_const' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.cons_add_const
+
+/-- info: 'SPLP.mid_lower_wide_min_intVal_misses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_wide_min_intVal_misses
+
+/-- info: 'SPLP.mid_lower_wide_min_intVal_misses_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.mid_lower_wide_min_intVal_misses_nonneg
+
+/-- info: 'SPLP.three_dim_lower_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.three_dim_lower_nine
+
+/-- info: 'SPLP.pinned_halving_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinned_halving_refuter
+
+/-- info: 'SPLP.points_halving_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.points_halving_refuter
+
+/-- info: 'SPLP.pinAt_infeasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinAt_infeasible
+
+/-- info: 'SPLP.Hyp.pinAt_consistentAtPos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Hyp.pinAt_consistentAtPos
+
+/-- info: 'SPLP.Full.half_le_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.half_le_top
+
+/-- info: 'SPLP.Full.top_near_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.top_near_le
+
+/-- info: 'SPLP.Full.near_consistent_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.near_consistent_of_lt
+
+/-- info: 'SPLP.Full.near_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.near_consistent
+
+/-- info: 'SPLP.Full.near_consistent_or' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.near_consistent_or
+
+/-- info: 'SPLP.Full.reaches_pinAt_of_target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.reaches_pinAt_of_target
+
+/-- info: 'SPLP.Full.near_halfInt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.near_halfInt
+
+/-- info: 'SPLP.Full.near_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.near_abs_le
+
+/-- info: 'SPLP.Full.target_needed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.target_needed
+
+/-- info: 'SPLP.pinAt_forward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinAt_forward
+
+/-- info: 'SPLP.Full.exists_point_of_noSteep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.exists_point_of_noSteep
+
+/-- info: 'SPLP.Full.noSteep_of_alive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.noSteep_of_alive
+
+/-- info: 'SPLP.Full.exists_point_of_alive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.exists_point_of_alive
+
+/-- info: 'SPLP.Full.two_dim_exists_point_of_alive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.two_dim_exists_point_of_alive
+
+/-- info: 'SPLP.Full.alive_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.alive_instance
+
+/-- info: 'SPLP.gridPin_consistent_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.gridPin_consistent_iff
+
+/-- info: 'SPLP.target_halving_refuter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.target_halving_refuter
+
+/-- info: 'SPLP.Full.not_cons_of_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.not_cons_of_near
+
+/-- info: 'SPLP.Full.refuted_of_small_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.refuted_of_small_region
+
+/-- info: 'SPLP.Full.two_dim_refuted_of_small_region' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.two_dim_refuted_of_small_region
+
+/-- info: 'SPLP.two_dim_pinAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.two_dim_pinAt_iff
+
+/-- info: 'SPLP.Full.small_region_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.small_region_instance
+
+/-- info: 'SPLP.Full.two_wide_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.two_wide_instance
+
+/-- info: 'SPLP.Full.two_wide_not_noSteep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.two_wide_not_noSteep
+
+/-- info: 'SPLP.Full.alive_instance_pinned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.alive_instance_pinned

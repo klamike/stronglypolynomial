@@ -80,6 +80,7 @@ history refer to them).
 | 28. An explicit strategy for every number of coordinates: `(2k + 7)(k + 4)⋯(k + N + 1)` queries | [A](#result-28) |
 | 29. Contractions: explicit query counts, which sign answers a contraction can give, and lower bounds for sign queries | [G](#result-29) |
 | 30. Two coordinates: the exact number of queries for every range | [A](#result-30) |
+| 31. Three or more coordinates: how far points can stand for boxes | [A](#result-31) |
 
 Further sections: [Not covered by the formal results](#not-covered),
 [Where the running time comes from](#running-time),
@@ -1253,7 +1254,109 @@ The gaps are closed: the lower bounds of result 24 are attained everywhere.
   a decision tree exists; it is assembled inside the proofs and is not a named
   definition.
 
-Not proved: anything of this kind for three or more coordinates.
+Not proved: anything of this kind for three or more coordinates
+([result 31](#result-31) has what is proved there).
+
+<a id="result-31"></a>
+### Result 31. Three or more coordinates: how far points can stand for boxes (new)
+
+Status: Lean theorems, and three arguments ruled out by theorems. Added on 9 December 2026
+([formal/SPLP/MidWideMin.lean](formal/SPLP/MidWideMin.lean),
+[PinnedHalving.lean](formal/SPLP/PinnedHalving.lean),
+[FlagHyp.lean](formal/SPLP/FlagHyp.lean),
+[NearestPoint.lean](formal/SPLP/NearestPoint.lean),
+[TargetHalving.lean](formal/SPLP/TargetHalving.lean),
+[SteepCrossing.lean](formal/SPLP/SteepCrossing.lean),
+[AliveRegion.lean](formal/SPLP/AliveRegion.lean),
+[SteepCrossingWide.lean](formal/SPLP/SteepCrossingWide.lean)).
+
+[Result 30](#result-30) settles two coordinates. For three or more, the upper bound of
+[result 21](#result-21) counts all hypotheses, while the lower bounds of results
+[17](#result-17), [19](#result-19) and [23](#result-23) are proved on the pinned hypotheses
+`DimLogLower.pinHyp`.
+This result records what is proved about the relation between the two. Terms: a *full*
+hypothesis has all slots present and integer demands `d`; with `h = Full.half d`, half the
+largest sum of the two demands of a coordinate, its *box* is the product of the intervals
+`[d(j,+) - h, h - d(j,-)]`, the set where its maximum surplus is at most `h`; a coordinate
+has *positive length* when its interval does, and is *pinned* otherwise. `pinAt y` is the
+hypothesis `x_j ≥ y_j + 1/2`, `x_j ≤ y_j - 1/2` on every coordinate, whose box is the
+point `y`. Labels are judged with the weak convention unless stated.
+
+- **A lower bound for every range** (`mid_lower_wide_min_intVal_misses`,
+  `mid_lower_wide_min_intVal_misses_nonneg`, `three_dim_lower_nine`). For `N ≥ 3`
+  coordinates and integer demands in `[-R, R]`, every strategy of height `h` with
+  `h + 1 ≤ 2R` and `h + 1 ≤ N + 6` fails, under both conventions. [Result 23](#result-23)
+  had this for `2R ≤ N + 6`. For three coordinates and every `R ≥ 5`: every strategy of
+  height at most 8 fails. At `R = 5` the walk of [result 19](#result-19)
+  (`walk_strategy_intVal`) has height `2R = 10`.
+- **The pinned hypotheses alone are refuted in `N(k + 1) + 2` queries**
+  (`pinned_halving_refuter`, `points_halving_refuter`, `pin2Hyp`). For `R ≤ 2^k` and any
+  finite set of `N` coordinates there is a tree of height at most `N(k + 1) + 1` such that
+  no pinned hypothesis `DimLogLower.pinHyp R v` agrees with all answers of any of its
+  branches, and a tree of height at most `N(k + 1) + 2` with the same property for these
+  and for the pinned hypotheses with demands `x_i ≥ c_i + 1`, `x_i ≤ c_i - 1` together. The
+  tree depends on the family; nothing is claimed about other hypotheses.
+- **Branches whose labels have a common target** (`Hyp.pinAt_consistentAtPos`,
+  `Full.near`, `Full.near_consistent`, `Full.near_consistent_or`,
+  `Full.reaches_pinAt_of_target`, `target_halving_refuter`). If an infeasible full
+  hypothesis agrees with every answer of a branch, and every label of the branch points
+  (weakly) from its query towards one point `x`, then `pinAt` of the point of its box
+  nearest to `x` agrees with every answer of the branch. Hence, for `R ≤ 2^k`, a tree of
+  height at most `N(k + 3) + 1` such that no infeasible full hypothesis with demands at
+  most `R` agrees with all answers of a branch whose labels all point towards one
+  half-integral point of `[-R, R]^N`. This is a statement about those branches only; it
+  is not a bound for the search.
+- **Ruled out: one point standing for a box, with no condition on the queries**
+  (`Full.target_needed`). Two coordinates, the hypothesis `x₀ ≥ 2, x₀ ≤ 0, x₁ ≥ -2, x₁ ≤ 2`
+  (box `{1} × [-3, 3]`): it agrees with the answer `(+, +)` at `(0, 3)` and with `(-, -)`
+  at `(2, -3)`, and no `pinAt y`, for any real point `y`, agrees with both.
+- **Ruled out: the flag of a hypothesis as a cover** (`Full.flat`, `Full.cons_flat_of_top`,
+  `Full.cons_flat`, `Full.flag_not_cover`). For a coordinate `i`, `Full.flat d i` pins, at the centre of
+  the box, the coordinates whose interval is at most as long as that of `i`. If an
+  infeasible `d` agrees with an answer at `p`, so does `flat d i` for the coordinate `i`
+  of any slot of `d` of greatest surplus at `p`, when that surplus is positive. But the member changes from answer to
+  answer: the hypothesis `x₀ ≥ 1, x₀ ≤ -1, x₁ ≥ -1, x₁ ≤ 1` agrees with `(-, -)` at
+  `(-1, 10)` and with `(+, +)` at `(-2, 3)`, and each of the two members of its flag
+  disagrees with one of the two answers. So refuting every member of every flag does not
+  refute the hypothesis.
+- **Queries that are still possible** (`Full.boxDist`, `Full.NoSteep`,
+  `Full.exists_point_of_noSteep`, `Full.noSteep_of_alive`, `Full.exists_point_of_alive`,
+  `Full.two_dim_exists_point_of_alive`, `Full.alive_instance`). Take a list of answers in
+  which every query `b`, as the hypothesis `pinAt b`, agrees with every earlier answer of
+  the list, and an infeasible full hypothesis `d` that agrees with all answers of the
+  list. If all coordinates of `d` except possibly one are pinned, some point `y` of the
+  box of `d` has `pinAt y` in agreement with all answers of the list. On two coordinates
+  this covers every infeasible full hypothesis. The proof goes through the absence of a
+  *steep crossing*: no coordinate is labelled `+` at a query `a` and `-` at a query `b`
+  with `a_j - b_j` at least the sum of the distances of `a` and `b` to the box.
+- **The closing step** (`Full.not_cons_of_near`, `Full.refuted_of_small_region`,
+  `Full.two_dim_refuted_of_small_region`, `two_dim_pinAt_iff`,
+  `Full.small_region_instance`). With the same assumptions on the list and on `d`: if
+  every point `y` whose `pinAt y` agrees with all answers of the list lies within less
+  than `1/2` of one half-integral point `w` in every coordinate, then `d` does not agree
+  with all answers of the list and an answer at `w`. On two coordinates `pinAt y` agrees
+  with the answer `z` at `p` exactly when
+  `0 < sgn(z₀)(y₀ - p₀) + sgn(z₁)(y₁ - p₁)`. These statements bound no number of
+  queries: they reduce refuting the hypotheses they cover to shrinking the set of points
+  that are still possible by queries taken from that set.
+- **Ruled out: the same proof with two coordinates of positive length**
+  (`Full.two_wide_instance`, `Full.two_wide_not_noSteep`). Three coordinates, the
+  hypothesis `x₀ ≥ -3, x₀ ≤ -1, x₁ ≥ 2, x₁ ≤ 3, x₂ ≥ 1, x₂ ≤ -1` (box
+  `[-4, 0] × [1, 4] × {0}`), the answers `(+, +, +)` at `(0, 0, 0)`, `(-, -, -)` at
+  `(3, -1, -2)` and `(-, +, -)` at `(-2, 3, 1)`: every query agrees with the earlier
+  answers, the hypothesis agrees with all three, and both coordinates of positive length
+  have a steep crossing. In this instance the point `(-5/2, 3, 0)` of the box does agree
+  with the three answers, so the instance rules out the proof, not the statement.
+- **A rule for sub-boxes** (`Full.cons_raise`, `Full.cons_add_const`). If `d ≤ d'` slot by
+  slot and at `p` every raised slot stays strictly below some slot of `d`, then `d'`
+  agrees with every answer at `p` that `d` agrees with.
+
+Not proved: `Full.exists_point_of_alive` for hypotheses with two or more coordinates of
+positive length; a query rule that shrinks the set of points that are still possible on
+three coordinates; any strategy for three coordinates with fewer queries than results
+[21](#result-21) and [28](#result-28) give; any lower bound for three coordinates beyond
+the first item and results [17](#result-17), [23](#result-23) and [26](#result-26); the
+number of queries for three coordinates at `R = 5` (9 or 10 by the first item).
 
 <a id="result-3"></a>
 ### Result 3. The problem is easy in the range of the demands (new)
