@@ -1260,7 +1260,9 @@ Not proved: anything of this kind for three or more coordinates
 <a id="result-31"></a>
 ### Result 31. Three or more coordinates: how far points can stand for boxes (new)
 
-Status: Lean theorems, and three arguments ruled out by theorems. Added on 9 December 2026
+Status: Lean theorems, and three arguments ruled out by theorems. Added on 9 December 2026;
+the statement on surviving points was extended to every hypothesis later the same day
+([AliveSubBox.lean](formal/SPLP/AliveSubBox.lean))
 ([formal/SPLP/MidWideMin.lean](formal/SPLP/MidWideMin.lean),
 [PinnedHalving.lean](formal/SPLP/PinnedHalving.lean),
 [FlagHyp.lean](formal/SPLP/FlagHyp.lean),
@@ -1329,6 +1331,20 @@ point `y`. Labels are judged with the weak convention unless stated.
   this covers every infeasible full hypothesis. The proof goes through the absence of a
   *steep crossing*: no coordinate is labelled `+` at a query `a` and `-` at a query `b`
   with `a_j - b_j` at least the sum of the distances of `a` and `b` to the box.
+- **The same for every hypothesis** (added later on 9 December 2026:
+  `Full.exists_point_of_alive_all`, `Full.three_dim_exists_point_of_alive`,
+  `exists_point_of_slotCons`, `SlotCons`, `SlotCons.inter_cube`, `SlotCons.exists_subbox`,
+  `pinAt_consistentAtPos_iff`, `Full.slotCons_of_cons`, `Full.two_wide_covered`). The
+  assumption on pinned coordinates is not needed: for every finite set of coordinates and
+  every infeasible full hypothesis `d`, if `d` agrees with all answers of the list and
+  every query of the list, as the hypothesis `pinAt`, agrees with every earlier answer,
+  then some point `y` of the box of `d` has `pinAt y` in agreement with all answers. The
+  proof is an induction over boxes with real ends: a nonempty box that agrees with an
+  answer, cut by a cube of any radius around a point that agrees with that answer, still
+  agrees with it (`SlotCons.inter_cube`); the box is cut by a cube around a point next to
+  the last query, and all points of the cut box agree with the last answer. For any
+  number of coordinates, `pinAt y` agrees with the answer `z` at `p` exactly when for
+  some `i` and all `j`: `sgn(z_j)(p_j - y_j) < sgn(z_i)(y_i - p_i)`.
 - **The closing step** (`Full.not_cons_of_near`, `Full.refuted_of_small_region`,
   `Full.two_dim_refuted_of_small_region`, `two_dim_pinAt_iff`,
   `Full.small_region_instance`). With the same assumptions on the list and on `d`: if
@@ -1336,9 +1352,11 @@ point `y`. Labels are judged with the weak convention unless stated.
   than `1/2` of one half-integral point `w` in every coordinate, then `d` does not agree
   with all answers of the list and an answer at `w`. On two coordinates `pinAt y` agrees
   with the answer `z` at `p` exactly when
-  `0 < sgn(z₀)(y₀ - p₀) + sgn(z₁)(y₁ - p₁)`. These statements bound no number of
-  queries: they reduce refuting the hypotheses they cover to shrinking the set of points
-  that are still possible by queries taken from that set.
+  `0 < sgn(z₀)(y₀ - p₀) + sgn(z₁)(y₁ - p₁)`. With the item above the assumption on `d`
+  falls away (`Full.refuted_of_small_region_all`): the conclusion holds for every
+  infeasible full hypothesis on every finite set of coordinates. These statements bound
+  no number of queries: they reduce refuting every infeasible full hypothesis to
+  shrinking the set of points that are still possible by queries taken from that set.
 - **Ruled out: the same proof with two coordinates of positive length**
   (`Full.two_wide_instance`, `Full.two_wide_not_noSteep`). Three coordinates, the
   hypothesis `x₀ ≥ -3, x₀ ≤ -1, x₁ ≥ 2, x₁ ≤ 3, x₂ ≥ 1, x₂ ≤ -1` (box
@@ -1346,14 +1364,14 @@ point `y`. Labels are judged with the weak convention unless stated.
   `(3, -1, -2)` and `(-, +, -)` at `(-2, 3, 1)`: every query agrees with the earlier
   answers, the hypothesis agrees with all three, and both coordinates of positive length
   have a steep crossing. In this instance the point `(-5/2, 3, 0)` of the box does agree
-  with the three answers, so the instance rules out the proof, not the statement.
+  with the three answers, so the instance rules out the proof, not the statement; the
+  statement is the item "The same for every hypothesis" above.
 - **A rule for sub-boxes** (`Full.cons_raise`, `Full.cons_add_const`). If `d ≤ d'` slot by
   slot and at `p` every raised slot stays strictly below some slot of `d`, then `d'`
   agrees with every answer at `p` that `d` agrees with.
 
-Not proved: `Full.exists_point_of_alive` for hypotheses with two or more coordinates of
-positive length; a query rule that shrinks the set of points that are still possible on
-three coordinates; any strategy for three coordinates with fewer queries than results
+Not proved: a query rule that shrinks the set of points that are still possible on
+three coordinates, which with the closing step would bound the number of queries; any strategy for three coordinates with fewer queries than results
 [21](#result-21) and [28](#result-28) give; any lower bound for three coordinates beyond
 the first item and results [17](#result-17), [23](#result-23) and [26](#result-26); the
 number of queries for three coordinates at `R = 5` (9 or 10 by the first item).

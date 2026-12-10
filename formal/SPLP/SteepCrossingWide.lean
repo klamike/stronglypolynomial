@@ -19,7 +19,9 @@ the rectangle `[-4, 0] × [1, 4] × {0}`. The answers are `(+, +, +)` at `(0, 0,
   agrees with the three answers.
 * `Full.two_wide_not_noSteep`: `¬ Full.NoSteep exW wideList`.
 
-Not proved: `Full.exists_point_of_alive` without the assumption on pinned coordinates.
+`Full.exists_point_of_alive` without the assumption on pinned coordinates is
+`Full.exists_point_of_alive_all` in `SPLP/AliveSubBox.lean`; its proof does not use
+`Full.NoSteep`.
 -/
 
 set_option linter.unusedSectionVars false

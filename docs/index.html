@@ -276,7 +276,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="btn" href="https://github.com/openai/math/tree/main/preprints/Strongly-polynomial-linear-programming-November-24-2026">The preprint ↗</a>
   </div>
   <ul class="facts">
-    <li><b>266</b> Lean files, about 85,000 lines</li>
+    <li><b>267</b> Lean files, about 85,500 lines</li>
     <li><b>0</b> uses of <span class="mono">sorry</span></li>
     <li><b>3</b> axioms: <span class="mono">propext</span>, <span class="mono">Classical.choice</span>, <span class="mono">Quot.sound</span></li>
     <li><b>8</b> patches compiled through upstream's top-level theorems</li>
@@ -1048,8 +1048,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <div class="num">31</div>
         <div class="body">
           <h3>Three or more coordinates: how far points can stand for boxes</h3>
-          <p>Up to a common shift, a hypothesis is a box, and the lower bounds of results 17, 19 and 23 are proved on boxes that are single points. Points alone are cheap: for <var>R</var> ≤ 2<sup><var>k</var></sup> a tree of height <var>N</var>(<var>k</var> + 1) + 2 leaves no point hypothesis in agreement with any of its branches. On branches whose labels all point towards one half-integral point, <var>N</var>(<var>k</var> + 3) + 1 queries refute every infeasible hypothesis with all slots present. And if every query is itself a point that agrees with the earlier answers, a hypothesis with at most one coordinate of positive length that agrees with all answers contains a point that agrees with all of them; on two coordinates that is every such hypothesis.</p>
-          <p>Three arguments are ruled out by explicit instances: a single point standing for a box with no condition on the queries, replacing a hypothesis by its flag of pinned hypotheses, and the proof of the last statement when two coordinates have positive length. Also new: for <var>N</var> ≥ 3 every strategy of height <var>h</var> with <var>h</var> + 1 ≤ min(2<var>R</var>, <var>N</var> + 6) fails, for every range, so three coordinates need at least 9 queries from <var>R</var> = 5 on. Not proved: the statement on surviving points for two or more coordinates of positive length, and any further bound on the number of queries for three coordinates.</p>
+          <p>Up to a common shift, a hypothesis is a box, and the lower bounds of results 17, 19 and 23 are proved on boxes that are single points. Points alone are cheap: for <var>R</var> ≤ 2<sup><var>k</var></sup> a tree of height <var>N</var>(<var>k</var> + 1) + 2 leaves no point hypothesis in agreement with any of its branches. On branches whose labels all point towards one half-integral point, <var>N</var>(<var>k</var> + 3) + 1 queries refute every infeasible hypothesis with all slots present. And if every query is itself a point that agrees with the earlier answers, every infeasible hypothesis with all slots present that agrees with all answers contains a point that agrees with all of them, for any number of coordinates. Once those points lie within less than 1/2 of one half-integral point, a query there refutes every such hypothesis.</p>
+          <p>Three arguments are ruled out by explicit instances: a single point standing for a box with no condition on the queries, replacing a hypothesis by its flag of pinned hypotheses, and a first proof of the statement on surviving points, by steep crossings, when two coordinates have positive length. Also new: for <var>N</var> ≥ 3 every strategy of height <var>h</var> with <var>h</var> + 1 ≤ min(2<var>R</var>, <var>N</var> + 6) fails, for every range, so three coordinates need at least 9 queries from <var>R</var> = 5 on. Not proved: a rule for choosing such queries that shrinks the set of surviving points, and so any further bound on the number of queries for three coordinates.</p>
         </div>
         <aside>
           <div class="tags"><span class="tag lean"><i>✓</i> Lean theorem</span><span class="tag no"><i>✕</i> Ruled out</span></div>
@@ -1057,6 +1057,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/PinnedHalving.lean"><code>points_halving_refuter</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/TargetHalving.lean"><code>target_halving_refuter</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SteepCrossing.lean"><code>Full.exists_point_of_alive</code></a></li>
+            <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/AliveSubBox.lean"><code>Full.exists_point_of_alive_all</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/SteepCrossingWide.lean"><code>Full.two_wide_not_noSteep</code></a></li>
             <li><a href="https://github.com/klamike/stronglypolynomial/blob/main/formal/SPLP/MidWideMin.lean"><code>three_dim_lower_nine</code></a></li>
           </ul>

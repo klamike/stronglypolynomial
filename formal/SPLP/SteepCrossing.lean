@@ -33,8 +33,9 @@ convention; a list of answers is a list of pairs (query, label vector).
   labelled `+` at `1` and `-` at `0`. `Full.alive_instance_pinned`: its first coordinate is
   pinned.
 
-Not proved here: `Full.exists_point_of_alive` for hypotheses with two or more coordinates of
-positive length (three coordinates or more).
+`Full.exists_point_of_alive` for hypotheses with two or more coordinates of positive length
+is not proved here; it is `Full.exists_point_of_alive_all` in `SPLP/AliveSubBox.lean`, by a
+different argument.
 -/
 
 set_option linter.unusedSectionVars false

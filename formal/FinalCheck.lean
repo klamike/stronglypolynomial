@@ -3655,3 +3655,30 @@ or through a lemma it uses.
 
 /-- info: 'SPLP.Full.alive_instance_pinned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms SPLP.Full.alive_instance_pinned
+
+/-- info: 'SPLP.pinAt_consistentAtPos_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.pinAt_consistentAtPos_iff
+
+/-- info: 'SPLP.Full.slotCons_of_cons' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.slotCons_of_cons
+
+/-- info: 'SPLP.SlotCons.inter_cube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.SlotCons.inter_cube
+
+/-- info: 'SPLP.SlotCons.exists_subbox' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.SlotCons.exists_subbox
+
+/-- info: 'SPLP.exists_point_of_slotCons' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.exists_point_of_slotCons
+
+/-- info: 'SPLP.Full.exists_point_of_alive_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.exists_point_of_alive_all
+
+/-- info: 'SPLP.Full.three_dim_exists_point_of_alive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.three_dim_exists_point_of_alive
+
+/-- info: 'SPLP.Full.refuted_of_small_region_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.refuted_of_small_region_all
+
+/-- info: 'SPLP.Full.two_wide_covered' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms SPLP.Full.two_wide_covered

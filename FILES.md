@@ -193,6 +193,7 @@ Statements: [RESULTS.md, result 24](RESULTS.md#result-24).
 | [SteepCrossing.lean](formal/SPLP/SteepCrossing.lean) | Queries that are still possible leave a surviving point in a hypothesis with at most one coordinate of positive length |
 | [AliveRegion.lean](formal/SPLP/AliveRegion.lean) | Surviving points near one half-integral point: one more query refutes the hypothesis |
 | [SteepCrossingWide.lean](formal/SPLP/SteepCrossingWide.lean) | Two coordinates of positive length: steep crossings occur |
+| [AliveSubBox.lean](formal/SPLP/AliveSubBox.lean) | Queries that are still possible leave a surviving point in every box, on every finite set of coordinates |
 
 ## Instances fixed in advance (result 25)
 
